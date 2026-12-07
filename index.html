@@ -212,6 +212,49 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .profile-stats strong{font-size:1.05rem}
   .profile-section{margin-top:14px}
   .profile-section h3{border-bottom:1px solid var(--line);padding-bottom:4px}
+  /* ===== ホーム（入口の再構成） ===== */
+  .home-sub{font-size:1rem;margin:0 0 10px}
+  .welcome-box{background:var(--chip);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:.95rem}
+  button.action.cpu-hero{display:block;width:100%;padding:18px 16px;font-size:1.25rem;text-align:center;border-radius:10px}
+  .mech-chips{display:grid;gap:8px}
+  @media (min-width:560px){ .mech-chips{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .mech-chip{display:flex;align-items:center;gap:10px;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;width:100%}
+  .mech-chip[aria-expanded="true"]{border-color:var(--accent)}
+  .mech-chip .dot{flex:0 0 auto;width:18px;height:18px;border-radius:50%}
+  .dot-green{background:#2f9e5f}
+  .dot-gold{background:#d9a514}
+  .mech-chip-main{display:flex;flex-direction:column;min-width:0}
+  .mech-chip-name{font-weight:bold;display:flex;align-items:center;gap:6px}
+  .mech-chip-desc{font-size:.8rem;color:var(--muted)}
+  .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:0 0 auto}
+  .ult-segs{display:inline-flex;gap:2px;flex:0 0 auto;align-items:center}
+  .ult-segs i{display:block;width:9px;height:14px;border-radius:2px;background:var(--accent)}
+  .ult-segs i.off{background:rgba(127,127,127,.3)}
+  .mech-detail{margin-top:10px;border:1.5px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}
+  .mech-detail p.cond{margin:0 0 10px;font-weight:bold}
+  .battle-preview{border:1.5px dashed var(--line);border-radius:10px;padding:10px;background:var(--chip)}
+  .bp-card{border:2px solid var(--blue);border-radius:10px;background:var(--card);padding:8px 10px;margin-bottom:10px}
+  .bp-name{font-weight:bold;text-align:center}
+  .bp-bar{height:10px;background:rgba(127,127,127,.25);border-radius:5px;overflow:hidden;margin:4px 0}
+  .bp-bar span{display:block;height:100%}
+  .bp-bar.hp span{background:var(--blue)}
+  .bp-bar.hyperbar span{background:#d6336c}
+  .bp-row{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);margin:3px 0}
+  .bp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bp-btn{padding:10px 8px;border-radius:6px;text-align:center;font-weight:bold;background:#6b6f72;color:#fff;font-size:.9rem}
+  .bp-btn.gadget{background:var(--ally)}
+  .bp-btn.hyperb{background:var(--actor-avatar);color:var(--actor-avatar-ink)}
+  .bp-btn.main{background:var(--accent)}
+  .bp-hot{outline:3px solid var(--actor-border);outline-offset:2px;box-shadow:0 0 0 4px rgba(230,180,60,.35)}
+  .sheet-option{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;cursor:pointer}
+  .sheet-option:hover{border-color:var(--accent)}
+  .sheet-option-title{display:block;font-weight:bold;font-size:1.05rem}
+  .sheet-option-sub{display:block;font-size:.85rem;color:var(--muted);margin-top:4px;line-height:1.5}
+  .last-badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--ally);color:#fff;font-size:.72rem;font-weight:bold;vertical-align:middle}
+  #home-sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);box-shadow:0 -2px 12px rgba(0,0,0,.18);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  #home-sticky-cta .inner{max-width:880px;margin:0 auto}
+  #home-sticky-cta button{display:block;width:100%;padding:14px 16px;font-size:1.1rem;text-align:center}
+  .room-sub{margin:4px 2px 0}
 </style>
 </head>
 <body>
@@ -220,22 +263,98 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <!-- ===== トップ ===== -->
   <section id="view-home">
     <div class="panel">
-      <h1>手書きバトル（3対3／2対2／1対1）</h1>
-      <p class="small">3対3・2対2・1対1を選んで戦うターン制バトル。CPU対戦と、ルームコードでつながるP2P対人戦が遊べます。キャラの選び方は同時選択とガチバ形式ピック（順番に1人ずつ選択）から選べます。</p>
-      <div class="controls">
-        <button class="ghost" id="btn-updates">アップデート内容を確認</button>
-      </div>
-      <div class="field">
-        <label class="flabel" for="name-input">プレイヤー名</label>
-        <input type="text" id="name-input" maxlength="16" placeholder="未入力なら「ホスト」/「ゲスト」になります" />
+      <h1>手書きバトル</h1>
+      <p class="home-sub">手書きで戦う、ターン制バトル！</p>
+      <div id="home-welcome" class="welcome-box hidden">緑と金のボタン、そしてウルトの役割を知って、バトルを始めよう！まずは練習CPU対戦で試してみよう！</div>
+      <div class="field" style="margin-bottom:0">
+        <label class="flabel" for="name-input">対戦で表示される名前</label>
+        <input type="text" id="name-input" maxlength="16" placeholder="名前を入力（空欄でもOK）" />
+        <p class="small" style="margin-top:4px">空欄でも開始できます。空欄のときは既定名（Player／ホスト／ゲスト）が自動で使われます。</p>
       </div>
     </div>
     <div class="panel">
-      <h2>ゲームについて</h2>
+      <button class="action cpu-hero" id="btn-cpu">CPU対戦で試す</button>
+      <p class="small" style="text-align:center;margin-top:8px">練習か通常かを選んで、CPU対戦を始めよう！</p>
+      <p class="small hidden" id="cpu-last-hint" style="text-align:center;margin-top:2px"></p>
+    </div>
+    <div class="panel">
+      <h2>バトルの仕組み</h2>
+      <div class="mech-chips">
+        <button class="mech-chip" data-mech="gadget" aria-expanded="false">
+          <span class="dot dot-green"></span>
+          <span class="mech-chip-main"><span class="mech-chip-name">ガジェット<span class="unread-dot" data-unread="gadget"></span></span><span class="mech-chip-desc">キャラ固有の特殊効果</span></span>
+        </button>
+        <button class="mech-chip" data-mech="hyper" aria-expanded="false">
+          <span class="dot dot-gold"></span>
+          <span class="mech-chip-main"><span class="mech-chip-name">ハイチャー<span class="unread-dot" data-unread="hyper"></span></span><span class="mech-chip-desc">全ステータスを強化</span></span>
+        </button>
+        <button class="mech-chip" data-mech="ult" aria-expanded="false">
+          <span class="ult-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="mech-chip-main"><span class="mech-chip-name">ウルト<span class="unread-dot" data-unread="ult"></span></span><span class="mech-chip-desc">必殺技（切り札）</span></span>
+        </button>
+      </div>
+      <div id="mech-detail" class="mech-detail hidden">
+        <p class="cond" id="mech-detail-text"></p>
+        <div class="battle-preview" aria-hidden="true">
+          <div class="bp-card">
+            <div class="bp-name">あなたのキャラ</div>
+            <div class="bp-bar hp"><span style="width:80%"></span></div>
+            <div class="bp-row"><span>チャージ</span><span class="ult-segs" id="bp-ult-segs"><i></i><i></i><i></i><i></i><i class="off"></i></span><span>4/5</span></div>
+            <div class="bp-bar hyperbar"><span style="width:75%"></span></div>
+            <div class="bp-row"><span>ハイチャー 15/20</span></div>
+          </div>
+          <div class="bp-actions">
+            <span class="bp-btn gadget" id="bp-btn-gadget">ガジェット</span>
+            <span class="bp-btn hyperb" id="bp-btn-hyper">ハイチャー</span>
+            <span class="bp-btn main">通常攻撃</span>
+            <span class="bp-btn main" id="bp-btn-ult">ウルト</span>
+          </div>
+        </div>
+        <p class="small" style="margin-top:8px">戦闘画面のイメージです。光っているボタンが、いま説明している仕組みです。</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>ルーム対戦（友達と）</h2>
+      <div class="field" style="margin-bottom:8px">
+        <label class="flabel" for="host-code">ルームコード（任意：自分で決められます）</label>
+        <input type="text" id="host-code" class="code-input" maxlength="16" placeholder="空欄ならランダムなコードになります" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <p class="small" style="margin-top:4px">自分で決める場合は4〜16文字。使えるのは半角英数字とハイフン（-）、アンダースコア（_）だけです。大文字は小文字に統一されます。</p>
+        <p class="code-error" id="host-code-msg" role="alert" aria-live="polite"></p>
+      </div>
+      <div class="menu">
+        <button class="action" id="btn-host">ルームを作る（ホスト）</button>
+      </div>
+      <p class="small room-sub">友達を招待。相手が参加するとバトルが始まります</p>
+      <div style="height:14px"></div>
+      <label class="flabel" for="join-code">ルームコードで参加（ゲスト）</label>
+      <div class="joinrow">
+        <input type="text" id="join-code" class="code-input" maxlength="16" placeholder="ルームコード（4〜16文字）" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button class="action" id="btn-join">ルームに参加</button>
+      </div>
+      <p class="small room-sub">友達のコードで部屋に入る</p>
+      <p class="small">参加側も同じルールです：前後の空白は除かれ、大文字は小文字に統一されて照合されます。</p>
+      <p id="home-msg" class="small"></p>
+      <div id="home-error" class="notice hidden"></div>
+    </div>
+    <div class="panel">
+      <h2>遊び方・ゲームについて</h2>
       <p>ラウンド制で、1ラウンドに選べる行動は1つだけ。相手を攻撃して、強力なウルトをためよう。キャラ差があっても、試合の勝敗は決まらないよ。</p>
       <p class="small">マルチモードではダメージ・バフはチーム共有、デバフは1人だけにかかります。ハイパーチャージとガジェットもあります。基本ダメージは必ず1以上になります（シールドで吸収されて0になることはあります）。</p>
       <p class="small">特別ルール：ミナガワのウルト《数学研究会》は、通常試合では命中すれば必ず「死」を宣告し（HP6倍試合では1/3の確率）、すでに宣告中の相手に再宣告が成功すると即死します。ハイチャウルは宣告ではなく1ターン沈黙で、コイクのウルトの沈黙は2ターン固定です。「死」は状態異常なので、無敵中（コシーのハイチャウル、Fuji-sanのシュンモード）の相手には付かず、期限が来た時点で無敵中なら死なずに消えます。ドラゴンワンのスキルは、ダメージ後の残りHPが最大HPの12.5%未満なら即死させます。ハルキはターン開始時にシールド15を獲得し（上書き。より大きいシールドがあれば維持）、ウルトは味方全員を46回復します。コシーのスキルのステータス上昇はシールドが残っている間だけ（最大2ターン）で、デバフ解除は使った瞬間のみです。CoTaの通常攻撃は「自分の実効DFD−相手の実効DFD」×51%（最低1）で、チャージは与ダメ×4%・被ダメ×2%が両ゲージにたまります。Ryo-kunは味方が生きている間DFD+45になり、味方の被ダメの20%を肩替わりします。Fuji-sanのシュンモードの固定5ダメージはDFDを無視し、相手のシールドを解除してから入ります（無敵には当たりません）。</p>
       <p class="small">スキルがたまっていても通常攻撃を選んで温存できます。チャージとハイチャーゲージは自分だけが見えます（ハイチャー発動中はバッジとバナーで相手にも分かります）。各キャラの詳しい性能は、キャラ選択画面の「詳細」ボタンから確認できます。</p>
+    </div>
+    <div class="panel">
+      <div class="controls" style="margin-top:0">
+        <button class="ghost" id="btn-updates">アップデート内容を確認</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>バランス調整</h2>
+      <p class="small">ステータスやチャージ量などを変えられます。設定はこの端末に保存され、CPU対戦と、ホスト時の対人戦に反映されます。ログインすると、名前付きプリセットをアカウントにも保存できます。</p>
+      <p class="small" id="home-preset-name">使用中プリセット：なし（ローカル設定）</p>
+      <div class="controls">
+        <button class="ghost" id="btn-balance-home">バランス調整を開く</button>
+      </div>
     </div>
     <div class="panel">
       <h2>アカウント（バランス調整用）</h2>
@@ -265,39 +384,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <div class="controls">
           <button class="ghost" id="btn-logout">ログアウト</button>
         </div>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>モードを選ぶ</h2>
-      <div class="menu">
-        <button class="action" id="btn-cpu">CPU対戦（1人用）</button>
-      </div>
-      <div style="height:14px"></div>
-      <div class="field" style="margin-bottom:8px">
-        <label class="flabel" for="host-code">ルームコード（任意：自分で決められます）</label>
-        <input type="text" id="host-code" class="code-input" maxlength="16" placeholder="空欄ならランダムなコードになります" autocomplete="off" autocapitalize="off" spellcheck="false" />
-        <p class="small" style="margin-top:4px">自分で決める場合は4〜16文字。使えるのは半角英数字とハイフン（-）、アンダースコア（_）だけです。大文字は小文字に統一されます。</p>
-        <p class="code-error" id="host-code-msg" role="alert" aria-live="polite"></p>
-      </div>
-      <div class="menu">
-        <button class="action" id="btn-host">ルームを作る（ホスト）</button>
-      </div>
-      <div style="height:14px"></div>
-      <label class="flabel" for="join-code">ルームコードで参加（ゲスト）</label>
-      <div class="joinrow">
-        <input type="text" id="join-code" class="code-input" maxlength="16" placeholder="ルームコード（4〜16文字）" autocomplete="off" autocapitalize="off" spellcheck="false" />
-        <button class="action" id="btn-join">ルームに参加</button>
-      </div>
-      <p class="small">参加側も同じルールです：前後の空白は除かれ、大文字は小文字に統一されて照合されます。</p>
-      <p id="home-msg" class="small"></p>
-      <div id="home-error" class="notice hidden"></div>
-    </div>
-    <div class="panel">
-      <h2>バランス調整</h2>
-      <p class="small">ステータスやチャージ量などを変えられます。設定はこの端末に保存され、CPU対戦と、ホスト時の対人戦に反映されます。ログインすると、名前付きプリセットをアカウントにも保存できます。</p>
-      <p class="small" id="home-preset-name">使用中プリセット：なし（ローカル設定）</p>
-      <div class="controls">
-        <button class="ghost" id="btn-balance-home">バランス調整を開く</button>
       </div>
     </div>
   </section>
@@ -345,6 +431,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <section id="view-cpu-select" class="hidden">
     <div class="panel">
       <h2 id="cpu-select-title">キャラを2人選んでください（CPU対戦）</h2>
+      <div id="cpu-practice-note" class="notice hidden" style="margin-bottom:10px">練習CPU対戦：1対1・固定CPU（弱め）です。開始時点でウルト4/5・ハイチャー15/20の状態から始まります。いつでも退出でき、結果は保存されません。</div>
+      <div id="cpu-settings">
       <div class="field" style="margin-bottom:10px">
         <label class="flabel" for="cpu-team-size">対戦人数</label>
         <select id="cpu-team-size" style="font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%">
@@ -369,6 +457,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <option value="draft">ガチバ形式ピック（順番に1人ずつ選択）</option>
         </select>
         <p class="small" id="cpu-pick-mode-note" style="margin-top:4px">ガチバ形式では、先選・後選がランダムで決まり、順番に1人ずつ選んでロックします。相手の選択も見えます。</p>
+      </div>
       </div>
       <div id="cpu-draft-info" class="draft-info hidden"></div>
       <div id="cpu-char-list" class="chars"></div>
@@ -517,7 +606,34 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
   </div>
 
+  <!-- ===== CPU対戦の種類を選ぶシート ===== -->
+  <div id="cpu-sheet" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cpu-sheet-title">
+    <div class="modal-box">
+      <button class="modal-close" id="cpu-sheet-close" aria-label="閉じる">×</button>
+      <h2 id="cpu-sheet-title">CPU対戦の種類を選ぶ</h2>
+      <p class="small">練習と通常の違いは、開始時のゲージ量だけです（ルールは同じです）。</p>
+      <button class="sheet-option" id="btn-cpu-practice">
+        <span class="sheet-option-title">練習CPU対戦<span id="practice-rec">（おすすめ）</span><span class="last-badge hidden" id="practice-last">前回選択</span></span>
+        <span class="sheet-option-sub">1対1・固定CPU・約1分。仕組みを試せます。開始時点でウルト4/5・ハイチャー15/20の状態から始まります</span>
+      </button>
+      <button class="sheet-option" id="btn-cpu-normal">
+        <span class="sheet-option-title">通常CPU対戦<span class="last-badge hidden" id="normal-last">前回選択</span></span>
+        <span class="sheet-option-sub">1対1／2対2／3対3から選べます</span>
+      </button>
+      <div class="controls">
+        <button class="action sub" id="cpu-sheet-cancel">閉じる</button>
+      </div>
+    </div>
+  </div>
+
 </main>
+
+  <!-- スクロールで「CPU対戦で試す」が隠れたときだけ出す下部ボタン -->
+  <div id="home-sticky-cta" class="hidden">
+    <div class="inner">
+      <button class="action" id="btn-cpu-sticky">CPU対戦で試す</button>
+    </div>
+  </div>
 
 <script>
 // ================= パラメータ定義 =================
@@ -1621,9 +1737,10 @@ function findPendingFighter(b){
 }
 function useGadget(req){
   req=req||{};
-  if(app.mode==="guest"){ sendIntent({kind:"gadget", gadget:{targetKey:req.targetKey||null}}); return; }
+  if(app.mode==="guest"){ if(typeof markMechUsed==="function") markMechUsed("gadget"); sendIntent({kind:"gadget", gadget:{targetKey:req.targetKey||null}}); return; }
   var b=currentBattleObj(); if(!b) return;
   var user=findPendingFighter(b); if(!user) return;
+  if(battleView && user.side===battleView.mySide && typeof markMechUsed==="function") markMechUsed("gadget");
   var allies=user.side==="A"?b.teamA:b.teamB, enemies=user.side==="A"?b.teamB:b.teamA;
   var target=null;
   if(req.targetKey) target=enemies.filter(function(e){return e.key===req.targetKey;})[0]||null;
@@ -1631,9 +1748,10 @@ function useGadget(req){
   refreshLocalBattle();
 }
 function useHyper(){
-  if(app.mode==="guest"){ sendIntent({kind:"hyper"}); return; }
+  if(app.mode==="guest"){ if(typeof markMechUsed==="function") markMechUsed("hyper"); sendIntent({kind:"hyper"}); return; }
   var b=currentBattleObj(); if(!b) return;
   var user=findPendingFighter(b); if(!user) return;
+  if(battleView && user.side===battleView.mySide && typeof markMechUsed==="function") markMechUsed("hyper");
   activateHyper(user, function(m){ battleLog(b,m); });
   refreshLocalBattle();
 }
@@ -1780,9 +1898,16 @@ function renderBattleResult(v){
   $("defeat-lines").innerHTML=losers.map(function(f){ return "<p>"+esc(f.key)+"「"+esc(CHAR_META[f.key].defeat)+"」</p>"; }).join("");
   var c=$("result-controls");
   if(app.mode==="cpu"){
-    c.innerHTML='<button class="action" id="res-rematch">再戦（キャラ選択へ）</button><button class="action sub" id="res-home">トップへ</button>';
-    $("res-rematch").onclick=function(){ stopCpu(); show("view-cpu-select"); renderCpuSelect(); };
-    $("res-home").onclick=function(){ stopCpu(); show("view-home"); };
+    if(cpu.practice){
+      c.innerHTML='<button class="action" id="res-to-normal">通常CPU対戦へ進む</button><button class="action sub" id="res-rematch">もう一度練習する</button><button class="action sub" id="res-home">トップへ</button>';
+      $("res-to-normal").onclick=function(){ stopCpu(); if(typeof exitPracticeMode==="function") exitPracticeMode(); app.mode="cpu"; cpu.picked=[]; cpu.draft=null; show("view-cpu-select"); renderCpuSelect(); };
+      $("res-rematch").onclick=function(){ stopCpu(); cpu.picked=[]; show("view-cpu-select"); renderCpuSelect(); };
+      $("res-home").onclick=function(){ stopCpu(); if(typeof exitPracticeMode==="function") exitPracticeMode(); show("view-home"); };
+    } else {
+      c.innerHTML='<button class="action" id="res-rematch">再戦（キャラ選択へ）</button><button class="action sub" id="res-home">トップへ</button>';
+      $("res-rematch").onclick=function(){ stopCpu(); show("view-cpu-select"); renderCpuSelect(); };
+      $("res-home").onclick=function(){ stopCpu(); show("view-home"); };
+    }
   } else {
     c.innerHTML='<button class="action" id="res-rematch">再戦（キャラ選択へ戻る）</button><button class="action sub" id="res-lobby">ロビーへ</button><button class="action sub" id="res-leave">退出</button>';
     $("res-rematch").onclick=function(){ requestRematch(); };
@@ -1791,6 +1916,10 @@ function renderBattleResult(v){
   }
 }
 function submitAction(action){
+  if(action && typeof markMechUsed==="function"){
+    if(action.type==="skill") markMechUsed("ult");
+    if(action.useHyper) markMechUsed("hyper");
+  }
   if(app.mode==="guest"){ sendIntent({kind:"action", action:action}); return; }
   if(battleActionCb){ var cb=battleActionCb; battleActionCb=null; cb(action); }
 }
@@ -1906,6 +2035,10 @@ function renderCpuSelect(){
   renderCpuTeamSize();
   renderCpuPickMode();
   renderCpuDraftInfo();
+  var prac=!!cpu.practice;
+  var cset=$("cpu-settings"); if(cset) cset.classList.toggle("hidden", prac);
+  var pnote=$("cpu-practice-note"); if(pnote) pnote.classList.toggle("hidden", !prac);
+  if(prac){ var ctitle=$("cpu-select-title"); if(ctitle) ctitle.textContent="キャラを1人選んでください（練習CPU対戦）"; }
   var draftMode = cpu.pickMode==="draft";
   var d=cpu.draft;
   var list=$("cpu-char-list"); list.innerHTML="";
@@ -1954,11 +2087,15 @@ function quitCpuBattle(){
   uiFreeMode=null;
   var quitRow=$("cpu-quit-row"); if(quitRow) quitRow.classList.add("hidden");
   if(cb){ try{ cb({type:"pass"}); }catch(e){} }
+  if(typeof exitPracticeMode==="function") exitPracticeMode();
   show("view-home");
 }
 function startCpuBattle(){
   var cpuKeys;
-  if(cpu.pickMode==="draft" && cpu.draft && cpu.draft.done){
+  if(cpu.practice){
+    // 練習は固定CPU（弱め）：1対1で最も味方依存の ryo。プレイヤーが ryo を選んだ場合のみ takahiro にする
+    cpuKeys=[ cpu.picked.indexOf("ryo")>=0 ? "takahiro" : "ryo" ];
+  } else if(cpu.pickMode==="draft" && cpu.draft && cpu.draft.done){
     cpuKeys=cpu.draft.picksC.slice();
   } else {
     var rest=CHAR_KEYS.filter(function(k){ return cpu.picked.indexOf(k)<0; });
@@ -1972,21 +2109,27 @@ function startCpuBattle(){
   var mySide=cpu.mySide, cpuSide=cpu.cpuSide;
   var picksA = playerFirst ? cpu.picked.slice() : cpuKeys.slice();
   var picksB = playerFirst ? cpuKeys.slice() : cpu.picked.slice();
-  cpu.battle=makeBattle(picksA, picksB, cpuMatchMode==="hp6"?6:1);
+  cpu.battle=makeBattle(picksA, picksB, (!cpu.practice && cpuMatchMode==="hp6")?6:1);
   battleLog(cpu.battle, "先攻は"+(playerFirst?"あなた（プレイヤー）":"CPU")+"です！");
   cpu.running=true;
   cpu.session=(cpu.session||0)+1;
   var mySession=cpu.session, myBattle=cpu.battle;
   var cpuTeam = cpuSide==="A" ? myBattle.teamA : myBattle.teamB;
   var playerTeam = cpuSide==="A" ? myBattle.teamB : myBattle.teamA;
+  if(cpu.practice){
+    // 練習だけ開始時のゲージを前倒しする（ルール自体は通常と同じ）
+    var pUlt=Math.max(0,params.g.skillCost-1), pHyp=Math.max(0,params.g.hyperNeed-5);
+    playerTeam.forEach(function(f){ f.charge=pUlt; f.hyperGauge=pHyp; });
+    battleLog(cpu.battle, "練習モード：あなたのゲージはウルト "+fmtNum(pUlt)+"/"+params.g.skillCost+"・ハイチャー "+fmtNum(pHyp)+"/"+params.g.hyperNeed+" から始まります");
+  }
   battleFxInit=false;
   show("view-battle");
   var hooks={
-    onUpdate:function(){ if(cpu.battle!==myBattle) return; battleView=viewFromBattle(cpu.battle,mySide,myName("プレイヤー"),"CPU"); renderBattle(); },
+    onUpdate:function(){ if(cpu.battle!==myBattle) return; battleView=viewFromBattle(cpu.battle,mySide,myName("Player"),"CPU"); renderBattle(); },
     isRunning:function(){ return cpu.running && cpu.session===mySession; },
     onTurnStart:function(user, allies, enemies, logFn){
       // CPUは使えるターンに必ず使う：ゲージがたまっていればハイチャー発動、使えればガジェット発動（温存しない）
-      if(user.side===cpuSide) cpuFreeActions(user, allies, enemies, logFn);
+      if(user.side===cpuSide && !cpu.practice) cpuFreeActions(user, allies, enemies, logFn);
     },
     waitAction:function(user, kind){
       if(user.side===cpuSide){
@@ -2035,8 +2178,8 @@ function startCpuBattle(){
   var dsb=$("btn-cpu-draft-start");
   if(dsb) dsb.onclick=function(){ startCpuDraft(); };
 })();
-$("btn-cpu").onclick=function(){ app.mode="cpu"; cpu.picked=[]; cpu.draft=null; show("view-cpu-select"); renderCpuSelect(); };
-$("btn-cpu-back").onclick=function(){ show("view-home"); };
+$("btn-cpu").onclick=function(){ openCpuSheet(); };
+$("btn-cpu-back").onclick=function(){ if(typeof exitPracticeMode==="function") exitPracticeMode(); show("view-home"); };
 $("btn-cpu-start").onclick=function(){ startCpuBattle(); };
 $("btn-cpu-quit").onclick=function(){ quitCpuBattle(); };
 </script>
@@ -2169,7 +2312,7 @@ function attachHostPeerHandlers(){
       }
       net.code=genCode(); $("room-code").textContent=net.code;
       try{net.peer.destroy();}catch(e){}
-      net.peer=new Peer("tegaki-battle-"+net.code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+      net.peer=new Peer("tegaki-battle-"+net.code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
       attachHostPeerHandlers();
       return;
     }
@@ -2197,7 +2340,7 @@ function createRoom(){
   $("lobby-msg").textContent="このコードを相手に伝えてください。相手が参加するとロビーに表示されます。";
   showLobbyError("");
   show("view-lobby"); renderLobbyHost();
-  net.peer=new Peer("tegaki-battle-"+net.code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  net.peer=new Peer("tegaki-battle-"+net.code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
   attachHostPeerHandlers();
 }
 function wireHostPeer(){
@@ -2222,7 +2365,7 @@ function joinRoom(){
   $("lobby-msg").textContent="ホストに接続しています…";
   showLobbyError("");
   show("view-lobby"); renderLobbyGuestWaiting();
-  net.peer=new Peer(undefined, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  net.peer=new Peer(undefined, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
   net.peer.on("open",function(){
     var conn=net.peer.connect("tegaki-battle-"+code,{reliable:true});
     net.conn=conn; setupConn(conn,false);
@@ -2863,6 +3006,134 @@ if(sbClient){
     else { sbUser=null; cloudPresets=[]; renderAccount(); renderCloudPanel(); }
   });
 }
+</script>
+<script>
+// ================= ホーム：初回案内／仕組みチップ／CPU対戦シート／練習CPU対戦／下部固定ボタン =================
+// 学習状態：「説明を見た（seen）」と「実際に使った（used）」を分けて端末に記録し、表示の制御にだけ使う
+var HOME_VISITED_KEY="tegaki-battle-visited-v1";
+var CPU_KIND_KEY="tegaki-battle-cpu-kind-v1";
+var LEARN_KEY="tegaki-battle-learn-v1";
+var learnState=(function(){ try{ var j=JSON.parse(localStorage.getItem(LEARN_KEY)||"{}"); return { seen:(j&&j.seen)||{}, used:(j&&j.used)||{} }; }catch(e){ return { seen:{}, used:{} }; } })();
+function saveLearn(){ try{ localStorage.setItem(LEARN_KEY, JSON.stringify(learnState)); }catch(e){} }
+function markMechSeen(k){ if(!learnState.seen[k]){ learnState.seen[k]=true; saveLearn(); } refreshUnreadDots(); }
+function markMechUsed(k){ if(!learnState.used[k]){ learnState.used[k]=true; saveLearn(); } }
+function refreshUnreadDots(){
+  document.querySelectorAll("[data-unread]").forEach(function(el){
+    el.classList.toggle("hidden", !!learnState.seen[el.getAttribute("data-unread")]);
+  });
+}
+function allMechUsed(){ return !!(learnState.used.gadget && learnState.used.hyper && learnState.used.ult); }
+// 初回訪問時のみウェルカム文を表示（2回目以降は出さない）
+(function(){
+  var first=false;
+  try{ first=!localStorage.getItem(HOME_VISITED_KEY); if(first) localStorage.setItem(HOME_VISITED_KEY,"1"); }catch(e){}
+  var w=$("home-welcome"); if(w && first) w.classList.remove("hidden");
+})();
+// ---- バトルの仕組みチップ ----
+var MECH_TEXT={
+  gadget:"緑ボタン。キャラごとに違う追加効果。使うとクールダウンあり（ターン数はキャラ別）",
+  hyper:"金ボタン。ゲージ20でたまる。使うと3ターンの間、全ステータス15%UP",
+  ult:"ゲージ5でたまる必殺技。ここぞの一撃に使う"
+};
+var mechOpen=null;
+function selectMech(k){
+  var detail=$("mech-detail"); if(!detail) return;
+  if(mechOpen===k){ mechOpen=null; detail.classList.add("hidden"); }
+  else{
+    mechOpen=k;
+    $("mech-detail-text").textContent=MECH_TEXT[k]||"";
+    detail.classList.remove("hidden");
+    markMechSeen(k);
+  }
+  document.querySelectorAll(".mech-chip").forEach(function(ch){
+    ch.setAttribute("aria-expanded", ch.getAttribute("data-mech")===mechOpen ? "true" : "false");
+  });
+  ["gadget","hyper","ult"].forEach(function(m){
+    var b=$("bp-btn-"+m); if(b) b.classList.toggle("bp-hot", mechOpen===m);
+  });
+  var segs=$("bp-ult-segs"); if(segs) segs.classList.toggle("bp-hot", mechOpen==="ult");
+}
+document.querySelectorAll(".mech-chip").forEach(function(ch){
+  ch.addEventListener("click",function(){ selectMech(ch.getAttribute("data-mech")); });
+});
+refreshUnreadDots();
+// ---- CPU対戦シート ----
+function cpuKind(){ try{ return localStorage.getItem(CPU_KIND_KEY)==="practice" ? "practice" : "normal"; }catch(e){ return "normal"; } }
+function cpuKindKnown(){ try{ return !!localStorage.getItem(CPU_KIND_KEY); }catch(e){ return false; } }
+function saveCpuKind(k){ try{ localStorage.setItem(CPU_KIND_KEY, k); }catch(e){} }
+function refreshHomeCpuHint(){
+  var h=$("cpu-last-hint"); if(!h) return;
+  if(!cpuKindKnown()){ h.classList.add("hidden"); h.textContent=""; return; }
+  h.textContent = cpuKind()==="practice"
+    ? "前回：練習CPU対戦"
+    : "前回：通常CPU対戦（"+cpu.teamSize+"対"+cpu.teamSize+"・"+(cpuMatchMode==="hp6"?"HP6倍試合":"通常試合")+"）";
+  h.classList.remove("hidden");
+}
+function openCpuSheet(){
+  var kind=cpuKind(), known=cpuKindKnown();
+  var pl=$("practice-last"), nl=$("normal-last");
+  if(pl) pl.classList.toggle("hidden", !(known && kind==="practice"));
+  if(nl) nl.classList.toggle("hidden", !(known && kind==="normal"));
+  // 3つの仕組みをすべて実際に使ったことがあれば、練習の「おすすめ」表示は外す（表示制御のみ）
+  var rec=$("practice-rec"); if(rec) rec.classList.toggle("hidden", allMechUsed());
+  var sh=$("cpu-sheet"); if(sh) sh.classList.remove("hidden");
+}
+function closeCpuSheet(){ var sh=$("cpu-sheet"); if(sh) sh.classList.add("hidden"); }
+function enterPractice(){
+  saveCpuKind("practice");
+  closeCpuSheet();
+  app.mode="cpu";
+  if(!cpu.practice){
+    cpu._prevSize=cpu.teamSize; cpu._prevPick=cpu.pickMode;
+    cpu.practice=true;
+  }
+  cpu.teamSize=1; cpu.pickMode="simul"; cpu.draft=null; cpu.picked=[];
+  show("view-cpu-select"); renderCpuSelect();
+  refreshHomeCpuHint();
+}
+function enterNormalCpu(){
+  saveCpuKind("normal");
+  closeCpuSheet();
+  exitPracticeMode();
+  app.mode="cpu"; cpu.picked=[]; cpu.draft=null;
+  show("view-cpu-select"); renderCpuSelect();
+  refreshHomeCpuHint();
+}
+function exitPracticeMode(){
+  if(!cpu.practice) return;
+  cpu.practice=false;
+  if(typeof cpu._prevSize==="number") cpu.teamSize=cpu._prevSize;
+  if(cpu._prevPick) cpu.pickMode=cpu._prevPick;
+  cpu.draft=null;
+}
+(function(){
+  var p=$("btn-cpu-practice"), n=$("btn-cpu-normal"), c=$("cpu-sheet-close"), x=$("cpu-sheet-cancel"), ov=$("cpu-sheet");
+  if(p) p.onclick=function(){ enterPractice(); };
+  if(n) n.onclick=function(){ enterNormalCpu(); };
+  if(c) c.onclick=function(){ closeCpuSheet(); };
+  if(x) x.onclick=function(){ closeCpuSheet(); };
+  if(ov) ov.addEventListener("click",function(e){ if(e.target===ov) closeCpuSheet(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeCpuSheet(); });
+  var st=$("btn-cpu-sticky"); if(st) st.onclick=function(){ openCpuSheet(); };
+  refreshHomeCpuHint();
+})();
+// ---- スクロールで最大ボタンが画面外に隠れたときだけ、下部に同じボタンを出す ----
+(function(){
+  var bar=$("home-sticky-cta"), btn=$("btn-cpu"), home=$("view-home");
+  if(!bar||!btn||!home) return;
+  var out=false;
+  function upd(){
+    var homeVisible=!home.classList.contains("hidden");
+    bar.classList.toggle("hidden", !(out && homeVisible));
+  }
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ out=!e.isIntersecting; }); upd(); },{threshold:0}).observe(btn);
+  }
+  if("MutationObserver" in window){
+    new MutationObserver(upd).observe(home,{attributes:true,attributeFilter:["class"]});
+  }
+  upd();
+})();
 </script>
 </body>
 </html>
