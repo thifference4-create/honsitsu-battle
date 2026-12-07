@@ -704,7 +704,7 @@ var CHAR_META={
   minagawa:{ displayName:"ミナガワ", role:"サブアタッカー、コントローラー", skillName:"《数学研究会》", skillReading:"ホンシツ", share:true, formula:"normal", defeat:"I wanted to do more math", profile:"数学研究会会長をつとめ、外見も成績も良い。努力家であるが、意外な一面があるかもしれない。", skillDesc:"ミナガワが相手に開成の過去問を投げつけて「死」を宣告する。通常試合では回避されなければ必ず成功する（確率1）。HP6倍試合では3分の1の確率でしか成功しない（回避されなかった相手にだけ判定し、外れたら何も起きない）。宣告が成功した相手は2ターン後、解除できなければ死ぬ。すでに「死」を宣告されている相手に再度宣告が成功すると、その相手は即死する。「死」は状態異常に属す。" },
   cota:    { displayName:"CoTa", role:"メインアタッカー・タンク", skillName:"《陽キャ》", skillReading:"ヨウキャ", share:true, formula:"cota", defeat:"CoTa was A Bright Guy", profile:"ATK0・回避0の代わりにDFD170を持つタンク。その圧倒的な耐久（DFD）そのものを火力に変えて戦うメインアタッカー。", skillDesc:"敵チーム全員のDFDを3ターン30%下げる（状態異常。同名のスキルによる重複効果なし）。使用後1チャージする。CoTaの通常攻撃のダメージは通常式ではなく「自分の実効DFD − 相手の実効DFD」×51%（マイナスでも最低1）で計算し、敵全員にそれぞれ与える。ウルトチャージ・ハイチャーチャージは、与えたダメージ×4%と受けたダメージ×2%が両ゲージに同率でたまる。" },
   ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの20%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×3%（受けたダメージ分は両ゲージにたまる）。" },
-  fuji:    { displayName:"Fuji-san", role:"アタッカー・コントローラー", skillName:"《フジシュン》", skillReading:"フジシュン", share:true, formula:"normal", defeat:"Bye Bye FUJI", profile:"ATK110のアタッカー・コントローラー。チャージ率は通常1.3。特殊スキル《自由へ》と大技《フジシュン》の2つのモードを使い分ける。", skillDesc:"4ターン中、自分がシュンモードに切り替わる（チャージは付かない）。毎ターン5回復。シュンモード中：(1)通常攻撃が固定5ダメージ（DFD無視）に変わる (2)ダメージを受けた相手はシールドを解除する (3)無敵になる (4)相手は通常攻撃によるチャージが出来なくなる（自分はウルトチャージだけできなくなる）。特殊スキル《自由へ》：味方がいない状態になるとターン関係なく自動発動し、作使モードに切り替わってATK・回避・DFDが10増加する（HPは含まない）。効果時間2ターン、クールタイムは効果終了後1ターン。" },
+  fuji:    { displayName:"Fuji-san", role:"アタッカー・コントローラー", skillName:"《フジシュン》", skillReading:"フジシュン", share:true, formula:"normal", defeat:"Bye Bye FUJI", profile:"ATK110のアタッカー・コントローラー。チャージ率は通常1.3。特殊スキル《自由へ》と大技《フジシュン》の2つのモードを使い分ける。", skillDesc:"4ターン中、自分がシュンモードに切り替わる（チャージは付かない）。毎ターン5回復。シュンモード中：(1)通常攻撃が固定5ダメージ（DFD無視）に変わる (2)ダメージを受けた相手はシールドを解除する (3)無敵になる (4)相手はシュンモード中の自分への通常攻撃ヒットではチャージがたまらなくなる（他の敵へのヒット分は通常どおりたまる。自分はウルトチャージだけできなくなる）。特殊スキル《自由へ》：味方がいない状態になるとターン関係なく自動発動し、作使モードに切り替わってATK・回避・DFDが10増加する（HPは含まない）。効果時間2ターン、クールタイムは効果終了後1ターン。" },
   takahashi:{ displayName:"タカハシ", role:"サブアタッカー", skillName:"ステージ上昇", skillReading:"", share:true, formula:"normal", defeat:"takahashi was A Stage Climber", profile:"ステージを上げながら戦うサブアタッカー。ウルトでステージが上がるたびに実効ATKが伸びていく。通常攻撃は敵全員への全体攻撃。", skillDesc:"通常攻撃は敵全員への全体攻撃（チャージは当たった回数×2.5）。ウルトはダメージを与えず、ステージが1つ上がる（ウルト名は上がった先のステージ名）。ステージは1《日本編》→2《未来編》→3《宇宙編》→4《旧レジェンド》→5《真レジェンド》→6《零レジェンド》で、実効ATK＝90＋ステージ×15（ステージ1で105、ステージ6で180）。ステージは永続し、ターンでは下がらない。ステージ6ではウルトがたまらなくなり、発動もできない（ハイチャーゲージはたまる）。ハイチャウルはステージが2つ上がり、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" }
 };
 // takahashiのステージ名（インデックス0＝ステージ1）
@@ -1232,17 +1232,24 @@ function performAction(user, action, allies, enemies, log){
       }
     }
   }
-  var gain = cfg.dmg==null ? cfg.charge : cfg.charge*res.hits;
+  // fujiシュンモード：シュンモード中のfujiへのヒット分だけ、通常攻撃のチャージがたまらない。
+  // ヒット数・与ダメージからシュンfujiへの分を除いて数え直す（他の敵へのヒット分は通常どおりたまる）。
+  // スキル（ウルト）によるチャージ獲得は対象外。コシーのハイチャウルによる無敵へのヒットは従来どおり数える。
+  var effHits=res.hits, effTotalDmg=res.totalDmg, shunHits=0;
+  if(action.type!=="skill" && res.hitTargets){
+    var shunDmg=0;
+    for(i=0;i<res.hitTargets.length;i++){ var ht=res.hitTargets[i]; if(ht.t && ht.t.key==="fuji" && (ht.t.shunLeft||0)>0){ shunHits++; shunDmg=r2(shunDmg+ht.dmg); } }
+    if(shunHits>0){ effHits=res.hits-shunHits; effTotalDmg=Math.max(0, r2(res.totalDmg-shunDmg)); }
+  }
+  var gain = cfg.dmg==null ? cfg.charge : cfg.charge*effHits;
   // ハイチャーゲージの獲得量：通常はウルトと同じ。koiku／minagawaの通常攻撃は atkHyperCharge（hyperCharge）で別計算
-  var hyperGain = cfg.dmg==null ? cfg.charge : (typeof cfg.hyperCharge==="number"?cfg.hyperCharge:cfg.charge)*res.hits;
-  // cota特性：通常攻撃のチャージは固定値ではなく、与えたダメージ×4%（両ゲージ同率）
-  if(user.key==="cota" && action.type!=="skill"){ gain=r2(res.totalDmg*params.c.cota.dealtChargePct/100); hyperGain=gain; }
-  // fujiバフィー攻撃：ダメージを与えた時、ウルトチャージ+1（当てた敵1人につき。ハイチャーゲージには入らない）
-  if(action.type!=="skill" && hyper && user.key==="fuji" && res.totalDmg>0){ gain=r2(gain+res.hits*1); }
-  // fujiシュンモード中の相手は、通常攻撃によるチャージが出来ない（ウルト・ハイチャーとも）
-  if(action.type!=="skill" && enemies.some(function(e){ return e.key==="fuji" && (e.shunLeft||0)>0 && e.alive(); })){
-    if(gain>0 || hyperGain>0) log("  相手のシュンモード中は通常攻撃によるチャージができない");
-    gain=0; hyperGain=0;
+  var hyperGain = cfg.dmg==null ? cfg.charge : (typeof cfg.hyperCharge==="number"?cfg.hyperCharge:cfg.charge)*effHits;
+  // cota特性：通常攻撃のチャージは固定値ではなく、与えたダメージ×4%（両ゲージ同率）。シュンfujiへのダメージ分は除く
+  if(user.key==="cota" && action.type!=="skill"){ gain=r2(effTotalDmg*params.c.cota.dealtChargePct/100); hyperGain=gain; }
+  // fujiバフィー攻撃：ダメージを与えた時、ウルトチャージ+1（当てた敵1人につき。ハイチャーゲージには入らない）。シュンfujiへのヒット分は数えない
+  if(action.type!=="skill" && hyper && user.key==="fuji" && effTotalDmg>0){ gain=r2(gain+effHits*1); }
+  if(action.type!=="skill" && shunHits>0){
+    log(effHits>0 ? "  シュンモード中の fuji へのヒット分はチャージされない（他の敵へのヒット分のみチャージ）" : "  シュンモード中の fuji へのヒットではチャージされない");
   }
   if(action.type==="skill" && hyper && user.key==="koiku"){
     // ハイチャウル：沈黙に加えて同時に通常攻撃（チャージもたまる。通常攻撃分はウルト／ハイチャーを別計算）
@@ -1270,11 +1277,13 @@ function performAction(user, action, allies, enemies, log){
     var healTeam=living(allies);
     for(i=0;i<healTeam.length;i++){ healTeam[i].hp=r2(Math.min(healTeam[i].maxHp, healTeam[i].hp+res.totalDmg)); }
     log("  味方全員が与えたダメージ分 "+res.totalDmg.toFixed(0)+" ずつ回復（バフィー攻撃・チーム共有）");
-    // ウルトチャージ+1はharukiのみ
-    user.addCharge(1);
-    log("  "+user.key+" のチャージ +1（バフィー攻撃）");
+    // ウルトチャージ+1はharukiのみ。シュンfujiへのヒットだけでは発動しない（他の敵へのヒットがあれば発動する）
+    if(effTotalDmg>0){
+      user.addCharge(1);
+      log("  "+user.key+" のチャージ +1（バフィー攻撃）");
+    }
   }
-  if(action.type!=="skill" && hyper && user.key==="minagawa" && res.totalDmg>0){
+  if(action.type!=="skill" && hyper && user.key==="minagawa" && effTotalDmg>0){
     user.addCharge(1.5);
     log("  "+user.key+" のチャージ +1.5（バフィー攻撃）");
   }
