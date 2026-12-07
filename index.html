@@ -650,7 +650,7 @@ function defaultParams(){
       koshii:  { hp:145, atk:90,  jst:80,  dfd:120, atkCharge:1.3, skillCharge:1.3, jstDown:3, shield:45, gadgetCd:3 },
       minagawa:{ hp:128, atk:80,  jst:150, dfd:100, atkCharge:1,   atkHyperCharge:1.5, skillCharge:2,   deathTurns:2, gadgetCd:3 },
       cota:    { hp:120, atk:0,   jst:0,   dfd:170, atkCharge:0,   skillCharge:1,   dmgPct:51, dealtChargePct:4, takenChargePct:2, gadgetHeal:26, gadgetCd:3, skillDfdDownPct:30, skillDfdDownTurns:3, hyperDfdDownPct:50 },
-      ryo:     { hp:210, atk:65,  jst:170, dfd:100, atkCharge:0.5, skillCharge:1.5, takenChargePct:3, dfdBonus:45, shoulderPct:20, regen:3, gadgetCd:3, gadgetDmgCut:40, gadgetDfdUpPct:10 },
+      ryo:     { hp:210, atk:65,  jst:170, dfd:100, atkCharge:0.5, skillCharge:1.5, takenChargePct:4, dfdBonus:45, shoulderPct:20, regen:3, gadgetCd:3, gadgetDmgCut:40, gadgetDfdUpPct:10, gadgetChargePct:40 },
       fuji:    { hp:140, atk:110, jst:50,  dfd:90,  atkCharge:1.3, skillCharge:0,   gadgetCd:2, gadgetDmgUpPct:10, gadgetHeal:5, jiyuStatUp:10, jiyuTurns:2, jiyuCd:1, shunTurns:4, shunHeal:5, shunFixedDmg:5, hyperFixedDmg:15 },
       takahashi:{ hp:140, atk:90,  jst:120, dfd:105, atkCharge:2.5, skillCharge:0, stageAtk:15, buffyMult:0.7, buffyHeal:7, gadgetHeal:15, gadgetCd:2, hyperShield:20 }
     }
@@ -677,8 +677,8 @@ function saveParams(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(params))
 var params = loadParams();
 
 // ================= キャラ静的情報 =================
-var NONE=0,SILENT=1,DFD_DOWN=2,ATK_DOWN=4,HEAL=5,DFD_UP=6,SHIELD=7,DEATH=8,JST_DOWN=9,INVINCIBLE=10,DOT=11,EVADE_UP=12,CHARGE_UP=13,KBUFF=14,YOKYA=15,DMG_CUT=16,RYO_CHG=17,DMG_UP=18,REGEN=19;
-var EFFECT_NAME={}; EFFECT_NAME[NONE]="なし"; EFFECT_NAME[SILENT]="沈黙"; EFFECT_NAME[DFD_DOWN]="防御ダウン"; EFFECT_NAME[ATK_DOWN]="攻撃ダウン"; EFFECT_NAME[HEAL]="回復"; EFFECT_NAME[DFD_UP]="防御アップ"; EFFECT_NAME[SHIELD]="シールド"; EFFECT_NAME[DEATH]="死の宣言"; EFFECT_NAME[JST_DOWN]="回避ダウン"; EFFECT_NAME[INVINCIBLE]="無敵"; EFFECT_NAME[DOT]="固定ダメージ"; EFFECT_NAME[EVADE_UP]="回避アップ"; EFFECT_NAME[CHARGE_UP]="チャージ率アップ"; EFFECT_NAME[KBUFF]="シールド強化"; EFFECT_NAME[YOKYA]="陽キャ（防御ダウン）"; EFFECT_NAME[DMG_CUT]="ダメージ減少"; EFFECT_NAME[RYO_CHG]="チャージ率アップ"; EFFECT_NAME[DMG_UP]="ダメージアップ"; EFFECT_NAME[REGEN]="持続回復";
+var NONE=0,SILENT=1,DFD_DOWN=2,ATK_DOWN=4,HEAL=5,DFD_UP=6,SHIELD=7,DEATH=8,JST_DOWN=9,INVINCIBLE=10,DOT=11,EVADE_UP=12,CHARGE_UP=13,KBUFF=14,YOKYA=15,DMG_CUT=16,RYO_CHG=17,DMG_UP=18,REGEN=19,GCHG=20;
+var EFFECT_NAME={}; EFFECT_NAME[NONE]="なし"; EFFECT_NAME[SILENT]="沈黙"; EFFECT_NAME[DFD_DOWN]="防御ダウン"; EFFECT_NAME[ATK_DOWN]="攻撃ダウン"; EFFECT_NAME[HEAL]="回復"; EFFECT_NAME[DFD_UP]="防御アップ"; EFFECT_NAME[SHIELD]="シールド"; EFFECT_NAME[DEATH]="死の宣言"; EFFECT_NAME[JST_DOWN]="回避ダウン"; EFFECT_NAME[INVINCIBLE]="無敵"; EFFECT_NAME[DOT]="固定ダメージ"; EFFECT_NAME[EVADE_UP]="回避アップ"; EFFECT_NAME[CHARGE_UP]="チャージ率アップ"; EFFECT_NAME[KBUFF]="シールド強化"; EFFECT_NAME[YOKYA]="陽キャ（防御ダウン）"; EFFECT_NAME[DMG_CUT]="ダメージ減少"; EFFECT_NAME[RYO_CHG]="チャージ率アップ"; EFFECT_NAME[DMG_UP]="ダメージアップ"; EFFECT_NAME[REGEN]="持続回復"; EFFECT_NAME[GCHG]="チャージ率アップ";
 var CLEANSE_KINDS=[SILENT,DFD_DOWN,ATK_DOWN,DEATH,JST_DOWN,DOT,YOKYA];
 // ガジェット／バフィー攻撃／ハイチャウルの説明（キャラ詳細モーダル用）
 var GADGET_META={
@@ -689,7 +689,7 @@ var GADGET_META={
   koshii:{ gadget:"味方全員の回避+100（回避率+10%）2ターン。効果終了後クールタイム3。", buffy:"ダメージ+10%。", hyperult:"既存の効果に加え、味方1人（自分含む・選択）が1ターン無敵になる。" },
   minagawa:{ gadget:"3ターン、ウルトチャージ率×1.25（ウルトチャージ獲得量×1.25。ハイチャーゲージの溜まり方は変わらない）。効果終了後クールタイム3。", buffy:"ダメージを与えたら追加でウルトチャージ+1.5。", hyperult:"選んだ敵1人を1ターン沈黙させる（回避判定あり、1/3抽選なし。沈黙成功時は通常の沈黙と同様に味方防御+15%・3ターン）。" },
   cota:{ gadget:"自分を2ターンかけて合計26回復する（使用時に13、次ターン開始時に13）。効果終了後クールタイム3。", buffy:"与えたダメージの10%を自分に充てん（回復）する。両方のチャージ率30%UP（ハイチャー中のチャージ獲得×1.3）。", hyperult:"3ターンかけて相手のDFDを50%下げ、相手のチームを1ターン全員沈黙させる（回避判定あり）。" },
-  ryo:{ gadget:"2ターン中、自分が受けるダメージを40%減少する。その間、自分と味方のDFDが10%上昇する。効果終了後クールタイム3。", buffy:"攻撃後、自分に10のシールドをつける（重複しない＝現在のシールドと大きい方を維持）。", hyperult:"《文芸部部長》の解除と味方全員（生存中）のハイチャーゲージ+2に加え、味方のウルト・ハイチャ チャージ率を10%上げる（3ターン）。さらに相手のバフ・シールドを解除する（回避あり、ただし無敵は解除できない）。" },
+  ryo:{ gadget:"2ターン中、自分が受けるダメージを40%減少する。その間、自分と味方のDFDが10%上昇し、自分のチャージ率（ウルト・ハイチャー両方）が40%上昇する。効果終了後クールタイム3。", buffy:"攻撃後、自分に10のシールドをつける（重複しない＝現在のシールドと大きい方を維持）。", hyperult:"《文芸部部長》の解除と味方全員（生存中）のハイチャーゲージ+2に加え、味方のウルト・ハイチャ チャージ率を10%上げる（3ターン）。さらに相手のバフ・シールドを解除する（回避あり、ただし無敵は解除できない）。" },
   fuji:{ gadget:"3ターン中、与えるダメージ10%増加し、毎ターン5回復する。効果終了後クールタイム2。", buffy:"ダメージを与えた時、ウルトチャージ+1（当てた敵1人につき）。", hyperult:"固定15ダメージになる（敵全員・DFD無視。シュンモードにはならない）。" },
   takahashi:{ gadget:"自分を15回復する。クールタイム2。", buffy:"敵全員にダメージを2回与える（各0.7倍、回避判定は各回・各対象ごと）。当たった回数ごとに自分を7回復する。チャージは当たった回数×2.5。", hyperult:"ステージが2つ上がり（上限6）、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" }
 };
@@ -703,7 +703,7 @@ var CHAR_META={
   koshii:  { displayName:"コシー", role:"耐久・サポート", skillName:"虚（コシーダンス）", skillReading:"コシーダンス", share:true,  formula:"normal", defeat:"So that's the kind of person you are.", profile:"田舎住み、独身。本作の主人公である。常に優しい心を持って他人に接していた。趣味はリョウ君のメイド服である。", skillDesc:"コシーが虚（コシーダンス）をおどって自分にシールド45をつける。スキルを使った瞬間に味方全員のデバフ（状態異常）を解除する（解除はスキルを使った瞬間だけで、シールドが残っている間は再解除しない）。ステータス上昇はシールドが破られていない間だけ付く（最大2ターン、破れたら即終了。シールド自体は削れるまで残る）。通常スキルでは耐久（防御力）のみ+10%、ハイチャウルでは攻撃・回避・耐久すべて+10%。" },
   minagawa:{ displayName:"ミナガワ", role:"サブアタッカー、コントローラー", skillName:"《数学研究会》", skillReading:"ホンシツ", share:true, formula:"normal", defeat:"I wanted to do more math", profile:"数学研究会会長をつとめ、外見も成績も良い。努力家であるが、意外な一面があるかもしれない。", skillDesc:"ミナガワが相手に開成の過去問を投げつけて「死」を宣告する。通常試合では回避されなければ必ず成功する（確率1）。HP6倍試合では3分の1の確率でしか成功しない（回避されなかった相手にだけ判定し、外れたら何も起きない）。宣告が成功した相手は2ターン後、解除できなければ死ぬ。すでに「死」を宣告されている相手に再度宣告が成功すると、その相手は即死する。「死」は状態異常に属す。" },
   cota:    { displayName:"CoTa", role:"メインアタッカー・タンク", skillName:"《陽キャ》", skillReading:"ヨウキャ", share:true, formula:"cota", defeat:"CoTa was A Bright Guy", profile:"ATK0・回避0の代わりにDFD170を持つタンク。その圧倒的な耐久（DFD）そのものを火力に変えて戦うメインアタッカー。", skillDesc:"敵チーム全員のDFDを3ターン30%下げる（状態異常。同名のスキルによる重複効果なし）。使用後1チャージする。CoTaの通常攻撃のダメージは通常式ではなく「自分の実効DFD − 相手の実効DFD」×51%（マイナスでも最低1）で計算し、敵全員にそれぞれ与える。ウルトチャージ・ハイチャーチャージは、与えたダメージ×4%と受けたダメージ×2%が両ゲージに同率でたまる。" },
-  ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。さらに、自分を含む味方全員（生存中）のハイチャーゲージを+2する（上限20。ハイチャー中のキャラには加算されない）。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの20%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×3%（受けたダメージ分は両ゲージにたまる）。" },
+  ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。さらに、自分を含む味方全員（生存中）のハイチャーゲージを+2する（上限20。ハイチャー中のキャラには加算されない）。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの20%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×4%（受けたダメージ分は両ゲージにたまる）。" },
   fuji:    { displayName:"Fuji-san", role:"アタッカー・コントローラー", skillName:"《フジシュン》", skillReading:"フジシュン", share:true, formula:"normal", defeat:"Bye Bye FUJI", profile:"ATK110のアタッカー・コントローラー。チャージ率は通常1.3。特殊スキル《自由へ》と大技《フジシュン》の2つのモードを使い分ける。", skillDesc:"4ターン中、自分がシュンモードに切り替わる（チャージは付かない）。毎ターン5回復。シュンモード中：(1)通常攻撃が固定5ダメージ（DFD無視）に変わる (2)ダメージを受けた相手はシールドを解除する (3)無敵になる (4)相手はシュンモード中の自分への通常攻撃ヒットではチャージがたまらなくなる（他の敵へのヒット分は通常どおりたまる。自分はウルトチャージだけできなくなる）。特殊スキル《自由へ》：味方がいない状態になるとターン関係なく自動発動し、作使モードに切り替わってATK・回避・DFDが10増加する（HPは含まない）。効果時間2ターン、クールタイムは効果終了後1ターン。" },
   takahashi:{ displayName:"タカハシ", role:"サブアタッカー", skillName:"ステージ上昇", skillReading:"", share:true, formula:"normal", defeat:"takahashi was A Stage Climber", profile:"ステージを上げながら戦うサブアタッカー。ウルトでステージが上がるたびに実効ATKが伸びていく。通常攻撃は敵全員への全体攻撃。", skillDesc:"通常攻撃は敵全員への全体攻撃（チャージは当たった回数×2.5）。ウルトはダメージを与えず、ステージが1つ上がる（ウルト名は上がった先のステージ名）。ステージは1《日本編》→2《未来編》→3《宇宙編》→4《旧レジェンド》→5《真レジェンド》→6《零レジェンド》で、実効ATK＝90＋ステージ×15（ステージ1で105、ステージ6で180）。ステージは永続し、ターンでは下がらない。ステージ6ではウルトがたまらなくなり、発動もできない（ハイチャーゲージはたまる）。ハイチャウルはステージが2つ上がり、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" }
 };
@@ -800,10 +800,12 @@ Fighter.prototype.addCharge=function(n, hyperN){
   if(this.has(CHARGE_UP)) mult=1+0.01*this.sum(CHARGE_UP);
   // ryoハイチャウル：味方のウルト・ハイチャ チャージ率+10%（両ゲージにかける）
   var rateMult=1+0.01*this.sum(RYO_CHG);
+  // ryoガジェット：効果中は自分のウルト・ハイチャ チャージ率+40%（両ゲージにかける）
+  var gadgetMult=1+0.01*this.sum(GCHG);
   // cotaバフィー：ハイチャー中は両方のチャージ率30%UP（獲得×1.3）
   var cotaMult=(this.key==="cota" && this.hyperLeft>0)?1.3:1;
-  var ultGain=(n>0)?r2(n*mult*rateMult*cotaMult):n;
-  var hypGain=(h>0)?r2(h*rateMult*cotaMult):h;
+  var ultGain=(n>0)?r2(n*mult*rateMult*cotaMult*gadgetMult):n;
+  var hypGain=(h>0)?r2(h*rateMult*cotaMult*gadgetMult):h;
   // fujiシュンモード中は自分だけウルトチャージがたまらない（ハイチャーゲージはたまる）
   if(this.key==="fuji" && this.shunLeft>0 && ultGain>0) ultGain=0;
   // takahashiはステージ6ではウルトチャージがたまらない（ハイチャーゲージはたまる）
@@ -902,7 +904,7 @@ function dealDamage(target, dmg, log, isShoulder){
     if(cut>0){ dmg=r2(dmg-cut); log("  "+target.key+" はダメージを "+cut.toFixed(0)+" 軽減した"); }
   }
   if(dmg<=0) return;
-  // 被ダメージによるチャージ：cota＝受けたダメージ×2%、ryo＝受けたダメージ×3%（両ゲージに同率）
+  // 被ダメージによるチャージ：cota＝受けたダメージ×2%、ryo＝受けたダメージ×4%（両ゲージに同率。シュンモードの固定ダメージも dealDamage 経由なので同じ率が適用される）
   if(target.key==="cota"){ var cg=r2(dmg*params.c.cota.takenChargePct/100); if(cg>0) target.addCharge(cg, cg); }
   if(target.key==="ryo"){ var rg=r2(dmg*params.c.ryo.takenChargePct/100); if(rg>0) target.addCharge(rg, rg); }
   var rest=dmg, i, s, absorbed;
@@ -1207,7 +1209,7 @@ function performAction(user, action, allies, enemies, log){
       a.statuses.push({kind:RYO_CHG,turns:3,value:10});
     }
     log("  味方のウルト・ハイチャ チャージ率 +10%（3ターン）");
-    var dispelKinds=[SHIELD,DFD_UP,EVADE_UP,CHARGE_UP,KBUFF,DMG_CUT,DMG_UP,REGEN,RYO_CHG];
+    var dispelKinds=[SHIELD,DFD_UP,EVADE_UP,CHARGE_UP,KBUFF,DMG_CUT,DMG_UP,REGEN,RYO_CHG,GCHG];
     living(enemies).forEach(function(e){
       if(tryEvade(e,log,false)){ log("  "+e.key+" はバフ解除を回避した"); return; }
       if(e.has(INVINCIBLE) || (e.shunLeft||0)>0){ log("  "+e.key+" は無敵のためバフ・シールドを解除できない"); return; }
@@ -1364,13 +1366,15 @@ function performGadget(user, allies, enemies, req, log){
       log(user.key+" のガジェット！ 2ターンかけて合計 "+params.c.cota.gadgetHeal+" 回復（今 "+half+" 回復、持続回復 "+half+"）");
       break; }
     case "ryo": {
-      // 2ターン中受けるダメージ40%減少。その間、自分と味方のDFD10%上昇
+      // 2ターン中受けるダメージ40%減少。その間、自分と味方のDFD10%上昇し、自分のチャージ率（ウルト・ハイチャー両方）40%上昇
       user.statuses=user.statuses.filter(function(s){return s.kind!==DMG_CUT;});
       user.statuses.push({kind:DMG_CUT,turns:2,value:params.c.ryo.gadgetDmgCut});
+      user.statuses=user.statuses.filter(function(s){return s.kind!==GCHG;});
+      user.statuses.push({kind:GCHG,turns:2,value:params.c.ryo.gadgetChargePct});
       var aliveA2=living(allies);
       for(i=0;i<aliveA2.length;i++){ a=aliveA2[i]; a.statuses.push({kind:DFD_UP,turns:2,value:params.c.ryo.gadgetDfdUpPct}); }
       user.gadgetEffectTurns=2;
-      log(user.key+" のガジェット！ 2ターン 受けるダメージ "+params.c.ryo.gadgetDmgCut+"%減少、自分と味方のDFD "+params.c.ryo.gadgetDfdUpPct+"%上昇");
+      log(user.key+" のガジェット！ 2ターン 受けるダメージ "+params.c.ryo.gadgetDmgCut+"%減少、自分と味方のDFD "+params.c.ryo.gadgetDfdUpPct+"%上昇、自分のチャージ率 "+params.c.ryo.gadgetChargePct+"%上昇");
       break; }
     case "fuji": {
       // 3ターン中与えるダメージ10%増加、毎ターン5回復（使用時＋ターン開始時に2回＝計3回）
@@ -1530,6 +1534,7 @@ function statusParts(f){
     else if(s.kind===YOKYA) parts.push({label:"《陽キャ》DFDダウン"+fmtNum(s.value)+"%（残り"+s.turns+"）", cls:"debuff"});
     else if(s.kind===DMG_CUT) parts.push({label:"ダメージ減少"+fmtNum(s.value)+"%（残り"+s.turns+"）", cls:"buff"});
     else if(s.kind===RYO_CHG) parts.push({label:"チャージ率アップ"+fmtNum(s.value)+"%（残り"+s.turns+"）", cls:"buff"});
+    else if(s.kind===GCHG) parts.push({label:"チャージ率アップ+"+fmtNum(s.value)+"%（ガジェット・残り"+s.turns+"）", cls:"buff"});
     else if(s.kind===DMG_UP) parts.push({label:"ダメージアップ"+fmtNum(s.value)+"%（残り"+s.turns+"）", cls:"buff"});
     else if(s.kind===REGEN) parts.push({label:"持続回復+"+fmtNum(s.value)+"（残り"+s.turns+"）", cls:"buff"});
   });
@@ -2307,7 +2312,7 @@ var CHAR_FIELDS={
   koshii:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["jstDown","回避ダウン量"],["shield","シールド量"],["gadgetCd","ガジェットCD（効果終了後）"]],
   minagawa:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["atkHyperCharge","通常攻撃ハイチャーチャージ"],["skillCharge","スキルチャージ"],["deathTurns","死の宣言ターン"],["gadgetCd","ガジェットCD（効果終了後）"]],
   cota:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["dmgPct","ダメージ式の係数%（DFD差×この%）"],["dealtChargePct","与ダメチャージ%"],["takenChargePct","被ダメチャージ%"],["skillCharge","スキルチャージ"],["skillDfdDownPct","スキルDFDダウン%"],["skillDfdDownTurns","スキルDFDダウンターン"],["hyperDfdDownPct","ハイチャウルDFDダウン%"],["gadgetHeal","ガジェット合計回復量"],["gadgetCd","ガジェットCD（効果終了後）"]],
-  ryo:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["takenChargePct","被ダメチャージ%"],["dfdBonus","味方生存時のDFDボーナス"],["shoulderPct","肩替わり%"],["regen","毎ターン開始時の回復量"],["gadgetDmgCut","ガジェットダメージ減少%"],["gadgetDfdUpPct","ガジェットDFD上昇%"],["gadgetCd","ガジェットCD（効果終了後）"]],
+  ryo:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["takenChargePct","被ダメチャージ%"],["dfdBonus","味方生存時のDFDボーナス"],["shoulderPct","肩替わり%"],["regen","毎ターン開始時の回復量"],["gadgetDmgCut","ガジェットダメージ減少%"],["gadgetDfdUpPct","ガジェットDFD上昇%"],["gadgetChargePct","ガジェットチャージ率上昇%"],["gadgetCd","ガジェットCD（効果終了後）"]],
   fuji:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["gadgetDmgUpPct","ガジェットダメージ増加%"],["gadgetHeal","ガジェット毎ターン回復量"],["gadgetCd","ガジェットCD（効果終了後）"],["jiyuStatUp","《自由へ》ステータス増加"],["jiyuTurns","《自由へ》効果ターン"],["jiyuCd","《自由へ》CD（効果終了後）"],["shunTurns","シュンモードターン"],["shunHeal","シュンモード毎ターン回復量"],["shunFixedDmg","シュンモード固定ダメージ"],["hyperFixedDmg","ハイチャウル固定ダメージ"]],
   takahashi:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","チャージ率"],["stageAtk","ステージ当たりATK上昇"],["buffyMult","バフィー倍率"],["buffyHeal","バフィー回復"],["gadgetHeal","ガジェット回復"],["gadgetCd","ガジェットCD"],["hyperShield","ハイチャウルシールド"]]
 };
