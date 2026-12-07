@@ -652,7 +652,7 @@ function defaultParams(){
       cota:    { hp:120, atk:0,   jst:0,   dfd:170, atkCharge:0,   skillCharge:1,   dmgPct:51, dealtChargePct:4, takenChargePct:2, gadgetHeal:26, gadgetCd:3, skillDfdDownPct:30, skillDfdDownTurns:3, hyperDfdDownPct:50 },
       ryo:     { hp:210, atk:65,  jst:170, dfd:100, atkCharge:0.5, skillCharge:1.5, takenChargePct:3, dfdBonus:45, shoulderPct:20, regen:3, gadgetCd:3, gadgetDmgCut:40, gadgetDfdUpPct:10 },
       fuji:    { hp:140, atk:110, jst:50,  dfd:90,  atkCharge:1.3, skillCharge:0,   gadgetCd:2, gadgetDmgUpPct:10, gadgetHeal:5, jiyuStatUp:10, jiyuTurns:2, jiyuCd:1, shunTurns:4, shunHeal:5, shunFixedDmg:5, hyperFixedDmg:15 },
-      takahashi:{ hp:140, atk:90,  jst:120, dfd:105, atkCharge:2.5, skillCharge:0, stageAtk:20, buffyMult:0.7, buffyHeal:7, gadgetHeal:15, gadgetCd:2, hyperShield:20 }
+      takahashi:{ hp:140, atk:90,  jst:120, dfd:105, atkCharge:2.5, skillCharge:0, stageAtk:15, buffyMult:0.7, buffyHeal:7, gadgetHeal:15, gadgetCd:2, hyperShield:20 }
     }
   };
 }
@@ -691,7 +691,7 @@ var GADGET_META={
   cota:{ gadget:"自分を2ターンかけて合計26回復する（使用時に13、次ターン開始時に13）。効果終了後クールタイム3。", buffy:"与えたダメージの10%を自分に充てん（回復）する。両方のチャージ率30%UP（ハイチャー中のチャージ獲得×1.3）。", hyperult:"3ターンかけて相手のDFDを50%下げ、相手のチームを1ターン全員沈黙させる（回避判定あり）。" },
   ryo:{ gadget:"2ターン中、自分が受けるダメージを40%減少する。その間、自分と味方のDFDが10%上昇する。効果終了後クールタイム3。", buffy:"攻撃後、自分に10のシールドをつける（重複しない＝現在のシールドと大きい方を維持）。", hyperult:"《文芸部部長》の解除に加え、味方のウルト・ハイチャ チャージ率を10%上げる（3ターン）。さらに相手のバフ・シールドを解除する（回避あり、ただし無敵は解除できない）。" },
   fuji:{ gadget:"3ターン中、与えるダメージ10%増加し、毎ターン5回復する。効果終了後クールタイム2。", buffy:"ダメージを与えた時、ウルトチャージ+1（当てた敵1人につき）。", hyperult:"固定15ダメージになる（敵全員・DFD無視。シュンモードにはならない）。" },
-  takahashi:{ gadget:"自分を15回復する。クールタイム2。", buffy:"ダメージを2回与える（各0.7倍、回避判定は各回ごと）。当たった回数ごとに自分を7回復し、1回目で対象が倒れたら2回目は別の敵に当てる。チャージは当たった回数×2.5。", hyperult:"ステージが2つ上がり（上限6）、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" }
+  takahashi:{ gadget:"自分を15回復する。クールタイム2。", buffy:"敵全員にダメージを2回与える（各0.7倍、回避判定は各回・各対象ごと）。当たった回数ごとに自分を7回復する。チャージは当たった回数×2.5。", hyperult:"ステージが2つ上がり（上限6）、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" }
 };
 var EVADE_DIVISOR=1000, TEAM_SIZE=2;
 var CHAR_KEYS=["takahiro","koiku","dragon1","haruki","koshii","minagawa","cota","ryo","fuji","takahashi"];
@@ -705,7 +705,7 @@ var CHAR_META={
   cota:    { displayName:"CoTa", role:"メインアタッカー・タンク", skillName:"《陽キャ》", skillReading:"ヨウキャ", share:true, formula:"cota", defeat:"CoTa was A Bright Guy", profile:"ATK0・回避0の代わりにDFD170を持つタンク。その圧倒的な耐久（DFD）そのものを火力に変えて戦うメインアタッカー。", skillDesc:"敵チーム全員のDFDを3ターン30%下げる（状態異常。同名のスキルによる重複効果なし）。使用後1チャージする。CoTaの通常攻撃のダメージは通常式ではなく「自分の実効DFD − 相手の実効DFD」×51%（マイナスでも最低1）で計算し、敵全員にそれぞれ与える。ウルトチャージ・ハイチャーチャージは、与えたダメージ×4%と受けたダメージ×2%が両ゲージに同率でたまる。" },
   ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの20%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×3%（受けたダメージ分は両ゲージにたまる）。" },
   fuji:    { displayName:"Fuji-san", role:"アタッカー・コントローラー", skillName:"《フジシュン》", skillReading:"フジシュン", share:true, formula:"normal", defeat:"Bye Bye FUJI", profile:"ATK110のアタッカー・コントローラー。チャージ率は通常1.3。特殊スキル《自由へ》と大技《フジシュン》の2つのモードを使い分ける。", skillDesc:"4ターン中、自分がシュンモードに切り替わる（チャージは付かない）。毎ターン5回復。シュンモード中：(1)通常攻撃が固定5ダメージ（DFD無視）に変わる (2)ダメージを受けた相手はシールドを解除する (3)無敵になる (4)相手は通常攻撃によるチャージが出来なくなる（自分はウルトチャージだけできなくなる）。特殊スキル《自由へ》：味方がいない状態になるとターン関係なく自動発動し、作使モードに切り替わってATK・回避・DFDが10増加する（HPは含まない）。効果時間2ターン、クールタイムは効果終了後1ターン。" },
-  takahashi:{ displayName:"タカハシ", role:"サブアタッカー", skillName:"ステージ上昇", skillReading:"", share:true, formula:"normal", defeat:"takahashi was A Stage Climber", profile:"ステージを上げながら戦うサブアタッカー。ウルトでステージが上がるたびに実効ATKが伸びていく。", skillDesc:"ウルトはダメージを与えず、ステージが1つ上がる（ウルト名は上がった先のステージ名）。ステージは1《日本編》→2《未来編》→3《宇宙編》→4《旧レジェンド》→5《真レジェンド》→6《零レジェンド》で、実効ATK＝90＋ステージ×20（ステージ1で110、ステージ6で210）。ステージは永続し、ターンでは下がらない。ステージ6ではウルトがたまらなくなり、発動もできない（ハイチャーゲージはたまる）。ハイチャウルはステージが2つ上がり、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" }
+  takahashi:{ displayName:"タカハシ", role:"サブアタッカー", skillName:"ステージ上昇", skillReading:"", share:true, formula:"normal", defeat:"takahashi was A Stage Climber", profile:"ステージを上げながら戦うサブアタッカー。ウルトでステージが上がるたびに実効ATKが伸びていく。通常攻撃は敵全員への全体攻撃。", skillDesc:"通常攻撃は敵全員への全体攻撃（チャージは当たった回数×2.5）。ウルトはダメージを与えず、ステージが1つ上がる（ウルト名は上がった先のステージ名）。ステージは1《日本編》→2《未来編》→3《宇宙編》→4《旧レジェンド》→5《真レジェンド》→6《零レジェンド》で、実効ATK＝90＋ステージ×15（ステージ1で105、ステージ6で180）。ステージは永続し、ターンでは下がらない。ステージ6ではウルトがたまらなくなり、発動もできない（ハイチャーゲージはたまる）。ハイチャウルはステージが2つ上がり、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" }
 };
 // takahashiのステージ名（インデックス0＝ステージ1）
 var STAGE_NAMES=["《日本編》","《未来編》","《宇宙編》","《旧レジェンド》","《真レジェンド》","《零レジェンド》"];
@@ -753,7 +753,7 @@ function buildDef(key){
       attack:{ effect:[NONE,0,0], charge:p.atkCharge, hyperCharge:p.atkCharge, dmg:"all", eff:null, select:false },
       skill:{ damage:0, effect:[NONE,0,0], self:{ shun:true }, charge:p.skillCharge, dmg:null, eff:null, select:false } };
     case "takahashi": return {
-      attack:{ effect:[NONE,0,0], charge:p.atkCharge, hyperCharge:p.atkCharge, dmg:"one", eff:null, select:true },
+      attack:{ effect:[NONE,0,0], charge:p.atkCharge, hyperCharge:p.atkCharge, dmg:"all", eff:null, select:false },
       skill:{ damage:0, effect:[NONE,0,0], charge:p.skillCharge, dmg:null, eff:null, select:false, self:{ stageUp:true } } };
   }
 }
@@ -809,6 +809,8 @@ Fighter.prototype.addCharge=function(n, hyperN){
   // takahashiはステージ6ではウルトチャージがたまらない（ハイチャーゲージはたまる）
   if(this.key==="takahashi" && (this.stage||1)>=6 && ultGain>0) ultGain=0;
   this.charge=r2(this.charge+ultGain);
+  // takahashiのウルトチャージは上限5（skillCost）を超えない。超過分は切り捨てる（ハイチャーゲージの上限20は別途そのまま）
+  if(this.key==="takahashi" && this.charge>params.g.skillCost) this.charge=params.g.skillCost;
   // ハイチャーゲージはハイチャー中はたまらない
   if(hypGain>0 && this.hyperLeft<=0) this.hyperGauge=Math.min(params.g.hyperNeed, r2(this.hyperGauge+hypGain));
 };
@@ -860,7 +862,7 @@ function tryEvade(t, log, ignoreEvade){
 // 実効ATKの基礎値：基礎ATK＋固定ボーナス（fuji作使モード+10／takahashiはステージ×stageAtk）
 function effAtkBase(f){
   var b=f.atk + ((f.jiyuLeft||0)>0 ? params.c.fuji.jiyuStatUp : 0);
-  if(f.key==="takahashi") b += (f.stage||1)*((params.c.takahashi&&params.c.takahashi.stageAtk)||20);
+  if(f.key==="takahashi") b += (f.stage||1)*((params.c.takahashi&&params.c.takahashi.stageAtk)||15);
   return b;
 }
 function calcDamage(att, dfn, dfdIgnorePct){
@@ -1053,26 +1055,28 @@ function endTurnFx(f, log){
   // 死の宣言などで味方が倒れてfujiが1人になった場合も《自由へ》を判定する
   if(f.teamRef) f.teamRef.forEach(function(x){ maybeJiyu(x, log); });
 }
-// takahashiのバフィー攻撃（ハイチャー中の通常攻撃）：ダメージを2回与える（各0.7倍、回避判定は各回ごと）。
-// 当たった回数ごとに自分を回復する。1回目で対象が倒れたら、2回目は別の生存中の敵に当てる
+// takahashiのバフィー攻撃（ハイチャー中の通常攻撃）：敵全員にダメージを2回与える（各0.7倍、回避判定は各回・各対象ごと）。
+// 当たった回数ごとに自分を回復する（チャージも当たった回数×2.5。呼び出し側で hits から計算される）
 function takahashiBuffyAttack(user, chosen, enemies, opts, log){
   var hits=0, totalDmg=0, hitTargets=[];
-  var target=(chosen&&chosen.alive())?chosen:null;
   for(var hi=0; hi<2; hi++){
     var aliveNow=living(enemies);
     if(!aliveNow.length) break;
-    if(!target || !target.alive()) target=rndPick(aliveNow);
-    if(tryEvade(target, log, false)) continue;
-    var dmg=calcDamage(user, target, 0);
-    dmg=r2(dmg*((params.c.takahashi&&params.c.takahashi.buffyMult)||0.7));
-    if(opts && opts.dmgMult) dmg=r2(dmg*opts.dmgMult);
-    dmg=Math.max(1,dmg);
-    log("  "+target.key+" に "+dmg.toFixed(0)+" ダメージ（バフィー攻撃 "+(hi+1)+"回目）");
-    dealDamage(target, dmg, log);
-    hits++; totalDmg=r2(totalDmg+dmg); hitTargets.push({t:target,dmg:dmg});
-    var heal=(params.c.takahashi&&params.c.takahashi.buffyHeal)||7;
-    user.hp=r2(Math.min(user.maxHp, user.hp+heal));
-    log("  "+user.key+" は命中により "+heal+" 回復");
+    for(var ti=0; ti<aliveNow.length; ti++){
+      var target=aliveNow[ti];
+      if(!target.alive()) continue;
+      if(tryEvade(target, log, false)) continue;
+      var dmg=calcDamage(user, target, 0);
+      dmg=r2(dmg*((params.c.takahashi&&params.c.takahashi.buffyMult)||0.7));
+      if(opts && opts.dmgMult) dmg=r2(dmg*opts.dmgMult);
+      dmg=Math.max(1,dmg);
+      log("  "+target.key+" に "+dmg.toFixed(0)+" ダメージ（バフィー攻撃 "+(hi+1)+"回目）");
+      dealDamage(target, dmg, log);
+      hits++; totalDmg=r2(totalDmg+dmg); hitTargets.push({t:target,dmg:dmg});
+      var heal=(params.c.takahashi&&params.c.takahashi.buffyHeal)||7;
+      user.hp=r2(Math.min(user.maxHp, user.hp+heal));
+      log("  "+user.key+" は命中により "+heal+" 回復");
+    }
   }
   return {hits:hits, silenceLanded:false, totalDmg:totalDmg, hitTargets:hitTargets, landedTargets:[]};
 }
@@ -1546,7 +1550,7 @@ function fighterSnap(f){
 var CHAR_SHAPE={ takahiro:"◆", koiku:"▲", dragon1:"●", haruki:"■", koshii:"★", minagawa:"✚", cota:"◉", ryo:"⬣", fuji:"✧", takahashi:"⬟" };
 // キャラ選択カードの追加説明（takahashiのステージ制）
 function charCardExtra(key){
-  if(key==="takahashi") return '<div class="stat">ステージ制（1〜6）：ウルトで上昇し、実効ATK＝ATK＋ステージ×20（最大210）</div>';
+  if(key==="takahashi") return '<div class="stat">全体攻撃 ・ ステージ制（1〜6）：ウルトで上昇し、実効ATK＝ATK＋ステージ×15（最大180）</div>';
   return "";
 }
 var prevFighters={};      // cid -> {hp,charge,statusJson,pct,cpct}
@@ -1608,7 +1612,7 @@ function fighterHtml(f, kind, fx, activeCid, solo){
   var hpct=Math.max(0,Math.min(100,((f.hyperGauge||0)/params.g.hyperNeed)*100));
   var gadgetTxt = (f.gadgetEffectTurns>0) ? "効果中（残り"+f.gadgetEffectTurns+"）" : (f.gadgetCd>0 ? "あと"+f.gadgetCd+"ターン" : "使用可");
   // takahashiは現在のステージと実効ATKをカードに表示する
-  var stageLine = f.key==="takahashi" ? '<div class="fnums">ステージ'+(f.stage||1)+' '+esc(STAGE_NAMES[(f.stage||1)-1]||"")+' ・ 実効ATK '+fmtNum((f.atk||0)+(f.stage||1)*((params.c.takahashi&&params.c.takahashi.stageAtk)||20))+'</div>' : '';
+  var stageLine = f.key==="takahashi" ? '<div class="fnums">ステージ'+(f.stage||1)+' '+esc(STAGE_NAMES[(f.stage||1)-1]||"")+' ・ 実効ATK '+fmtNum((f.atk||0)+(f.stage||1)*((params.c.takahashi&&params.c.takahashi.stageAtk)||15))+'</div>' : '';
   // ハイチャー発動中は、ゲージを隠している相手にも分かるようバッジで明示する
   var hyperBadge = (f.hyperLeft||0)>0 ? '<div class="hyper-badge">ハイチャー発動中！（残り'+f.hyperLeft+'ターン）</div>' : '';
   var bars;
@@ -1960,43 +1964,14 @@ function renderActionArea(v){
     var choiceSkillBtn = p.targetKey
       ? '<button class="action" id="act-choice-skill">スキル「'+esc(p.skillName||"")+'」を使う → '+esc(p.targetKey)+'</button>'
       : '<button class="action" id="act-choice-skill">スキル「'+esc(p.skillName||"")+'」を使う</button>';
-    var choiceAtkBtns;
-    if(p.key==="takahashi"){
-      // takahashiの通常攻撃は単体攻撃：温存する場合も対象を選べるようにする
-      var aliveOppC=v.oppTeam.filter(function(f){return f.hp>0;});
-      choiceAtkBtns=aliveOppC.map(function(e){
-        return '<button class="action sub act-choice-atk-t" data-key="'+esc(e.key)+'">'+((me&&me.hyperLeft>0)?"バフィー攻撃":"通常攻撃")+" → "+esc(e.key)+"（スキルを使わない）</button>";
-      }).join("");
-    } else {
-      choiceAtkBtns='<button class="action sub" id="act-choice-atk">'+((me&&me.hyperLeft>0)?"バフィー攻撃":"通常攻撃")+'（スキルを使わない）</button>';
-    }
+    // takahashiの通常攻撃は全体攻撃のため、温存する場合も対象選択は不要（他の全体攻撃キャラと同じ単一ボタン）
+    var choiceAtkBtns='<button class="action sub" id="act-choice-atk">'+((me&&me.hyperLeft>0)?"バフィー攻撃":"通常攻撃")+'（スキルを使わない）</button>';
     area.innerHTML=freeActionHtml(v,p,me)
       +'<p>スキル「'+esc(p.skillName||"")+'」がたまっています。スキルを使うか、温存して通常攻撃するか選べます。</p>'
       +'<div class="controls">'+choiceSkillBtn+choiceAtkBtns+'</div>';
     wireFreeActions(v,p,me);
     $("act-choice-skill").onclick=function(){ submitAction({type:"skill", targetKey:p.targetKey||null}); };
-    if(p.key==="takahashi"){
-      area.querySelectorAll(".act-choice-atk-t").forEach(function(btn){
-        btn.onclick=function(){ submitAction({type:"attack", targetKey:btn.getAttribute("data-key")}); };
-      });
-    } else {
-      $("act-choice-atk").onclick=function(){ submitAction({type:"attack"}); };
-    }
-    return;
-  }
-  if(p.key==="takahashi"){
-    // takahashiの通常攻撃は単体攻撃：攻撃する敵を選ぶ
-    label.textContent="takahashi の行動"+((me&&me.hyperLeft>0)?"（ハイチャー中：バフィー攻撃）":"");
-    var aliveOppT=v.oppTeam.filter(function(f){return f.hp>0;});
-    area.innerHTML=freeActionHtml(v,p,me)
-      +'<p>攻撃する敵を選んでください（単体攻撃）。ステージ'+(me?(me.stage||1):1)+' '+esc(me?STAGE_NAMES[(me.stage||1)-1]||"":"")+' ・ チャージ '+(me?Math.min(me.charge,params.g.skillCost).toFixed(1):"")+"/"+params.g.skillCost+'</p>'
-      +'<div class="controls">'+aliveOppT.map(function(e){
-        return '<button class="action act-atk-t" data-key="'+esc(e.key)+'">'+((me&&me.hyperLeft>0)?"バフィー攻撃":"通常攻撃")+" → "+esc(e.key)+"（HP "+fmtNum(Math.max(0,e.hp))+"）</button>";
-      }).join("")+"</div>";
-    wireFreeActions(v,p,me);
-    area.querySelectorAll(".act-atk-t").forEach(function(btn){
-      btn.onclick=function(){ submitAction({type:"attack", targetKey:btn.getAttribute("data-key")}); };
-    });
+    $("act-choice-atk").onclick=function(){ submitAction({type:"attack"}); };
     return;
   }
   // attack
