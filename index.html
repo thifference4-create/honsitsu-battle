@@ -234,7 +234,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2>ゲームについて</h2>
       <p>ラウンド制で、1ラウンドに選べる行動は1つだけ。相手を攻撃して、強力なウルトをためよう。キャラ差があっても、試合の勝敗は決まらないよ。</p>
       <p class="small">マルチモードではダメージ・バフはチーム共有、デバフは1人だけにかかります。ハイパーチャージとガジェットもあります。基本ダメージは必ず1以上になります（シールドで吸収されて0になることはあります）。</p>
-      <p class="small">特別ルール：ミナガワのウルト《数学研究会》は、通常試合では命中すれば必ず「死」を宣告し（HP6倍試合では1/3の確率）、すでに宣告中の相手に再宣告が成功すると即死します。ハイチャウルは宣告ではなく1ターン沈黙で、コイクのウルトの沈黙は2ターン固定です。「死」は状態異常なので、無敵中（コシーのハイチャウル、Fuji-sanのシュンモード）の相手には付かず、期限が来た時点で無敵中なら死なずに消えます。ドラゴンワンのスキルは、ダメージ後の残りHPが最大HPの12.5%未満なら即死させます。ハルキはターン開始時にシールド15を獲得し（上書き。より大きいシールドがあれば維持）、ウルトは味方全員を46回復します。コシーのスキルのステータス上昇はシールドが残っている間だけ（最大2ターン）で、デバフ解除は使った瞬間のみです。CoTaの通常攻撃は「自分の実効DFD−相手の実効DFD」×51%（最低1）で、チャージは与ダメ×4%・被ダメ×2%が両ゲージにたまります。Ryo-kunは味方が生きている間DFD+45になり、味方の被ダメの15%を肩替わりします。Fuji-sanのシュンモードの固定5ダメージはDFDを無視し、相手のシールドを解除してから入ります（無敵には当たりません）。</p>
+      <p class="small">特別ルール：ミナガワのウルト《数学研究会》は、通常試合では命中すれば必ず「死」を宣告し（HP6倍試合では1/3の確率）、すでに宣告中の相手に再宣告が成功すると即死します。ハイチャウルは宣告ではなく1ターン沈黙で、コイクのウルトの沈黙は2ターン固定です。「死」は状態異常なので、無敵中（コシーのハイチャウル、Fuji-sanのシュンモード）の相手には付かず、期限が来た時点で無敵中なら死なずに消えます。ドラゴンワンのスキルは、ダメージ後の残りHPが最大HPの12.5%未満なら即死させます。ハルキはターン開始時にシールド15を獲得し（上書き。より大きいシールドがあれば維持）、ウルトは味方全員を46回復します。コシーのスキルのステータス上昇はシールドが残っている間だけ（最大2ターン）で、デバフ解除は使った瞬間のみです。CoTaの通常攻撃は「自分の実効DFD−相手の実効DFD」×51%（最低1）で、チャージは与ダメ×4%・被ダメ×2%が両ゲージにたまります。Ryo-kunは味方が生きている間DFD+45になり、味方の被ダメの20%を肩替わりします。Fuji-sanのシュンモードの固定5ダメージはDFDを無視し、相手のシールドを解除してから入ります（無敵には当たりません）。</p>
       <p class="small">スキルがたまっていても通常攻撃を選んで温存できます。チャージとハイチャーゲージは自分だけが見えます（ハイチャー発動中はバッジとバナーで相手にも分かります）。各キャラの詳しい性能は、キャラ選択画面の「詳細」ボタンから確認できます。</p>
     </div>
     <div class="panel">
@@ -533,7 +533,7 @@ function defaultParams(){
       koshii:  { hp:145, atk:90,  jst:80,  dfd:120, atkCharge:1.3, skillCharge:1.3, jstDown:3, shield:45, gadgetCd:3 },
       minagawa:{ hp:128, atk:80,  jst:150, dfd:100, atkCharge:1,   atkHyperCharge:1.5, skillCharge:2,   deathTurns:2, gadgetCd:3 },
       cota:    { hp:120, atk:0,   jst:0,   dfd:170, atkCharge:0,   skillCharge:1,   dmgPct:51, dealtChargePct:4, takenChargePct:2, gadgetHeal:26, gadgetCd:3, skillDfdDownPct:30, skillDfdDownTurns:3, hyperDfdDownPct:50 },
-      ryo:     { hp:210, atk:65,  jst:170, dfd:100, atkCharge:0.5, skillCharge:1.5, takenChargePct:3, dfdBonus:45, shoulderPct:15, regen:3, gadgetCd:3, gadgetDmgCut:40, gadgetDfdUpPct:10 },
+      ryo:     { hp:210, atk:65,  jst:170, dfd:100, atkCharge:0.5, skillCharge:1.5, takenChargePct:3, dfdBonus:45, shoulderPct:20, regen:3, gadgetCd:3, gadgetDmgCut:40, gadgetDfdUpPct:10 },
       fuji:    { hp:140, atk:110, jst:50,  dfd:90,  atkCharge:1.3, skillCharge:0,   gadgetCd:2, gadgetDmgUpPct:10, gadgetHeal:5, jiyuStatUp:10, jiyuTurns:2, jiyuCd:1, shunTurns:4, shunHeal:5, shunFixedDmg:5, hyperFixedDmg:15 }
     }
   };
@@ -584,7 +584,7 @@ var CHAR_META={
   koshii:  { displayName:"コシー", role:"耐久・サポート", skillName:"虚（コシーダンス）", skillReading:"コシーダンス", share:true,  formula:"normal", defeat:"So that's the kind of person you are.", profile:"田舎住み、独身。本作の主人公である。常に優しい心を持って他人に接していた。趣味はリョウ君のメイド服である。", skillDesc:"コシーが虚（コシーダンス）をおどって自分にシールド45をつける。スキルを使った瞬間に味方全員のデバフ（状態異常）を解除する（解除はスキルを使った瞬間だけで、シールドが残っている間は再解除しない）。ステータス上昇はシールドが破られていない間だけ付く（最大2ターン、破れたら即終了。シールド自体は削れるまで残る）。通常スキルでは耐久（防御力）のみ+10%、ハイチャウルでは攻撃・回避・耐久すべて+10%。" },
   minagawa:{ displayName:"ミナガワ", role:"サブアタッカー、コントローラー", skillName:"《数学研究会》", skillReading:"ホンシツ", share:true, formula:"normal", defeat:"I wanted to do more math", profile:"数学研究会会長をつとめ、外見も成績も良い。努力家であるが、意外な一面があるかもしれない。", skillDesc:"ミナガワが相手に開成の過去問を投げつけて「死」を宣告する。通常試合では回避されなければ必ず成功する（確率1）。HP6倍試合では3分の1の確率でしか成功しない（回避されなかった相手にだけ判定し、外れたら何も起きない）。宣告が成功した相手は2ターン後、解除できなければ死ぬ。すでに「死」を宣告されている相手に再度宣告が成功すると、その相手は即死する。「死」は状態異常に属す。" },
   cota:    { displayName:"CoTa", role:"メインアタッカー・タンク", skillName:"《陽キャ》", skillReading:"ヨウキャ", share:true, formula:"cota", defeat:"CoTa was A Bright Guy", profile:"ATK0・回避0の代わりにDFD170を持つタンク。その圧倒的な耐久（DFD）そのものを火力に変えて戦うメインアタッカー。", skillDesc:"敵チーム全員のDFDを3ターン30%下げる（状態異常。同名のスキルによる重複効果なし）。使用後1チャージする。CoTaの通常攻撃のダメージは通常式ではなく「自分の実効DFD − 相手の実効DFD」×51%（マイナスでも最低1）で計算し、敵全員にそれぞれ与える。ウルトチャージ・ハイチャーチャージは、与えたダメージ×4%と受けたダメージ×2%が両ゲージに同率でたまる。" },
-  ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの15%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×3%（受けたダメージ分は両ゲージにたまる）。" },
+  ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの20%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×3%（受けたダメージ分は両ゲージにたまる）。" },
   fuji:    { displayName:"Fuji-san", role:"アタッカー・コントローラー", skillName:"《フジシュン》", skillReading:"フジシュン", share:true, formula:"normal", defeat:"Bye Bye FUJI", profile:"ATK110のアタッカー・コントローラー。チャージ率は通常1.3。特殊スキル《自由へ》と大技《フジシュン》の2つのモードを使い分ける。", skillDesc:"4ターン中、自分がシュンモードに切り替わる（チャージは付かない）。毎ターン5回復。シュンモード中：(1)通常攻撃が固定5ダメージ（DFD無視）に変わる (2)ダメージを受けた相手はシールドを解除する (3)無敵になる (4)相手は通常攻撃によるチャージが出来なくなる（自分はウルトチャージだけできなくなる）。特殊スキル《自由へ》：味方がいない状態になるとターン関係なく自動発動し、作使モードに切り替わってATK・回避・DFDが10増加する（HPは含まない）。効果時間2ターン、クールタイムは効果終了後1ターン。" }
 };
 function skillDisplayName(key){
@@ -735,7 +735,7 @@ function dealDamage(target, dmg, log, isShoulder){
   if(dmg>0 && target.has(INVINCIBLE)){ log("  "+target.key+" は無敵でダメージを受けない"); return; }
   if(dmg>0 && (target.shunLeft||0)>0){ log("  "+target.key+" はシュンモードの無敵でダメージを受けない"); return; }
   if(dmg<=0) return;
-  // ryo特性：チーム内の他のキャラが受けるダメージの15%をryoが肩替わりする（肩替わり分はryo自身の軽減・シールドで処理する）
+  // ryo特性：チーム内の他のキャラが受けるダメージの20%をryoが肩替わりする（肩替わり分はryo自身の軽減・シールドで処理する）
   if(!isShoulder && target.key!=="ryo" && target.teamRef){
     var ryoAlly=null;
     for(var ri=0;ri<target.teamRef.length;ri++){ var cand=target.teamRef[ri]; if(cand.key==="ryo" && cand!==target && cand.alive()){ ryoAlly=cand; break; } }
