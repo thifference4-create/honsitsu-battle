@@ -689,7 +689,7 @@ var GADGET_META={
   koshii:{ gadget:"味方全員の回避+100（回避率+10%）2ターン。効果終了後クールタイム3。", buffy:"ダメージ+10%。", hyperult:"既存の効果に加え、味方1人（自分含む・選択）が1ターン無敵になる。" },
   minagawa:{ gadget:"3ターン、ウルトチャージ率×1.25（ウルトチャージ獲得量×1.25。ハイチャーゲージの溜まり方は変わらない）。効果終了後クールタイム3。", buffy:"ダメージを与えたら追加でウルトチャージ+1.5。", hyperult:"選んだ敵1人を1ターン沈黙させる（回避判定あり、1/3抽選なし。沈黙成功時は通常の沈黙と同様に味方防御+15%・3ターン）。" },
   cota:{ gadget:"自分を2ターンかけて合計26回復する（使用時に13、次ターン開始時に13）。効果終了後クールタイム3。", buffy:"与えたダメージの10%を自分に充てん（回復）する。両方のチャージ率30%UP（ハイチャー中のチャージ獲得×1.3）。", hyperult:"3ターンかけて相手のDFDを50%下げ、相手のチームを1ターン全員沈黙させる（回避判定あり）。" },
-  ryo:{ gadget:"2ターン中、自分が受けるダメージを40%減少する。その間、自分と味方のDFDが10%上昇する。効果終了後クールタイム3。", buffy:"攻撃後、自分に10のシールドをつける（重複しない＝現在のシールドと大きい方を維持）。", hyperult:"《文芸部部長》の解除に加え、味方のウルト・ハイチャ チャージ率を10%上げる（3ターン）。さらに相手のバフ・シールドを解除する（回避あり、ただし無敵は解除できない）。" },
+  ryo:{ gadget:"2ターン中、自分が受けるダメージを40%減少する。その間、自分と味方のDFDが10%上昇する。効果終了後クールタイム3。", buffy:"攻撃後、自分に10のシールドをつける（重複しない＝現在のシールドと大きい方を維持）。", hyperult:"《文芸部部長》の解除と味方全員（生存中）のハイチャーゲージ+2に加え、味方のウルト・ハイチャ チャージ率を10%上げる（3ターン）。さらに相手のバフ・シールドを解除する（回避あり、ただし無敵は解除できない）。" },
   fuji:{ gadget:"3ターン中、与えるダメージ10%増加し、毎ターン5回復する。効果終了後クールタイム2。", buffy:"ダメージを与えた時、ウルトチャージ+1（当てた敵1人につき）。", hyperult:"固定15ダメージになる（敵全員・DFD無視。シュンモードにはならない）。" },
   takahashi:{ gadget:"自分を15回復する。クールタイム2。", buffy:"敵全員にダメージを2回与える（各0.7倍、回避判定は各回・各対象ごと）。当たった回数ごとに自分を7回復する。チャージは当たった回数×2.5。", hyperult:"ステージが2つ上がり（上限6）、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" }
 };
@@ -703,7 +703,7 @@ var CHAR_META={
   koshii:  { displayName:"コシー", role:"耐久・サポート", skillName:"虚（コシーダンス）", skillReading:"コシーダンス", share:true,  formula:"normal", defeat:"So that's the kind of person you are.", profile:"田舎住み、独身。本作の主人公である。常に優しい心を持って他人に接していた。趣味はリョウ君のメイド服である。", skillDesc:"コシーが虚（コシーダンス）をおどって自分にシールド45をつける。スキルを使った瞬間に味方全員のデバフ（状態異常）を解除する（解除はスキルを使った瞬間だけで、シールドが残っている間は再解除しない）。ステータス上昇はシールドが破られていない間だけ付く（最大2ターン、破れたら即終了。シールド自体は削れるまで残る）。通常スキルでは耐久（防御力）のみ+10%、ハイチャウルでは攻撃・回避・耐久すべて+10%。" },
   minagawa:{ displayName:"ミナガワ", role:"サブアタッカー、コントローラー", skillName:"《数学研究会》", skillReading:"ホンシツ", share:true, formula:"normal", defeat:"I wanted to do more math", profile:"数学研究会会長をつとめ、外見も成績も良い。努力家であるが、意外な一面があるかもしれない。", skillDesc:"ミナガワが相手に開成の過去問を投げつけて「死」を宣告する。通常試合では回避されなければ必ず成功する（確率1）。HP6倍試合では3分の1の確率でしか成功しない（回避されなかった相手にだけ判定し、外れたら何も起きない）。宣告が成功した相手は2ターン後、解除できなければ死ぬ。すでに「死」を宣告されている相手に再度宣告が成功すると、その相手は即死する。「死」は状態異常に属す。" },
   cota:    { displayName:"CoTa", role:"メインアタッカー・タンク", skillName:"《陽キャ》", skillReading:"ヨウキャ", share:true, formula:"cota", defeat:"CoTa was A Bright Guy", profile:"ATK0・回避0の代わりにDFD170を持つタンク。その圧倒的な耐久（DFD）そのものを火力に変えて戦うメインアタッカー。", skillDesc:"敵チーム全員のDFDを3ターン30%下げる（状態異常。同名のスキルによる重複効果なし）。使用後1チャージする。CoTaの通常攻撃のダメージは通常式ではなく「自分の実効DFD − 相手の実効DFD」×51%（マイナスでも最低1）で計算し、敵全員にそれぞれ与える。ウルトチャージ・ハイチャーチャージは、与えたダメージ×4%と受けたダメージ×2%が両ゲージに同率でたまる。" },
-  ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの20%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×3%（受けたダメージ分は両ゲージにたまる）。" },
+  ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。さらに、自分を含む味方全員（生存中）のハイチャーゲージを+2する（上限20。ハイチャー中のキャラには加算されない）。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの20%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×3%（受けたダメージ分は両ゲージにたまる）。" },
   fuji:    { displayName:"Fuji-san", role:"アタッカー・コントローラー", skillName:"《フジシュン》", skillReading:"フジシュン", share:true, formula:"normal", defeat:"Bye Bye FUJI", profile:"ATK110のアタッカー・コントローラー。チャージ率は通常1.3。特殊スキル《自由へ》と大技《フジシュン》の2つのモードを使い分ける。", skillDesc:"4ターン中、自分がシュンモードに切り替わる（チャージは付かない）。毎ターン5回復。シュンモード中：(1)通常攻撃が固定5ダメージ（DFD無視）に変わる (2)ダメージを受けた相手はシールドを解除する (3)無敵になる (4)相手はシュンモード中の自分への通常攻撃ヒットではチャージがたまらなくなる（他の敵へのヒット分は通常どおりたまる。自分はウルトチャージだけできなくなる）。特殊スキル《自由へ》：味方がいない状態になるとターン関係なく自動発動し、作使モードに切り替わってATK・回避・DFDが10増加する（HPは含まない）。効果時間2ターン、クールタイムは効果終了後1ターン。" },
   takahashi:{ displayName:"タカハシ", role:"サブアタッカー", skillName:"ステージ上昇", skillReading:"", share:true, formula:"normal", defeat:"takahashi was A Stage Climber", profile:"ステージを上げながら戦うサブアタッカー。ウルトでステージが上がるたびに実効ATKが伸びていく。通常攻撃は敵全員への全体攻撃。", skillDesc:"通常攻撃は敵全員への全体攻撃（チャージは当たった回数×2.5）。ウルトはダメージを与えず、ステージが1つ上がる（ウルト名は上がった先のステージ名）。ステージは1《日本編》→2《未来編》→3《宇宙編》→4《旧レジェンド》→5《真レジェンド》→6《零レジェンド》で、実効ATK＝90＋ステージ×15（ステージ1で105、ステージ6で180）。ステージは永続し、ターンでは下がらない。ステージ6ではウルトがたまらなくなり、発動もできない（ハイチャーゲージはたまる）。ハイチャウルはステージが2つ上がり、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" }
 };
@@ -748,7 +748,7 @@ function buildDef(key){
       skill:{ damage:0, effect:[YOKYA,p.skillDfdDownTurns,p.skillDfdDownPct], charge:p.skillCharge, dmg:null, eff:"all", select:false } };
     case "ryo": return {
       attack:{ effect:[NONE,0,0], charge:p.atkCharge, hyperCharge:p.atkCharge, dmg:"all", eff:null, select:false },
-      skill:{ damage:0, effect:[NONE,0,0], self:{ cleanseTeam:true }, charge:p.skillCharge, dmg:null, eff:null, select:false } };
+      skill:{ damage:0, effect:[NONE,0,0], self:{ cleanseTeam:true, hyperTeam:2 }, charge:p.skillCharge, dmg:null, eff:null, select:false } };
     case "fuji": return {
       attack:{ effect:[NONE,0,0], charge:p.atkCharge, hyperCharge:p.atkCharge, dmg:"all", eff:null, select:false },
       skill:{ damage:0, effect:[NONE,0,0], self:{ shun:true }, charge:p.skillCharge, dmg:null, eff:null, select:false } };
@@ -1124,6 +1124,8 @@ function performAction(user, action, allies, enemies, log){
     if(cfg.self){
       // ryo《文芸部部長》：自分及び味方のすべてのデバフ・状態異常を解除する（スキルを使った瞬間のみ）
       if(cfg.self.cleanseTeam){ for(i=0;i<buffed.length;i++){ a=buffed[i]; a.statuses=a.statuses.filter(function(s){return CLEANSE_KINDS.indexOf(s.kind)<0;}); } log("  自分と味方全員のデバフ・状態異常を解除した"); }
+      // ryo《文芸部部長》追加効果：自分を含む味方全員（生存中）のハイチャーゲージ+2（上限 hyperNeed。ハイチャー中のキャラには通常どおり加算しない。倍率はかけずに+2固定）
+      if(cfg.self.hyperTeam){ for(i=0;i<buffed.length;i++){ a=buffed[i]; if(a.alive() && (a.hyperLeft||0)<=0){ a.hyperGauge=Math.min(params.g.hyperNeed, r2((a.hyperGauge||0)+cfg.self.hyperTeam)); } } log("  自分と味方全員（生存中）のハイチャーゲージ +"+cfg.self.hyperTeam+"（上限"+params.g.hyperNeed+"・ハイチャー中は加算なし）"); }
       // fuji《フジシュン》：シュンモードに切り替わる（ハイチャウル時は固定ダメージになるため入らない）
       if(cfg.self.shun && !hyper){
         user.shunLeft=params.c.fuji.shunTurns;
@@ -1910,7 +1912,7 @@ function renderActionArea(v){
   }
   if(p.kind==="ryo-skill"){
     label.textContent=p.key+" の行動（沈黙中）";
-    area.innerHTML='<p>沈黙中ですが、《文芸部部長》は〈特殊〉により行動不能の状態でも発動できます。使うと自分と味方全員のデバフ・状態異常を解除します。</p><div class="controls"><button class="action" id="act-ryo-skill">スキル「'+esc(p.skillName||"")+'」を使う</button><button class="action sub" id="act-ryo-pass">使わずに次へ（沈黙で行動不可）</button></div>';
+    area.innerHTML='<p>沈黙中ですが、《文芸部部長》は〈特殊〉により行動不能の状態でも発動できます。使うと自分と味方全員のデバフ・状態異常を解除し、味方全員（生存中）のハイチャーゲージを+2します。</p><div class="controls"><button class="action" id="act-ryo-skill">スキル「'+esc(p.skillName||"")+'」を使う</button><button class="action sub" id="act-ryo-pass">使わずに次へ（沈黙で行動不可）</button></div>';
     $("act-ryo-skill").onclick=function(){ submitAction({type:"skill"}); };
     $("act-ryo-pass").onclick=function(){ submitAction({type:"pass"}); };
     return;
