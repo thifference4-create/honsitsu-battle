@@ -646,10 +646,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 var LS_KEY = "tegaki-battle-params-v1";
 function defaultParams(){
   return {
-    g:{ skillCost:5, scale:5, secondCharge:0, maxRounds:100, silenceDefUp:15, silenceDefUpTurns:3, shieldBuff:10, hyperNeed:20, hyperTurns:3, hyperStatPct:15 },
+    g:{ skillCost:5, scale:5, secondCharge:0, maxRounds:100, silenceDefUp:15, silenceDefUpTurns:3, silenceAtkUp:15, silenceAtkUpTurns:3, shieldBuff:10, hyperNeed:20, hyperTurns:3, hyperStatPct:15 },
     c:{
       takahiro:{ hp:140, atk:100, jst:100, dfd:100, atkCharge:1,   skillCharge:0.9, skillDmg:30, silentTurns:1, gadgetCd:5 },
-      koiku:   { hp:115, atk:90,  jst:130, dfd:105, atkCharge:1.1, atkHyperCharge:1.4, skillCharge:0.5, defDownPct:5, defDownTurns:4, silentTurns:2, gadgetCd:10 },
+      koiku:   { hp:115, atk:105, jst:130, dfd:105, atkCharge:1.1, atkHyperCharge:1.4, skillCharge:1, defDownPct:5, defDownTurns:4, silentTurns:2, gadgetCd:10 },
       dragon1: { hp:148, atk:130, jst:60,  dfd:80,  atkCharge:1,   skillCharge:1,   skillDmg:30, defDownPct:10, defDownTurns:2, dragonDivisor:2, selfDmg:10, gadgetCd:5 },
       haruki:  { hp:115, atk:65,  jst:140, dfd:100, atkCharge:1,   skillCharge:1.5, atkHeal:5, skillHeal:46, healTurns:1, gadgetCd:5 },
       koshii:  { hp:145, atk:90,  jst:80,  dfd:120, atkCharge:1.3, skillCharge:1.3, jstDown:3, shield:45, gadgetCd:3 },
@@ -686,13 +686,13 @@ function saveParams(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(params))
 var params = loadParams();
 
 // ================= キャラ静的情報 =================
-var NONE=0,SILENT=1,DFD_DOWN=2,ATK_DOWN=4,HEAL=5,DFD_UP=6,SHIELD=7,DEATH=8,JST_DOWN=9,INVINCIBLE=10,DOT=11,EVADE_UP=12,CHARGE_UP=13,KBUFF=14,YOKYA=15,DMG_CUT=16,RYO_CHG=17,DMG_UP=18,REGEN=19,GCHG=20,BASSIST=21,KBOOST=22,DMGBOOST=23,JST_ZERO=24,JSTCUT=25,FOCUSDFD=26,FOCUSBOOST=27;
-var EFFECT_NAME={}; EFFECT_NAME[NONE]="なし"; EFFECT_NAME[SILENT]="沈黙"; EFFECT_NAME[DFD_DOWN]="防御ダウン"; EFFECT_NAME[ATK_DOWN]="攻撃ダウン"; EFFECT_NAME[HEAL]="回復"; EFFECT_NAME[DFD_UP]="防御アップ"; EFFECT_NAME[SHIELD]="シールド"; EFFECT_NAME[DEATH]="死の宣言"; EFFECT_NAME[JST_DOWN]="回避ダウン"; EFFECT_NAME[INVINCIBLE]="無敵"; EFFECT_NAME[DOT]="固定ダメージ"; EFFECT_NAME[EVADE_UP]="回避アップ"; EFFECT_NAME[CHARGE_UP]="チャージ率アップ"; EFFECT_NAME[KBUFF]="シールド強化"; EFFECT_NAME[YOKYA]="陽キャ（防御ダウン）"; EFFECT_NAME[DMG_CUT]="ダメージ減少"; EFFECT_NAME[RYO_CHG]="チャージ率アップ"; EFFECT_NAME[DMG_UP]="ダメージアップ"; EFFECT_NAME[REGEN]="持続回復"; EFFECT_NAME[GCHG]="チャージ率アップ"; EFFECT_NAME[BASSIST]="ベーシスト状態"; EFFECT_NAME[KBOOST]="全ステータスアップ"; EFFECT_NAME[DMGBOOST]="ダメージブースト"; EFFECT_NAME[JST_ZERO]="回避0"; EFFECT_NAME[JSTCUT]="回避ダウン"; EFFECT_NAME[FOCUSDFD]="DFDアップ"; EFFECT_NAME[FOCUSBOOST]="集中ブースト";
+var NONE=0,SILENT=1,DFD_DOWN=2,ATK_DOWN=4,HEAL=5,DFD_UP=6,SHIELD=7,DEATH=8,JST_DOWN=9,INVINCIBLE=10,DOT=11,EVADE_UP=12,CHARGE_UP=13,KBUFF=14,YOKYA=15,DMG_CUT=16,RYO_CHG=17,DMG_UP=18,REGEN=19,GCHG=20,BASSIST=21,KBOOST=22,DMGBOOST=23,JST_ZERO=24,JSTCUT=25,FOCUSDFD=26,FOCUSBOOST=27,ATK_UP=28;
+var EFFECT_NAME={}; EFFECT_NAME[NONE]="なし"; EFFECT_NAME[SILENT]="沈黙"; EFFECT_NAME[DFD_DOWN]="防御ダウン"; EFFECT_NAME[ATK_DOWN]="攻撃ダウン"; EFFECT_NAME[HEAL]="回復"; EFFECT_NAME[DFD_UP]="防御アップ"; EFFECT_NAME[SHIELD]="シールド"; EFFECT_NAME[DEATH]="死の宣言"; EFFECT_NAME[JST_DOWN]="回避ダウン"; EFFECT_NAME[INVINCIBLE]="無敵"; EFFECT_NAME[DOT]="固定ダメージ"; EFFECT_NAME[EVADE_UP]="回避アップ"; EFFECT_NAME[CHARGE_UP]="チャージ率アップ"; EFFECT_NAME[KBUFF]="シールド強化"; EFFECT_NAME[YOKYA]="陽キャ（防御ダウン）"; EFFECT_NAME[DMG_CUT]="ダメージ減少"; EFFECT_NAME[RYO_CHG]="チャージ率アップ"; EFFECT_NAME[DMG_UP]="ダメージアップ"; EFFECT_NAME[REGEN]="持続回復"; EFFECT_NAME[GCHG]="チャージ率アップ"; EFFECT_NAME[BASSIST]="ベーシスト状態"; EFFECT_NAME[KBOOST]="全ステータスアップ"; EFFECT_NAME[DMGBOOST]="ダメージブースト"; EFFECT_NAME[JST_ZERO]="回避0"; EFFECT_NAME[JSTCUT]="回避ダウン"; EFFECT_NAME[FOCUSDFD]="DFDアップ"; EFFECT_NAME[FOCUSBOOST]="集中ブースト"; EFFECT_NAME[ATK_UP]="攻撃アップ";
 var CLEANSE_KINDS=[SILENT,DFD_DOWN,ATK_DOWN,DEATH,JST_DOWN,DOT,YOKYA];
 // ガジェット／バフィー攻撃／ハイチャウルの説明（キャラ詳細モーダル用）
 var GADGET_META={
   takahiro:{ gadget:"自分にシールド20（現在のシールドと大きい方を残す）。クールタイム5。", buffy:"相手の回避を無視する。", hyperult:"沈黙が1ターン→2ターンになる。" },
-  koiku:{ gadget:"ウルトチャージ+4。クールタイム10。", buffy:"当たった敵に固定ダメージ10/ターン×3ターン（重ねがけ可、シールド・防御を無視）。", hyperult:"沈黙（2ターン）に加えて、同時に通常攻撃も行う（チャージもたまる）。" },
+  koiku:{ gadget:"ウルトチャージ+4。クールタイム10。", buffy:"当たった敵に固定ダメージ10/ターン×3ターン（重ねがけ可、シールド・防御を無視）。", hyperult:"沈黙（2ターン）に加えて、同時に通常攻撃も行う（チャージもたまる）。沈黙が成功した場合は、防御アップに加えてコイク自身の攻撃力も15%上昇する（3ターン、重複不可・成功のたびに更新）。" },
   dragon1:{ gadget:"次の攻撃（通常/スキル）のダメージ+30%（1回で消費）。クールタイム5。", buffy:"相手の耐久（dfd）を10%無視する。", hyperult:"ダメージ+30%。" },
   haruki:{ gadget:"敵1人を選んでATK40%ダウン2ターン（回避判定あり）。クールタイム5。", buffy:"相手の耐久（dfd）を20%無視し、与えたダメージ分を生存中の味方全員がそれぞれ回復する（上限は各自の最大HP）。ウルトチャージ+1はハルキのみ。", hyperult:"味方全員にシールド30を追加する。" },
   koshii:{ gadget:"味方全員の回避+100（回避率+10%）2ターン。効果終了後クールタイム3。", buffy:"ダメージ+10%。", hyperult:"既存の効果に加え、味方1人（自分含む・選択）が1ターン無敵になる。" },
@@ -710,7 +710,7 @@ var EVADE_DIVISOR=1000, TEAM_SIZE=2;
 var CHAR_KEYS=["takahiro","koiku","dragon1","haruki","koshii","minagawa","cota","ryo","fuji","takahashi","higashisu","ktha","ayumu","okzk"];
 var CHAR_META={
   takahiro:{ displayName:"タカヒロ", role:"アタッカー", skillName:"《軍艦大和》", skillReading:"グンカンヤマト", share:true,  formula:"normal", defeat:"TAKAHIRO was A Good Guy", profile:"東京出身、独身。能力は普通。普段目立つことを毛嫌っているが、本人の知らぬ間にこの考えに反してすごい行動を取ってしまう。", skillDesc:"タカヒロが自分の寝室にあったオモチャ「軍艦大和」を相手に投げつけてダメージを与える。相手は驚いて1ターン困惑する。" },
-  koiku:   { displayName:"コイク", role:"サポート・コントローラー", skillName:"《给你一个礼物》", skillReading:"ワカラナイ", share:false, formula:"normal", defeat:"You Lose! by koiku", profile:"中国出身、コミュ障。日本留学中である。言葉が通じないせいか普段から意味がわからないことをしゃべる。", skillDesc:"コイクが空気読まずに急に話し出し、相手を2ターン沈黙させる。" },
+  koiku:   { displayName:"コイク", role:"サポート・コントローラー", skillName:"《给你一个礼物》", skillReading:"ワカラナイ", share:false, formula:"normal", defeat:"You Lose! by koiku", profile:"中国出身、コミュ障。日本留学中である。言葉が通じないせいか普段から意味がわからないことをしゃべる。", skillDesc:"コイクが空気読まずに急に話し出し、相手を2ターン沈黙させる。沈黙が成功すると、防御力が15%上昇する（3ターン）ことに加えて、コイク自身の攻撃力が15%上昇する（3ターン、重複不可・成功のたびに更新）。ウルト使用後のチャージ加算は+1.0。" },
   dragon1: { displayName:"ドラゴンワン", role:"メインアタッカー", skillName:"《お釣りはいらねぇ》", skillReading:"オツリハイラネェ", share:true,  formula:"dragon", defeat:"Bye Bye DRAGON", profile:"調布出身の野生ドラゴン。動き、外見など、すべてにおいていかつい。最近は田舎に住みはじめたが、金の使い方は相変わらず荒い。中学校の頃彼女がいたらしい。", skillDesc:"Ryu.1616が大量の1万円札束を吐き出して相手の顔にぶつける。相手はなぜか大ダメージを受ける！？ウルトの基礎ダメージは 30 + 35 ×（1 − 現在HP割合）で、自分のHPが満タンなら30、半分なら47.5、0なら65になる（自傷ダメージを受ける前のHPで計算し、HP割合で計算するのでHP6倍試合でも上がり方は同じ）。最終ダメージは1人当たり65が上限で、ハイチャウル（+30%）やガジェット（+30%）が乗っても65を超えない。スキルを受けた相手は、ダメージ後の残りHPが最大HPの12.5%未満だった場合、即死する。" },
   haruki:  { displayName:"ハルキ", role:"耐久・回復", skillName:"《meow-meow-meow-meow》", skillReading:"ニャー・ニャー・ニャー・ニャー", share:true, formula:"normal", defeat:"meow......(sad)", profile:"趣味はプログラミングmeow。今けっこう色んな言語に興味を持っていて、勉強熱心であるmeow。", skillDesc:"地面から急に無数の猫があふれ出て、ハルキをいやすmeow。相手はただぼうって見ることしかできないmeow。ウルトは味方全員を46回復する（1回のみで、持続回復はない）。この回復でHPが最大HPを超えたハルキ以外の味方は、追加でシールド10を獲得する（すでに10より大きいシールドがある場合はそちらを維持し、重複しない。ハルキ本人は対象外）。また、ハルキは自分のターン開始時に自動でシールド15を獲得する（蓄積はせず毎ターン15に上書きされる。ただしすでに15より大きいシールドが付いている場合はそちらを維持する）。" },
   koshii:  { displayName:"コシー", role:"耐久・サポート", skillName:"虚（コシーダンス）", skillReading:"コシーダンス", share:true,  formula:"normal", defeat:"So that's the kind of person you are.", profile:"田舎住み、独身。本作の主人公である。常に優しい心を持って他人に接していた。趣味はリョウ君のメイド服である。", skillDesc:"コシーが虚（コシーダンス）をおどって自分にシールド45をつける。スキルを使った瞬間に味方全員のデバフ（状態異常）を解除する（解除はスキルを使った瞬間だけで、シールドが残っている間は再解除しない）。ステータス上昇はシールドが破られていない間だけ付く（最大2ターン、破れたら即終了。シールド自体は削れるまで残る）。通常スキルでは耐久（防御力）のみ+10%、ハイチャウルでは攻撃・回避・耐久すべて+10%。" },
@@ -960,7 +960,7 @@ function calcDamage(att, dfn, dfdIgnorePct){
     return Math.max(1, r2((effDfdValue(att)-effDfdValue(dfn))*params.c.cota.dmgPct/100));
   }
   var atkBase = effAtkBase(att);
-  var atk = atkBase*(1+0.01*kbuffPct(att,"atk"))*(1+0.01*att.sum(KBOOST))*Math.max(0,1-0.01*att.sum(ATK_DOWN));
+  var atk = atkBase*(1+0.01*kbuffPct(att,"atk"))*(1+0.01*att.sum(KBOOST))*(1+0.01*att.sum(ATK_UP))*Math.max(0,1-0.01*att.sum(ATK_DOWN));
   var dfd = effDfdValue(dfn);
   if(dfdIgnorePct) dfd *= (1-dfdIgnorePct);
   var base = 0.10*atk - 0.05*dfd;
@@ -1478,7 +1478,7 @@ function performAction(user, action, allies, enemies, log){
       a.statuses.push({kind:RYO_CHG,turns:3,value:10});
     }
     log("  味方のウルト・ハイチャ チャージ率 +10%（3ターン）");
-    var dispelKinds=[SHIELD,DFD_UP,EVADE_UP,CHARGE_UP,KBUFF,DMG_CUT,DMG_UP,REGEN,RYO_CHG,GCHG];
+    var dispelKinds=[SHIELD,DFD_UP,ATK_UP,EVADE_UP,CHARGE_UP,KBUFF,DMG_CUT,DMG_UP,REGEN,RYO_CHG,GCHG];
     living(enemies).forEach(function(e){
       if(tryEvade(e,log,false)){ log("  "+e.key+" はバフ解除を回避した"); return; }
       if(e.has(INVINCIBLE) || (e.shunLeft||0)>0){ log("  "+e.key+" は無敵のためバフ・シールドを解除できない"); return; }
@@ -1624,6 +1624,11 @@ function performAction(user, action, allies, enemies, log){
   if(res.silenceLanded){
     for(i=0;i<buffed.length;i++){ a=buffed[i]; a.statuses=a.statuses.filter(function(s){return s.kind!==DFD_UP;}); a.statuses.push({kind:DFD_UP,turns:params.g.silenceDefUpTurns,value:params.g.silenceDefUp}); }
     log("  味方"+buffed.length+"人の防御力が "+params.g.silenceDefUp+"% 上昇（"+params.g.silenceDefUpTurns+"ターン）");
+    if(user.key==="koiku" && user.alive()){
+      user.statuses=user.statuses.filter(function(s){return s.kind!==ATK_UP;});
+      user.statuses.push({kind:ATK_UP,turns:params.g.silenceAtkUpTurns,value:params.g.silenceAtkUp});
+      log("  "+user.key+" の攻撃力が "+params.g.silenceAtkUp+"% 上昇（"+params.g.silenceAtkUpTurns+"ターン・重複不可）");
+    }
   }
   if(gain) log("  "+user.key+" のチャージ +"+r2(gain).toFixed(2));
   if(hyperGain && r2(hyperGain)!==r2(gain) && user.hyperLeft<=0) log("  "+user.key+" のハイチャーゲージ +"+r2(hyperGain).toFixed(2));
@@ -1889,6 +1894,7 @@ function statusParts(f){
     else if(s.kind===DEATH) parts.push({label:"死の宣言（残り"+s.turns+"）", cls:"debuff"});
     else if(s.kind===HEAL) parts.push({label:"持続回復+"+fmtNum(s.value)+"（残り"+s.turns+"）", cls:"buff"});
     else if(s.kind===DFD_UP) parts.push({label:"防御アップ"+fmtNum(s.value)+"%（残り"+s.turns+"）", cls:"buff"});
+    else if(s.kind===ATK_UP) parts.push({label:"攻撃アップ"+fmtNum(s.value)+"%（残り"+s.turns+"）", cls:"buff"});
     else if(s.kind===INVINCIBLE) parts.push({label:"無敵（残り"+s.turns+"）", cls:"buff"});
     else if(s.kind===DOT) parts.push({label:"固定ダメージ"+fmtNum(s.value)+"/ターン（残り"+s.turns+"）", cls:"debuff"});
     else if(s.kind===EVADE_UP) parts.push({label:"回避アップ+"+fmtNum(s.value)+"（残り"+s.turns+"）", cls:"buff"});
@@ -2696,6 +2702,7 @@ var GLOBAL_FIELDS=[
   ["skillCost","スキル必要チャージ",0.5],["scale","ダメージ倍率 SCALE",0.5],
   ["secondCharge","後攻チーム初期チャージ",0.1],["maxRounds","最大ラウンド",1],
   ["silenceDefUp","沈黙成功時の防御アップ%",1],["silenceDefUpTurns","防御アップ持続ターン",1],
+  ["silenceAtkUp","沈黙成功時の攻撃上昇%",1],["silenceAtkUpTurns","攻撃アップ持続ターン",1],
   ["shieldBuff","コシーのスキル：シールド中ステータス上昇%",1],
   ["hyperNeed","ハイチャー必要ゲージ",1],["hyperTurns","ハイチャー持続ターン",1],["hyperStatPct","ハイチャーステータス上昇%",1]
 ];
