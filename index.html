@@ -266,6 +266,106 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   #home-sticky-cta .inner{max-width:880px;margin:0 auto}
   #home-sticky-cta button{display:block;width:100%;padding:14px 16px;font-size:1.1rem;text-align:center}
   .room-sub{margin:4px 2px 0}
+  /* ===== 階層モード（塔）：入口カード／作戦室／塔の絵／帯／札 ===== */
+  .tower-divider{display:flex;align-items:center;gap:10px;margin:2px 4px 12px;color:#6b5b95;font-weight:bold;font-size:.85rem}
+  .tower-divider::before,.tower-divider::after{content:"";flex:1;border-top:2px dashed #6b5b95;opacity:.55}
+  @media (prefers-color-scheme: dark){ .tower-divider{color:#b3a6dd} }
+  .tower-hero-wrap{display:flex;gap:0;width:100%}
+  .tower-hero-main{flex:1 1 auto;min-width:0;padding:14px 16px;font:inherit;color:#f0ecfa;background:#4a3f6b;border:2px solid #6b5b95;border-radius:10px 0 0 10px;cursor:pointer;text-align:center}
+  .tower-hero-main:hover{border-color:#8d7fc0}
+  .tower-hero-wrap.no-cont .tower-hero-main{border-radius:10px}
+  .tower-hero-cont{flex:0 0 34%;max-width:170px;padding:10px 8px;font:inherit;color:#fff;background:#7a5c1e;border:2px solid #d9a514;border-left:none;border-radius:0 10px 10px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  .tower-hero-cont:hover{background:#8f6d24}
+  .tower-hero-cont .thc-label{font-size:.8rem;font-weight:bold;opacity:.9}
+  .tower-hero-cont .thc-floor{font-size:1.45rem;font-weight:bold;line-height:1.15}
+  .tower-hero-cont .thc-sub{font-size:.68rem;line-height:1.35;opacity:.9}
+  /* バトル上部の進行帯 */
+  .tower-band{border-radius:10px;padding:9px 12px;margin-bottom:12px;background:#4a3f6b;color:#f0ecfa;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  .tower-band.tb-boss{background:#6e2434}
+  .tower-band.tb-shadow{background:#17122b}
+  .tower-band .tb-main{font-weight:bold;font-size:1.08rem}
+  .tower-band .tb-sub{font-size:.82rem;opacity:.92;margin-top:1px}
+  .tower-band .tb-counter{margin-top:5px;font-size:.85rem;font-weight:bold;background:rgba(255,255,255,.16);border-radius:6px;padding:4px 8px}
+  .arena-panel.theme-tinted{box-shadow:inset 0 0 0 3px var(--theme-tint,transparent),0 1px 3px rgba(0,0,0,.10)}
+  /* 札（テーマ／特質／影）：アリーナ内に出る非ブロッキングのカード */
+  #tower-card{position:absolute;inset:0;z-index:6;display:flex;align-items:flex-start;justify-content:center;padding:14px 10px;pointer-events:none}
+  .tower-card-inner{pointer-events:auto;max-width:430px;width:100%;background:var(--panel);color:var(--ink);border:2.5px solid #6b5b95;border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;animation:bannerIn .25s ease}
+  .tower-card-inner .tc-kicker{font-size:.78rem;font-weight:bold;color:#6b5b95;letter-spacing:.04em}
+  @media (prefers-color-scheme: dark){ .tower-card-inner .tc-kicker{color:#b3a6dd} }
+  .tower-card-inner .tc-title{font-size:1.4rem;font-weight:bold;margin:2px 0 4px}
+  .tower-card-inner .tc-effect{font-size:1.05rem;font-weight:bold}
+  .tower-card-inner .tc-note{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.5}
+  .tower-card-inner .tc-row{font-size:.95rem;margin-top:4px;line-height:1.55}
+  .tc-trait{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:5px 0;font-size:.95rem}
+  .tc-trait-name{font-weight:bold;white-space:nowrap}
+  .tc-trait-eff{text-align:right}
+  .tower-card-skip{margin-top:10px;width:100%;padding:9px;font:inherit;font-weight:bold;border:2px solid #6b5b95;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+  /* 影の出現（暗転） */
+  #shadow-veil{position:fixed;inset:0;z-index:60;background:#06040f;display:flex;align-items:center;justify-content:center;cursor:pointer;animation:veilIn .5s ease}
+  @keyframes veilIn{from{opacity:0}to{opacity:1}}
+  .sv-inner{text-align:center;color:#cfc6ea;padding:20px}
+  .sv-title{font-size:1.3rem;font-weight:bold;margin-bottom:14px}
+  .sv-sils{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .sv-sil{text-align:center}
+  .sv-ava{width:64px;height:64px;border-radius:50%;background:#000;border:2px solid #453a63;margin:0 auto 4px;box-shadow:0 0 22px rgba(90,70,160,.55)}
+  .sv-name{font-size:.85rem;color:#8d7fc0}
+  .sv-note{margin-top:14px;font-size:.8rem;color:#8d7fc0}
+  /* 塔の絵 */
+  .tw-cap{font-size:.8rem;color:var(--muted);margin:2px 0 6px}
+  .tw-detail{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+  .tw-row{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:7px;padding:5px 9px;background:var(--card);font-size:.9rem;flex-wrap:wrap}
+  .tw-row.boss{background:rgba(176,58,58,.10);border-color:var(--enemy)}
+  .tw-row.shadowrow{background:#241f33;border-color:#574f75;color:#e6e1f2}
+  .tw-row.now{border-color:var(--actor-border);box-shadow:0 0 0 2px rgba(230,180,60,.55)}
+  .tw-row.lose{opacity:.55;filter:grayscale(.8)}
+  .tw-fno{font-weight:bold;min-width:3.2em}
+  .tw-kind{font-size:.8rem;color:var(--muted)}
+  .tw-row.shadowrow .tw-kind{color:#b6aed0}
+  .tw-theme{font-size:.8rem;font-weight:bold}
+  .tw-marks{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .tw-check{width:20px;height:20px;color:#2f9e5f;flex:0 0 auto}
+  .tw-flag{width:18px;height:18px;color:#c04545;flex:0 0 auto}
+  .tw-flaglabel{font-size:.72rem;font-weight:bold;color:#c04545}
+  .tw-nowbadge{font-size:.72rem;font-weight:bold;background:var(--actor-avatar);color:var(--actor-avatar-ink);border-radius:999px;padding:1px 8px}
+  .tw-loselabel{font-size:.72rem;font-weight:bold;color:var(--muted)}
+  .tw-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+  .tw-cell{position:relative;border:1.5px solid var(--line);border-radius:4px;min-height:26px;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:bold;color:var(--muted);background:var(--card);overflow:hidden}
+  .tw-cell.boss{border-color:var(--enemy);border-width:2px;color:var(--enemy)}
+  .tw-cell.cleared{background:rgba(47,125,79,.20);color:var(--ally);border-color:var(--ally)}
+  .tw-cell.cleared.boss{background:rgba(47,125,79,.28)}
+  .tw-cell.now{border-color:var(--actor-border);color:var(--ink);box-shadow:0 0 0 2px rgba(230,180,60,.65);animation:twNow 1.2s ease-in-out infinite}
+  @keyframes twNow{0%,100%{box-shadow:0 0 0 1px rgba(230,180,60,.5)}50%{box-shadow:0 0 0 3px rgba(230,180,60,.8)}}
+  .tw-cell.lose{background:#8a8a8a;border-color:#6f6f6f;color:#fff;opacity:.75}
+  .tw-cell.glow{animation:twGlow 1s ease-out}
+  @keyframes twGlow{0%{background:#ffe98a;box-shadow:0 0 14px 5px rgba(240,200,60,.95);color:#5c4300}100%{}}
+  .tw-cell.shadowcell{background:#17122b;border-color:#574f75;color:#cfc6ea}
+  .tw-cell.shadowcell .tw-sil{position:absolute;inset:0;background:#000}
+  .tw-cell.shadowcell span{position:relative;z-index:1}
+  .tw-cell.shadowcell.done{background:#241f33}
+  .tw-allglow .tw-cell{animation:twGlow 1.6s ease-out}
+  .tw-first101 .tw-allglow .tw-cell{animation-duration:3.4s}
+  .tw-result-wrap{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  .tw-result-cap{font-weight:bold;margin-bottom:6px}
+  /* 作戦室の記録 */
+  .rec-grid{display:grid;gap:8px}
+  @media (min-width:560px){ .rec-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .rec-item{border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;background:var(--card)}
+  .rec-item span{display:block;font-size:.78rem;color:var(--muted)}
+  .rec-item strong{font-size:1rem}
+  .learn-list{margin:6px 0;padding-left:1.2em}
+  .learn-list li{margin-bottom:5px;font-size:.92rem}
+  .learn-details{margin-top:10px;border:1.5px solid var(--line);border-radius:8px;padding:8px 11px;background:var(--card)}
+  .learn-details summary{cursor:pointer;font-weight:bold}
+  .tower-lose-stats{display:grid;gap:8px;margin-top:10px}
+  @media (min-width:560px){ .tower-lose-stats{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .tower-lose-stats div{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);text-align:center}
+  .tower-lose-stats span{display:block;font-size:.78rem;color:var(--muted)}
+  .tower-lose-stats strong{font-size:1.25rem}
+  .tower-reset-msg{flex:1 1 100%;font-size:1.02rem;font-weight:bold;margin:0 0 2px;line-height:1.55}
+  button.action.tower-retry-big{display:block;width:100%;flex:1 1 100%;padding:18px 16px;font-size:1.2rem;border-radius:10px}
+  .learn-eye{display:inline-flex;vertical-align:-2px;margin-left:6px;color:var(--warn)}
+  .learn-chips{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:3px}
+  @media (prefers-reduced-motion: reduce){ .tw-cell.now{animation:none} .tw-cell.glow{animation-duration:.01s} .tw-allglow .tw-cell{animation-duration:.01s} #shadow-veil{animation:none} .tower-card-inner{animation:none} }
 </style>
 </head>
 <body>
@@ -287,11 +387,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <button class="action cpu-hero" id="btn-cpu">CPU対戦で試す</button>
       <p class="small" style="text-align:center;margin-top:8px">練習か通常かを選んで、CPU対戦を始めよう！</p>
       <p class="small hidden" id="cpu-last-hint" style="text-align:center;margin-top:2px"></p>
-      <button class="tower-hero" id="btn-tower-home" type="button">
-        <span class="tower-hero-title">階層モード（塔）</span>
-        <span class="tower-hero-desc">1〜3人のチームで1階から100階を目指す。5階ごとにボスが出現し、クリアでHP30%回復。進行は自動保存されます</span>
-        <span class="tower-hero-status" id="tower-home-status"></span>
-      </button>
+    </div>
+    <div class="tower-divider" aria-hidden="true"><span>階層モード</span></div>
+    <div class="panel">
+      <div class="tower-hero-wrap no-cont" id="tower-hero-wrap">
+        <button class="tower-hero-main" id="btn-tower-home" type="button">
+          <span class="tower-hero-title" id="tower-home-title">塔に登る</span>
+          <span class="tower-hero-desc">1〜3人のチームで1階から100階を目指す。5階ごとにボスが出現し、クリアでHP30%回復。進行は自動保存されます。押すと作戦室が開きます</span>
+          <span class="tower-hero-status" id="tower-home-status"></span>
+        </button>
+        <button class="tower-hero-cont hidden" id="btn-tower-home-continue" type="button">
+          <span class="thc-label">続きから</span>
+          <span class="thc-floor" id="tower-home-cont-floor">1階</span>
+          <span class="thc-sub">作戦室を経由せず直接バトルへ</span>
+        </button>
+      </div>
     </div>
     <div class="panel">
       <h2>バトルの仕組み</h2>
@@ -570,10 +680,16 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div id="cpu-quit-row" class="hidden" style="display:flex;justify-content:flex-end;margin-bottom:8px">
       <button class="action sub" id="btn-cpu-quit">退出</button>
     </div>
-    <div class="panel arena-panel">
+    <div id="tower-band" class="tower-band hidden">
+      <div class="tb-main" id="tower-band-main"></div>
+      <div class="tb-sub" id="tower-band-sub"></div>
+      <div class="tb-counter hidden" id="tower-band-counter"></div>
+    </div>
+    <div class="panel arena-panel" id="arena-panel">
       <h2 id="round-label">ラウンド1</h2>
       <div id="center-msg">対戦開始！</div>
       <div id="skill-banner" class="hidden"></div>
+      <div id="tower-card" class="hidden"></div>
       <div class="team-label enemy-lbl">敵チーム：<span id="opp-title">相手</span></div>
       <div class="team-row" id="opp-list"></div>
       <div class="vs-divider">― VS ―</div>
@@ -588,6 +704,38 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <div id="result-text" class="result"></div>
       <div id="defeat-lines"></div>
       <div class="controls" id="result-controls"></div>
+    </div>
+    <div id="shadow-veil" class="hidden" role="button" aria-label="進む">
+      <div class="sv-inner">
+        <div class="sv-title">―― 塔の頂上で、何かが現れた ――</div>
+        <div class="sv-sils" id="shadow-veil-sils"></div>
+        <p class="sv-note">タップで進む</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 階層モード作戦室 ===== -->
+  <section id="view-tower-room" class="hidden">
+    <div class="panel">
+      <h2>階層モード（塔）・作戦室</h2>
+      <p class="small">塔の全体図と記録を確認して挑戦を始めましょう。全体図は眺めるためのもので、ここから直接バトルは始まりません。</p>
+      <div id="tower-room-map"></div>
+    </div>
+    <div class="panel">
+      <h2>記録</h2>
+      <div id="tower-room-records"></div>
+    </div>
+    <div class="panel hidden" id="tower-room-learn-panel">
+      <h2>ボスの学習履歴（今回の挑戦）</h2>
+      <div id="tower-room-learn"></div>
+    </div>
+    <div class="panel">
+      <h2>挑戦する</h2>
+      <div id="tower-room-actions"></div>
+      <p class="small" style="margin-top:10px">ボスの学習状態（対策）は各ボス戦ごとにリセットされます。学習履歴は戦闘後にここで見返せますが、塔の挑戦を終了して再挑戦するとリセットされます。制覇記録（百階到達・影の軍団討伐）と最高到達階は、「もう一度登る」を実行しても消えません。</p>
+      <div class="controls">
+        <button class="action sub" id="btn-tower-room-back">トップへ戻る</button>
+      </div>
     </div>
   </section>
 
@@ -608,8 +756,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月8日（最新）</p>
+      <p class="update-date">2026年12月9日（最新）</p>
       <ul class="update-list">
+        <li><strong>階層モード（塔）のボスの学習対策を作り直し</strong>：ボスの対策は「ボス自身を変える」か「状態異常をかける」範囲に限定し、味方のダメージ数値を弱める対策（ダメージ上限・ダメージ倍率低下）はすべて廃止しました。higashisu対策はダメージ上限20を廃止し、2ターンごとにシールド30を張る（既存のシールドより大きい場合のみ上書き）＋単体攻撃でhigashisuを優先して狙う方式に変更。cota対策はダメージ上限15を廃止し、3ターンごとにcotaへ1ターンの沈黙をかける方式に変更。学習の耐性（同じキャラのウルトを2回受けるか累計100ダメージで、そのキャラのダメージが0.7倍）も廃止し、学習が成立した瞬間にそのキャラへ1ターンの沈黙をかけるようになりました（1キャラにつき形態ごとに1回まで。形態が変わると学習はリセットされます）。</li>
+      </ul>
+      <p class="update-date">2026年12月8日</p>
+      <ul class="update-list">
+        <li><strong>階層モード（塔）の画面を刷新</strong>：ホームの塔ボタンを独立したカードに分け、右側の「続きから（〇階）」を押すと作戦室を経由せず直接バトルに入れるようにしました。本体を押すと作戦室が開き、塔の全体図（突破チェック・最高到達の旗・敗北した挑戦階・101階の影の濃さ）と記録（100階制覇・101階突破・最高到達階・突破したテーマ・現在の進行）が確認できます。バトル中は上部の帯に「〇階・ボスまであと〇階」を常時表示し、テーマ札・特質札・影の入場札、ボスの学習の3段階表示（観察中は目のアイコン／対策発動は1行表示／戦闘後は学習履歴）を追加しました。敗北画面では到達階・挑戦階・最高到達階を分けて表示します。</li>
         <li><strong>階層モード（塔）を追加</strong>：CPU対戦に、1〜3人のチームで1階から100階を目指すモードを追加しました。通常の階は兵士（10階以降は盾兵・弓兵・狂戦士も出現し、階が上がるほど割合が増えます）、4階ごとにテーマ（猛攻・鉄壁・疾風・再生・狂乱・堅守・速攻など）がランダムに変わり、5階ごとに特質を2〜3個ランダムに持つボスが出現します。ボスはチーム構成や戦い方を学習して対策してきます（状態異常はボスのターン終了時に解除されます）。クリアでチーム全員のHPが30%回復し、進行は自動保存されて「続きから」再開できます。100階制覇後は影の階層（101階）にも挑めます。</li>
         <li><strong>新キャラ4人を追加</strong>：Higashisu、K-Tha、Ayumu、OKZKが参戦しました。Higashisuは残りHP割合ダメージとベーシスト状態、K-Thaはカラオケ／集中モード切替と自動チャージ、Ayumuは回避をうばって味方に共有、OKZKは味方の回避底上げが特徴です。Higashisuの割合ダメージはHP6倍試合でも通常試合と同じ数値になります。</li>
         <li><strong>バランス調整</strong>：Higashisuのハイチャウルに、ウルト《クソゲー》のダメージの後に敵全員へ残りHPの30%の追加ダメージを追加しました（追加ダメージは回復量の合計にも含まれ、HP6倍試合でも通常試合と同じ数値になります）。また、Higashisuの通常攻撃のハイチャーチャージ率を1.25→1.4に上げました（ウルトチャージは1.25のままです）。さらに、Higashisuのハイチャウルのダメージ（総HP15%ダメージと残りHP30%の追加ダメージの両方）は、50%がシールドを無視してHPに直接入り、残り50%は通常通りシールドが吸収するようになりました。</li>
@@ -996,20 +1149,21 @@ function dealDamage(target, dmg, log, isShoulder, piercePct, src){
   if(dmg>0 && target.has(INVINCIBLE)){ log("  "+target.key+" は無敵でダメージを受けない"); return; }
   if(dmg>0 && (target.shunLeft||0)>0){ log("  "+target.key+" はシュンモードの無敵でダメージを受けない"); return; }
   if(dmg<=0) return;
-  // 階層モードのボスへのダメージ修整：学習耐性（0.7倍）／開始時対策の上限（cota15・higashisu20）／特質「鉄壁」（20%減）／学習の累計／特質「反射」
+  // 階層モードのボスへのダメージ修整：特質「鉄壁」（20%減）／学習の累計（成立した瞬間にそのキャラへ1ターン沈黙）／特質「反射」
+  // ※味方のダメージ数値を弱める対策（ダメージ上限・ダメージ倍率低下）は廃止済み。ボスの対策は「ボス自身を変える」か「状態異常をかける」範囲に限る
   var reflectAmt=0, reflectSrc=null;
   if(target.isBoss && src && src!==target){
     var origDmg=dmg;
-    if(target.bossLearned && target.bossLearned[src.key]) dmg=r2(dmg*0.7);
-    if(src.key==="cota" && target.bossCapCota) dmg=Math.min(dmg, target.bossCapCota);
-    if(src.key==="higashisu" && target.bossCapHiga) dmg=Math.min(dmg, target.bossCapHiga);
     if(target.traits && target.traits.indexOf("iron")>=0){ dmg=r2(dmg*0.8); log("  ボスは鉄壁でダメージを軽減した（特質：鉄壁）"); }
-    if(dmg!==origDmg) log("  ボスへのダメージは "+dmg.toFixed(0)+" になった（学習・対策による軽減）");
+    if(dmg!==origDmg) log("  ボスへのダメージは "+dmg.toFixed(0)+" になった（特質による軽減）");
     if(target.bossLearnDmg){
       target.bossLearnDmg[src.key]=r2((target.bossLearnDmg[src.key]||0)+dmg);
       if(!target.bossLearned[src.key] && target.bossLearnDmg[src.key]>=(target.bossThreshold||100)){
         target.bossLearned[src.key]=true;
-        log("  ボスは"+src.key+"の特性を学習した！（"+src.key+" のダメージが0.7倍になる）");
+        log("  ボスは"+src.key+"の攻撃を学習した！"+src.key+"を1ターン沈黙させる");
+        if(typeof towerOnLearn==="function") towerOnLearn(target, src.key, "dmg");
+        if(src.alive()) applyEffect(target, src, [SILENT,1,0], [], log);
+        if(typeof towerOnCounter==="function") towerOnCounter(src.key,"学習が成立し、"+src.key+"を1ターン沈黙させた");
       }
     }
     if(target.traits && target.traits.indexOf("reflect")>=0){ reflectAmt=r2(dmg*0.2); reflectSrc=src; }
@@ -1677,7 +1831,7 @@ function performAction(user, action, allies, enemies, log){
       log("  "+user.key+" はバフィー攻撃のシールド10より大きい既存のシールド "+ryoCurShield.toFixed(0)+" を維持");
     }
   }
-  // 階層モードのボスの学習：同じキャラのウルトを2回受けると、そのキャラへの耐性（ダメージ0.7倍）を得る
+  // 階層モードのボスの学習：同じキャラのウルトを2回受けると学習が成立し、そのキャラへ1ターンの沈黙をかける（1キャラにつき形態ごとに1回まで）
   if(action.type==="skill"){
     for(i=0;i<enemies.length;i++){ var eb=enemies[i];
       if(eb.isBoss && eb.alive()){
@@ -1688,7 +1842,10 @@ function performAction(user, action, allies, enemies, log){
           eb.bossUltCount[user.key]=(eb.bossUltCount[user.key]||0)+1;
           if(!eb.bossLearned[user.key] && eb.bossUltCount[user.key]>=2){
             eb.bossLearned[user.key]=true;
-            log("  ボスは"+user.key+"の特性を学習した！（"+user.key+" のダメージが0.7倍になる）");
+            log("  ボスは"+user.key+"の攻撃を学習した！"+user.key+"を1ターン沈黙させる");
+            if(typeof towerOnLearn==="function") towerOnLearn(eb, user.key, "ult");
+            if(user.alive()) applyEffect(eb, user, [SILENT,1,0], [], log);
+            if(typeof towerOnCounter==="function") towerOnCounter(user.key,"学習が成立し、"+user.key+"を1ターン沈黙させた");
           }
         }
       }
@@ -1919,7 +2076,7 @@ function cpuFreeActions(c, allies, enemies, log){
 <script>
 // ================= 画面共通 =================
 var $=function(id){ return document.getElementById(id); };
-var VIEWS=["view-home","view-balance","view-cpu-select","view-lobby","view-battle"];
+var VIEWS=["view-home","view-balance","view-cpu-select","view-lobby","view-battle","view-tower-room"];
 function show(id){ VIEWS.forEach(function(v){ $(v).classList.toggle("hidden", v!==id); }); window.scrollTo(0,0); if(id==="view-home" && typeof refreshTowerHomeBtn==="function") refreshTowerHomeBtn(); }
 function fmtNum(x){ return String(Math.round(x*100)/100); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -2021,6 +2178,8 @@ function fighterSnap(f){
     gadgetEffectTurns:f.gadgetEffectTurns||0, gadgetUsed:!!f.gadgetUsed, nextDmgPct:f.nextDmgPct||0,
     dispName:f.dispName||null, isBoss:!!f.isBoss, isSoldier:!!f.isSoldier, shadow:!!f.shadow,
     bossFormName:f.isBoss?(["","第一形態","第二形態","第三形態"])[f.bossForm||1]:null,
+    bossLearnedKeys:f.isBoss?Object.keys(f.bossLearned||{}).filter(function(k){return f.bossLearned[k];}):null,
+    bossObserving:f.isBoss?Object.keys(f.bossLearnDmg||{}).concat(Object.keys(f.bossUltCount||{})).some(function(k){return (((f.bossLearnDmg||{})[k]||0)>0||((f.bossUltCount||{})[k]||0)>0)&&!(f.bossLearned||{})[k];}):false,
     traitNames:(f.traitNames&&f.traitNames.length)?f.traitNames.slice():null,
     statuses:f.statuses.map(function(s){return {kind:s.kind,turns:s.turns,value:s.value,all:!!s.all};}) };
 }
@@ -2098,8 +2257,10 @@ function fighterHtml(f, kind, fx, activeCid, solo){
   var stageLine = f.key==="takahashi" ? '<div class="fnums">ステージ'+(f.stage||1)+' '+esc(STAGE_NAMES[(f.stage||1)-1]||"")+' ・ 実効ATK '+fmtNum((f.atk||0)+(f.stage||1)*((params.c.takahashi&&params.c.takahashi.stageAtk)||15))+'</div>' : '';
   // kthaは現在のモードをカードに表示する
   var modeLine = f.key==="ktha" ? '<div class="fnums">モード：'+((f.awakenLeft||0)>0 ? "覚醒モード（カラオケ＋集中）" : (f.mode==="focus" ? "集中モード（イースト）" : "カラオケモード"))+'</div>' : '';
-  // 階層モードのボスは現在の形態と特質をカードに表示する
-  var bossLine = f.isBoss ? '<div class="fnums">形態：'+esc(f.bossFormName||"第一形態")+(f.traitNames&&f.traitNames.length?' ・ 特質：'+esc(f.traitNames.join("／")):'')+'</div>' : '';
+  // 階層モードのボスは現在の形態と特質をカードに表示する。学習の観察中は目のアイコンのみ、学習済みはチップで区別する
+  var bossEye = f.bossObserving ? '<span class="learn-eye" title="ボスがあなたの戦い方を観察中"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12 C5 5.5, 19 5.5, 22 12 C19 18.5, 5 18.5, 2 12 Z"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></span>' : '';
+  var bossLearnChips = (f.bossLearnedKeys&&f.bossLearnedKeys.length) ? '<div class="learn-chips">'+f.bossLearnedKeys.map(function(k){ return '<span class="stchip debuff">学習済：'+esc(k)+'（学習で1ターン沈黙）</span>'; }).join("")+'</div>' : '';
+  var bossLine = f.isBoss ? '<div class="fnums">形態：'+esc(f.bossFormName||"第一形態")+(f.traitNames&&f.traitNames.length?' ・ 特質：'+esc(f.traitNames.join("／")):'')+bossEye+'</div>'+bossLearnChips : '';
   // ハイチャー発動中は、ゲージを隠している相手にも分かるようバッジで明示する
   var hyperBadge = (f.hyperLeft||0)>0 ? '<div class="hyper-badge">ハイチャー発動中！（残り'+f.hyperLeft+'ターン）</div>' : '';
   var bars;
@@ -2290,6 +2451,19 @@ function renderBattle(){
   if(quitRow) quitRow.classList.toggle("hidden", !((app.mode==="cpu"||app.mode==="tower") && !v.finished));
   var fx=analyzeFx(v);
   $("round-label").textContent=(v.floorLabel?v.floorLabel+" ・ ":"")+"ラウンド"+v.round+((v.hpMult||1)>1?"（HP"+v.hpMult+"倍試合）":"")+(v.finished?"（終了）":"");
+  // 階層モードの進行帯（〇階・ボスまであと〇階／ボス戦中／最終戦）とテーマの色味
+  var tbEl=$("tower-band");
+  if(tbEl){
+    if(v.towerBand){
+      tbEl.className="tower-band"+(v.towerBand.cls?" "+v.towerBand.cls:"");
+      $("tower-band-main").textContent=v.towerBand.main||"";
+      var tbSub=$("tower-band-sub"); tbSub.textContent=v.towerBand.sub||""; tbSub.classList.toggle("hidden", !v.towerBand.sub);
+      var tbCnt=$("tower-band-counter");
+      if(v.towerBand.counter){ tbCnt.textContent=v.towerBand.counter; tbCnt.classList.remove("hidden"); } else tbCnt.classList.add("hidden");
+    } else tbEl.className="tower-band hidden";
+    var apEl=$("arena-panel");
+    if(apEl){ apEl.classList.toggle("theme-tinted", !!v.themeTint); apEl.style.setProperty("--theme-tint", v.themeTint||"transparent"); }
+  }
   $("self-title").textContent=v.selfName;
   $("opp-title").textContent=v.oppName;
   $("center-msg").textContent = v.finished ? "バトル終了" : centerMsg;
@@ -2495,18 +2669,32 @@ function renderBattleResult(v){
   var c=$("result-controls");
   if(app.mode==="tower"){
     var tph=tower.phase, tf=tower.floor;
+    // 塔の絵（クリアした段が光る）・ボス戦の学習履歴・敗北時の到達階/挑戦階/最高到達階を分けて表示
+    var dlExtra="";
+    if(tph==="win"||tph==="clear100"||tph==="clear101") dlExtra+=towerResultMapHtml();
+    if(tower.battle && tower.battle.isBossFloor) dlExtra+=towerLearnDetailsHtml(tf);
+    if(tph==="lose") dlExtra+=towerLoseStatsHtml();
+    if(dlExtra) $("defeat-lines").innerHTML+=dlExtra;
+    var dlMap=$("defeat-lines").querySelector(".tw-result-wrap");
+    if(dlMap) dlMap.addEventListener("click", function(){ dlMap.querySelectorAll(".tw-cell").forEach(function(el){ el.style.animation="none"; }); });
     if(tph==="win"){
       c.innerHTML='<button class="action" id="res-tower-next">次の階へ（'+(tf+1)+'階）</button><button class="action sub" id="res-tower-home">トップへ</button>';
       $("res-tower-next").onclick=function(){ startTowerFloor(tf+1); };
     } else if(tph==="clear100"){
       c.innerHTML='<button class="action" id="res-tower-next">影の階層へ進む（101階）</button><button class="action sub" id="res-tower-home">トップへ</button>';
-      $("res-tower-next").onclick=function(){ startTowerFloor(101); };
+      $("res-tower-next").onclick=function(){ startTowerFloor(101,{fromClear100:true}); };
     } else if(tph==="clear101"){
       c.innerHTML='<button class="action" id="res-tower-again">最初から挑む（チーム選択へ）</button><button class="action sub" id="res-tower-home">トップへ</button>';
       $("res-tower-again").onclick=function(){ tower.running=false; enterTowerMode(); };
     } else {
-      c.innerHTML='<button class="action" id="res-tower-again">再戦（チーム選択へ）</button><button class="action sub" id="res-tower-home">トップへ</button>';
+      var loseMsg = tf>=101
+        ? "影の軍団に敗れた。今回の進行はリセットされます。100階制覇の記録は残ります。"
+        : "今回の進行はリセットされます。最高到達階の記録は残ります。";
+      c.innerHTML='<p class="tower-reset-msg">'+loseMsg+'</p>'
+        +'<button class="action tower-retry-big" id="res-tower-again">再挑戦（1階から・チーム選択へ）</button>'
+        +'<button class="action sub" id="res-tower-room">作戦室へ</button><button class="action sub" id="res-tower-home">トップへ</button>';
       $("res-tower-again").onclick=function(){ tower.running=false; enterTowerMode(); };
+      $("res-tower-room").onclick=function(){ tower.running=false; exitTowerMode(); openTowerRoom(); };
     }
     $("res-tower-home").onclick=function(){ tower.running=false; exitTowerMode(); show("view-home"); };
   } else if(app.mode==="cpu"){
@@ -3785,12 +3973,43 @@ var TOWER_THEMES=[
   {id:"regen",name:"再生の階"},{id:"skill",name:"狂乱の階"},{id:"hp",name:"堅守の階"},{id:"charge",name:"速攻の階"}
 ];
 var tower={ running:false, battle:null, session:0, floor:1, team:[], hp:{}, theme:"normal", themeBlock:0, phase:null,
+  runCleared:0, learnHistory:[], counterLine:"", counterFloor:0, firstClear101:false,
   best:(function(){ try{ return parseInt(localStorage.getItem(TOWER_BEST_KEY),10)||0; }catch(e){ return 0; } })() };
+// 制覇記録（100階・101階）・突破したテーマ・最後の挑戦階は挑戦をまたいで残る記録として別に保存する
+var TOWER_RECORDS_KEY="tegaki-tower-records-v1";
+var towerRecords=(function(){
+  try{ var j=JSON.parse(localStorage.getItem(TOWER_RECORDS_KEY)||"null");
+    if(j) return { clear100:!!j.clear100, clear101:!!j.clear101, themes:Array.isArray(j.themes)?j.themes:[], lastLose:typeof j.lastLose==="number"?j.lastLose:0 };
+  }catch(e){}
+  return { clear100:false, clear101:false, themes:[], lastLose:0 };
+})();
+function saveTowerRecords(){ try{ localStorage.setItem(TOWER_RECORDS_KEY, JSON.stringify(towerRecords)); }catch(e){} }
+// テーマ／特質の数値効果（実際のロジック＝makeSoldier／makeBoss／ボス行動と一致させる）
+var TOWER_THEME_INFO={ normal:"特別な効果なし", atk:"兵士の攻撃力 +20%", dfd:"兵士のDFD +30", jst:"兵士のJST +100",
+  regen:"兵士は自分のターン開始時に最大HPの5%回復", skill:"兵士のスキル倍率が1.8倍→2.2倍", hp:"兵士のHP +30%", charge:"兵士のチャージ速度 1.5倍" };
+var TOWER_THEME_COLORS={ normal:"", atk:"#c04545", dfd:"#3a6ea5", jst:"#2f9e5f", regen:"#3f9e6e", skill:"#a03a8c", hp:"#8a6d1f", charge:"#c7940a" };
+var TOWER_TRAIT_INFO={ iron:"受けるダメージ −20%", atk:"攻撃力 +30%", swift:"第2形態以降は2回行動する",
+  regen:"自分のターン開始時に最大HPの3%回復", reflect:"受けたダメージの20%を反射する", absorb:"与えたダメージの30%を回復する",
+  berserk:"形態変化が早まる（HP85%で第2形態／HP60%で第3形態）", learn:"学習に必要な累計ダメージが半分（100→50）",
+  guard:"2ターンごとにシールド50を張る", silence:"沈黙を受けない" };
+// 学習の記録（表示専用フック：dealDamage／performActionから学習成立時に呼ばれる）
+function towerOnLearn(boss, key, how){
+  if(app.mode!=="tower") return;
+  tower.learnHistory.push({ floor:tower.floor, key:key, kind:"learn",
+    observed: how==="ult" ? key+"のウルトを2回受けた" : key+"の累計ダメージが"+(boss.bossThreshold||100)+"以上に達した",
+    learned: key+"の攻撃を学習した", effect: key+"を1ターン沈黙させた" });
+}
+// 対策発動の1行表示（表示専用フック：学習成立・開始時対策が実際に発動したときに呼ばれる）
+function towerOnCounter(key, effect){
+  if(app.mode!=="tower") return;
+  tower.counterLine="対策発動："+key+" ― "+effect;
+  tower.counterFloor=tower.floor;
+}
 function towerThemeName(id){ for(var i=0;i<TOWER_THEMES.length;i++) if(TOWER_THEMES[i].id===id) return TOWER_THEMES[i].name; return "通常の階"; }
 function saveTowerBest(){ try{ localStorage.setItem(TOWER_BEST_KEY, String(tower.best||0)); }catch(e){} }
 function loadTowerProgress(){ try{ var j=JSON.parse(localStorage.getItem(TOWER_SAVE_KEY)||"null"); if(j && typeof j.floor==="number" && j.team && j.team.length) return j; }catch(e){} return null; }
 function saveTowerProgress(nextFloor){
-  try{ localStorage.setItem(TOWER_SAVE_KEY, JSON.stringify({ floor:nextFloor, team:tower.team.slice(), hp:tower.hp, theme:tower.theme, themeBlock:tower.themeBlock })); }catch(e){}
+  try{ localStorage.setItem(TOWER_SAVE_KEY, JSON.stringify({ floor:nextFloor, team:tower.team.slice(), hp:tower.hp, theme:tower.theme, themeBlock:tower.themeBlock, learn:tower.learnHistory })); }catch(e){}
 }
 function clearTowerProgress(){ try{ localStorage.removeItem(TOWER_SAVE_KEY); }catch(e){} }
 function towerBlockStart(f){ return f - ((f-1)%5); }
@@ -3820,14 +4039,182 @@ function renderTowerNote(){
     else row.classList.add("hidden");
   }
 }
+// ---- 塔の絵（詳細表示＋100階分の縮約グリッド） ----
+function towerCheckSvg(){ return '<svg class="tw-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5 C6 15, 8.5 17.5, 9.8 20 C11.5 12.5, 15.5 6, 21 3.2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>'; }
+function towerFlagSvg(){ return '<svg class="tw-flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21.5 V3.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M6 4.2 C9 2.8, 11.5 5.4, 15.5 3.8 L15.5 9.4 C11.5 11, 9 8.4, 6 9.8 Z" fill="currentColor"/></svg>'; }
+// opts: {detail:boolean, center, cleared, current, loseFloor, glowFloor, allGlow, theme, themeBlock}
+function towerMapHtml(opts){
+  opts=opts||{};
+  var cleared=opts.cleared||0, current=opts.current||0, loseFloor=opts.loseFloor||0;
+  var html="";
+  if(opts.detail){
+    var center=opts.center||current||1;
+    var rows="";
+    for(var f=Math.min(101,center+3); f>=Math.max(1,center-3); f--){
+      var isBossF=f%5===0&&f<=100, isShF=f>=101;
+      var kind=isShF?"影の階層":(isBossF?"ボス階":"通常階");
+      var themeLbl="";
+      if(!isBossF&&!isShF&&opts.themeBlock&&f>=opts.themeBlock&&f<opts.themeBlock+5) themeLbl='<span class="tw-theme">'+esc(towerThemeName(opts.theme))+'</span>';
+      var marks="";
+      if(f<=cleared) marks+=towerCheckSvg();
+      if(f===tower.best&&tower.best>0) marks+=towerFlagSvg()+'<span class="tw-flaglabel">最高到達</span>';
+      if(f===current) marks+='<span class="tw-nowbadge">現在地</span>';
+      if(f===loseFloor) marks+='<span class="tw-loselabel">挑戦階（敗北）</span>';
+      rows+='<div class="tw-row'+(isBossF?" boss":"")+(isShF?" shadowrow":"")+(f===current?" now":"")+((f===loseFloor)?" lose":"")+'">'
+        +'<span class="tw-fno">'+f+'階</span><span class="tw-kind">'+kind+'</span>'+themeLbl
+        +'<span class="tw-marks">'+marks+'</span></div>';
+    }
+    html+='<div class="tw-detail">'+rows+'</div>';
+  }
+  var shOp = (towerRecords.clear100||towerRecords.clear101) ? 0 : Math.max(0, 0.92-0.8*Math.min(100,Math.max(0,tower.best))/100);
+  var cells="";
+  for(var g=101; g>=1; g--){
+    var cls="tw-cell";
+    if(g%5===0&&g<=100) cls+=" boss";
+    if(g<=cleared) cls+=" cleared";
+    if(g===current) cls+=" now";
+    if(g===loseFloor) cls+=" lose";
+    if(g===(opts.glowFloor||0)) cls+=" glow";
+    if(g===101){
+      cls+=" shadowcell"+(towerRecords.clear101?" done":"");
+      cells+='<div class="'+cls+'">'+(towerRecords.clear101?"":'<i class="tw-sil" style="opacity:'+shOp.toFixed(2)+'"></i>')+'<span>101</span></div>';
+    } else {
+      cells+='<div class="'+cls+'"><span>'+g+'</span></div>';
+    }
+  }
+  html+='<p class="tw-cap">全体図（上が頂上）：緑＝突破済み（チェック）／赤枠＝ボス階／旗＝最高到達地点／灰色＝敗北した挑戦階／101階の影は頂上に近づくほど濃くなります</p>'
+    +'<div class="tw-grid'+(opts.allGlow?" tw-allglow":"")+'">'+cells+'</div>';
+  return html;
+}
+// 結果画面のミニ塔：クリアした段が約1秒光る（タップで演出を止められる）
+function towerResultMapHtml(){
+  var phase=tower.phase;
+  var cap = phase==="clear101" ? "塔全体が光った！" : (phase==="clear100" ? "頂上の段が光った！" : tower.floor+"階の段が光った！");
+  return '<div class="tw-result-wrap'+(phase==="clear101"&&tower.firstClear101?" tw-first101":"")+'"><div class="tw-result-cap">'+cap+'</div>'
+    + towerMapHtml({ detail:false, cleared:tower.runCleared, current:0, loseFloor:0, glowFloor:(phase==="win"?tower.floor:(phase==="clear100"?100:0)), allGlow:phase==="clear101" })
+    + '</div>';
+}
+function towerLoseStatsHtml(){
+  return '<div class="tower-lose-stats">'
+    +'<div><span>今回の到達階（クリアした最大の階）</span><strong>'+tower.runCleared+'階</strong></div>'
+    +'<div><span>挑戦階（負けた階）</span><strong>'+tower.floor+'階</strong></div>'
+    +'<div><span>最高到達階</span><strong>'+tower.best+'階</strong></div>'
+    +'</div><p style="margin-top:8px">再挑戦は1階から始まります。</p>';
+}
+function towerLearnEntriesHtml(list){
+  return '<ul class="learn-list">'+list.map(function(e){
+    return '<li><strong>'+e.floor+'階</strong>：観察「'+esc(e.observed)+'」→ 学習「'+esc(e.learned)+'」→ 影響「'+esc(e.effect)+'」</li>';
+  }).join("")+'</ul>';
+}
+function towerLearnDetailsHtml(floor){
+  var es=tower.learnHistory.filter(function(e){ return e.floor===floor; });
+  if(!es.length) return "";
+  return '<details class="learn-details"><summary>このボス戦の学習履歴（何を観察し、何を学習し、何に影響したか）</summary>'+towerLearnEntriesHtml(es)+'</details>';
+}
+
+// ---- 作戦室 ----
+function openTowerRoom(){ renderTowerRoom(); show("view-tower-room"); }
+function renderTowerRoom(){
+  var sv=loadTowerProgress();
+  if(sv && Array.isArray(sv.learn) && sv.learn.length && !tower.learnHistory.length) tower.learnHistory=sv.learn.slice();
+  var center = sv ? sv.floor : (tower.best>0 ? Math.min(101,tower.best+1) : 1);
+  var loseEff = (towerRecords.lastLose>Math.max(tower.best, sv?sv.floor-1:0)) ? towerRecords.lastLose : 0;
+  $("tower-room-map").innerHTML=towerMapHtml({ detail:true, center:center, cleared:tower.best, current:sv?sv.floor:0, loseFloor:loseEff, theme:sv?sv.theme:null, themeBlock:sv?sv.themeBlock:0 });
+  $("tower-room-records").innerHTML='<div class="rec-grid">'
+    +'<div class="rec-item"><span>100階制覇</span><strong>'+(towerRecords.clear100?"百階到達（100階制覇）":"未達成")+'</strong></div>'
+    +'<div class="rec-item"><span>101階突破</span><strong>'+(towerRecords.clear101?"影の軍団討伐！":"未達成")+'</strong></div>'
+    +'<div class="rec-item"><span>最高到達階（クリアした最大の階）</span><strong>'+(tower.best>0?tower.best+"階":"―")+'</strong></div>'
+    +'<div class="rec-item"><span>突破したテーマ</span><strong>'+(towerRecords.themes.length?towerRecords.themes.map(function(t){return towerThemeName(t);}).join("、"):"なし")+'</strong></div>'
+    +'<div class="rec-item"><span>現在の進行</span><strong>'+(sv?("次は"+sv.floor+"階 ・ 今回の到達階 "+(sv.floor-1)+"階 ・ チーム："+sv.team.join(" / ")):"進行中の挑戦はありません")+'</strong></div>'
+    +'<div class="rec-item"><span>最後の挑戦階（負けた階）</span><strong>'+(towerRecords.lastLose>0?towerRecords.lastLose+"階":"―")+'</strong></div>'
+    +'</div>';
+  var act="";
+  if(sv) act+='<button class="action tower-retry-big" id="room-continue" type="button">続きから（'+sv.floor+'階）― 直接バトルへ</button>';
+  act+='<button class="action'+(sv?" sub":" tower-retry-big")+'" id="room-again" type="button">もう一度登る（1階から・チーム選択へ）</button>';
+  $("tower-room-actions").innerHTML='<div class="controls" style="flex-direction:column;align-items:stretch;margin-top:0">'+act+'</div>';
+  if(sv) $("room-continue").onclick=function(){ var s2=loadTowerProgress(); if(s2) continueTower(s2); };
+  $("room-again").onclick=function(){ enterTowerMode(); };
+  var lp=$("tower-room-learn-panel");
+  if(tower.learnHistory.length){ lp.classList.remove("hidden"); $("tower-room-learn").innerHTML=towerLearnEntriesHtml(tower.learnHistory); }
+  else lp.classList.add("hidden");
+}
+
+// ---- 札（テーマ／特質／影の入場）：入力をブロックせず、いつでもタップでスキップできる ----
+var towerCardTimer=null;
+function hideTowerCard(){
+  var c=$("tower-card"); if(c){ c.classList.add("hidden"); c.innerHTML=""; }
+  if(towerCardTimer){ clearTimeout(towerCardTimer); towerCardTimer=null; }
+}
+function showTowerCard(html, ms){
+  var c=$("tower-card"); if(!c) return;
+  c.innerHTML='<div class="tower-card-inner">'+html+'<button class="tower-card-skip" type="button">スキップ</button></div>';
+  c.classList.remove("hidden");
+  c.querySelector(".tower-card-inner").addEventListener("click", hideTowerCard);
+  if(towerCardTimer) clearTimeout(towerCardTimer);
+  towerCardTimer=setTimeout(hideTowerCard, ms);
+}
+function showThemeCard(floor){
+  showTowerCard('<div class="tc-kicker">'+floor+'階〜'+(floor+4)+'階 ・ テーマ</div>'
+    +'<div class="tc-title">'+esc(towerThemeName(tower.theme))+'</div>'
+    +'<div class="tc-effect">'+esc(TOWER_THEME_INFO[tower.theme]||"")+'</div>'
+    +'<div class="tc-note">このブロック（5階分）の兵士に適用されます。画面の色味もテーマで変わります。</div>', 2000);
+}
+function showTraitCard(boss){
+  var rows=boss.traitNames.map(function(nm,i){
+    return '<div class="tc-trait"><span class="tc-trait-name">'+esc(nm)+'</span><span class="tc-trait-eff">'+esc(TOWER_TRAIT_INFO[boss.traits[i]]||"")+'</span></div>';
+  }).join("");
+  showTowerCard('<div class="tc-kicker">'+tower.floor+'階 ・ ボス入場（特質は挑戦ごとに抽選）</div>'
+    +'<div class="tc-title">ボスの特質</div>'+rows
+    +'<div class="tc-note">ボス：HP '+fmtNum(boss.maxHp)+' ・ 攻撃 '+fmtNum(boss.atk)+' ・ 最大'+boss.maxForm+'形態</div>'
+    +'<div class="tc-note">学習は戦闘ごとにリセットされます（形態が変わったときもリセットされます）。</div>', 4500);
+}
+function showShadowCard(){
+  var members=tower.team.map(function(k){ var m=CHAR_META[k]; return m?m.displayName:k; }).join(" / ");
+  showTowerCard('<div class="tc-kicker">101階 ・ 影の軍団入場</div>'
+    +'<div class="tc-title">影の軍団</div>'
+    +'<div class="tc-row">編成：'+esc(members)+'（同キャラの重複はありません）</div>'
+    +'<div class="tc-row">先攻：影の軍団</div>'
+    +'<div class="tc-row">コピー範囲：あなたの編成とステータス（同ステータスで戦います）</div>'
+    +'<div class="tc-row">影は学習しません（ボスのような学習・対策は行いません）</div>', 4500);
+}
+function showShadowIntro(fromClear){
+  var veil=$("shadow-veil");
+  if(fromClear && veil){
+    $("shadow-veil-sils").innerHTML=tower.team.map(function(){ return '<div class="sv-sil"><div class="sv-ava"></div><div class="sv-name">？？？</div></div>'; }).join("");
+    veil.classList.remove("hidden");
+    var done=false;
+    var finish=function(){ if(done) return; done=true; veil.classList.add("hidden"); veil.onclick=null; showShadowCard(); };
+    veil.onclick=finish;
+    setTimeout(finish, 1400);
+    return;
+  }
+  showShadowCard();
+}
+// バトル上部の進行帯データ（ボスまでの距離＝次のボス戦の階 − 現在の階で統一）
+function towerBandData(b){
+  var f=b.towerFloor;
+  if(b.isShadow) return { main:"101階 ・ 最終戦", sub:"影の軍団が先攻 ― あなたの編成とステータスのコピー。影は学習しません", cls:"tb-shadow", counter:"" };
+  if(b.isBossFloor){
+    var boss=b.teamB[0];
+    return { main:f+"階 ・ ボス戦中", sub:boss?("形態："+(["","第一形態","第二形態","第三形態"])[boss.bossForm||1]+" ・ 特質："+(boss.traitNames||[]).join("／")):"", cls:"tb-boss",
+      counter:(tower.counterFloor===f&&tower.counterLine)?tower.counterLine:"" };
+  }
+  var nb=f+(5-(f%5));
+  return { main:f+"階 ・ ボスまであと"+(nb-f)+"階", sub:"テーマ："+towerThemeName(tower.theme)+"（"+(TOWER_THEME_INFO[tower.theme]||"")+"）", cls:"", counter:"" };
+}
+
 function startTowerFresh(){
   clearTowerProgress();
   tower.team=cpu.picked.slice();
   tower.hp={}; tower.floor=1; tower.theme="normal"; tower.themeBlock=0;
+  tower.runCleared=0; tower.learnHistory=[]; tower.counterLine=""; tower.counterFloor=0;
   startTowerFloor(1);
 }
 function continueTower(sv){
   tower.team=sv.team.slice(); tower.hp=sv.hp||{}; tower.theme=sv.theme||"normal"; tower.themeBlock=sv.themeBlock||0;
+  tower.runCleared=Math.max(0,(sv.floor||1)-1);
+  tower.learnHistory=Array.isArray(sv.learn)?sv.learn.slice():[];
+  tower.counterLine=""; tower.counterFloor=0;
   startTowerFloor(sv.floor);
 }
 function quitTowerBattle(){
@@ -3835,6 +4222,8 @@ function quitTowerBattle(){
   tower.session=(tower.session||0)+1;
   tower.running=false;
   tower.battle=null;
+  hideTowerCard();
+  var veil=$("shadow-veil"); if(veil){ veil.classList.add("hidden"); veil.onclick=null; }
   uiFreeMode=null;
   var cb=battleActionCb; battleActionCb=null;
   if(cb){ try{ cb({type:"pass"}); }catch(e){} }
@@ -3897,21 +4286,26 @@ function makeBoss(teamSize, appearance, playerKeys){
   f.bossThreshold = tids.indexOf("learn")>=0?50:100;
   f.bossLearnDmg={}; f.bossUltCount={}; f.bossLearned={};
   f.bossTurnCount=0; f.bossActNum=0;
-  f.bossCapCota = playerKeys.indexOf("cota")>=0 ? 15 : 0;
-  f.bossCapHiga = playerKeys.indexOf("higashisu")>=0 ? 20 : 0;
+  // 開始時対策（ダメージ数値を弱める対策は廃止）：higashisu在籍＝2ターンごとにシールド30＋単体攻撃で優先的に狙う／cota在籍＝3ターンごとにcotaへ1ターン沈黙
+  f.bossHasCota = playerKeys.indexOf("cota")>=0;
+  f.bossHasHiga = playerKeys.indexOf("higashisu")>=0;
+  f.bossCotaTurns = 0;
   return f;
 }
 
 // ---- 階の開始 ----
-function startTowerFloor(floor){
+function startTowerFloor(floor, opts){
+  opts=opts||{};
   tower.floor=floor; tower.phase=null; tower.running=true; tower.session=(tower.session||0)+1;
-  if(floor>tower.best){ tower.best=floor; saveTowerBest(); }
+  tower.counterLine=""; tower.counterFloor=0;
+  hideTowerCard();
   app.mode="tower";
   var isBossFloor = floor%5===0 && floor<=100;
   var isShadow = floor>=101;
+  var themeChanged=false;
   if(!isBossFloor && !isShadow){
     var bs=towerBlockStart(floor);
-    if(tower.themeBlock!==bs){ tower.theme=TOWER_THEMES[Math.floor(Math.random()*TOWER_THEMES.length)].id; tower.themeBlock=bs; }
+    if(tower.themeBlock!==bs){ tower.theme=TOWER_THEMES[Math.floor(Math.random()*TOWER_THEMES.length)].id; tower.themeBlock=bs; themeChanged=true; }
   }
   var players=tower.team.map(function(k){ return new Fighter(k,"A"); });
   var hg=players.filter(function(x){return x.key==="higashisu";})[0], bonusLog=null;
@@ -3933,8 +4327,10 @@ function startTowerFloor(floor){
     enemies=[boss];
     introLines.push("【"+floor+"階】ボスが現れた！（出現"+appearance+"体目・HP "+fmtNum(boss.maxHp)+"・攻撃 "+fmtNum(boss.atk)+"）");
     introLines.push("ボスの特質："+boss.traitNames.join("、"));
-    if(boss.bossCapCota) introLines.push("ボスはcotaの特性を学習した！（cotaのダメージ上限が15になった）");
-    if(boss.bossCapHiga) introLines.push("ボスはhigashisuの特性を学習した！（2ターンに1回シールド80を張り、higashisuのダメージ上限が20になった）");
+    if(boss.bossHasCota) introLines.push("ボスはcotaの特性を学習した！");
+    if(boss.bossHasHiga) introLines.push("ボスはhigashisuの特性を学習した！");
+    if(boss.bossHasCota) tower.learnHistory.push({ floor:floor, key:"cota", kind:"preset", observed:"編成にcotaがいることを戦闘開始時に把握", learned:"cota対策（開始時）", effect:"3ターンごとにcotaへ1ターンの沈黙をかける" });
+    if(boss.bossHasHiga) tower.learnHistory.push({ floor:floor, key:"higashisu", kind:"preset", observed:"編成にhigashisuがいることを戦闘開始時に把握", learned:"higashisu対策（開始時）", effect:"2ターンごとにシールド30を張り（既存のシールドより大きい場合のみ上書き）、単体攻撃ではhigashisuを優先して狙う" });
     bannerText=floor+"階ボス戦！ 特質："+boss.traitNames.join("、");
   } else {
     for(var si=0; si<tower.team.length; si++) enemies.push(makeSoldier(floor, tower.theme, si));
@@ -3950,12 +4346,18 @@ function startTowerFloor(floor){
   battleFxInit=false;
   show("view-battle");
   towerRefreshView();
-  showSkillBanner(bannerText);
+  // 入場の札（テーマ／特質／影）は入力をブロックせず、いつでもスキップできる
+  if(isShadow) showShadowIntro(!!opts.fromClear100);
+  else if(isBossFloor) showTraitCard(enemies[0]);
+  else if(themeChanged) showThemeCard(towerBlockStart(floor));
+  else showSkillBanner(bannerText);
   runTowerBattle(b).then(function(){ onTowerBattleEnd(b); });
 }
 function buildTowerView(b){
   var v=viewFromBattle(b,"A",myName("Player"), b.isShadow?"影の軍団":(b.isBossFloor?"ボス":"兵士"));
   v.floorLabel = b.isShadow ? "101階（影）" : (b.isBossFloor ? b.towerFloor+"階・ボス戦" : b.towerFloor+"階（"+towerThemeName(tower.theme)+"）");
+  v.towerBand = towerBandData(b);
+  if(!b.isShadow && !b.isBossFloor) v.themeTint = TOWER_THEME_COLORS[tower.theme]||"";
   if(tower.phase){ v.towerText=towerResultText(); v.towerNote=towerResultNote(); }
   return v;
 }
@@ -3963,7 +4365,7 @@ function towerRefreshView(){ if(!tower.battle) return; battleView=buildTowerView
 function towerResultText(){
   var f=tower.floor;
   if(tower.phase==="clear101") return "影の軍団討伐！";
-  if(tower.phase==="clear100") return "全階制覇！";
+  if(tower.phase==="clear100") return "百階到達！";
   if(tower.phase==="win") return (tower.battle && tower.battle.isBossFloor) ? "ボス討伐成功！" : f+"階クリア！";
   return "敗北…";
 }
@@ -3972,20 +4374,30 @@ function towerResultNote(){
   if(tower.phase==="win") return "チーム全員のHPが30%回復した。進行を保存しました（次は"+(f+1)+"階）。";
   if(tower.phase==="clear100") return "100階のボスを倒した！「影の階層へ進む」と101階（影）に挑めます。進行を保存しました。";
   if(tower.phase==="clear101") return "影の軍団を討伐し、塔を完全制覇した！ 最高到達階：101階";
-  return "到達階："+f+"階（最高到達階："+tower.best+"階）。進行の保存は消えました。再戦は1階からです。";
+  return "";
 }
 function onTowerBattleEnd(b){
   if(tower.battle!==b) return;
   tower.running=false;
+  hideTowerCard();
   var win=b.result==="A", f=tower.floor;
   if(win){
     tower.hp={};
     b.teamA.forEach(function(p){ tower.hp[p.key]=r2(Math.min(p.maxHp, p.hp + p.maxHp*0.3)); });
+    // 「到達」はクリアした最大の階で統一：最高到達階はクリア時にだけ更新する
+    tower.runCleared=Math.max(tower.runCleared, f);
+    if(f>tower.best){ tower.best=f; saveTowerBest(); }
+    if(b.isBossFloor && tower.theme && towerRecords.themes.indexOf(tower.theme)<0) towerRecords.themes.push(tower.theme);
+    if(f===100) towerRecords.clear100=true;
+    if(f>=101){ tower.firstClear101=!towerRecords.clear101; towerRecords.clear101=true; }
+    saveTowerRecords();
     if(f>=101){ tower.phase="clear101"; clearTowerProgress(); }
     else if(f===100){ tower.phase="clear100"; saveTowerProgress(101); }
     else { tower.phase="win"; saveTowerProgress(f+1); }
   } else {
-    tower.phase="lose"; clearTowerProgress();
+    tower.phase="lose";
+    towerRecords.lastLose=f; saveTowerRecords();
+    clearTowerProgress();
   }
   towerRefreshView();
 }
@@ -4001,15 +4413,31 @@ function towerBossTurnStart(boss, log){
   if(boss.traits.indexOf("regen")>=0 && boss.alive()){
     var h=r2(boss.maxHp*0.03); boss.hp=r2(Math.min(boss.maxHp, boss.hp+h)); log("  ボスは再生で "+fmtNum(h)+" 回復した（特質：再生）");
   }
-  var shieldVal=0;
-  if(boss.traits.indexOf("guard")>=0 && boss.bossActNum%2===0) shieldVal=Math.max(shieldVal,50);
-  if(boss.bossCapHiga>0 && boss.bossActNum%2===0) shieldVal=Math.max(shieldVal,80);
+  // シールド：特質「守護」＝2ターンごとに50／higashisu対策＝2ターンごとに30。どちらも既存のシールドより大きい場合のみ上書きする
+  var shieldVal=0, shieldWhy="";
+  if(boss.traits.indexOf("guard")>=0 && boss.bossActNum%2===0){ shieldVal=50; shieldWhy="guard"; }
+  if(boss.bossHasHiga && boss.bossActNum%2===0 && shieldVal<30){ shieldVal=30; shieldWhy="higa"; }
   if(shieldVal>0){
     var cur=boss.statuses.filter(function(s){return s.kind===SHIELD;}).reduce(function(a,s){return a+s.value;},0);
-    var nv=Math.max(cur, shieldVal);
-    boss.statuses=boss.statuses.filter(function(s){return s.kind!==SHIELD;});
-    boss.statuses.push({kind:SHIELD,turns:null,value:nv});
-    log("  ボスはシールド "+nv+" を張った"+(shieldVal>=80?"（higashisu対策）":"（特質：守護）"));
+    if(cur<shieldVal){
+      boss.statuses=boss.statuses.filter(function(s){return s.kind!==SHIELD;});
+      boss.statuses.push({kind:SHIELD,turns:null,value:shieldVal});
+      log("  ボスはシールド "+shieldVal+" を張った"+(shieldWhy==="higa"?"（higashisu対策）":"（特質：守護）"));
+      if(shieldWhy==="higa") towerOnCounter("higashisu","開始時対策でシールド"+shieldVal+"を張った");
+    } else {
+      log("  ボスは既存のシールド "+fmtNum(cur)+" の方が大きいため維持した");
+    }
+  }
+  // cota対策：3ターンごとにcotaへ1ターンの沈黙をかける
+  if(boss.bossHasCota && boss.alive()){
+    boss.bossCotaTurns=(boss.bossCotaTurns||0)+1;
+    if(boss.bossCotaTurns%3===0){
+      var cotaT=(boss.enemyRef||[]).filter(function(x){ return x.key==="cota" && x.alive(); })[0];
+      if(cotaT){
+        applyEffect(boss, cotaT, [SILENT,1,0], [], log);
+        towerOnCounter("cota","開始時対策でcotaを1ターン沈黙させた");
+      }
+    }
   }
 }
 function towerBossClearStatus(boss, log){
@@ -4025,10 +4453,13 @@ function towerBossFormCheck(boss, log){
   if(want>boss.maxForm) want=boss.maxForm;
   if(want>boss.bossForm){
     boss.bossForm=want;
-    log("ボスは"+TOWER_FORM_NAMES[want]+"に変化した！");
+    var formDesc = want===2 ? "全体攻撃を開始し、3ターンごとに攻撃力が10%上がる（永続・重複）" : "必殺攻撃（全体・必中・シールド解除）を使い、偶数ラウンドは2回行動する";
+    log("ボスは"+TOWER_FORM_NAMES[want]+"に変化した！（"+formDesc+"）");
     showSkillBanner("ボスは"+TOWER_FORM_NAMES[want]+"に変化した！");
+    var hadLearn = Object.keys(boss.bossLearned||{}).length>0 || Object.keys(boss.bossLearnDmg||{}).some(function(k){return (boss.bossLearnDmg[k]||0)>0;}) || Object.keys(boss.bossUltCount||{}).length>0;
     boss.bossLearnDmg={}; boss.bossUltCount={}; boss.bossLearned={};
     log("  ボスの形態が変わり、学習がリセットされた");
+    if(hadLearn) tower.learnHistory.push({ floor:tower.floor, key:"ボス", kind:"reset", observed:"ボスの形態が"+TOWER_FORM_NAMES[want]+"に変化した", learned:"学習がリセットされた", effect:"学習済み・観察中の記録がすべて消え、学習は新しい形態で再び成立しうるようになった" });
   }
 }
 function towerBossActOnce(boss, players, log, round){
@@ -4047,7 +4478,11 @@ function towerBossActOnce(boss, players, log, round){
     return dmg;
   }
   if(form===1){
-    var tgt=lowestHpTarget(players); if(!tgt) return;
+    // higashisu対策：単体攻撃ではhigashisuを優先して狙う（higashisuが生存していない場合は通常通り最もHPの低い相手）
+    var tgt=null;
+    if(boss.bossHasHiga) tgt=living(players).filter(function(x){ return x.key==="higashisu"; })[0]||null;
+    if(!tgt) tgt=lowestHpTarget(players);
+    if(!tgt) return;
     if(boss.bossTurnCount%3===0){ log("ボス の強攻撃！"); totalDealt+=hit(tgt, 1.5, false, false); }
     else { log("ボス の攻撃！"); totalDealt+=hit(tgt, 1, false, false); }
   } else if(form===2){
@@ -4227,17 +4662,33 @@ async function runTowerBattle(b){
   b.finished=true; b.pending=null; b.acting=null;
   towerRefreshView();
 }
-// ---- ホームの階層モード専用ボタン（最高到達階・続きの表示） ----
+// ---- ホームの階層モード専用ボタン（本体＝作戦室／右の領域＝続きから直接バトル） ----
 function refreshTowerHomeBtn(){
   var st=$("tower-home-status"); if(!st) return;
   var sv=loadTowerProgress();
   var parts=[];
   if(tower.best>0) parts.push("最高到達階："+tower.best+"階");
-  if(sv) parts.push("続きから（"+sv.floor+"階）");
+  if(towerRecords.clear101) parts.push("101階突破済み");
+  else if(towerRecords.clear100) parts.push("100階制覇済み");
   st.textContent=parts.join(" ・ ");
+  var title=$("tower-home-title");
+  if(title) title.textContent = sv ? "階層モード（塔）" : "塔に登る";
+  var wrap=$("tower-hero-wrap"), cont=$("btn-tower-home-continue");
+  if(cont){
+    if(sv){
+      cont.classList.remove("hidden");
+      if(wrap) wrap.classList.remove("no-cont");
+      $("tower-home-cont-floor").textContent=sv.floor+"階";
+    } else {
+      cont.classList.add("hidden");
+      if(wrap) wrap.classList.add("no-cont");
+    }
+  }
 }
 (function(){
-  var t=$("btn-tower-home"); if(t) t.onclick=function(){ enterTowerMode(); };
+  var t=$("btn-tower-home"); if(t) t.onclick=function(){ openTowerRoom(); };
+  var c=$("btn-tower-home-continue"); if(c) c.onclick=function(){ var sv=loadTowerProgress(); if(sv) continueTower(sv); };
+  var rb=$("btn-tower-room-back"); if(rb) rb.onclick=function(){ show("view-home"); };
   refreshTowerHomeBtn();
 })();
 </script>
