@@ -2394,7 +2394,7 @@ function renderActionArea(v){
       return '<button class="action act-gtarget" data-key="'+esc(e.key)+'">'+esc(e.dispName||e.key)+"（HP "+fmtNum(Math.max(0,e.hp))+"）</button>";
     }).join("")+'<button class="action sub" id="act-gcancel">やめる</button></div>';
     area.querySelectorAll(".act-gtarget").forEach(function(btn){
-      btn.onclick=function(){ uiFreeMode=null; useGadget({targetKey:btn.getAttribute("data-key")}); if(app.mode!=="guest") renderBattle(); };
+      btn.onclick=function(){ uiFreeMode=null; var nLogs=battleView?battleView.logs.length:-1; useGadget({targetKey:btn.getAttribute("data-key")}); if(app.mode!=="guest" && battleView && battleView.logs.length===nLogs) renderBattle(); };
     });
     $("act-gcancel").onclick=function(){ uiFreeMode=null; renderBattle(); };
     return;
@@ -4155,7 +4155,9 @@ function towerPlayerTurn(b, user, allies, enemies, running){
     performAction(user, action||{type:"attack",target:null}, allies, enemies, log);
     endTurnFx(user, log);
     endTurnHyper(user, log);
-    towerRefreshView();
+    // ここでは再描画しない。行動後の描画は runTowerBattle 側の towerRefreshView() が1回だけ行い、
+    // そのまま sleep(1000) の間表示される（通常バトルの runBattle と同じ流れ）。
+    // ここでも描画すると、続く再描画がブラウザの描画前に演出（揺れ・浮き数字・バナー）を上書きして消してしまう。
   })();
 }
 
