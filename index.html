@@ -585,7 +585,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月7日（最新）</p>
+      <p class="update-date">2026年12月8日（最新）</p>
+      <ul class="update-list">
+        <li><strong>新キャラ4人を追加</strong>：Higashisu、K-Tha、Ayumu、OKZKが参戦しました。Higashisuは残りHP割合ダメージとベーシスト状態、K-Thaはカラオケ／集中モード切替と自動チャージ、Ayumuは回避をうばって味方に共有、OKZKは味方の回避底上げが特徴です。Higashisuの割合ダメージはHP6倍試合でも通常試合と同じ数値になります。</li>
+      </ul>
+      <p class="update-date">2026年12月7日</p>
       <ul class="update-list">
         <li><strong>新キャラ takahashi 追加</strong>：ウルトでステージが上がり実効ATKが伸びるサブアタッカーが参戦しました。</li>
         <li><strong>バランス調整</strong>：CoTaのDFDを200→170に下げました。あわせて、トップの「ゲームについて」の説明を短くしました（特別ルールの要点は残しています）。</li>
@@ -652,7 +656,11 @@ function defaultParams(){
       cota:    { hp:120, atk:0,   jst:0,   dfd:170, atkCharge:0,   skillCharge:1,   dmgPct:51, dealtChargePct:4, takenChargePct:2, gadgetHeal:26, gadgetCd:3, skillDfdDownPct:30, skillDfdDownTurns:3, hyperDfdDownPct:50 },
       ryo:     { hp:210, atk:65,  jst:170, dfd:100, atkCharge:0.5, skillCharge:1.5, takenChargePct:4, dfdBonus:45, shoulderPct:20, regen:3, gadgetCd:3, gadgetDmgCut:40, gadgetDfdUpPct:10, gadgetChargePct:40 },
       fuji:    { hp:140, atk:110, jst:50,  dfd:90,  atkCharge:1.3, skillCharge:0,   gadgetCd:2, gadgetDmgUpPct:10, gadgetHeal:5, jiyuStatUp:10, jiyuTurns:2, jiyuCd:1, shunTurns:4, shunHeal:5, shunFixedDmg:5, hyperFixedDmg:15 },
-      takahashi:{ hp:140, atk:90,  jst:120, dfd:105, atkCharge:2.5, skillCharge:0, stageAtk:15, buffyMult:0.7, buffyHeal:7, gadgetHeal:15, gadgetCd:2, hyperShield:20 }
+      takahashi:{ hp:140, atk:90,  jst:120, dfd:105, atkCharge:2.5, skillCharge:0, stageAtk:15, buffyMult:0.7, buffyHeal:7, gadgetHeal:15, gadgetCd:2, hyperShield:20 },
+      higashisu:{ hp:145, atk:50,  jst:150, dfd:140, atkCharge:1.25, skillCharge:3, pctDmg:15, pctMin:5, buffyPct:25, ultPct:15, ultMin:15, kthaHpBonus:15, gadgetJst:500, gadgetCd:3 },
+      ktha:    { hp:180, atk:95,  jst:0,   dfd:100, atkCharge:0,   skillCharge:0, ultAuto:2.5, hyperAuto:2.23, traitBonus:30, boostPct:5, dmgBoostPct:15, karaokeHeal:10, karaokeDmgPct:5, focusJst:75, focusDfd:10, buffyHealPct:25, gadgetShield:15, gadgetCd:3 },
+      ayumu:   { hp:100, atk:125, jst:200, dfd:105, atkCharge:1,   skillCharge:1, steal:85, buffyStealBonus:30, ultPer:75, ultTurns:2, hyperUltPer:325, gadgetCd:4 },
+      okzk:    { hp:140, atk:115, jst:170, dfd:105, atkCharge:1,   skillCharge:1, gadgetJstDown:30, gadgetTurns:2, gadgetCd:3, suitouJst:100, suitouTurns:3, buffyDmgPct:15 }
     }
   };
 }
@@ -677,8 +685,8 @@ function saveParams(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(params))
 var params = loadParams();
 
 // ================= キャラ静的情報 =================
-var NONE=0,SILENT=1,DFD_DOWN=2,ATK_DOWN=4,HEAL=5,DFD_UP=6,SHIELD=7,DEATH=8,JST_DOWN=9,INVINCIBLE=10,DOT=11,EVADE_UP=12,CHARGE_UP=13,KBUFF=14,YOKYA=15,DMG_CUT=16,RYO_CHG=17,DMG_UP=18,REGEN=19,GCHG=20;
-var EFFECT_NAME={}; EFFECT_NAME[NONE]="なし"; EFFECT_NAME[SILENT]="沈黙"; EFFECT_NAME[DFD_DOWN]="防御ダウン"; EFFECT_NAME[ATK_DOWN]="攻撃ダウン"; EFFECT_NAME[HEAL]="回復"; EFFECT_NAME[DFD_UP]="防御アップ"; EFFECT_NAME[SHIELD]="シールド"; EFFECT_NAME[DEATH]="死の宣言"; EFFECT_NAME[JST_DOWN]="回避ダウン"; EFFECT_NAME[INVINCIBLE]="無敵"; EFFECT_NAME[DOT]="固定ダメージ"; EFFECT_NAME[EVADE_UP]="回避アップ"; EFFECT_NAME[CHARGE_UP]="チャージ率アップ"; EFFECT_NAME[KBUFF]="シールド強化"; EFFECT_NAME[YOKYA]="陽キャ（防御ダウン）"; EFFECT_NAME[DMG_CUT]="ダメージ減少"; EFFECT_NAME[RYO_CHG]="チャージ率アップ"; EFFECT_NAME[DMG_UP]="ダメージアップ"; EFFECT_NAME[REGEN]="持続回復"; EFFECT_NAME[GCHG]="チャージ率アップ";
+var NONE=0,SILENT=1,DFD_DOWN=2,ATK_DOWN=4,HEAL=5,DFD_UP=6,SHIELD=7,DEATH=8,JST_DOWN=9,INVINCIBLE=10,DOT=11,EVADE_UP=12,CHARGE_UP=13,KBUFF=14,YOKYA=15,DMG_CUT=16,RYO_CHG=17,DMG_UP=18,REGEN=19,GCHG=20,BASSIST=21,KBOOST=22,DMGBOOST=23,JST_ZERO=24,JSTCUT=25,FOCUSDFD=26;
+var EFFECT_NAME={}; EFFECT_NAME[NONE]="なし"; EFFECT_NAME[SILENT]="沈黙"; EFFECT_NAME[DFD_DOWN]="防御ダウン"; EFFECT_NAME[ATK_DOWN]="攻撃ダウン"; EFFECT_NAME[HEAL]="回復"; EFFECT_NAME[DFD_UP]="防御アップ"; EFFECT_NAME[SHIELD]="シールド"; EFFECT_NAME[DEATH]="死の宣言"; EFFECT_NAME[JST_DOWN]="回避ダウン"; EFFECT_NAME[INVINCIBLE]="無敵"; EFFECT_NAME[DOT]="固定ダメージ"; EFFECT_NAME[EVADE_UP]="回避アップ"; EFFECT_NAME[CHARGE_UP]="チャージ率アップ"; EFFECT_NAME[KBUFF]="シールド強化"; EFFECT_NAME[YOKYA]="陽キャ（防御ダウン）"; EFFECT_NAME[DMG_CUT]="ダメージ減少"; EFFECT_NAME[RYO_CHG]="チャージ率アップ"; EFFECT_NAME[DMG_UP]="ダメージアップ"; EFFECT_NAME[REGEN]="持続回復"; EFFECT_NAME[GCHG]="チャージ率アップ"; EFFECT_NAME[BASSIST]="ベーシスト状態"; EFFECT_NAME[KBOOST]="全ステータスアップ"; EFFECT_NAME[DMGBOOST]="ダメージブースト"; EFFECT_NAME[JST_ZERO]="回避0"; EFFECT_NAME[JSTCUT]="回避ダウン"; EFFECT_NAME[FOCUSDFD]="DFDアップ";
 var CLEANSE_KINDS=[SILENT,DFD_DOWN,ATK_DOWN,DEATH,JST_DOWN,DOT,YOKYA];
 // ガジェット／バフィー攻撃／ハイチャウルの説明（キャラ詳細モーダル用）
 var GADGET_META={
@@ -691,10 +699,14 @@ var GADGET_META={
   cota:{ gadget:"自分を2ターンかけて合計26回復する（使用時に13、次ターン開始時に13）。効果終了後クールタイム3。", buffy:"与えたダメージの10%を自分に充てん（回復）する。両方のチャージ率30%UP（ハイチャー中のチャージ獲得×1.3）。", hyperult:"3ターンかけて相手のDFDを50%下げ、相手のチームを1ターン全員沈黙させる（回避判定あり）。" },
   ryo:{ gadget:"2ターン中、自分が受けるダメージを40%減少する。その間、自分と味方のDFDが10%上昇し、自分のチャージ率（ウルト・ハイチャー両方）が40%上昇する。効果終了後クールタイム3。", buffy:"攻撃後、自分に10のシールドをつける（重複しない＝現在のシールドと大きい方を維持）。", hyperult:"《文芸部部長》の解除と味方全員（生存中）のハイチャーゲージ+2に加え、味方のウルト・ハイチャ チャージ率を10%上げる（3ターン）。さらに相手のバフ・シールドを解除する（回避あり、ただし無敵は解除できない）。" },
   fuji:{ gadget:"3ターン中、与えるダメージ10%増加し、毎ターン5回復する。効果終了後クールタイム2。", buffy:"ダメージを与えた時、ウルトチャージ+1（当てた敵1人につき）。", hyperult:"固定15ダメージになる（敵全員・DFD無視。シュンモードにはならない）。" },
-  takahashi:{ gadget:"自分を15回復する。クールタイム2。", buffy:"敵全員にダメージを2回与える（各0.7倍、回避判定は各回・各対象ごと）。当たった回数ごとに自分を7回復する。チャージは当たった回数×2.5。", hyperult:"ステージが2つ上がり（上限6）、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" }
+  takahashi:{ gadget:"自分を15回復する。クールタイム2。", buffy:"敵全員にダメージを2回与える（各0.7倍、回避判定は各回・各対象ごと）。当たった回数ごとに自分を7回復する。チャージは当たった回数×2.5。", hyperult:"ステージが2つ上がり（上限6）、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" },
+  higashisu:{ gadget:"自分の回避+500（1ターン＝次の自分のターン終了まで有効）。クールタイムは効果終了後3。", buffy:"割合ダメージが残りHPの15%→25%になる。", hyperult:"ウルト《クソゲー》に加えて、敵全員を1ターン沈黙させる。" },
+  ktha:{ gadget:"自分にシールド15（現在のシールドと大きい方を維持）。クールタイム3。", buffy:"与えたダメージの25%を、生存中の味方全員がそれぞれ回復する。", hyperult:"《覚醒モード》：3ターン、カラオケモードと集中モードの効果を両方得る。終了後は元のモードに戻る。" },
+  ayumu:{ gadget:"敵1人の回避を1ターン0にする（回避判定あり）。クールタイムは効果終了後4。", buffy:"うばう量が追加で+30（合計115）になる。", hyperult:"《ファッション》の上昇量が追加で+500（毎ターン開始時+325、2ターンで合計+650）になる。" },
+  okzk:{ gadget:"《彼女自慢》：敵全員の回避-30（2ターン、重複不可、回避判定あり）。クールタイム3。", buffy:"ダメージ+15%。", hyperult:"《すいとう》に加えて、敵全員を1ターン沈黙させる（回避判定あり）。" }
 };
 var EVADE_DIVISOR=1000, TEAM_SIZE=2;
-var CHAR_KEYS=["takahiro","koiku","dragon1","haruki","koshii","minagawa","cota","ryo","fuji","takahashi"];
+var CHAR_KEYS=["takahiro","koiku","dragon1","haruki","koshii","minagawa","cota","ryo","fuji","takahashi","higashisu","ktha","ayumu","okzk"];
 var CHAR_META={
   takahiro:{ displayName:"タカヒロ", role:"アタッカー", skillName:"《軍艦大和》", skillReading:"グンカンヤマト", share:true,  formula:"normal", defeat:"TAKAHIRO was A Good Guy", profile:"東京出身、独身。能力は普通。普段目立つことを毛嫌っているが、本人の知らぬ間にこの考えに反してすごい行動を取ってしまう。", skillDesc:"タカヒロが自分の寝室にあったオモチャ「軍艦大和」を相手に投げつけてダメージを与える。相手は驚いて1ターン困惑する。" },
   koiku:   { displayName:"コイク", role:"サポート・コントローラー", skillName:"《给你一个礼物》", skillReading:"ワカラナイ", share:false, formula:"normal", defeat:"You Lose! by koiku", profile:"中国出身、コミュ障。日本留学中である。言葉が通じないせいか普段から意味がわからないことをしゃべる。", skillDesc:"コイクが空気読まずに急に話し出し、相手を2ターン沈黙させる。" },
@@ -705,12 +717,20 @@ var CHAR_META={
   cota:    { displayName:"CoTa", role:"メインアタッカー・タンク", skillName:"《陽キャ》", skillReading:"ヨウキャ", share:true, formula:"cota", defeat:"CoTa was A Bright Guy", profile:"ATK0・回避0の代わりにDFD170を持つタンク。その圧倒的な耐久（DFD）そのものを火力に変えて戦うメインアタッカー。", skillDesc:"敵チーム全員のDFDを3ターン30%下げる（状態異常。同名のスキルによる重複効果なし）。使用後1チャージする。CoTaの通常攻撃のダメージは通常式ではなく「自分の実効DFD − 相手の実効DFD」×51%（マイナスでも最低1）で計算し、敵全員にそれぞれ与える。ウルトチャージ・ハイチャーチャージは、与えたダメージ×4%と受けたダメージ×2%が両ゲージに同率でたまる。" },
   ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。さらに、自分を含む味方全員（生存中）のハイチャーゲージを+2する（上限20。ハイチャー中のキャラには加算されない）。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの20%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×4%（受けたダメージ分は両ゲージにたまる）。" },
   fuji:    { displayName:"Fuji-san", role:"アタッカー・コントローラー", skillName:"《フジシュン》", skillReading:"フジシュン", share:true, formula:"normal", defeat:"Bye Bye FUJI", profile:"ATK110のアタッカー・コントローラー。チャージ率は通常1.3。特殊スキル《自由へ》と大技《フジシュン》の2つのモードを使い分ける。", skillDesc:"4ターン中、自分がシュンモードに切り替わる（チャージは付かない）。毎ターン5回復。シュンモード中：(1)通常攻撃が固定5ダメージ（DFD無視）に変わる (2)ダメージを受けた相手はシールドを解除する (3)無敵になる (4)相手はシュンモード中の自分への通常攻撃ヒットではチャージがたまらなくなる（他の敵へのヒット分は通常どおりたまる。自分はウルトチャージだけできなくなる）。特殊スキル《自由へ》：味方がいない状態になるとターン関係なく自動発動し、作使モードに切り替わってATK・回避・DFDが10増加する（HPは含まない）。効果時間2ターン、クールタイムは効果終了後1ターン。" },
-  takahashi:{ displayName:"タカハシ", role:"サブアタッカー", skillName:"ステージ上昇", skillReading:"", share:true, formula:"normal", defeat:"takahashi was A Stage Climber", profile:"ステージを上げながら戦うサブアタッカー。ウルトでステージが上がるたびに実効ATKが伸びていく。通常攻撃は敵全員への全体攻撃。", skillDesc:"通常攻撃は敵全員への全体攻撃（チャージは当たった回数×2.5）。ウルトはダメージを与えず、ステージが1つ上がる（ウルト名は上がった先のステージ名）。ステージは1《日本編》→2《未来編》→3《宇宙編》→4《旧レジェンド》→5《真レジェンド》→6《零レジェンド》で、実効ATK＝90＋ステージ×15（ステージ1で105、ステージ6で180）。ステージは永続し、ターンでは下がらない。ステージ6ではウルトがたまらなくなり、発動もできない（ハイチャーゲージはたまる）。ハイチャウルはステージが2つ上がり、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" }
+  takahashi:{ displayName:"タカハシ", role:"サブアタッカー", skillName:"ステージ上昇", skillReading:"", share:true, formula:"normal", defeat:"takahashi was A Stage Climber", profile:"ステージを上げながら戦うサブアタッカー。ウルトでステージが上がるたびに実効ATKが伸びていく。通常攻撃は敵全員への全体攻撃。", skillDesc:"通常攻撃は敵全員への全体攻撃（チャージは当たった回数×2.5）。ウルトはダメージを与えず、ステージが1つ上がる（ウルト名は上がった先のステージ名）。ステージは1《日本編》→2《未来編》→3《宇宙編》→4《旧レジェンド》→5《真レジェンド》→6《零レジェンド》で、実効ATK＝90＋ステージ×15（ステージ1で105、ステージ6で180）。ステージは永続し、ターンでは下がらない。ステージ6ではウルトがたまらなくなり、発動もできない（ハイチャーゲージはたまる）。ハイチャウルはステージが2つ上がり、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" },
+  higashisu:{ displayName:"Higashisu", role:"サブアタッカー", skillName:"《クソゲー》", skillReading:"クソゲー", share:true, formula:"normal", defeat:"Higashisu was A Bassist", profile:"ベーシスト。ATKは低いが、相手の残りHPに応じた割合ダメージで、耐久の高い相手にも確実に仕事をする。K-Thaと組むと真価を発揮する。", skillDesc:"敵全員に、それぞれの総HPの15%ダメージ（下限15、DFD無視）を与え、与えた合計ダメージの1/3を自分が回復する。通常攻撃は敵全員に残りHPの15%ダメージ（下限5、DFD無視・シールドは削る、回避判定あり）で、攻撃後にベーシスト状態（2ターン、重複不可・更新）に入り、状態中は自分の最終ダメージ+5%。割合ダメージはHP割合で計算するため、HP6倍試合でも通常試合と同じ数値になる。味方にK-Thaがいる場合、戦闘開始時にHP上限+15。チャージは通常攻撃1.25（両ゲージ）、スキル後+3。" },
+  ktha:    { displayName:"K-Tha", role:"サポート・回復", skillName:"《カラオケモード》／《集中モード》", skillReading:"", share:true, formula:"normal", defeat:"Bye Bye K-THA", profile:"モードを切り替えて味方を支えるサポート。チャージは特殊で、戦闘開始時にウルトが満タンになり、自分のターン開始ごとに自動でたまっていく（通常攻撃・スキルでのチャージは0）。", skillDesc:"ウルトでカラオケモード⇔集中モード（イーストモード）を切り替える（開始時はカラオケモード）。カラオケモード：自分のダメージ+5%（モード中永続）、通常攻撃すると味方全員がHP10回復。集中モード：味方全員 回避+75（モード中永続）、通常攻撃すると味方全員DFD+10（1ターン、重複不可）。自分のターン開始ごとにウルト+2.5（上限5）、ハイチャー+2.23（上限20、ハイチャー中は加算なし）。特性：味方がベーシスト状態の間、自分のHP以外の全ステータス+30。味方がベーシスト状態のときに通常攻撃すると、その味方の全ステータス+5%（2ターン、重複不可）と、自分とその味方にダメージブースト15%（2ターン、重複不可）を付ける。" },
+  ayumu:   { displayName:"Ayumu", role:"コントローラー", skillName:"《ファッション》", skillReading:"ファッション", share:true, formula:"normal", defeat:"Bye Bye AYUMU", profile:"相手の回避をうばい、味方全員で共有する回避コントローラー。回避200を持ち、ウルトでさらに回避を積み上げていく。", skillDesc:"2ターンかけて自分の回避+150（毎ターン開始時に+75ずつ、永続）。通常攻撃は普通の攻撃に加え、命中した相手の回避を85うばう（2ターン、重複あり）。うばった分は味方全員に回避+85（2ターン、重複あり）として共有される。チャージは通常攻撃1、スキル後+1。" },
+  okzk:    { displayName:"OKZK", role:"サポート・コントローラー", skillName:"《すいとう》", skillReading:"スイトウ", share:true, formula:"normal", defeat:"Bye Bye OKZK", profile:"味方の回避を底上げし、相手の回避を下げる回避サポーター。堅実なステータスでチームの命中と回避を支える。", skillDesc:"味方全員の回避+100（3ターン、重複不可）。通常攻撃は普通の攻撃。チャージは通常攻撃1、スキル後+1。" }
 };
 // takahashiのステージ名（インデックス0＝ステージ1）
 var STAGE_NAMES=["《日本編》","《未来編》","《宇宙編》","《旧レジェンド》","《真レジェンド》","《零レジェンド》"];
 // ウルト表示名：takahashiは「上がった先のステージ名」、それ以外は通常のスキル名
 function ultLabel(f, hyper){
+  if(f && f.key==="ktha"){
+    if(hyper) return "《覚醒モード》";
+    return f.mode==="focus" ? "《カラオケモード》" : "《集中モード》";
+  }
   if(f && f.key==="takahashi"){
     var dest=Math.min((f.stage||1)+(hyper?2:1),6);
     return STAGE_NAMES[dest-1];
@@ -755,6 +775,18 @@ function buildDef(key){
     case "takahashi": return {
       attack:{ effect:[NONE,0,0], charge:p.atkCharge, hyperCharge:p.atkCharge, dmg:"all", eff:null, select:false },
       skill:{ damage:0, effect:[NONE,0,0], charge:p.skillCharge, dmg:null, eff:null, select:false, self:{ stageUp:true } } };
+    case "higashisu": return {
+      attack:{ effect:[NONE,0,0], charge:p.atkCharge, hyperCharge:p.atkCharge, dmg:"all", eff:null, select:false },
+      skill:{ damage:0, effect:[NONE,0,0], charge:p.skillCharge, dmg:"all", eff:null, select:false } };
+    case "ktha": return {
+      attack:{ effect:[NONE,0,0], charge:p.atkCharge, hyperCharge:p.atkCharge, dmg:"all", eff:null, select:false },
+      skill:{ damage:0, effect:[NONE,0,0], charge:p.skillCharge, dmg:null, eff:null, select:false } };
+    case "ayumu": return {
+      attack:{ effect:[NONE,0,0], charge:p.atkCharge, hyperCharge:p.atkCharge, dmg:"all", eff:null, select:false },
+      skill:{ damage:0, effect:[NONE,0,0], charge:p.skillCharge, dmg:null, eff:null, select:false, self:{ fashion:true } } };
+    case "okzk": return {
+      attack:{ effect:[NONE,0,0], charge:p.atkCharge, hyperCharge:p.atkCharge, dmg:"all", eff:null, select:false },
+      skill:{ damage:0, effect:[NONE,0,0], charge:p.skillCharge, dmg:null, eff:null, select:false, self:{ evadeTeam:true } } };
   }
 }
 
@@ -781,6 +813,11 @@ function Fighter(key, side){
   this.jiyuCd=0;                // fuji《自由へ》クールタイム残り
   this.shunLeft=0;              // fuji《フジシュン》シュンモード残りターン
   this.stage = (key==="takahashi") ? 1 : 0;   // takahashiのステージ（1〜6・永続。ウルトで上がる）
+  this.mode = (key==="ktha") ? "karaoke" : null;  // kthaのモード（"karaoke"／"focus"。開始時はカラオケ）
+  this.awakenLeft = 0;          // ktha《覚醒モード》の残りターン（0より大きい間は両モードの効果を得る）
+  this.fashionLeft = 0;         // ayumu《ファッション》の残り上昇回数（ターン開始時に fashionPer ずつ永続上昇）
+  this.fashionPer = 0;          // ayumu《ファッション》の1回あたりの上昇量
+  if(key==="ktha") this.charge = params.g.skillCost;  // kthaは戦闘開始時にウルトが満タン
 }
 Fighter.prototype.alive=function(){ return this.hp>0; };
 Fighter.prototype.has=function(k){ return this.statuses.some(function(s){return s.kind===k;}); };
@@ -827,21 +864,34 @@ function kbuffPct(f, stat){
   f.statuses.forEach(function(s){ if(s.kind===KBUFF && (stat==="dfd" || s.all)) total+=s.value; });
   return total;
 }
+// ktha特性：味方がベーシスト状態の間、kthaのHP以外の全ステータス+30
+function kthaTraitActive(f){
+  return !!f && f.key==="ktha" && !!f.teamRef && f.teamRef.some(function(x){ return x!==f && x.alive() && x.has(BASSIST); });
+}
+// ktha集中モード（または覚醒モード中）の味方がチームにいるか：味方全員の回避+75（モード中永続）
+function focusAuraActive(f){
+  return !!f && !!f.teamRef && f.teamRef.some(function(x){ return x.key==="ktha" && x.alive() && ((x.awakenLeft||0)>0 || x.mode==="focus"); });
+}
 function effectiveJst(f){
-  var kb = 1+0.01*kbuffPct(f,"jst");
+  if(f.has(JST_ZERO)) return 0;
+  var kb = (1+0.01*kbuffPct(f,"jst"))*(1+0.01*f.sum(KBOOST));
   var base = f.jst + ((f.jiyuLeft||0)>0 ? params.c.fuji.jiyuStatUp : 0);
-  return Math.max(0, base*kb - f.sum(JST_DOWN) + f.sum(EVADE_UP));
+  if(kthaTraitActive(f)) base += params.c.ktha.traitBonus;
+  if(focusAuraActive(f)) base += params.c.ktha.focusJst;
+  return Math.max(0, base*kb - f.sum(JST_DOWN) - f.sum(JSTCUT) + f.sum(EVADE_UP));
 }
 // 実効DFD：基礎DFD＋固定ボーナス（fuji作使モード+10／ryo味方生存時+45）に、%系バフ・デバフを適用した値
 function flatDfdBonus(f){
   var b=0;
   if((f.jiyuLeft||0)>0) b+=params.c.fuji.jiyuStatUp;
   if(f.key==="ryo" && f.teamRef && f.teamRef.some(function(x){ return x!==f && x.alive(); })) b+=params.c.ryo.dfdBonus;
+  if(kthaTraitActive(f)) b+=params.c.ktha.traitBonus;
+  b+=f.sum(FOCUSDFD);
   return b;
 }
 function effDfdValue(f){
   var base=f.dfd + flatDfdBonus(f);
-  var v=base*(1+0.01*f.sum(DFD_UP))*(1+0.01*kbuffPct(f,"dfd"));
+  var v=base*(1+0.01*f.sum(DFD_UP))*(1+0.01*kbuffPct(f,"dfd"))*(1+0.01*f.sum(KBOOST));
   v*=Math.max(0, 1-0.01*f.sum(DFD_DOWN)-0.01*f.sum(YOKYA));
   return v;
 }
@@ -865,6 +915,7 @@ function tryEvade(t, log, ignoreEvade){
 function effAtkBase(f){
   var b=f.atk + ((f.jiyuLeft||0)>0 ? params.c.fuji.jiyuStatUp : 0);
   if(f.key==="takahashi") b += (f.stage||1)*((params.c.takahashi&&params.c.takahashi.stageAtk)||15);
+  if(kthaTraitActive(f)) b += params.c.ktha.traitBonus;
   return b;
 }
 function calcDamage(att, dfn, dfdIgnorePct){
@@ -873,7 +924,7 @@ function calcDamage(att, dfn, dfdIgnorePct){
     return Math.max(1, r2((effDfdValue(att)-effDfdValue(dfn))*params.c.cota.dmgPct/100));
   }
   var atkBase = effAtkBase(att);
-  var atk = atkBase*(1+0.01*kbuffPct(att,"atk"))*Math.max(0,1-0.01*att.sum(ATK_DOWN));
+  var atk = atkBase*(1+0.01*kbuffPct(att,"atk"))*(1+0.01*att.sum(KBOOST))*Math.max(0,1-0.01*att.sum(ATK_DOWN));
   var dfd = effDfdValue(dfn);
   if(dfdIgnorePct) dfd *= (1-dfdIgnorePct);
   var base = 0.10*atk - 0.05*dfd;
@@ -1044,6 +1095,21 @@ function startTurnFx(f, log){
   if(f.key==="fuji" && (f.shunLeft||0)>0 && f.hp>0){ f.hp=r2(Math.min(f.maxHp,f.hp+params.c.fuji.shunHeal)); log("  "+f.key+" はシュンモードで "+params.c.fuji.shunHeal+" 回復"); }
   // fuji《自由へ》：自分のターン開始時にも発動条件を判定する（1対1など最初から1人の場合）
   maybeJiyu(f, log);
+  // kthaの自動チャージ：自分のターン開始ごとにウルト+2.5（上限5）、ハイチャー+2.23（上限20、ハイチャー中は加算なし）
+  if(f.key==="ktha" && f.hp>0){
+    f.charge=Math.min(params.g.skillCost, r2(f.charge+params.c.ktha.ultAuto));
+    var kHypMsg;
+    if((f.hyperLeft||0)<=0){ f.hyperGauge=Math.min(params.g.hyperNeed, r2((f.hyperGauge||0)+params.c.ktha.hyperAuto)); kHypMsg="ハイチャー +"+params.c.ktha.hyperAuto+"（"+(f.hyperGauge||0).toFixed(2)+"/"+params.g.hyperNeed+"）"; }
+    else kHypMsg="ハイチャーは発動中のため加算なし";
+    log("  "+f.key+" の自動チャージ：ウルト +"+params.c.ktha.ultAuto+"（"+f.charge.toFixed(2)+"/"+params.g.skillCost+"）、"+kHypMsg);
+  }
+  // ayumu《ファッション》：ターン開始時に自分の回避が永続上昇する（残り回数ぶん）
+  if(f.key==="ayumu" && (f.fashionLeft||0)>0 && f.hp>0){
+    f.jst=r2(f.jst+f.fashionPer);
+    if(f.hyperBase) f.hyperBase.jst=r2(f.hyperBase.jst+f.fashionPer);
+    f.fashionLeft-=1;
+    log("  "+f.key+" の《ファッション》で回避 +"+f.fashionPer+"（永続・現在 "+r2(f.jst)+"、残り "+f.fashionLeft+" 回）");
+  }
   // ガジェットのクールタイムは自分のターン開始時に1減る（効果継続中は減らない）
   if(f.gadgetEffectTurns<=0 && f.gadgetCd>0) f.gadgetCd-=1;
   f.gadgetUsed=false;
@@ -1082,6 +1148,69 @@ function takahashiBuffyAttack(user, chosen, enemies, opts, log){
   }
   return {hits:hits, silenceLanded:false, totalDmg:totalDmg, hitTargets:hitTargets, landedTargets:[]};
 }
+// higashisu・ktha向けの最終ダメージ倍率（ベーシスト状態+5%／ダメージブースト）
+function finalDmgMult(f){
+  var m=1;
+  if(f.key==="higashisu" && f.has(BASSIST)) m*=1.05;
+  if(f.sum(DMGBOOST)>0) m*=1+f.sum(DMGBOOST)/100;
+  return m;
+}
+// higashisuの通常攻撃：敵全員に残りHP割合ダメージ（DFD無視・シールドは削る、回避判定あり）。
+// 割合はHP倍率で割って計算するので、HP6倍試合でも通常試合と同じ数値になる。攻撃後にベーシスト状態（2ターン）に入る
+function higashisuAttack(user, enemies, hyper, log){
+  var p=params.c.higashisu;
+  var pct=hyper?p.buffyPct:p.pctDmg, minD=p.pctMin;
+  var hits=0, totalDmg=0, hitTargets=[];
+  living(enemies).forEach(function(t){
+    if(tryEvade(t,log,false)) return;
+    var dmg=Math.max(minD, r2((t.hp/(t.hpScale||1))*pct/100));
+    dmg=r2(dmg*finalDmgMult(user));
+    log("  "+t.key+" に "+dmg.toFixed(0)+" ダメージ（残りHPの"+pct+"%・DFD無視）");
+    dealDamage(t,dmg,log); hits++; totalDmg=r2(totalDmg+dmg); hitTargets.push({t:t,dmg:dmg});
+  });
+  user.statuses=user.statuses.filter(function(s){return s.kind!==BASSIST;});
+  user.statuses.push({kind:BASSIST,turns:2,value:5});
+  log("  "+user.key+" はベーシスト状態になった（2ターン・自分の最終ダメージ+5%）");
+  return {hits:hits, silenceLanded:false, totalDmg:totalDmg, hitTargets:hitTargets, landedTargets:[]};
+}
+// higashisuのウルト《クソゲー》：敵全員に総HP割合ダメージ（DFD無視）、与えた合計の1/3を回復。ハイチャウルは敵全員1ターン沈黙も追加
+function higashisuUlt(user, enemies, hyper, log){
+  var p=params.c.higashisu;
+  var total=0, hits=0, hitTargets=[];
+  living(enemies).forEach(function(t){
+    var dmg=Math.max(p.ultMin, r2((t.maxHp/(t.hpScale||1))*p.ultPct/100));
+    dmg=r2(dmg*finalDmgMult(user));
+    log("  "+t.key+" に "+dmg.toFixed(0)+" ダメージ（総HPの"+p.ultPct+"%・DFD無視）");
+    dealDamage(t,dmg,log); hits++; total=r2(total+dmg); hitTargets.push({t:t,dmg:dmg});
+  });
+  if(total>0){
+    var heal=r2(total/3);
+    user.hp=r2(Math.min(user.maxHp,user.hp+heal));
+    log("  "+user.key+" は与えた合計ダメージの1/3＝"+heal.toFixed(0)+" 回復した");
+  }
+  var sil=false;
+  if(hyper){
+    living(enemies).forEach(function(t){ applyEffect(user,t,[SILENT,1,0],[],log); sil=true; });
+  }
+  return {hits:hits, silenceLanded:sil, totalDmg:total, hitTargets:hitTargets, landedTargets:[]};
+}
+// kthaのウルト：カラオケモード⇔集中モードの切り替え。ハイチャウルは《覚醒モード》（3ターン両モードの効果、終了後元のモードに戻る）
+function kthaUlt(user, hyper, log){
+  if(hyper){
+    if((user.awakenLeft||0)>0){ log("  "+user.key+" はすでに《覚醒モード》だ"); }
+    else {
+      user.awakenLeft=params.g.hyperTurns;
+      log("  "+user.key+" は《覚醒モード》になった（"+user.awakenLeft+"ターン・カラオケと集中の両方の効果。終了後は元のモードに戻る）");
+    }
+  } else if(user.mode==="focus"){
+    user.mode="karaoke";
+    log("  "+user.key+" はカラオケモードに切り替わった（自分のダメージ+"+params.c.ktha.karaokeDmgPct+"%・通常攻撃で味方全員HP"+params.c.ktha.karaokeHeal+"回復）");
+  } else {
+    user.mode="focus";
+    log("  "+user.key+" は集中モード（イーストモード）に切り替わった（味方全員 回避+"+params.c.ktha.focusJst+"・通常攻撃で味方全員DFD+"+params.c.ktha.focusDfd+"）");
+  }
+  return {hits:0, silenceLanded:false, totalDmg:0, hitTargets:[], landedTargets:[]};
+}
 function performAction(user, action, allies, enemies, log){
   if(action.type==="pass"){
     log(user.has(SILENT)?"  "+user.key+" は沈黙中のため行動できなかった":"  "+user.key+" は行動できなかった");
@@ -1094,6 +1223,10 @@ function performAction(user, action, allies, enemies, log){
   if(user.nextDmgPct>0){ opts.dmgMult=1+user.nextDmgPct/100; }
   // fujiガジェット：与えるダメージ+10%（シュンモードの固定ダメージには乗らない）
   if(user.sum(DMG_UP)>0 && !(action.type!=="skill" && (user.shunLeft||0)>0)){ opts.dmgMult=(opts.dmgMult||1)*(1+user.sum(DMG_UP)/100); }
+  // ダメージブースト（kthaが付ける+15%など）
+  if(user.sum(DMGBOOST)>0){ opts.dmgMult=(opts.dmgMult||1)*(1+user.sum(DMGBOOST)/100); }
+  // kthaカラオケモード（または覚醒モード中）：自分のダメージ+5%
+  if(user.key==="ktha" && ((user.awakenLeft||0)>0 || user.mode==="karaoke")){ opts.dmgMult=(opts.dmgMult||1)*(1+params.c.ktha.karaokeDmgPct/100); }
   // dragon1のスキル（ハイチャウル含む）には残りHP12.5%未満の即死ルールを適用する。通常攻撃には適用しない
   if(action.type==="skill" && user.key==="dragon1") opts.dragonSkill=true;
   if(action.type==="skill"){
@@ -1155,6 +1288,20 @@ function performAction(user, action, allies, enemies, log){
           log("  "+user.key+" は最終ステージに到達したため、ウルトはたまらなくなり発動できなくなった");
         }
       }
+      // ayumu《ファッション》：2ターンかけて自分の回避が永続上昇する（毎ターン開始時に+ultPer。ハイチャウルは1回あたり hyperUltPer）
+      if(cfg.self.fashion){
+        user.fashionLeft=params.c.ayumu.ultTurns;
+        user.fashionPer=hyper?params.c.ayumu.hyperUltPer:params.c.ayumu.ultPer;
+        log("  "+user.key+" の《ファッション》："+user.fashionLeft+"ターンかけて毎ターン開始時に回避 +"+user.fashionPer+"（合計 +"+(user.fashionPer*user.fashionLeft)+"・永続）");
+      }
+      // okzk《すいとう》：味方全員の回避+100（重複不可＝付け直し）
+      if(cfg.self.evadeTeam){
+        for(i=0;i<buffed.length;i++){ a=buffed[i]; if(!a.alive()) continue;
+          a.statuses=a.statuses.filter(function(s){return s.kind!==EVADE_UP;});
+          a.statuses.push({kind:EVADE_UP,turns:params.c.okzk.suitouTurns,value:params.c.okzk.suitouJst});
+        }
+        log("  味方全員の回避 +"+params.c.okzk.suitouJst+"（"+params.c.okzk.suitouTurns+"ターン・重複不可）");
+      }
     }
     if(user.key==="koshii"){
       // シールドが破られていない間だけ付くステータス上昇（最大2ターン）。通常スキルは耐久のみ、ハイチャウルは攻撃・回避・耐久すべて
@@ -1177,9 +1324,16 @@ function performAction(user, action, allies, enemies, log){
       if(user.key==="dragon1") opts.dfdIgnore=0.10;
       if(user.key==="haruki") opts.dfdIgnore=0.20;
       if(user.key==="koshii") opts.dmgMult=(opts.dmgMult||1)*1.10;
+      if(user.key==="okzk") opts.dmgMult=(opts.dmgMult||1)*(1+params.c.okzk.buffyDmgPct/100);
       if(user.key==="koiku") opts.onHit=function(t,d,l){ t.statuses.push({kind:DOT,turns:3,value:10}); l("  "+t.key+" に固定ダメージ10/ターン（3ターン・重ねがけ可）"); };
     } else {
       log(user.key+" の攻撃！");
+    }
+    // ayumuの通常攻撃：命中した相手の回避をうばう（2ターン・重複あり）。うばった合計は後で味方全員に共有する
+    if(user.key==="ayumu"){
+      var stealAmt=params.c.ayumu.steal+(hyper?params.c.ayumu.buffyStealBonus:0);
+      opts._stolen=0;
+      opts.onHit=function(t,d,l){ t.statuses.push({kind:JST_DOWN,turns:2,value:stealAmt}); opts._stolen+=stealAmt; l("  "+t.key+" の回避を "+stealAmt+" うばった（2ターン・重複あり）"); };
     }
     // fujiシュンモード：通常攻撃が固定5ダメージ（DFD無視）に変わり、命中した相手のシールドを解除する
     if(user.key==="fuji" && (user.shunLeft||0)>0){ fixed=params.c.fuji.shunFixedDmg; opts.shunHit=true; }
@@ -1191,10 +1345,25 @@ function performAction(user, action, allies, enemies, log){
     buffed.forEach(function(a){ harukiPreHp[a.key]=a.hp; });
   }
   var res;
-  if(action.type!=="skill" && hyper && user.key==="takahashi"){
+  if(action.type!=="skill" && user.key==="higashisu"){
+    res=higashisuAttack(user, enemies, hyper, log);
+  } else if(action.type==="skill" && user.key==="higashisu"){
+    res=higashisuUlt(user, enemies, hyper, log);
+  } else if(action.type==="skill" && user.key==="ktha"){
+    res=kthaUlt(user, hyper, log);
+  } else if(action.type!=="skill" && hyper && user.key==="takahashi"){
     res=takahashiBuffyAttack(user, action.target||null, enemies, opts, log);
   } else {
     res=resolveAction(user, action.target||null, enemies, cfg, buffed, fixed, log, opts);
+  }
+  // okzkハイチャウル：《すいとう》に加えて敵全員を1ターン沈黙させる（回避判定あり）
+  if(action.type==="skill" && hyper && user.key==="okzk"){
+    var okSil=false;
+    living(enemies).forEach(function(e){
+      if(tryEvade(e,log,false)){ log("  "+e.key+" は沈黙を回避した"); return; }
+      applyEffect(user, e, [SILENT,1,0], buffed, log); okSil=true;
+    });
+    if(okSil) res.silenceLanded=true;
   }
   // cotaハイチャウル：DFD50%ダウンに加え、効果が当たった敵全員を1ターン沈黙させる
   if(action.type==="skill" && hyper && user.key==="cota"){
@@ -1250,6 +1419,10 @@ function performAction(user, action, allies, enemies, log){
   var hyperGain = cfg.dmg==null ? cfg.charge : (typeof cfg.hyperCharge==="number"?cfg.hyperCharge:cfg.charge)*effHits;
   // cota特性：通常攻撃のチャージは固定値ではなく、与えたダメージ×4%（両ゲージ同率）。シュンfujiへのダメージ分は除く
   if(user.key==="cota" && action.type!=="skill"){ gain=r2(effTotalDmg*params.c.cota.dealtChargePct/100); hyperGain=gain; }
+  // higashisuのスキル後チャージは命中数によらず+3固定（両ゲージ）
+  if(user.key==="higashisu" && action.type==="skill"){ gain=params.c.higashisu.skillCharge; hyperGain=params.c.higashisu.skillCharge; }
+  // kthaは通常攻撃・スキルではチャージしない（ターン開始時の自動チャージのみ）
+  if(user.key==="ktha"){ gain=0; hyperGain=0; }
   // fujiバフィー攻撃：ダメージを与えた時、ウルトチャージ+1（当てた敵1人につき。ハイチャーゲージには入らない）。シュンfujiへのヒット分は数えない
   if(action.type!=="skill" && hyper && user.key==="fuji" && effTotalDmg>0){ gain=r2(gain+effHits*1); }
   if(action.type!=="skill" && shunHits>0){
@@ -1290,6 +1463,45 @@ function performAction(user, action, allies, enemies, log){
   if(action.type!=="skill" && hyper && user.key==="minagawa" && effTotalDmg>0){
     user.addCharge(1.5);
     log("  "+user.key+" のチャージ +1.5（バフィー攻撃）");
+  }
+  // ayumu：うばった回避の合計を味方全員に共有する（2ターン・重複あり）
+  if(action.type!=="skill" && user.key==="ayumu" && opts._stolen>0){
+    var ayAllies=living(allies);
+    for(i=0;i<ayAllies.length;i++){ ayAllies[i].statuses.push({kind:EVADE_UP,turns:2,value:opts._stolen}); }
+    log("  うばった回避 "+opts._stolen+" を味方全員に共有した（2ターン・重複あり）");
+  }
+  // kthaの通常攻撃の追加効果（モード効果とベーシスト連携）
+  if(action.type!=="skill" && user.key==="ktha"){
+    var kAllies=living(allies);
+    var bassistAlly=null;
+    for(i=0;i<kAllies.length;i++){ if(kAllies[i]!==user && kAllies[i].has(BASSIST)){ bassistAlly=kAllies[i]; break; } }
+    if(bassistAlly){
+      bassistAlly.statuses=bassistAlly.statuses.filter(function(s){return s.kind!==KBOOST;});
+      bassistAlly.statuses.push({kind:KBOOST,turns:2,value:params.c.ktha.boostPct});
+      [user,bassistAlly].forEach(function(x){
+        x.statuses=x.statuses.filter(function(s){return s.kind!==DMGBOOST;});
+        x.statuses.push({kind:DMGBOOST,turns:2,value:params.c.ktha.dmgBoostPct});
+      });
+      log("  ベーシスト状態の "+bassistAlly.key+" の全ステータス +"+params.c.ktha.boostPct+"%（2ターン）、自分と "+bassistAlly.key+" にダメージブースト +"+params.c.ktha.dmgBoostPct+"%（2ターン）");
+    }
+    if((user.awakenLeft||0)>0 || user.mode==="karaoke"){
+      for(i=0;i<kAllies.length;i++){ kAllies[i].hp=r2(Math.min(kAllies[i].maxHp, kAllies[i].hp+params.c.ktha.karaokeHeal)); }
+      log("  カラオケモード：味方全員が HP"+params.c.ktha.karaokeHeal+" 回復");
+    }
+    if((user.awakenLeft||0)>0 || user.mode==="focus"){
+      for(i=0;i<kAllies.length;i++){ a=kAllies[i];
+        a.statuses=a.statuses.filter(function(s){return s.kind!==FOCUSDFD;});
+        a.statuses.push({kind:FOCUSDFD,turns:1,value:params.c.ktha.focusDfd});
+      }
+      log("  集中モード：味方全員のDFD +"+params.c.ktha.focusDfd+"（1ターン・重複不可）");
+    }
+  }
+  // kthaバフィー攻撃：与えたダメージの25%を味方全員が回復
+  if(action.type!=="skill" && hyper && user.key==="ktha" && res.totalDmg>0){
+    var kHeal=r2(res.totalDmg*params.c.ktha.buffyHealPct/100);
+    var kTeam=living(allies);
+    for(i=0;i<kTeam.length;i++){ kTeam[i].hp=r2(Math.min(kTeam[i].maxHp, kTeam[i].hp+kHeal)); }
+    log("  味方全員が与えたダメージの"+params.c.ktha.buffyHealPct+"%＝"+kHeal.toFixed(0)+" ずつ回復（バフィー攻撃）");
   }
   if(action.type!=="skill" && hyper && user.key==="cota" && res.totalDmg>0){
     // バフィー攻撃：与えたダメージの10%を自分に充てん（回復）する
@@ -1391,6 +1603,39 @@ function performGadget(user, allies, enemies, req, log){
       user.hp=r2(Math.min(user.maxHp,user.hp+tkHeal));
       log(user.key+" のガジェット！ 自分を "+tkHeal+" 回復");
       user.gadgetCd=cd; break; }
+    case "higashisu": {
+      user.statuses.push({kind:EVADE_UP,turns:2,value:params.c.higashisu.gadgetJst});
+      user.gadgetEffectTurns=1;
+      log(user.key+" のガジェット！ 自分の回避 +"+params.c.higashisu.gadgetJst+"（1ターン）");
+      break; }
+    case "ktha": {
+      var kCur=user.statuses.filter(function(s){return s.kind===SHIELD;}).reduce(function(x,s){return x+s.value;},0);
+      var kNv=Math.max(kCur,params.c.ktha.gadgetShield);
+      user.statuses=user.statuses.filter(function(s){return s.kind!==SHIELD;});
+      user.statuses.push({kind:SHIELD,turns:null,value:kNv});
+      log(user.key+" のガジェット！ 自分にシールド "+kNv);
+      user.gadgetCd=cd; break; }
+    case "ayumu": {
+      var aliveAy=living(enemies); if(!aliveAy.length) return false;
+      t=(req.target&&req.target.alive())?req.target:rndPick(aliveAy);
+      if(tryEvade(t,log,false)){ log(user.key+" のガジェットは回避された"); }
+      else {
+        t.statuses=t.statuses.filter(function(s){return s.kind!==JST_ZERO;});
+        t.statuses.push({kind:JST_ZERO,turns:1,value:0});
+        log(user.key+" のガジェット！ "+t.key+" の回避を1ターン0にした");
+      }
+      user.gadgetEffectTurns=1;
+      break; }
+    case "okzk": {
+      var aliveOk=living(enemies); if(!aliveOk.length) return false;
+      for(i=0;i<aliveOk.length;i++){ t=aliveOk[i];
+        if(tryEvade(t,log,false)){ log("  "+t.key+" は《彼女自慢》を回避した"); continue; }
+        t.statuses=t.statuses.filter(function(s){return s.kind!==JSTCUT;});
+        t.statuses.push({kind:JSTCUT,turns:params.c.okzk.gadgetTurns,value:params.c.okzk.gadgetJstDown});
+        log("  "+t.key+" の回避 -"+params.c.okzk.gadgetJstDown+"（"+params.c.okzk.gadgetTurns+"ターン・重複不可）");
+      }
+      log(user.key+" のガジェット《彼女自慢》！");
+      user.gadgetCd=cd; break; }
     default: return false;
   }
   user.gadgetUsed=true;
@@ -1425,6 +1670,11 @@ function endTurnHyper(user, log){
       if(user.shunLeft<=0) log("  "+user.key+" のシュンモードが終了した");
     }
   }
+  // ktha《覚醒モード》の残りターンを進める（ハイチャー終了時にも元のモードへ戻る）
+  if((user.awakenLeft||0)>0){
+    user.awakenLeft-=1;
+    if(user.awakenLeft<=0) log("  "+user.key+" の《覚醒モード》が終了し、元のモード（"+(user.mode==="focus"?"集中モード":"カラオケモード")+"）に戻った");
+  }
   if(user.hyperLeft>0){
     user.hyperLeft-=1;
     if(user.hyperLeft<=0 && user.hyperBase){
@@ -1432,6 +1682,7 @@ function endTurnHyper(user, log){
       if(user.hp>user.maxHp) user.hp=user.maxHp;
       user.hyperBase=null;
       log("  "+user.key+" のハイチャーが終了した");
+      if((user.awakenLeft||0)>0){ user.awakenLeft=0; log("  "+user.key+" の《覚醒モード》が終了し、元のモードに戻った"); }
     }
   }
 }
@@ -1454,6 +1705,17 @@ function cpuChoose(c, enemies, allies){
     return {type:"pass",target:null};
   }
   var alive=living(enemies);
+  if(c.key==="ktha"){
+    // ハイチャー中なら《覚醒モード》を使う
+    if(c.hyperLeft>0 && (c.awakenLeft||0)<=0 && c.canSkill()) return {type:"skill",target:null};
+    if(c.canSkill()){
+      // 味方のHPが減っていたら集中モード、余裕があればカラオケモードを選ぶ
+      var needFocus=(allies||[]).some(function(a){ return a.alive() && a.hp < a.maxHp*0.6; });
+      var desired=needFocus?"focus":"karaoke";
+      if((c.awakenLeft||0)<=0 && c.mode!==desired) return {type:"skill",target:null};
+    }
+    return {type:"attack",target:rndPick(alive)};
+  }
   if(c.canSkill()){
     var a={type:"skill",target:rndPick(alive)};
     if(c.key==="koshii" && c.hyperLeft>0 && allies) a.allyTarget=rndPick(living(allies));
@@ -1470,6 +1732,7 @@ function cpuFreeActions(c, allies, enemies, log){
     if(c.key==="takahashi" && c.hp > c.maxHp - params.c.takahashi.gadgetHeal) return;
     var req={};
     if(c.key==="haruki"){ var al=living(enemies); if(al.length) req.target=rndPick(al); }
+    if(c.key==="ayumu"){ var al2=living(enemies); if(al2.length){ al2.sort(function(x,y){ return effectiveJst(y)-effectiveJst(x); }); req.target=al2[0]; } }
     performGadget(c, allies, enemies, req, log);
   }
 }
@@ -1537,7 +1800,19 @@ function statusParts(f){
     else if(s.kind===GCHG) parts.push({label:"チャージ率アップ+"+fmtNum(s.value)+"%（ガジェット・残り"+s.turns+"）", cls:"buff"});
     else if(s.kind===DMG_UP) parts.push({label:"ダメージアップ"+fmtNum(s.value)+"%（残り"+s.turns+"）", cls:"buff"});
     else if(s.kind===REGEN) parts.push({label:"持続回復+"+fmtNum(s.value)+"（残り"+s.turns+"）", cls:"buff"});
+    else if(s.kind===BASSIST) parts.push({label:"ベーシスト状態（残り"+s.turns+"・最終ダメージ+5%）", cls:"buff"});
+    else if(s.kind===KBOOST) parts.push({label:"全ステータス+"+fmtNum(s.value)+"%（残り"+s.turns+"）", cls:"buff"});
+    else if(s.kind===DMGBOOST) parts.push({label:"ダメージブースト+"+fmtNum(s.value)+"%（残り"+s.turns+"）", cls:"buff"});
+    else if(s.kind===JST_ZERO) parts.push({label:"回避0（残り"+s.turns+"）", cls:"debuff"});
+    else if(s.kind===JSTCUT) parts.push({label:"回避ダウン-"+fmtNum(s.value)+"（残り"+s.turns+"）", cls:"debuff"});
+    else if(s.kind===FOCUSDFD) parts.push({label:"DFD+"+fmtNum(s.value)+"（集中モード・残り"+s.turns+"）", cls:"buff"});
   });
+  if(f.key==="ktha"){
+    if((f.awakenLeft||0)>0) parts.push({label:"覚醒モード（両モード・残り"+f.awakenLeft+"）", cls:"buff"});
+    else if(f.mode==="focus") parts.push({label:"集中モード（イースト）", cls:"neutral"});
+    else parts.push({label:"カラオケモード", cls:"neutral"});
+  }
+  if(f.key==="ayumu" && (f.fashionLeft||0)>0) parts.push({label:"《ファッション》継続中（ターン開始時 回避+"+fmtNum(f.fashionPer||0)+"・残り"+f.fashionLeft+"回）", cls:"buff"});
   if((f.shunLeft||0)>0) parts.push({label:"シュンモード（無敵・残り"+f.shunLeft+"）", cls:"buff"});
   if((f.jiyuLeft||0)>0) parts.push({label:"作使モード（全ステ+10・残り"+f.jiyuLeft+"）", cls:"buff"});
   if(f.nextDmgPct>0) parts.push({label:"次の攻撃ダメージ+"+fmtNum(f.nextDmgPct)+"%", cls:"buff"});
@@ -1557,16 +1832,21 @@ function statusChipsHtml(f){
 }
 function fighterSnap(f){
   return { key:f.key, side:f.side, hp:f.hp, maxHp:f.maxHp, charge:f.charge, atk:f.atk, stage:f.stage||0,
+    mode:f.mode||null, awakenLeft:f.awakenLeft||0, fashionLeft:f.fashionLeft||0, fashionPer:f.fashionPer||0,
     jiyuLeft:f.jiyuLeft||0, jiyuCd:f.jiyuCd||0, shunLeft:f.shunLeft||0,
     hyperGauge:f.hyperGauge||0, hyperLeft:f.hyperLeft||0, gadgetCd:f.gadgetCd||0,
     gadgetEffectTurns:f.gadgetEffectTurns||0, gadgetUsed:!!f.gadgetUsed, nextDmgPct:f.nextDmgPct||0,
     statuses:f.statuses.map(function(s){return {kind:s.kind,turns:s.turns,value:s.value,all:!!s.all};}) };
 }
 // ================= バトル演出（差分検出：ふるえ・浮動数値・1行ログ） =================
-var CHAR_SHAPE={ takahiro:"◆", koiku:"▲", dragon1:"●", haruki:"■", koshii:"★", minagawa:"✚", cota:"◉", ryo:"⬣", fuji:"✧", takahashi:"⬟" };
+var CHAR_SHAPE={ takahiro:"◆", koiku:"▲", dragon1:"●", haruki:"■", koshii:"★", minagawa:"✚", cota:"◉", ryo:"⬣", fuji:"✧", takahashi:"⬟", higashisu:"♪", ktha:"♬", ayumu:"❀", okzk:"⬢" };
 // キャラ選択カードの追加説明（takahashiのステージ制）
 function charCardExtra(key){
   if(key==="takahashi") return '<div class="stat">全体攻撃 ・ ステージ制（1〜6）：ウルトで上昇し、実効ATK＝ATK＋ステージ×15（最大180）</div>';
+  if(key==="higashisu") return '<div class="stat">割合ダメージ（残りHP15%・DFD無視）・ベーシスト状態で最終ダメージ+5%。K-Thaと組むとHP上限+15</div>';
+  if(key==="ktha") return '<div class="stat">開始時ウルト満タン＋ターン開始ごとに自動チャージ。ウルトでカラオケ⇔集中モード切替</div>';
+  if(key==="ayumu") return '<div class="stat">命中で相手の回避85をうばい味方全員に共有。ウルトで回避が永続上昇</div>';
+  if(key==="okzk") return '<div class="stat">ウルトで味方全員の回避+100、ガジェットで敵全員の回避-30</div>';
   return "";
 }
 var prevFighters={};      // cid -> {hp,charge,statusJson,pct,cpct}
@@ -1629,6 +1909,8 @@ function fighterHtml(f, kind, fx, activeCid, solo){
   var gadgetTxt = (f.gadgetEffectTurns>0) ? "効果中（残り"+f.gadgetEffectTurns+"）" : (f.gadgetCd>0 ? "あと"+f.gadgetCd+"ターン" : "使用可");
   // takahashiは現在のステージと実効ATKをカードに表示する
   var stageLine = f.key==="takahashi" ? '<div class="fnums">ステージ'+(f.stage||1)+' '+esc(STAGE_NAMES[(f.stage||1)-1]||"")+' ・ 実効ATK '+fmtNum((f.atk||0)+(f.stage||1)*((params.c.takahashi&&params.c.takahashi.stageAtk)||15))+'</div>' : '';
+  // kthaは現在のモードをカードに表示する
+  var modeLine = f.key==="ktha" ? '<div class="fnums">モード：'+((f.awakenLeft||0)>0 ? "覚醒モード（カラオケ＋集中）" : (f.mode==="focus" ? "集中モード（イースト）" : "カラオケモード"))+'</div>' : '';
   // ハイチャー発動中は、ゲージを隠している相手にも分かるようバッジで明示する
   var hyperBadge = (f.hyperLeft||0)>0 ? '<div class="hyper-badge">ハイチャー発動中！（残り'+f.hyperLeft+'ターン）</div>' : '';
   var bars;
@@ -1637,7 +1919,7 @@ function fighterHtml(f, kind, fx, activeCid, solo){
     bars='<div class="fbars">'
       +'<div class="fbar hp"><div class="fill" data-target="'+pct+'" style="width:'+startPct+'%"></div></div>'
       +'<div class="fnums">HP '+fmtNum(Math.max(0,f.hp))+' / '+f.maxHp+' ・ ガジェット '+gadgetTxt+'</div>'
-      +stageLine+hyperBadge+'</div>';
+      +stageLine+modeLine+hyperBadge+'</div>';
   } else {
     bars='<div class="fbars">'
       +'<div class="fbar hp"><div class="fill" data-target="'+pct+'" style="width:'+startPct+'%"></div></div>'
@@ -1645,7 +1927,7 @@ function fighterHtml(f, kind, fx, activeCid, solo){
       +'<div class="fbar hyper"><div class="fill" data-target="'+hpct+'" style="width:'+hpct+'%"></div></div>'
       +'<div class="fnums">HP '+fmtNum(Math.max(0,f.hp))+' / '+f.maxHp+' ・ チャージ '+Math.min(f.charge,params.g.skillCost).toFixed(1)+'/'+params.g.skillCost
       +'<br>ハイチャー '+fmtNum(f.hyperGauge||0)+'/'+params.g.hyperNeed+(f.hyperLeft>0?'（発動中 残り'+f.hyperLeft+'）':'')+' ・ ガジェット '+gadgetTxt+'</div>'
-      +stageLine+hyperBadge+'</div>';
+      +stageLine+modeLine+hyperBadge+'</div>';
   }
   var head='<div class="fhead"><div class="avatar">'+esc(f.key.charAt(0).toUpperCase())
     +'<span class="shape">'+esc(CHAR_SHAPE[f.key]||"●")+'</span></div>'
@@ -1683,7 +1965,17 @@ function makeBattle(picksA, picksB, hpMult){
     var maxN=Math.max(teamA.length, teamB.length);
     for(var i=0;i<maxN;i++){ if(teamA[i]) order.push(teamA[i]); if(teamB[i]) order.push(teamB[i]); }
   }
-  return { teamA:teamA, teamB:teamB, order:order, queue:[], round:1, logs:[], result:null, pending:null, acting:null, finished:false, hpMult:hpMult };
+  var battle={ teamA:teamA, teamB:teamB, order:order, queue:[], round:1, logs:[], result:null, pending:null, acting:null, finished:false, hpMult:hpMult };
+  // higashisu特性：味方にkthaがいる場合、戦闘開始時にHP上限+15（HP倍率ぶんも含めて加算）
+  [teamA,teamB].forEach(function(team){
+    var h=team.filter(function(f){return f.key==="higashisu";})[0];
+    if(h && team.some(function(f){return f.key==="ktha";})){
+      var bonus=r2(params.c.higashisu.kthaHpBonus*hpMult);
+      h.maxHp=r2(h.maxHp+bonus); h.hp=r2(h.hp+bonus);
+      battle.logs.push("higashisu は味方の ktha の存在でHP上限 +"+bonus+"（"+h.maxHp+"）になった");
+    }
+  });
+  return battle;
 }
 function teamAlive(team){ return team.some(function(f){return f.alive();}); }
 function battleLog(b, msg){ b.logs.push(msg); }
@@ -1883,7 +2175,7 @@ function freeActionHtml(v,p,me){
 function wireFreeActions(v,p,me){
   var gb=$("fa-gadget"), hb=$("fa-hyper");
   if(gb) gb.onclick=function(){
-    if(p.key==="haruki"){ uiFreeMode="gadget-target"; renderBattle(); }
+    if(p.key==="haruki"||p.key==="ayumu"){ uiFreeMode="gadget-target"; renderBattle(); }
     else useGadget({});
   };
   if(hb) hb.onclick=function(){ useHyper(); };
@@ -1904,7 +2196,7 @@ function renderActionArea(v){
   }
   var me=v.selfTeam.filter(function(f){return f.key===p.key;})[0];
   if(uiFreeMode==="gadget-target"){
-    label.textContent="ガジェットの対象を選んでください（haruki）";
+    label.textContent="ガジェットの対象を選んでください（"+p.key+"）";
     var aliveOppG=v.oppTeam.filter(function(f){return f.hp>0;});
     area.innerHTML='<div class="controls">'+aliveOppG.map(function(e){
       return '<button class="action act-gtarget" data-key="'+esc(e.key)+'">'+esc(e.key)+"（HP "+fmtNum(Math.max(0,e.hp))+"）</button>";
@@ -2314,7 +2606,11 @@ var CHAR_FIELDS={
   cota:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["dmgPct","ダメージ式の係数%（DFD差×この%）"],["dealtChargePct","与ダメチャージ%"],["takenChargePct","被ダメチャージ%"],["skillCharge","スキルチャージ"],["skillDfdDownPct","スキルDFDダウン%"],["skillDfdDownTurns","スキルDFDダウンターン"],["hyperDfdDownPct","ハイチャウルDFDダウン%"],["gadgetHeal","ガジェット合計回復量"],["gadgetCd","ガジェットCD（効果終了後）"]],
   ryo:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["takenChargePct","被ダメチャージ%"],["dfdBonus","味方生存時のDFDボーナス"],["shoulderPct","肩替わり%"],["regen","毎ターン開始時の回復量"],["gadgetDmgCut","ガジェットダメージ減少%"],["gadgetDfdUpPct","ガジェットDFD上昇%"],["gadgetChargePct","ガジェットチャージ率上昇%"],["gadgetCd","ガジェットCD（効果終了後）"]],
   fuji:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["gadgetDmgUpPct","ガジェットダメージ増加%"],["gadgetHeal","ガジェット毎ターン回復量"],["gadgetCd","ガジェットCD（効果終了後）"],["jiyuStatUp","《自由へ》ステータス増加"],["jiyuTurns","《自由へ》効果ターン"],["jiyuCd","《自由へ》CD（効果終了後）"],["shunTurns","シュンモードターン"],["shunHeal","シュンモード毎ターン回復量"],["shunFixedDmg","シュンモード固定ダメージ"],["hyperFixedDmg","ハイチャウル固定ダメージ"]],
-  takahashi:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","チャージ率"],["stageAtk","ステージ当たりATK上昇"],["buffyMult","バフィー倍率"],["buffyHeal","バフィー回復"],["gadgetHeal","ガジェット回復"],["gadgetCd","ガジェットCD"],["hyperShield","ハイチャウルシールド"]]
+  takahashi:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","チャージ率"],["stageAtk","ステージ当たりATK上昇"],["buffyMult","バフィー倍率"],["buffyHeal","バフィー回復"],["gadgetHeal","ガジェット回復"],["gadgetCd","ガジェットCD"],["hyperShield","ハイチャウルシールド"]],
+  higashisu:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ（両ゲージ）"],["skillCharge","スキル後チャージ"],["pctDmg","通常攻撃の残りHP割合%"],["pctMin","通常攻撃の下限ダメージ"],["buffyPct","バフィー攻撃の残りHP割合%"],["ultPct","ウルトの総HP割合%"],["ultMin","ウルトの下限ダメージ"],["kthaHpBonus","ktha味方時のHP上限ボーナス"],["gadgetJst","ガジェット回避上昇"],["gadgetCd","ガジェットCD（効果終了後）"]],
+  ktha:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["ultAuto","ターン開始時ウルト自動チャージ"],["hyperAuto","ターン開始時ハイチャー自動チャージ"],["traitBonus","ベーシスト連携の全ステータス上昇"],["boostPct","ベーシスト味方の全ステータス上昇%"],["dmgBoostPct","ダメージブースト%"],["karaokeHeal","カラオケ：通常攻撃時の味方全員回復"],["karaokeDmgPct","カラオケ：自分のダメージ上昇%"],["focusJst","集中：味方全員の回避上昇"],["focusDfd","集中：通常攻撃時の味方全員DFD上昇"],["buffyHealPct","バフィー：回復に回るダメージ%"],["gadgetShield","ガジェットシールド量"],["gadgetCd","ガジェットCD"]],
+  ayumu:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["steal","うばう回避量"],["buffyStealBonus","バフィー追加うばい量"],["ultPer","ウルト1回あたりの回避上昇"],["ultTurns","ウルトの上昇回数"],["hyperUltPer","ハイチャウル1回あたりの回避上昇"],["gadgetCd","ガジェットCD（効果終了後）"]],
+  okzk:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["gadgetJstDown","ガジェット回避ダウン量"],["gadgetTurns","ガジェット効果ターン"],["gadgetCd","ガジェットCD"],["suitouJst","ウルト回避上昇"],["suitouTurns","ウルト効果ターン"],["buffyDmgPct","バフィーダメージ上昇%"]]
 };
 function balanceReadOnly(){
   return app.mode==="guest" && net.connected;
@@ -2425,7 +2721,7 @@ function attachHostPeerHandlers(){
       }
       net.code=genCode(); $("room-code").textContent=net.code;
       try{net.peer.destroy();}catch(e){}
-      net.peer=new Peer("tegaki-battle-"+net.code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+      net.peer=new Peer("tegaki-battle-"+net.code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
       attachHostPeerHandlers();
       return;
     }
@@ -2453,7 +2749,7 @@ function createRoom(){
   $("lobby-msg").textContent="このコードを相手に伝えてください。相手が参加するとロビーに表示されます。";
   showLobbyError("");
   show("view-lobby"); renderLobbyHost();
-  net.peer=new Peer("tegaki-battle-"+net.code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  net.peer=new Peer("tegaki-battle-"+net.code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
   attachHostPeerHandlers();
 }
 function wireHostPeer(){
@@ -2478,7 +2774,7 @@ function joinRoom(){
   $("lobby-msg").textContent="ホストに接続しています…";
   showLobbyError("");
   show("view-lobby"); renderLobbyGuestWaiting();
-  net.peer=new Peer(undefined, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  net.peer=new Peer(undefined, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
   net.peer.on("open",function(){
     var conn=net.peer.connect("tegaki-battle-"+code,{reliable:true});
     net.conn=conn; setupConn(conn,false);
