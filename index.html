@@ -648,7 +648,7 @@ function defaultParams(){
       dragon1: { hp:148, atk:130, jst:60,  dfd:80,  atkCharge:1,   skillCharge:1,   skillDmg:30, defDownPct:10, defDownTurns:2, dragonDivisor:2, selfDmg:10, gadgetCd:5 },
       haruki:  { hp:115, atk:65,  jst:140, dfd:100, atkCharge:1,   skillCharge:1.5, atkHeal:5, skillHeal:46, healTurns:1, gadgetCd:5 },
       koshii:  { hp:145, atk:90,  jst:80,  dfd:120, atkCharge:1.3, skillCharge:1.3, jstDown:3, shield:45, gadgetCd:3 },
-      minagawa:{ hp:128, atk:80,  jst:150, dfd:100, atkCharge:1,   atkHyperCharge:1.5, skillCharge:2,   deathTurns:2, gadgetCd:3 },
+      minagawa:{ hp:128, atk:80,  jst:150, dfd:122, atkCharge:1,   atkHyperCharge:1.5, skillCharge:2,   deathTurns:2, gadgetCd:3 },
       cota:    { hp:120, atk:0,   jst:0,   dfd:170, atkCharge:0,   skillCharge:1,   dmgPct:51, dealtChargePct:4, takenChargePct:2, gadgetHeal:26, gadgetCd:3, skillDfdDownPct:30, skillDfdDownTurns:3, hyperDfdDownPct:50 },
       ryo:     { hp:210, atk:65,  jst:170, dfd:100, atkCharge:0.5, skillCharge:1.5, takenChargePct:4, dfdBonus:45, shoulderPct:20, regen:3, gadgetCd:3, gadgetDmgCut:40, gadgetDfdUpPct:10, gadgetChargePct:40 },
       fuji:    { hp:140, atk:110, jst:50,  dfd:90,  atkCharge:1.3, skillCharge:0,   gadgetCd:2, gadgetDmgUpPct:10, gadgetHeal:5, jiyuStatUp:10, jiyuTurns:2, jiyuCd:1, shunTurns:4, shunHeal:5, shunFixedDmg:5, hyperFixedDmg:15 },
@@ -687,7 +687,7 @@ var GADGET_META={
   dragon1:{ gadget:"次の攻撃（通常/スキル）のダメージ+30%（1回で消費）。クールタイム5。", buffy:"相手の耐久（dfd）を10%無視する。", hyperult:"ダメージ+30%。" },
   haruki:{ gadget:"敵1人を選んでATK40%ダウン2ターン（回避判定あり）。クールタイム5。", buffy:"相手の耐久（dfd）を20%無視し、与えたダメージ分を生存中の味方全員がそれぞれ回復する（上限は各自の最大HP）。ウルトチャージ+1はハルキのみ。", hyperult:"味方全員にシールド30を追加する。" },
   koshii:{ gadget:"味方全員の回避+100（回避率+10%）2ターン。効果終了後クールタイム3。", buffy:"ダメージ+10%。", hyperult:"既存の効果に加え、味方1人（自分含む・選択）が1ターン無敵になる。" },
-  minagawa:{ gadget:"3ターン、ウルトチャージ率×1.25（ウルトチャージ獲得量×1.25。ハイチャーゲージの溜まり方は変わらない）。効果終了後クールタイム3。", buffy:"ダメージを与えたら追加でウルトチャージ+1.5。", hyperult:"選んだ敵1人を1ターン沈黙させる（回避判定あり、1/3抽選なし。沈黙成功時は通常の沈黙と同様に味方防御+15%・3ターン）。" },
+  minagawa:{ gadget:"3ターン、ウルトチャージとハイチャーゲージ両方のチャージ率×1.25（両方の獲得量×1.25）。効果終了後クールタイム3。", buffy:"ダメージを与えたら追加でウルトチャージ+1.5。", hyperult:"選んだ敵1人を1ターン沈黙させる（回避判定あり、1/3抽選なし。沈黙成功時は通常の沈黙と同様に味方防御+15%・3ターン）。" },
   cota:{ gadget:"自分を2ターンかけて合計26回復する（使用時に13、次ターン開始時に13）。効果終了後クールタイム3。", buffy:"与えたダメージの10%を自分に充てん（回復）する。両方のチャージ率30%UP（ハイチャー中のチャージ獲得×1.3）。", hyperult:"3ターンかけて相手のDFDを50%下げ、相手のチームを1ターン全員沈黙させる（回避判定あり）。" },
   ryo:{ gadget:"2ターン中、自分が受けるダメージを40%減少する。その間、自分と味方のDFDが10%上昇し、自分のチャージ率（ウルト・ハイチャー両方）が40%上昇する。効果終了後クールタイム3。", buffy:"攻撃後、自分に10のシールドをつける（重複しない＝現在のシールドと大きい方を維持）。", hyperult:"《文芸部部長》の解除と味方全員（生存中）のハイチャーゲージ+2に加え、味方のウルト・ハイチャ チャージ率を10%上げる（3ターン）。さらに相手のバフ・シールドを解除する（回避あり、ただし無敵は解除できない）。" },
   fuji:{ gadget:"3ターン中、与えるダメージ10%増加し、毎ターン5回復する。効果終了後クールタイム2。", buffy:"ダメージを与えた時、ウルトチャージ+1（当てた敵1人につき）。", hyperult:"固定15ダメージになる（敵全員・DFD無視。シュンモードにはならない）。" },
@@ -795,7 +795,7 @@ Fighter.prototype.addCharge=function(n, hyperN){
   // hyperN省略時はウルトチャージと同じ量がハイチャーゲージにもたまる。
   // koikuの通常攻撃など、ハイチャー率が別に定められている場合は hyperN で別量を渡す。
   var h=(typeof hyperN==="number")?hyperN:n;
-  // チャージ率アップ（CHARGE_UP／minagawaガジェット）の倍率はウルトチャージのみにかける（ハイチャーゲージの溜まり方は変えない）
+  // チャージ率アップ（CHARGE_UP／minagawaガジェット）の倍率はウルトチャージとハイチャーゲージの両方にかける
   var mult=1;
   if(this.has(CHARGE_UP)) mult=1+0.01*this.sum(CHARGE_UP);
   // ryoハイチャウル：味方のウルト・ハイチャ チャージ率+10%（両ゲージにかける）
@@ -805,7 +805,7 @@ Fighter.prototype.addCharge=function(n, hyperN){
   // cotaバフィー：ハイチャー中は両方のチャージ率30%UP（獲得×1.3）
   var cotaMult=(this.key==="cota" && this.hyperLeft>0)?1.3:1;
   var ultGain=(n>0)?r2(n*mult*rateMult*cotaMult*gadgetMult):n;
-  var hypGain=(h>0)?r2(h*rateMult*cotaMult*gadgetMult):h;
+  var hypGain=(h>0)?r2(h*mult*rateMult*cotaMult*gadgetMult):h;
   // fujiシュンモード中は自分だけウルトチャージがたまらない（ハイチャーゲージはたまる）
   if(this.key==="fuji" && this.shunLeft>0 && ultGain>0) ultGain=0;
   // takahashiはステージ6ではウルトチャージがたまらない（ハイチャーゲージはたまる）
@@ -1348,7 +1348,7 @@ function performGadget(user, allies, enemies, req, log){
       user.statuses=user.statuses.filter(function(s){return s.kind!==CHARGE_UP;});
       user.statuses.push({kind:CHARGE_UP,turns:3,value:25});
       user.gadgetEffectTurns=3;
-      log(user.key+" のガジェット！ 3ターン ウルトチャージ率 ×1.25（ハイチャーゲージは変わらない）");
+      log(user.key+" のガジェット！ 3ターン ウルト・ハイチャーチャージ率 ×1.25");
       break;
     case "koshii": {
       var aliveA=living(allies);
@@ -1529,7 +1529,7 @@ function statusParts(f){
     else if(s.kind===INVINCIBLE) parts.push({label:"無敵（残り"+s.turns+"）", cls:"buff"});
     else if(s.kind===DOT) parts.push({label:"固定ダメージ"+fmtNum(s.value)+"/ターン（残り"+s.turns+"）", cls:"debuff"});
     else if(s.kind===EVADE_UP) parts.push({label:"回避アップ+"+fmtNum(s.value)+"（残り"+s.turns+"）", cls:"buff"});
-    else if(s.kind===CHARGE_UP) parts.push({label:"ウルトチャージ率アップ+"+fmtNum(s.value)+"%（残り"+s.turns+"）", cls:"buff"});
+    else if(s.kind===CHARGE_UP) parts.push({label:"チャージ率アップ+"+fmtNum(s.value)+"%（ウルト・ハイチャー両方・残り"+s.turns+"）", cls:"buff"});
     else if(s.kind===KBUFF) parts.push({label:(s.all?"攻撃・回避・耐久":"耐久")+"アップ"+fmtNum(s.value)+"%（シールド中・残り"+s.turns+"）", cls:"buff"});
     else if(s.kind===YOKYA) parts.push({label:"《陽キャ》DFDダウン"+fmtNum(s.value)+"%（残り"+s.turns+"）", cls:"debuff"});
     else if(s.kind===DMG_CUT) parts.push({label:"ダメージ減少"+fmtNum(s.value)+"%（残り"+s.turns+"）", cls:"buff"});
