@@ -221,6 +221,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .home-sub{font-size:1rem;margin:0 0 10px}
   .welcome-box{background:var(--chip);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:.95rem}
   button.action.cpu-hero{display:block;width:100%;padding:18px 16px;font-size:1.25rem;text-align:center;border-radius:10px}
+  button.tower-hero{display:block;width:100%;margin-top:14px;padding:14px 16px;font:inherit;color:#f0ecfa;background:#4a3f6b;border:2px solid #6b5b95;border-radius:10px;cursor:pointer;text-align:center}
+  button.tower-hero:hover{border-color:#8d7fc0}
+  .tower-hero-title{display:block;font-weight:bold;font-size:1.15rem}
+  .tower-hero-desc{display:block;font-size:.82rem;opacity:.85;margin-top:2px;line-height:1.5}
+  .tower-hero-status{display:block;font-size:.92rem;font-weight:bold;margin-top:6px}
+  .tower-hero-status:empty{display:none}
   .mech-chips{display:grid;gap:8px}
   @media (min-width:560px){ .mech-chips{grid-template-columns:repeat(3,minmax(0,1fr))} }
   .mech-chip{display:flex;align-items:center;gap:10px;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;width:100%}
@@ -281,6 +287,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <button class="action cpu-hero" id="btn-cpu">CPU対戦で試す</button>
       <p class="small" style="text-align:center;margin-top:8px">練習か通常かを選んで、CPU対戦を始めよう！</p>
       <p class="small hidden" id="cpu-last-hint" style="text-align:center;margin-top:2px"></p>
+      <button class="tower-hero" id="btn-tower-home" type="button">
+        <span class="tower-hero-title">階層モード（塔）</span>
+        <span class="tower-hero-desc">1〜3人のチームで1階から100階を目指す。5階ごとにボスが出現し、クリアでHP30%回復。進行は自動保存されます</span>
+        <span class="tower-hero-status" id="tower-home-status"></span>
+      </button>
     </div>
     <div class="panel">
       <h2>バトルの仕組み</h2>
@@ -638,10 +649,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <button class="sheet-option" id="btn-cpu-normal">
         <span class="sheet-option-title">通常CPU対戦<span class="last-badge hidden" id="normal-last">前回選択</span></span>
         <span class="sheet-option-sub">1対1／2対2／3対3から選べます</span>
-      </button>
-      <button class="sheet-option" id="btn-cpu-tower">
-        <span class="sheet-option-title">階層モード（塔）<span class="last-badge hidden" id="tower-last">前回選択</span></span>
-        <span class="sheet-option-sub">1〜3人のチームで1階から100階を目指す。5階ごとに特質を持つボスが出現し、クリアでHP30%回復。進行は自動保存されます。最高到達階：<span id="tower-best-label">―</span></span>
       </button>
       <div class="controls">
         <button class="action sub" id="cpu-sheet-cancel">閉じる</button>
@@ -1913,7 +1920,7 @@ function cpuFreeActions(c, allies, enemies, log){
 // ================= 画面共通 =================
 var $=function(id){ return document.getElementById(id); };
 var VIEWS=["view-home","view-balance","view-cpu-select","view-lobby","view-battle"];
-function show(id){ VIEWS.forEach(function(v){ $(v).classList.toggle("hidden", v!==id); }); window.scrollTo(0,0); }
+function show(id){ VIEWS.forEach(function(v){ $(v).classList.toggle("hidden", v!==id); }); window.scrollTo(0,0); if(id==="view-home" && typeof refreshTowerHomeBtn==="function") refreshTowerHomeBtn(); }
 function fmtNum(x){ return String(Math.round(x*100)/100); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function myName(fallback){ var v=$("name-input").value.trim(); return v||fallback; }
@@ -3699,8 +3706,6 @@ function openCpuSheet(){
   var pl=$("practice-last"), nl=$("normal-last");
   if(pl) pl.classList.toggle("hidden", !(known && kind==="practice"));
   if(nl) nl.classList.toggle("hidden", !(known && kind==="normal"));
-  var tl=$("tower-last"); if(tl) tl.classList.toggle("hidden", !(known && kind==="tower"));
-  var tbl=$("tower-best-label"); if(tbl) tbl.textContent=(typeof tower!=="undefined"&&tower.best>0)?tower.best+"階":"―";
   // 3つの仕組みをすべて実際に使ったことがあれば、練習の「おすすめ」表示は外す（表示制御のみ）
   var rec=$("practice-rec"); if(rec) rec.classList.toggle("hidden", allMechUsed());
   var sh=$("cpu-sheet"); if(sh) sh.classList.remove("hidden");
@@ -4220,9 +4225,18 @@ async function runTowerBattle(b){
   b.finished=true; b.pending=null; b.acting=null;
   towerRefreshView();
 }
+// ---- ホームの階層モード専用ボタン（最高到達階・続きの表示） ----
+function refreshTowerHomeBtn(){
+  var st=$("tower-home-status"); if(!st) return;
+  var sv=loadTowerProgress();
+  var parts=[];
+  if(tower.best>0) parts.push("最高到達階："+tower.best+"階");
+  if(sv) parts.push("続きから（"+sv.floor+"階）");
+  st.textContent=parts.join(" ・ ");
+}
 (function(){
-  var t=$("btn-cpu-tower"); if(t) t.onclick=function(){ enterTowerMode(); };
-  var bl=$("tower-best-label"); if(bl) bl.textContent=tower.best>0?tower.best+"階":"―";
+  var t=$("btn-tower-home"); if(t) t.onclick=function(){ enterTowerMode(); };
+  refreshTowerHomeBtn();
 })();
 </script>
 </body>
