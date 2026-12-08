@@ -564,6 +564,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <button class="action" id="btn-tower-continue">続きから</button>
         </div>
         <p class="small" style="margin:6px 0 0">新しくチームを選んで「バトル開始」を押すと、保存を消して1階から始まります。</p>
+        <p class="small hidden" id="tower-cloud-badge-note" style="margin:6px 0 0">アカウント保存中</p>
       </div>
       <div id="cpu-settings">
       <div class="field" style="margin-bottom:10px">
@@ -719,6 +720,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="panel">
       <h2>階層モード（塔）・作戦室</h2>
       <p class="small">塔の全体図と記録を確認して挑戦を始めましょう。全体図は眺めるためのもので、ここから直接バトルは始まりません。</p>
+      <p class="small hidden" id="tower-cloud-badge-room" style="margin:0 0 8px">アカウント保存中</p>
       <div id="tower-room-map"></div>
     </div>
     <div class="panel">
@@ -3799,6 +3801,8 @@ function onSignedIn(user){
   sbUser=user;
   renderAccount(); renderCloudPanel();
   if(isNew) fetchPresets(true);
+  // 塔の進捗：ログインしたらクラウドとローカルをマージする（セッション復元時もここを通る）
+  if(typeof towerCloudSyncOnLogin==="function") towerCloudSyncOnLogin();
 }
 // バランス画面を開くたびにクラウドパネルも最新化する
 var _openBalance= openBalance;
@@ -3820,7 +3824,7 @@ if(sbClient){
   });
   sbClient.auth.onAuthStateChange(function(event, session){
     if(session&&session.user){ onSignedIn(session.user); }
-    else { sbUser=null; cloudPresets=[]; renderAccount(); renderCloudPanel(); }
+    else { sbUser=null; cloudPresets=[]; renderAccount(); renderCloudPanel(); if(typeof renderTowerCloudBadge==="function") renderTowerCloudBadge(); }
   });
 }
 </script>
@@ -3983,7 +3987,7 @@ var towerRecords=(function(){
   }catch(e){}
   return { clear100:false, clear101:false, themes:[], lastLose:0 };
 })();
-function saveTowerRecords(){ try{ localStorage.setItem(TOWER_RECORDS_KEY, JSON.stringify(towerRecords)); }catch(e){} }
+function saveTowerRecords(){ try{ localStorage.setItem(TOWER_RECORDS_KEY, JSON.stringify(towerRecords)); }catch(e){} towerCloudSchedulePush(); }
 // テーマ／特質の数値効果（実際のロジック＝makeSoldier／makeBoss／ボス行動と一致させる）
 var TOWER_THEME_INFO={ normal:"特別な効果なし", atk:"兵士の攻撃力 +20%", dfd:"兵士のDFD +30", jst:"兵士のJST +100",
   regen:"兵士は自分のターン開始時に最大HPの5%回復", skill:"兵士のスキル倍率が1.8倍→2.2倍", hp:"兵士のHP +30%", charge:"兵士のチャージ速度 1.5倍" };
@@ -4006,12 +4010,139 @@ function towerOnCounter(key, effect){
   tower.counterFloor=tower.floor;
 }
 function towerThemeName(id){ for(var i=0;i<TOWER_THEMES.length;i++) if(TOWER_THEMES[i].id===id) return TOWER_THEMES[i].name; return "通常の階"; }
-function saveTowerBest(){ try{ localStorage.setItem(TOWER_BEST_KEY, String(tower.best||0)); }catch(e){} }
+function saveTowerBest(){ try{ localStorage.setItem(TOWER_BEST_KEY, String(tower.best||0)); }catch(e){} towerCloudSchedulePush(); }
 function loadTowerProgress(){ try{ var j=JSON.parse(localStorage.getItem(TOWER_SAVE_KEY)||"null"); if(j && typeof j.floor==="number" && j.team && j.team.length) return j; }catch(e){} return null; }
 function saveTowerProgress(nextFloor){
-  try{ localStorage.setItem(TOWER_SAVE_KEY, JSON.stringify({ floor:nextFloor, team:tower.team.slice(), hp:tower.hp, theme:tower.theme, themeBlock:tower.themeBlock, learn:tower.learnHistory })); }catch(e){}
+  try{ localStorage.setItem(TOWER_SAVE_KEY, JSON.stringify({ floor:nextFloor, team:tower.team.slice(), hp:tower.hp, theme:tower.theme, themeBlock:tower.themeBlock, learn:tower.learnHistory, savedAt:Date.now() })); }catch(e){}
+  towerCloudSchedulePush();
 }
-function clearTowerProgress(){ try{ localStorage.removeItem(TOWER_SAVE_KEY); }catch(e){} }
+function clearTowerProgress(){ try{ localStorage.removeItem(TOWER_SAVE_KEY); }catch(e){} towerCloudSchedulePush(); }
+// ==== TOWER CLOUD SYNC BEGIN ====
+// ---- アカウント保存（Supabase：public.tower_progress） ----
+// ログイン中は、塔の保存（localStorageへの書き込み）が発生するたびに
+// {save, best, records} を自分の行へ upsert する。ログイン時（セッション復元時を含む）は
+// クラウドの行を読み込み、ローカルとマージして双方へ書き戻す。
+// テーブル不存在・通信失敗でも例外で止めず、ローカル保存だけで続行する（コンソール出力のみ）。
+var towerCloudPushTimer=null;
+function towerCloudReady(){
+  return typeof sbClient!=="undefined" && !!sbClient && typeof sbUser!=="undefined" && !!sbUser && !!sbUser.id;
+}
+// localStorageの3キー（進行セーブ／最高到達階／記録）を {save, best, records} にまとめる
+function towerCollectLocal(){
+  var save=null, best=0, records=null;
+  try{ var j=JSON.parse(localStorage.getItem(TOWER_SAVE_KEY)||"null");
+    if(j && typeof j.floor==="number" && j.team && j.team.length) save=j; }catch(e){}
+  try{ best=parseInt(localStorage.getItem(TOWER_BEST_KEY),10)||0; }catch(e){}
+  try{ var r=JSON.parse(localStorage.getItem(TOWER_RECORDS_KEY)||"null");
+    if(r) records={ clear100:!!r.clear100, clear101:!!r.clear101,
+      themes:Array.isArray(r.themes)?r.themes.slice():[],
+      lastLose:typeof r.lastLose==="number"?r.lastLose:0 }; }catch(e){}
+  return { save:save, best:best, records:records };
+}
+// マージ規則：進行セーブは現在の階が大きい方（同じなら新しい方）／最高到達階は大きい方／
+// 記録は clear100・clear101 がどちらか true なら true、突破テーマは和集合
+function towerMergeProgress(local, remote){
+  if(!remote) return local;
+  var ls=local.save||null, rs=remote.save||null, save=null;
+  if(ls&&rs){
+    if(rs.floor>ls.floor) save=rs;
+    else if(ls.floor>rs.floor) save=ls;
+    else save=((rs.savedAt||0)>=(ls.savedAt||0))?rs:ls;
+  } else save=rs||ls;
+  var best=Math.max(local.best||0, remote.best||0);
+  var lr=local.records||null, rr=remote.records||null, records=null;
+  if(lr||rr){
+    lr=lr||{clear100:false,clear101:false,themes:[],lastLose:0};
+    rr=rr||{clear100:false,clear101:false,themes:[],lastLose:0};
+    var themes=(lr.themes||[]).slice();
+    (rr.themes||[]).forEach(function(t){ if(themes.indexOf(t)<0) themes.push(t); });
+    records={ clear100:!!(lr.clear100||rr.clear100), clear101:!!(lr.clear101||rr.clear101),
+      themes:themes, lastLose:Math.max(lr.lastLose||0, rr.lastLose||0) };
+  }
+  return { save:save, best:best, records:records };
+}
+// マージ結果をlocalStorageとメモリ上の状態（tower.best／towerRecords）へ書き戻す
+function towerWriteLocal(m){
+  try{
+    if(m.save) localStorage.setItem(TOWER_SAVE_KEY, JSON.stringify(m.save));
+    else localStorage.removeItem(TOWER_SAVE_KEY);
+    localStorage.setItem(TOWER_BEST_KEY, String(m.best||0));
+    if(m.records) localStorage.setItem(TOWER_RECORDS_KEY, JSON.stringify(m.records));
+    else localStorage.removeItem(TOWER_RECORDS_KEY);
+  }catch(e){}
+  tower.best=m.best||0;
+  if(m.records){
+    towerRecords.clear100=!!m.records.clear100;
+    towerRecords.clear101=!!m.records.clear101;
+    towerRecords.themes=Array.isArray(m.records.themes)?m.records.themes.slice():[];
+    towerRecords.lastLose=typeof m.records.lastLose==="number"?m.records.lastLose:0;
+  }
+}
+function towerCloudPushNow(){
+  if(!towerCloudReady()) return;
+  var data=towerCollectLocal();
+  try{
+    sbClient.from("tower_progress").upsert(
+      { user_id:sbUser.id, data:data, updated_at:new Date().toISOString() },
+      { onConflict:"user_id" }
+    ).then(function(res){
+      if(res&&res.error) console.warn("[塔] アカウント保存に失敗しました（ローカル保存のみで続行します）：", res.error.message||res.error);
+    }, function(err){
+      console.warn("[塔] アカウント保存に失敗しました（ローカル保存のみで続行します）：", err);
+    });
+  }catch(e){
+    console.warn("[塔] アカウント保存に失敗しました（ローカル保存のみで続行します）：", e);
+  }
+}
+// 保存が短時間に連続した場合は、最後の状態でまとめて1回だけ送る
+function towerCloudSchedulePush(){
+  if(!towerCloudReady()) return;
+  if(towerCloudPushTimer) clearTimeout(towerCloudPushTimer);
+  towerCloudPushTimer=setTimeout(function(){ towerCloudPushTimer=null; towerCloudPushNow(); }, 250);
+}
+function renderTowerCloudBadge(){
+  var on=false;
+  try{ on=!!(typeof sbUser!=="undefined" && sbUser); }catch(e){}
+  ["tower-cloud-badge-room","tower-cloud-badge-note"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.classList.toggle("hidden", !on);
+  });
+}
+function towerRefreshAfterSync(){
+  try{ if(typeof refreshTowerHomeBtn==="function") refreshTowerHomeBtn(); }catch(e){}
+  try{ if(typeof renderTowerNote==="function") renderTowerNote(); }catch(e){}
+  try{
+    var room=document.getElementById("view-tower-room");
+    if(room && !room.classList.contains("hidden") && typeof renderTowerRoom==="function") renderTowerRoom();
+  }catch(e){}
+  renderTowerCloudBadge();
+}
+// ログイン時（セッション復元時を含む）：自分の行を読み、ローカルとマージして双方へ書き戻す
+function towerCloudSyncOnLogin(){
+  renderTowerCloudBadge();
+  if(!towerCloudReady()) return;
+  try{
+    sbClient.from("tower_progress").select("data, updated_at").eq("user_id", sbUser.id).maybeSingle()
+    .then(function(res){
+      if(res&&res.error){ console.warn("[塔] アカウント保存の読み込みに失敗しました（ローカル保存のみで続行します）：", res.error.message||res.error); return; }
+      var row=res&&res.data?res.data:null;
+      var remote=row?row.data:null;
+      // クラウド側セーブに savedAt が無い場合は行の updated_at を「新しさ」の代わりに使う
+      if(remote && remote.save && typeof remote.save.savedAt!=="number" && row.updated_at){
+        var ts=Date.parse(row.updated_at); if(!isNaN(ts)) remote.save.savedAt=ts;
+      }
+      var merged=towerMergeProgress(towerCollectLocal(), remote);
+      towerWriteLocal(merged);
+      towerCloudPushNow();
+      towerRefreshAfterSync();
+    }, function(err){
+      console.warn("[塔] アカウント保存の読み込みに失敗しました（ローカル保存のみで続行します）：", err);
+    });
+  }catch(e){
+    console.warn("[塔] アカウント保存の読み込みに失敗しました（ローカル保存のみで続行します）：", e);
+  }
+}
+// ==== TOWER CLOUD SYNC END ====
 function towerBlockStart(f){ return f - ((f-1)%5); }
 
 // ---- 入口（キャラ選択画面のタワー用表示） ----
@@ -4032,6 +4163,7 @@ function exitTowerMode(){
   cpu.draft=null;
 }
 function renderTowerNote(){
+  renderTowerCloudBadge();
   var best=$("tower-note-best"); if(best) best.textContent = tower.best>0 ? "最高到達階："+tower.best+"階。" : "";
   var row=$("tower-continue-row"), btn=$("btn-tower-continue"), sv=loadTowerProgress();
   if(row&&btn){
@@ -4115,6 +4247,7 @@ function towerLearnDetailsHtml(floor){
 // ---- 作戦室 ----
 function openTowerRoom(){ renderTowerRoom(); show("view-tower-room"); }
 function renderTowerRoom(){
+  renderTowerCloudBadge();
   var sv=loadTowerProgress();
   if(sv && Array.isArray(sv.learn) && sv.learn.length && !tower.learnHistory.length) tower.learnHistory=sv.learn.slice();
   var center = sv ? sv.floor : (tower.best>0 ? Math.min(101,tower.best+1) : 1);
