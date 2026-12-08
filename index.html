@@ -363,6 +363,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .tower-lose-stats strong{font-size:1.25rem}
   .tower-reset-msg{flex:1 1 100%;font-size:1.02rem;font-weight:bold;margin:0 0 2px;line-height:1.55}
   button.action.tower-retry-big{display:block;width:100%;flex:1 1 100%;padding:18px 16px;font-size:1.2rem;border-radius:10px}
+  .tw-hpbar{height:10px;background:rgba(127,127,127,.28);border-radius:5px;overflow:hidden;margin:5px 0 3px}
+  .tw-hpfill{height:100%;border-radius:5px}
+  .tw-ros-row{padding:8px 2px;border-bottom:1px solid var(--line)}
+  .tw-ros-row:last-child{border-bottom:none}
+  .tw-ros-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.95rem;flex-wrap:wrap}
+  .tw-ros-head .nm{font-weight:bold}
+  .tw-party-badge{display:inline-block;font-size:.72rem;font-weight:bold;color:#fff;background:#6b5b95;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+  .tw-dead-badge{display:inline-block;font-size:.72rem;font-weight:bold;color:#fff;background:#b03a3a;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle}
   .learn-eye{display:inline-flex;vertical-align:-2px;margin-left:6px;color:var(--warn)}
   .learn-chips{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:3px}
   @media (prefers-reduced-motion: reduce){ .tw-cell.now{animation:none} .tw-cell.glow{animation-duration:.01s} .tw-allglow .tw-cell{animation-duration:.01s} #shadow-veil{animation:none} .tower-card-inner{animation:none} }
@@ -393,13 +401,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <div class="tower-hero-wrap no-cont" id="tower-hero-wrap">
         <button class="tower-hero-main" id="btn-tower-home" type="button">
           <span class="tower-hero-title" id="tower-home-title">塔に登る</span>
-          <span class="tower-hero-desc">1〜3人のチームで1階から100階を目指す。5階ごとにボスが出現し、クリアでHP30%回復。進行は自動保存されます。押すと作戦室が開きます</span>
+          <span class="tower-hero-desc">手持ち7体から各階ごとに編成を選び直して1階から100階を目指す。5階ごとにボスが出現し、クリアで手持ち全員のHPが50%回復。進行は自動保存されます。押すと作戦室が開きます</span>
           <span class="tower-hero-status" id="tower-home-status"></span>
         </button>
         <button class="tower-hero-cont hidden" id="btn-tower-home-continue" type="button">
           <span class="thc-label">続きから</span>
           <span class="thc-floor" id="tower-home-cont-floor">1階</span>
-          <span class="thc-sub">作戦室を経由せず直接バトルへ</span>
+          <span class="thc-sub">編成を選んでバトルへ</span>
         </button>
       </div>
     </div>
@@ -559,11 +567,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="cpu-select-title">キャラを2人選んでください（CPU対戦）</h2>
       <div id="cpu-practice-note" class="notice hidden" style="margin-bottom:10px">練習CPU対戦：1対1・固定CPU（弱め）です。開始時点でウルト4/5・ハイチャー15/20の状態から始まります。いつでも退出でき、結果は保存されません。</div>
       <div id="cpu-tower-note" class="notice hidden" style="margin-bottom:10px">
-        <p style="margin:0 0 6px">階層モード（塔）：1階から100階を目指します。通常の階は兵士（10階以降は盾兵・弓兵・狂戦士も出現）、4階ごとにテーマが変わり、5階ごとに特質をランダムに持つボスが出現します。クリアでチーム全員のHPが30%回復し、進行は自動保存されます。<span id="tower-note-best"></span></p>
+        <p style="margin:0 0 6px">階層モード（塔）：1階から100階を目指します。最初に手持ちのキャラを7体選び、各階の戦闘前に、その中からその階の編成（下の編成人数）を選び直せます。HPはキャラごとに持ち越され、クリアで手持ち7体全員のHPが最大HPの50%回復します（戦闘で倒れたキャラも50%で復活）。通常の階は兵士（10階以降は盾兵・弓兵・狂戦士も出現）、4階ごとにテーマが変わり、5階ごとに特質をランダムに持つボスが出現します。進行は自動保存されます。<span id="tower-note-best"></span></p>
+        <div class="field" style="margin:6px 0">
+          <label class="flabel" for="tower-party-size">編成人数（1階ごとの編成の人数。塔の開始時に決定します）</label>
+          <select id="tower-party-size" style="font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%">
+            <option value="1">1人</option>
+            <option value="2">2人</option>
+            <option value="3">3人</option>
+          </select>
+        </div>
         <div class="controls hidden" id="tower-continue-row" style="margin-top:0">
           <button class="action" id="btn-tower-continue">続きから</button>
         </div>
-        <p class="small" style="margin:6px 0 0">新しくチームを選んで「バトル開始」を押すと、保存を消して1階から始まります。</p>
+        <p class="small" style="margin:6px 0 0">新しく手持ち7体を選んで開始すると、保存を消して1階から始まります。</p>
         <p class="small hidden" id="tower-cloud-badge-note" style="margin:6px 0 0">アカウント保存中</p>
       </div>
       <div id="cpu-settings">
@@ -727,6 +743,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2>記録</h2>
       <div id="tower-room-records"></div>
     </div>
+    <div class="panel">
+      <h2>手持ちとHP</h2>
+      <div id="tower-room-roster"></div>
+    </div>
     <div class="panel hidden" id="tower-room-learn-panel">
       <h2>ボスの学習履歴（今回の挑戦）</h2>
       <div id="tower-room-learn"></div>
@@ -737,6 +757,20 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <p class="small" style="margin-top:10px">ボスの学習状態（対策）は各ボス戦ごとにリセットされます。学習履歴は戦闘後にここで見返せますが、塔の挑戦を終了して再挑戦するとリセットされます。制覇記録（百階到達・影の軍団討伐）と最高到達階は、「もう一度登る」を実行しても消えません。</p>
       <div class="controls">
         <button class="action sub" id="btn-tower-room-back">トップへ戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 階層モード：各階の編成選択 ===== -->
+  <section id="view-tower-party" class="hidden">
+    <div class="panel">
+      <h2 id="tower-party-title">編成を選んでください</h2>
+      <p class="small" id="tower-party-info" style="margin-top:0"></p>
+      <div id="tower-party-list" class="chars"></div>
+      <p id="tower-party-msg" class="status"></p>
+      <div class="controls">
+        <button class="action" id="btn-tower-party-start" disabled>この編成で戦闘開始</button>
+        <button class="action sub" id="btn-tower-party-back">トップへ戻る</button>
       </div>
     </div>
   </section>
@@ -760,7 +794,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月9日（最新）</p>
       <ul class="update-list">
+        <li><strong>階層モード（塔）の編成システムを変更</strong>：塔の開始時に、まず手持ちのキャラを7体選ぶようになりました（各階の編成人数1〜3人は従来通り開始時に決定）。各階の戦闘前に、手持ち7体の中からその階の編成を選び直せる画面が出ます（前回と同じ編成なら1タップで戦闘開始でき、手持ち全員のHPが画面で確認できます）。HPは手持ち7体それぞれに持ち越され、階クリア後の回復は30%から50%に変更：手持ち7体全員が最大HPの50%回復し、戦闘で倒れたキャラも50%で復活します。101階の影の軍団は、101階で選んだ編成のコピーになります。作戦室でも手持ち7体とそのHPが確認できます。旧形式のセーブは、手持ち＝旧編成としてそのまま引き継げます。</li>
+        <li><strong>K-Thaのカラオケモード切替回復を強化</strong>：集中モードからカラオケモードに切り替わったときの回復に、K-Tha自身とベーシスト状態の味方への追加回復+20を追加しました（従来のチーム全員HP15回復と合わせて、対象は合計35回復）。カラオケ→集中の切替・覚醒モード突入・戦闘開始時には従来通り発動しません。</li>
+        <li><strong>K-Thaの特殊効果を追加</strong>：味方のHigashisuがウルト《クソゲー》を発動したとき、K-Tha自身とそのHigashisuにシールド5を付けるようになりました（既存シールドの合計より大きい場合のみ上書きし、通常のシールドと同じ扱いです）。K-Thaが味方にいない場合や倒れている場合は発動しません。</li>
+        <li><strong>Higashisuの割合ダメージに与ダメージアップが乗るように</strong>：Higashisuの割合ダメージ（通常攻撃の残りHP15%／バフィー25%、ウルト《クソゲー》の最大HP15%、ハイチャウルの追加30%）の計算に、与ダメージアップ（DMG_UP）の効果が含まれていなかったのを修正しました。割合ダメージの倍率に (1 + DMG_UP合計%×0.01) が掛かるようになり、他のキャラの通常ダメージと同じ扱いになります。</li>
         <li><strong>階層モード（塔）のボスの学習対策を作り直し</strong>：ボスの対策は「ボス自身を変える」か「状態異常をかける」範囲に限定し、味方のダメージ数値を弱める対策（ダメージ上限・ダメージ倍率低下）はすべて廃止しました。higashisu対策はダメージ上限20を廃止し、2ターンごとにシールド30を張る（既存のシールドより大きい場合のみ上書き）＋単体攻撃でhigashisuを優先して狙う方式に変更。cota対策はダメージ上限15を廃止し、3ターンごとにcotaへ1ターンの沈黙をかける方式に変更。学習の耐性（同じキャラのウルトを2回受けるか累計100ダメージで、そのキャラのダメージが0.7倍）も廃止し、学習が成立した瞬間にそのキャラへ1ターンの沈黙をかけるようになりました（1キャラにつき形態ごとに1回まで。形態が変わると学習はリセットされます）。</li>
+        <li><strong>階層モード（塔）のボスのHP成長を緩和</strong>：ボスのHP成長を出現ごとの+12%から+9%に変更しました（HP＝220×編成人数×1.09^(出現回数-1)）。</li>
+        <li><strong>階層モード（塔）のボスの状態異常解除を廃止</strong>：ボスのターン終了時に状態異常をすべて解除する処理を廃止しました。ボスにかかった状態異常は、通常の持続ターン数で切れるまで残るようになりました。</li>
+        <li><strong>階層モード（塔）でminagawaの死の宣言のボスへの変換を強化</strong>：ボスに死の宣言を使ったときの変換を、ボス最大HPの15%ダメージ＋3%の確率で即死から、ボス最大HPの70%ダメージ＋10%の確率で即死に変更しました。死の宣言自体は従来通りボスには残りません。</li>
       </ul>
       <p class="update-date">2026年12月8日</p>
       <ul class="update-list">
@@ -838,7 +879,7 @@ function defaultParams(){
       fuji:    { hp:140, atk:110, jst:50,  dfd:90,  atkCharge:1.3, skillCharge:0,   gadgetCd:2, gadgetDmgUpPct:10, gadgetHeal:5, jiyuStatUp:10, jiyuTurns:2, jiyuCd:1, shunTurns:4, shunHeal:5, shunFixedDmg:5, hyperFixedDmg:15 },
       takahashi:{ hp:140, atk:90,  jst:120, dfd:105, atkCharge:2.5, skillCharge:0, stageAtk:15, buffyMult:0.7, buffyHeal:7, gadgetHeal:15, gadgetCd:2, hyperShield:20 },
       higashisu:{ hp:145, atk:50,  jst:150, dfd:140, atkCharge:1.25, atkHyperCharge:1.4, skillCharge:3, pctDmg:15, pctMin:5, buffyPct:25, ultPct:15, ultMin:15, hyperExtraPct:30, hyperShieldPiercePct:50, kthaHpBonus:15, gadgetJst:500, gadgetCd:3 },
-      ktha:    { hp:180, atk:95,  jst:0,   dfd:100, atkCharge:0,   skillCharge:0, ultAuto:2.5, hyperAuto:2.23, traitBonus:30, boostPct:5, dmgBoostPct:15, auraBoostPct:10, karaokeHeal:10, karaokeSwitchHeal:15, karaokeDmgPct:5, focusJst:75, focusDfd:10, focusDmgPct:5, focusKusogamePct:5, focusSwitchBoostPct:10, focusEnemyJstDown:50, buffyHealPct:25, gadgetShield:15, gadgetCd:3 },
+      ktha:    { hp:180, atk:95,  jst:0,   dfd:100, atkCharge:0,   skillCharge:0, ultAuto:2.5, hyperAuto:2.23, traitBonus:30, boostPct:5, dmgBoostPct:15, auraBoostPct:10, karaokeHeal:10, karaokeSwitchHeal:15, karaokeSwitchBonusHeal:20, kusogameShield:5, karaokeDmgPct:5, focusJst:75, focusDfd:10, focusDmgPct:5, focusKusogamePct:5, focusSwitchBoostPct:10, focusEnemyJstDown:50, buffyHealPct:25, gadgetShield:15, gadgetCd:3 },
       ayumu:   { hp:100, atk:125, jst:200, dfd:105, atkCharge:1,   skillCharge:1, steal:85, buffyStealBonus:30, ultPer:75, ultTurns:2, hyperUltPer:325, gadgetCd:4 },
       okzk:    { hp:140, atk:115, jst:170, dfd:105, atkCharge:1,   skillCharge:1, gadgetJstDown:30, gadgetTurns:2, gadgetCd:3, suitouJst:100, suitouTurns:3, buffyDmgPct:15 }
     }
@@ -898,8 +939,8 @@ var CHAR_META={
   ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。さらに、自分を含む味方全員（生存中）のハイチャーゲージを+2する（上限20。ハイチャー中のキャラには加算されない）。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの20%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×4%（受けたダメージ分は両ゲージにたまる）。" },
   fuji:    { displayName:"Fuji-san", role:"アタッカー・コントローラー", skillName:"《フジシュン》", skillReading:"フジシュン", share:true, formula:"normal", defeat:"Bye Bye FUJI", profile:"ATK110のアタッカー・コントローラー。チャージ率は通常1.3。特殊スキル《自由へ》と大技《フジシュン》の2つのモードを使い分ける。", skillDesc:"4ターン中、自分がシュンモードに切り替わる（チャージは付かない）。毎ターン5回復。シュンモード中：(1)通常攻撃が固定5ダメージ（DFD無視）に変わる (2)ダメージを受けた相手はシールドを解除する (3)無敵になる (4)相手はシュンモード中の自分への通常攻撃ヒットではチャージがたまらなくなる（他の敵へのヒット分は通常どおりたまる。自分はウルトチャージだけできなくなる）。特殊スキル《自由へ》：味方がいない状態になるとターン関係なく自動発動し、作使モードに切り替わってATK・回避・DFDが10増加する（HPは含まない）。効果時間2ターン、クールタイムは効果終了後1ターン。" },
   takahashi:{ displayName:"タカハシ", role:"サブアタッカー", skillName:"ステージ上昇", skillReading:"", share:true, formula:"normal", defeat:"takahashi was A Stage Climber", profile:"ステージを上げながら戦うサブアタッカー。ウルトでステージが上がるたびに実効ATKが伸びていく。通常攻撃は敵全員への全体攻撃。", skillDesc:"通常攻撃は敵全員への全体攻撃（チャージは当たった回数×2.5）。ウルトはダメージを与えず、ステージが1つ上がる（ウルト名は上がった先のステージ名）。ステージは1《日本編》→2《未来編》→3《宇宙編》→4《旧レジェンド》→5《真レジェンド》→6《零レジェンド》で、実効ATK＝90＋ステージ×15（ステージ1で105、ステージ6で180）。ステージは永続し、ターンでは下がらない。ステージ6ではウルトがたまらなくなり、発動もできない（ハイチャーゲージはたまる）。ハイチャウルはステージが2つ上がり、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" },
-  higashisu:{ displayName:"Higashisu", role:"サブアタッカー", skillName:"《クソゲー》", skillReading:"クソゲー", share:true, formula:"normal", defeat:"Higashisu was A Bassist", profile:"ベーシスト。ATKは低いが、相手の残りHPに応じた割合ダメージで、耐久の高い相手にも確実に仕事をする。K-Thaと組むと真価を発揮する。", skillDesc:"敵全員に、それぞれの総HPの15%ダメージ（下限15、DFD無視）を与え、与えた合計ダメージの1/3を自分が回復する。ハイチャウルでは、ウルトのダメージの後に敵全員へ残りHPの30%の追加ダメージも与える（追加ダメージも回復量の合計に含まれ、ベーシスト状態中の最終ダメージ+5%も乗る）。ハイチャウルのダメージ（総HP15%・追加ダメージとも）は50%がシールドを無視してHPに直接入り、残り50%は通常通りシールドが吸収する。味方K-Thaの集中モード中（覚醒モード中も含む）にウルト《クソゲー》を使うと、そのスキルは必中（回避判定なし）となり、ダメージがさらに5%上昇する（集中モードの味方全員ダメージ+5%とは別に重なる。ハイチャウルの追加ダメージと沈黙も必中になる）。通常攻撃は敵全員に残りHPの15%ダメージ（下限5、DFD無視・シールドは削る、回避判定あり）で、攻撃後にベーシスト状態（2ターン、重複不可・更新）に入り、状態中は自分の最終ダメージ+5%。割合ダメージはHP割合で計算するため、HP6倍試合でも通常試合と同じ数値になる。味方にK-Thaがいる場合、戦闘開始時にHP上限+15。チャージは通常攻撃1ヒットあたりウルト1.25／ハイチャー1.4、スキル後+3（両ゲージ）。" },
-  ktha:    { displayName:"K-Tha", role:"サポート・回復", skillName:"《カラオケモード》／《集中モード》", skillReading:"", share:true, formula:"normal", defeat:"Bye Bye K-THA", profile:"モードを切り替えて味方を支えるサポート。チャージは特殊で、戦闘開始時にウルトが満タンになり、自分のターン開始ごとに自動でたまっていく（通常攻撃・スキルでのチャージは0）。", skillDesc:"ウルトでカラオケモード⇔集中モード（イーストモード）を切り替える（開始時はカラオケモード）。集中モードからカラオケモードに切り替わった時、チーム全員（生存中、自分含む）のHPが15回復する（カラオケモードから集中モードへの切替時と、ハイチャウル《覚醒モード》突入時は回復しない）。カラオケモード：自分のダメージ+5%（モード中永続）、通常攻撃すると味方全員がHP10回復。集中モード：味方全員 回避+75・ダメージ+5%（モード中永続。覚醒モード中も両モードの効果として有効）、通常攻撃すると味方全員DFD+10（1ターン、重複不可）。カラオケモードから集中モードに切り替わった時、仲間全員（生存中、自分含む）が1ターンだけダメージ追加+10%のブーストを得る（集中モードの味方全員ダメージ+5%とは別に重なる。重複不可・切替のたびに更新。ハイチャウル《覚醒モード》突入時には付かない）。集中モード中（覚醒モード中も含む）は、相手全員の回避が50下がる（モードが続く間ずっと有効で、モードが終わると戻る。回避の下限は0）。集中モード中（覚醒モード中も含む）に味方のHigashisuがウルト《クソゲー》を使うと、そのスキルは必中（回避判定なし）となり、ダメージがさらに5%上昇する（集中モードの味方全員ダメージ+5%とは別に重なる。ハイチャウルの追加ダメージと沈黙も必中になる）。自分のターン開始ごとにウルト+2.5（上限5）、ハイチャー+2.23（上限20、ハイチャー中は加算なし）。特性：味方がベーシスト状態の間、自分のHP以外の全ステータス+30。味方がベーシスト状態のときに通常攻撃すると、その味方の全ステータス+5%（2ターン、重複不可）と、自分とその味方にダメージブースト15%（2ターン、重複不可）を付ける。特殊効果：味方がベーシスト状態の間、自分とそのベーシスト状態の味方に常時ダメージブースト+10%が付く（ベーシスト状態が続く間ずっと有効で、通常攻撃で付くダメージブースト15%とは別に重なる）。" },
+  higashisu:{ displayName:"Higashisu", role:"サブアタッカー", skillName:"《クソゲー》", skillReading:"クソゲー", share:true, formula:"normal", defeat:"Higashisu was A Bassist", profile:"ベーシスト。ATKは低いが、相手の残りHPに応じた割合ダメージで、耐久の高い相手にも確実に仕事をする。K-Thaと組むと真価を発揮する。", skillDesc:"敵全員に、それぞれの総HPの15%ダメージ（下限15、DFD無視）を与え、与えた合計ダメージの1/3を自分が回復する。ハイチャウルでは、ウルトのダメージの後に敵全員へ残りHPの30%の追加ダメージも与える（追加ダメージも回復量の合計に含まれ、ベーシスト状態中の最終ダメージ+5%も乗る）。ハイチャウルのダメージ（総HP15%・追加ダメージとも）は50%がシールドを無視してHPに直接入り、残り50%は通常通りシールドが吸収する。味方K-Thaの集中モード中（覚醒モード中も含む）にウルト《クソゲー》を使うと、そのスキルは必中（回避判定なし）となり、ダメージがさらに5%上昇する（集中モードの味方全員ダメージ+5%とは別に重なる。ハイチャウルの追加ダメージと沈黙も必中になる）。通常攻撃は敵全員に残りHPの15%ダメージ（下限5、DFD無視・シールドは削る、回避判定あり）で、攻撃後にベーシスト状態（2ターン、重複不可・更新）に入り、状態中は自分の最終ダメージ+5%。割合ダメージはHP割合で計算するため、HP6倍試合でも通常試合と同じ数値になる。味方にK-Thaがいる場合、戦闘開始時にHP上限+15。味方に生存中のK-Thaがいると、《クソゲー》の発動時に自分とK-Thaにシールド5が付く（既存シールドの合計より大きい場合のみ上書き）。チャージは通常攻撃1ヒットあたりウルト1.25／ハイチャー1.4、スキル後+3（両ゲージ）。" },
+  ktha:    { displayName:"K-Tha", role:"サポート・回復", skillName:"《カラオケモード》／《集中モード》", skillReading:"", share:true, formula:"normal", defeat:"Bye Bye K-THA", profile:"モードを切り替えて味方を支えるサポート。チャージは特殊で、戦闘開始時にウルトが満タンになり、自分のターン開始ごとに自動でたまっていく（通常攻撃・スキルでのチャージは0）。", skillDesc:"ウルトでカラオケモード⇔集中モード（イーストモード）を切り替える（開始時はカラオケモード）。集中モードからカラオケモードに切り替わった時、チーム全員（生存中、自分含む）のHPが15回復し、さらにK-Tha自身とベーシスト状態の味方は追加で20回復する（合計35回復。カラオケモードから集中モードへの切替時と、ハイチャウル《覚醒モード》突入時は回復しない）。カラオケモード：自分のダメージ+5%（モード中永続）、通常攻撃すると味方全員がHP10回復。集中モード：味方全員 回避+75・ダメージ+5%（モード中永続。覚醒モード中も両モードの効果として有効）、通常攻撃すると味方全員DFD+10（1ターン、重複不可）。カラオケモードから集中モードに切り替わった時、仲間全員（生存中、自分含む）が1ターンだけダメージ追加+10%のブーストを得る（集中モードの味方全員ダメージ+5%とは別に重なる。重複不可・切替のたびに更新。ハイチャウル《覚醒モード》突入時には付かない）。集中モード中（覚醒モード中も含む）は、相手全員の回避が50下がる（モードが続く間ずっと有効で、モードが終わると戻る。回避の下限は0）。集中モード中（覚醒モード中も含む）に味方のHigashisuがウルト《クソゲー》を使うと、そのスキルは必中（回避判定なし）となり、ダメージがさらに5%上昇する（集中モードの味方全員ダメージ+5%とは別に重なる。ハイチャウルの追加ダメージと沈黙も必中になる）。自分のターン開始ごとにウルト+2.5（上限5）、ハイチャー+2.23（上限20、ハイチャー中は加算なし）。特性：味方がベーシスト状態の間、自分のHP以外の全ステータス+30。味方がベーシスト状態のときに通常攻撃すると、その味方の全ステータス+5%（2ターン、重複不可）と、自分とその味方にダメージブースト15%（2ターン、重複不可）を付ける。特殊効果：味方がベーシスト状態の間、自分とそのベーシスト状態の味方に常時ダメージブースト+10%が付く（ベーシスト状態が続く間ずっと有効で、通常攻撃で付くダメージブースト15%とは別に重なる）。特殊効果：味方のHigashisuがウルト《クソゲー》を発動したとき、自分とそのHigashisuにシールド5を付ける（既存シールドの合計より大きい場合のみ上書き。K-Thaが倒れている場合は発動しない）。" },
   ayumu:   { displayName:"Ayumu", role:"コントローラー", skillName:"《ファッション》", skillReading:"ファッション", share:true, formula:"normal", defeat:"Bye Bye AYUMU", profile:"相手の回避をうばい、味方全員で共有する回避コントローラー。回避200を持ち、ウルトでさらに回避を積み上げていく。", skillDesc:"2ターンかけて自分の回避+150（毎ターン開始時に+75ずつ、永続）。通常攻撃は普通の攻撃に加え、命中した相手の回避を85うばう（2ターン、重複あり）。うばった分は味方全員に回避+85（2ターン、重複あり）として共有される。チャージは通常攻撃1、スキル後+1。" },
   okzk:    { displayName:"OKZK", role:"サポート・コントローラー", skillName:"《すいとう》", skillReading:"スイトウ", share:true, formula:"normal", defeat:"Bye Bye OKZK", profile:"味方の回避を底上げし、相手の回避を下げる回避サポーター。堅実なステータスでチームの命中と回避を支える。", skillDesc:"味方全員の回避+100（3ターン、重複不可）。通常攻撃は普通の攻撃。チャージは通常攻撃1、スキル後+1。" }
 };
@@ -1297,11 +1338,11 @@ function resolveAction(user, chosen, enemies, cfg, buffed, fixedDmg, log, opts){
       log("  "+landed[i].key+" は無敵のため「死」の宣言を受けなかった");
       continue;
     }
-    // 階層モードのボスへの死の宣言：即死として働かず、ボス最大HPの15%ダメージ＋3%の確率で即死
+    // 階層モードのボスへの死の宣言：即死として働かず、ボス最大HPの70%ダメージ＋10%の確率で即死（死の宣言自体はボスに残らない）
     if(effect[0]===DEATH && landed[i].isBoss){
       var bb2=landed[i];
-      if(Math.random()<0.03){ bb2.hp=0; log("  死の宣言がボスに通った！（3%の奇跡）ボスは即死した"); }
-      else { var bdd=r2(bb2.maxHp*0.15); log("  死の宣言はボスには即死として働かず、最大HPの15%＝"+bdd.toFixed(0)+" のダメージになった"); dealDamage(bb2, bdd, log, false, 0, user); }
+      if(Math.random()<0.10){ bb2.hp=0; log("  死の宣言がボスに通った！（10%の奇跡）ボスは即死した"); }
+      else { var bdd=r2(bb2.maxHp*0.70); log("  死の宣言はボスには即死として働かず、最大HPの70%＝"+bdd.toFixed(0)+" のダメージになった"); dealDamage(bb2, bdd, log, false, 0, user); }
       continue;
     }
     // minagawaの通常ウルト《数学研究会》の特別解釈：通常試合では死の宣言は確率1（必ず成功）。
@@ -1400,10 +1441,13 @@ function takahashiBuffyAttack(user, chosen, enemies, opts, log){
   }
   return {hits:hits, silenceLanded:false, totalDmg:totalDmg, hitTargets:hitTargets, landedTargets:[]};
 }
-// higashisu・ktha向けの最終ダメージ倍率（ベーシスト状態+5%／ダメージブースト／ktha連携の常時ブースト／集中モードの味方全体ブースト）
+// higashisu・ktha向けの最終ダメージ倍率（ベーシスト状態+5%／与ダメージアップ（DMG_UP）／ダメージブースト／ktha連携の常時ブースト／集中モードの味方全体ブースト）
+// higashisuの割合ダメージ（通常攻撃・バフィー・ウルト・ハイチャウル追加分）は通常ダメージ計算を通らないため、
+// DMG_UPもここで (1 + DMG_UP合計%×0.01) として掛ける（他のキャラの通常ダメージに乗るのと同じ扱い）
 function finalDmgMult(f){
   var m=1;
   if(f.key==="higashisu" && f.has(BASSIST)) m*=1.05;
+  if(f.sum(DMG_UP)>0) m*=1+f.sum(DMG_UP)/100;
   if(f.sum(DMGBOOST)>0) m*=1+f.sum(DMGBOOST)/100;
   if(f.sum(FOCUSBOOST)>0) m*=1+f.sum(FOCUSBOOST)/100;
   var ab=kthaAuraBoostPct(f); if(ab>0) m*=1+ab/100;
@@ -1476,6 +1520,23 @@ function higashisuUlt(user, enemies, hyper, log){
       applyEffect(user,t,[SILENT,1,0],[],log); sil=true;
     });
   }
+  // ktha特殊効果：味方に生存中のkthaがいると、《クソゲー》の発動で自分（higashisu）とkthaにシールドを付ける
+  // （既存シールドの合計より大きい場合のみ上書き。通常のシールドと同じ扱い。ktha不在・戦闘不能では発動しない）
+  var kthaAlly=null;
+  if(user.teamRef){ for(var ki=0; ki<user.teamRef.length; ki++){ var kf=user.teamRef[ki]; if(kf!==user && kf.key==="ktha" && kf.alive()){ kthaAlly=kf; break; } } }
+  if(kthaAlly){
+    var shVal=params.c.ktha.kusogameShield||0;
+    if(shVal>0){
+      [user,kthaAlly].forEach(function(x){
+        var cur=x.statuses.filter(function(s){return s.kind===SHIELD;}).reduce(function(a,s){return a+s.value;},0);
+        if(cur<shVal){
+          x.statuses=x.statuses.filter(function(s){return s.kind!==SHIELD;});
+          x.statuses.push({kind:SHIELD,turns:null,value:shVal});
+        }
+      });
+      log("  kthaの特殊効果：《クソゲー》の発動で "+user.key+" と ktha にシールド"+shVal+"（既存シールドより大きい場合のみ上書き）");
+    }
+  }
   return {hits:hits, silenceLanded:sil, totalDmg:total, hitTargets:hitTargets, landedTargets:[]};
 }
 // kthaのウルト：カラオケモード⇔集中モードの切り替え。ハイチャウルは《覚醒モード》（3ターン両モードの効果、終了後元のモードに戻る）
@@ -1489,12 +1550,18 @@ function kthaUlt(user, hyper, log){
   } else if(user.mode==="focus"){
     user.mode="karaoke";
     log("  "+user.key+" はカラオケモードに切り替わった（自分のダメージ+"+params.c.ktha.karaokeDmgPct+"%・通常攻撃で味方全員HP"+params.c.ktha.karaokeHeal+"回復）");
-    // 集中モード→カラオケモードへの切替時：チーム全員（生存中、自分含む）のHPを回復する
+    // 集中モード→カラオケモードへの切替時：チーム全員（生存中、自分含む）のHPを回復する。
+    // さらに、ktha自身とベーシスト状態の味方は追加で回復する（合計で switchHeal+switchBonus）
     if(user.teamRef){
       var switchHeal=params.c.ktha.karaokeSwitchHeal||0;
-      if(switchHeal>0){
-        living(user.teamRef).forEach(function(x){ x.hp=r2(Math.min(x.maxHp, x.hp+switchHeal)); });
-        log("  カラオケモードへの切替：チーム全員が HP"+switchHeal+" 回復");
+      var switchBonus=params.c.ktha.karaokeSwitchBonusHeal||0;
+      if(switchHeal>0 || switchBonus>0){
+        living(user.teamRef).forEach(function(x){
+          var bonus=(x===user || x.has(BASSIST)) ? switchBonus : 0;
+          x.hp=r2(Math.min(x.maxHp, x.hp+switchHeal+bonus));
+        });
+        if(switchBonus>0) log("  カラオケモードへの切替：チーム全員が HP"+switchHeal+" 回復（ktha自身とベーシスト状態の味方は追加で +"+switchBonus+"、合計 "+(switchHeal+switchBonus)+" 回復）");
+        else log("  カラオケモードへの切替：チーム全員が HP"+switchHeal+" 回復");
       }
     }
   } else {
@@ -2078,7 +2145,7 @@ function cpuFreeActions(c, allies, enemies, log){
 <script>
 // ================= 画面共通 =================
 var $=function(id){ return document.getElementById(id); };
-var VIEWS=["view-home","view-balance","view-cpu-select","view-lobby","view-battle","view-tower-room"];
+var VIEWS=["view-home","view-balance","view-cpu-select","view-lobby","view-battle","view-tower-room","view-tower-party"];
 function show(id){ VIEWS.forEach(function(v){ $(v).classList.toggle("hidden", v!==id); }); window.scrollTo(0,0); if(id==="view-home" && typeof refreshTowerHomeBtn==="function") refreshTowerHomeBtn(); }
 function fmtNum(x){ return String(Math.round(x*100)/100); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -2680,20 +2747,20 @@ function renderBattleResult(v){
     var dlMap=$("defeat-lines").querySelector(".tw-result-wrap");
     if(dlMap) dlMap.addEventListener("click", function(){ dlMap.querySelectorAll(".tw-cell").forEach(function(el){ el.style.animation="none"; }); });
     if(tph==="win"){
-      c.innerHTML='<button class="action" id="res-tower-next">次の階へ（'+(tf+1)+'階）</button><button class="action sub" id="res-tower-home">トップへ</button>';
-      $("res-tower-next").onclick=function(){ startTowerFloor(tf+1); };
+      c.innerHTML='<button class="action" id="res-tower-next">次の階へ（'+(tf+1)+'階・編成選択）</button><button class="action sub" id="res-tower-home">トップへ</button>';
+      $("res-tower-next").onclick=function(){ openTowerParty(tf+1); };
     } else if(tph==="clear100"){
-      c.innerHTML='<button class="action" id="res-tower-next">影の階層へ進む（101階）</button><button class="action sub" id="res-tower-home">トップへ</button>';
-      $("res-tower-next").onclick=function(){ startTowerFloor(101,{fromClear100:true}); };
+      c.innerHTML='<button class="action" id="res-tower-next">影の階層へ進む（101階・編成選択）</button><button class="action sub" id="res-tower-home">トップへ</button>';
+      $("res-tower-next").onclick=function(){ openTowerParty(101,{fromClear100:true}); };
     } else if(tph==="clear101"){
-      c.innerHTML='<button class="action" id="res-tower-again">最初から挑む（チーム選択へ）</button><button class="action sub" id="res-tower-home">トップへ</button>';
+      c.innerHTML='<button class="action" id="res-tower-again">最初から挑む（手持ち選択へ）</button><button class="action sub" id="res-tower-home">トップへ</button>';
       $("res-tower-again").onclick=function(){ tower.running=false; enterTowerMode(); };
     } else {
       var loseMsg = tf>=101
         ? "影の軍団に敗れた。今回の進行はリセットされます。100階制覇の記録は残ります。"
         : "今回の進行はリセットされます。最高到達階の記録は残ります。";
       c.innerHTML='<p class="tower-reset-msg">'+loseMsg+'</p>'
-        +'<button class="action tower-retry-big" id="res-tower-again">再挑戦（1階から・チーム選択へ）</button>'
+        +'<button class="action tower-retry-big" id="res-tower-again">再挑戦（1階から・手持ち選択へ）</button>'
         +'<button class="action sub" id="res-tower-room">作戦室へ</button><button class="action sub" id="res-tower-home">トップへ</button>';
       $("res-tower-again").onclick=function(){ tower.running=false; enterTowerMode(); };
       $("res-tower-room").onclick=function(){ tower.running=false; exitTowerMode(); openTowerRoom(); };
@@ -2841,10 +2908,11 @@ function renderCpuSelect(){
   var cset=$("cpu-settings"); if(cset) cset.classList.toggle("hidden", prac||twr);
   var pnote=$("cpu-practice-note"); if(pnote) pnote.classList.toggle("hidden", !prac);
   var tnote=$("cpu-tower-note"); if(tnote) tnote.classList.toggle("hidden", !twr);
-  if(twr){ var ctitleT=$("cpu-select-title"); if(ctitleT) ctitleT.textContent="チームを1〜3人選んでください（階層モード）"; renderTowerNote(); }
+  if(twr){ var ctitleT=$("cpu-select-title"); if(ctitleT) ctitleT.textContent="手持ちのキャラを7体選んでください（階層モード）"; renderTowerNote(); }
   else if(prac){ var ctitle=$("cpu-select-title"); if(ctitle) ctitle.textContent="キャラを1人選んでください（練習CPU対戦）"; }
   var draftMode = cpu.pickMode==="draft";
   var d=cpu.draft;
+  var pickCap = cpu.tower ? 7 : cpu.teamSize;
   var list=$("cpu-char-list"); list.innerHTML="";
   CHAR_KEYS.forEach(function(key){
     var p=params.c[key], btn=document.createElement("div");
@@ -2856,7 +2924,7 @@ function renderCpuSelect(){
     if(draftMode){
       disabled = mine || cpuPicked || !d || d.done || d.seq[d.idx]!=="P";
     } else {
-      disabled = !mine && cpu.picked.length>=cpu.teamSize;
+      disabled = !mine && cpu.picked.length>=pickCap;
     }
     if(disabled){ btn.style.opacity=".45"; }
     btn.innerHTML='<div class="name">'+esc(CHAR_META[key].displayName)+'（'+esc(key)+'）</div><div class="stat">'+esc(CHAR_META[key].role)+'</div><div class="stat">HP '+p.hp+' / ATK '+p.atk+'</div><div class="stat">JST '+p.jst+' / DFD '+p.dfd+'</div><div class="stat">スキル：'+esc(CHAR_META[key].skillName)+'</div>'
@@ -2867,7 +2935,7 @@ function renderCpuSelect(){
       if(disabled) return;
       if(draftMode){ cpuDraftPick(key); return; }
       var i=cpu.picked.indexOf(key);
-      if(i>=0) cpu.picked.splice(i,1); else if(cpu.picked.length<cpu.teamSize) cpu.picked.push(key);
+      if(i>=0) cpu.picked.splice(i,1); else if(cpu.picked.length<pickCap) cpu.picked.push(key);
       renderCpuSelect();
     };
     var db=btn.querySelector(".detail-btn");
@@ -2878,9 +2946,9 @@ function renderCpuSelect(){
     $("btn-cpu-start").disabled = !(d && d.done);
     $("cpu-select-msg").textContent = !d ? "ピック開始を押してください" : d.done ? "ピック完了：あなた "+cpu.picked.join(" / ")+" ／ CPU "+d.picksC.join(" / ") : "ピック中… あなた "+cpu.picked.length+" / "+cpu.teamSize+"、CPU "+d.picksC.length+" / "+cpu.teamSize;
   } else if(cpu.tower){
-    $("btn-cpu-start").disabled = cpu.picked.length<1;
-    $("btn-cpu-start").textContent="バトル開始（1階から）";
-    $("cpu-select-msg").textContent="選択中："+cpu.picked.length+" / 3（1人以上で開始できます）";
+    $("btn-cpu-start").disabled = cpu.picked.length!==7;
+    $("btn-cpu-start").textContent="手持ち7体で塔に登る";
+    $("cpu-select-msg").textContent="手持ち選択中："+cpu.picked.length+" / 7 ・ 編成人数："+(cpu.towerPartySize||3)+"人（各階の前に手持ちから編成を選び直します）";
   } else {
     $("btn-cpu-start").disabled = cpu.picked.length!==cpu.teamSize;
     $("btn-cpu-start").textContent="バトル開始";
@@ -3017,7 +3085,7 @@ var CHAR_FIELDS={
   fuji:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["gadgetDmgUpPct","ガジェットダメージ増加%"],["gadgetHeal","ガジェット毎ターン回復量"],["gadgetCd","ガジェットCD（効果終了後）"],["jiyuStatUp","《自由へ》ステータス増加"],["jiyuTurns","《自由へ》効果ターン"],["jiyuCd","《自由へ》CD（効果終了後）"],["shunTurns","シュンモードターン"],["shunHeal","シュンモード毎ターン回復量"],["shunFixedDmg","シュンモード固定ダメージ"],["hyperFixedDmg","ハイチャウル固定ダメージ"]],
   takahashi:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","チャージ率"],["stageAtk","ステージ当たりATK上昇"],["buffyMult","バフィー倍率"],["buffyHeal","バフィー回復"],["gadgetHeal","ガジェット回復"],["gadgetCd","ガジェットCD"],["hyperShield","ハイチャウルシールド"]],
   higashisu:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["atkHyperCharge","通常攻撃ハイチャーチャージ"],["skillCharge","スキル後チャージ"],["pctDmg","通常攻撃の残りHP割合%"],["pctMin","通常攻撃の下限ダメージ"],["buffyPct","バフィー攻撃の残りHP割合%"],["ultPct","ウルトの総HP割合%"],["ultMin","ウルトの下限ダメージ"],["hyperExtraPct","ハイチャウル追加ダメージの残りHP割合%"],["hyperShieldPiercePct","ハイチャウルのシールド無視%"],["kthaHpBonus","ktha味方時のHP上限ボーナス"],["gadgetJst","ガジェット回避上昇"],["gadgetCd","ガジェットCD（効果終了後）"]],
-  ktha:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["ultAuto","ターン開始時ウルト自動チャージ"],["hyperAuto","ターン開始時ハイチャー自動チャージ"],["traitBonus","ベーシスト連携の全ステータス上昇"],["boostPct","ベーシスト味方の全ステータス上昇%"],["dmgBoostPct","ダメージブースト%"],["auraBoostPct","常時ダメージブースト%"],["karaokeHeal","カラオケ：通常攻撃時の味方全員回復"],["karaokeSwitchHeal","カラオケ切替時の回復量"],["karaokeDmgPct","カラオケ：自分のダメージ上昇%"],["focusJst","集中：味方全員の回避上昇"],["focusDfd","集中：通常攻撃時の味方全員DFD上昇"],["focusDmgPct","集中モードのダメージ上昇%"],["focusKusogamePct","集中モード中の《クソゲー》追加ダメージ%"],["focusSwitchBoostPct","集中切替時の追加ブースト%"],["focusEnemyJstDown","集中モード中の相手回避ダウン量"],["buffyHealPct","バフィー：回復に回るダメージ%"],["gadgetShield","ガジェットシールド量"],["gadgetCd","ガジェットCD"]],
+  ktha:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["ultAuto","ターン開始時ウルト自動チャージ"],["hyperAuto","ターン開始時ハイチャー自動チャージ"],["traitBonus","ベーシスト連携の全ステータス上昇"],["boostPct","ベーシスト味方の全ステータス上昇%"],["dmgBoostPct","ダメージブースト%"],["auraBoostPct","常時ダメージブースト%"],["karaokeHeal","カラオケ：通常攻撃時の味方全員回復"],["karaokeSwitchHeal","カラオケ切替時の回復量"],["karaokeSwitchBonusHeal","カラオケ切替時の追加回復（自分・ベーシスト状態の味方）"],["kusogameShield","《クソゲー》連携シールド量"],["karaokeDmgPct","カラオケ：自分のダメージ上昇%"],["focusJst","集中：味方全員の回避上昇"],["focusDfd","集中：通常攻撃時の味方全員DFD上昇"],["focusDmgPct","集中モードのダメージ上昇%"],["focusKusogamePct","集中モード中の《クソゲー》追加ダメージ%"],["focusSwitchBoostPct","集中切替時の追加ブースト%"],["focusEnemyJstDown","集中モード中の相手回避ダウン量"],["buffyHealPct","バフィー：回復に回るダメージ%"],["gadgetShield","ガジェットシールド量"],["gadgetCd","ガジェットCD"]],
   ayumu:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["steal","うばう回避量"],["buffyStealBonus","バフィー追加うばい量"],["ultPer","ウルト1回あたりの回避上昇"],["ultTurns","ウルトの上昇回数"],["hyperUltPer","ハイチャウル1回あたりの回避上昇"],["gadgetCd","ガジェットCD（効果終了後）"]],
   okzk:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["gadgetJstDown","ガジェット回避ダウン量"],["gadgetTurns","ガジェット効果ターン"],["gadgetCd","ガジェットCD"],["suitouJst","ウルト回避上昇"],["suitouTurns","ウルト効果ターン"],["buffyDmgPct","バフィーダメージ上昇%"]]
 };
@@ -3964,7 +4032,9 @@ function exitPracticeMode(){
 <script>
 // ================= 階層モード（塔） =================
 // 1階から100階まで登る。5の倍数の階はボス戦（特質ランダム2〜3個・学習システム）、通常の階は兵士。
-// 4階ごとにテーマがランダムで変わる。クリアでHP30%回復＆自動保存。100階制覇後は101階（影の軍団）のみ。
+// 4階ごとにテーマがランダムで変わる。開始時に手持ち7体を選び、各階の前に編成（開始時に決めた1〜3人）を
+// 手持ちから選び直す。HPはキャラごとに持ち越し、クリアで手持ち全員が最大HPの50%回復＆自動保存。
+// 100階制覇後は101階（影の軍団）のみ。
 var TOWER_BEST_KEY="tegaki-tower-best-v1";
 var TOWER_SAVE_KEY="tegaki-tower-progress-v1";
 var TOWER_FORM_NAMES=["","第一形態","第二形態","第三形態"];
@@ -3976,7 +4046,7 @@ var TOWER_THEMES=[
   {id:"normal",name:"通常の階"},{id:"atk",name:"猛攻の階"},{id:"dfd",name:"鉄壁の階"},{id:"jst",name:"疾風の階"},
   {id:"regen",name:"再生の階"},{id:"skill",name:"狂乱の階"},{id:"hp",name:"堅守の階"},{id:"charge",name:"速攻の階"}
 ];
-var tower={ running:false, battle:null, session:0, floor:1, team:[], hp:{}, theme:"normal", themeBlock:0, phase:null,
+var tower={ running:false, battle:null, session:0, floor:1, team:[], roster:[], partySize:3, hp:{}, theme:"normal", themeBlock:0, phase:null,
   runCleared:0, learnHistory:[], counterLine:"", counterFloor:0, firstClear101:false,
   best:(function(){ try{ return parseInt(localStorage.getItem(TOWER_BEST_KEY),10)||0; }catch(e){ return 0; } })() };
 // 制覇記録（100階・101階）・突破したテーマ・最後の挑戦階は挑戦をまたいで残る記録として別に保存する
@@ -4011,11 +4081,43 @@ function towerOnCounter(key, effect){
 }
 function towerThemeName(id){ for(var i=0;i<TOWER_THEMES.length;i++) if(TOWER_THEMES[i].id===id) return TOWER_THEMES[i].name; return "通常の階"; }
 function saveTowerBest(){ try{ localStorage.setItem(TOWER_BEST_KEY, String(tower.best||0)); }catch(e){} towerCloudSchedulePush(); }
-function loadTowerProgress(){ try{ var j=JSON.parse(localStorage.getItem(TOWER_SAVE_KEY)||"null"); if(j && typeof j.floor==="number" && j.team && j.team.length) return j; }catch(e){} return null; }
+// セーブ形式（v2）：{ floor, roster:[手持ち7体], team:[現在の編成], partySize, hp:{キー:残HP}, theme, themeBlock, learn, savedAt }
+// 旧形式（rosterなし・teamのみ）は、手持ち＝旧編成として引き継げるよう正規化して返す
+function loadTowerProgress(){
+  try{ var j=JSON.parse(localStorage.getItem(TOWER_SAVE_KEY)||"null");
+    if(j && typeof j.floor==="number"){
+      var hpIn=(j.hp && typeof j.hp==="object")?j.hp:{};
+      var hpOut={}; Object.keys(hpIn).forEach(function(k){ if(typeof hpIn[k]==="number") hpOut[k]=Math.max(0,hpIn[k]); });
+      var base={ floor:j.floor, hp:hpOut, theme:j.theme||"normal", themeBlock:j.themeBlock||0,
+        learn:Array.isArray(j.learn)?j.learn:[], savedAt:typeof j.savedAt==="number"?j.savedAt:0 };
+      if(Array.isArray(j.roster) && j.roster.length){
+        base.roster=j.roster.slice();
+        base.partySize=(typeof j.partySize==="number"&&j.partySize>=1&&j.partySize<=3)?j.partySize:Math.min(3, base.roster.length);
+        base.team=(Array.isArray(j.team)&&j.team.length)?j.team.filter(function(k){ return base.roster.indexOf(k)>=0; }):[];
+        if(!base.team.length) base.team=base.roster.slice(0, base.partySize);
+        if(base.team.length>base.partySize) base.team=base.team.slice(0, base.partySize);
+        return base;
+      }
+      if(Array.isArray(j.team) && j.team.length){
+        base.roster=j.team.slice(); base.team=j.team.slice(); base.partySize=j.team.length;
+        return base;
+      }
+    }
+  }catch(e){}
+  return null;
+}
 function saveTowerProgress(nextFloor){
-  try{ localStorage.setItem(TOWER_SAVE_KEY, JSON.stringify({ floor:nextFloor, team:tower.team.slice(), hp:tower.hp, theme:tower.theme, themeBlock:tower.themeBlock, learn:tower.learnHistory, savedAt:Date.now() })); }catch(e){}
+  try{ localStorage.setItem(TOWER_SAVE_KEY, JSON.stringify({ floor:nextFloor, roster:tower.roster.slice(), team:tower.team.slice(), partySize:tower.partySize, hp:tower.hp, theme:tower.theme, themeBlock:tower.themeBlock, learn:tower.learnHistory, savedAt:Date.now() })); }catch(e){}
   towerCloudSchedulePush();
 }
+// 手持ち内での最大HP（higashisuは手持ちにkthaがいれば上限ボーナス込み。戦闘開始時のクランプと整合させる）
+function towerMaxHpIn(key, rosterArr){
+  var mh=new Fighter(key,"A").maxHp;
+  if(key==="higashisu" && rosterArr && rosterArr.indexOf("ktha")>=0) mh=r2(mh + r2(params.c.higashisu.kthaHpBonus));
+  return mh;
+}
+function towerMaxHp(key){ return towerMaxHpIn(key, tower.roster); }
+function towerHpOf(key){ var mh=towerMaxHp(key); var v=tower.hp[key]; return (typeof v==="number") ? Math.max(0, Math.min(mh, v)) : mh; }
 function clearTowerProgress(){ try{ localStorage.removeItem(TOWER_SAVE_KEY); }catch(e){} towerCloudSchedulePush(); }
 // ==== TOWER CLOUD SYNC BEGIN ====
 // ---- アカウント保存（Supabase：public.tower_progress） ----
@@ -4031,7 +4133,7 @@ function towerCloudReady(){
 function towerCollectLocal(){
   var save=null, best=0, records=null;
   try{ var j=JSON.parse(localStorage.getItem(TOWER_SAVE_KEY)||"null");
-    if(j && typeof j.floor==="number" && j.team && j.team.length) save=j; }catch(e){}
+    if(j && typeof j.floor==="number" && ((j.team && j.team.length) || (j.roster && j.roster.length))) save=j; }catch(e){}
   try{ best=parseInt(localStorage.getItem(TOWER_BEST_KEY),10)||0; }catch(e){}
   try{ var r=JSON.parse(localStorage.getItem(TOWER_RECORDS_KEY)||"null");
     if(r) records={ clear100:!!r.clear100, clear101:!!r.clear101,
@@ -4151,6 +4253,7 @@ function enterTowerMode(){
   closeCpuSheet();
   app.mode="cpu";
   if(!cpu.tower){ cpu._tPrevSize=cpu.teamSize; cpu._tPrevPick=cpu.pickMode; cpu.tower=true; }
+  if(!cpu.towerPartySize) cpu.towerPartySize=3;
   cpu.teamSize=3; cpu.pickMode="simul"; cpu.draft=null; cpu.picked=[];
   show("view-cpu-select"); renderCpuSelect();
   refreshHomeCpuHint();
@@ -4165,9 +4268,11 @@ function exitTowerMode(){
 function renderTowerNote(){
   renderTowerCloudBadge();
   var best=$("tower-note-best"); if(best) best.textContent = tower.best>0 ? "最高到達階："+tower.best+"階。" : "";
+  var ps=$("tower-party-size");
+  if(ps){ ps.value=String(cpu.towerPartySize||3); ps.onchange=function(){ cpu.towerPartySize=parseInt(ps.value,10)||3; renderCpuSelect(); }; }
   var row=$("tower-continue-row"), btn=$("btn-tower-continue"), sv=loadTowerProgress();
   if(row&&btn){
-    if(sv){ row.classList.remove("hidden"); btn.textContent="続きから（"+sv.floor+"階・チーム："+sv.team.join(" / ")+"）"; btn.onclick=function(){ continueTower(sv); }; }
+    if(sv){ row.classList.remove("hidden"); btn.textContent="続きから（"+sv.floor+"階・編成："+sv.team.join(" / ")+"／手持ち"+sv.roster.length+"体）"; btn.onclick=function(){ continueTower(sv); }; }
     else row.classList.add("hidden");
   }
 }
@@ -4258,12 +4363,29 @@ function renderTowerRoom(){
     +'<div class="rec-item"><span>101階突破</span><strong>'+(towerRecords.clear101?"影の軍団討伐！":"未達成")+'</strong></div>'
     +'<div class="rec-item"><span>最高到達階（クリアした最大の階）</span><strong>'+(tower.best>0?tower.best+"階":"―")+'</strong></div>'
     +'<div class="rec-item"><span>突破したテーマ</span><strong>'+(towerRecords.themes.length?towerRecords.themes.map(function(t){return towerThemeName(t);}).join("、"):"なし")+'</strong></div>'
-    +'<div class="rec-item"><span>現在の進行</span><strong>'+(sv?("次は"+sv.floor+"階 ・ 今回の到達階 "+(sv.floor-1)+"階 ・ チーム："+sv.team.join(" / ")):"進行中の挑戦はありません")+'</strong></div>'
+    +'<div class="rec-item"><span>現在の進行</span><strong>'+(sv?("次は"+sv.floor+"階 ・ 今回の到達階 "+(sv.floor-1)+"階 ・ 編成："+sv.team.join(" / ")+" ・ 手持ち："+sv.roster.map(function(k){ var m=CHAR_META[k]; return m?m.displayName:k; }).join("、")):"進行中の挑戦はありません")+'</strong></div>'
     +'<div class="rec-item"><span>最後の挑戦階（負けた階）</span><strong>'+(towerRecords.lastLose>0?towerRecords.lastLose+"階":"―")+'</strong></div>'
     +'</div>';
+  if(sv){
+    $("tower-room-roster").innerHTML=sv.roster.map(function(k){
+      var m=CHAR_META[k];
+      var mh=towerMaxHpIn(k, sv.roster);
+      var cur=(sv.hp && typeof sv.hp[k]==="number") ? Math.max(0, Math.min(mh, sv.hp[k])) : mh;
+      var pct=mh>0?Math.max(0,Math.min(100,Math.round(cur/mh*100))):0;
+      var barColor=pct>50?"#3f9e6e":(pct>25?"#c7940a":"#c04545");
+      var inParty=sv.team.indexOf(k)>=0;
+      return '<div class="tw-ros-row"><div class="tw-ros-head"><span class="nm">'+esc(m?m.displayName:k)+'（'+esc(k)+'）'
+        +(inParty?'<span class="tw-party-badge">現在の編成</span>':"")+(cur<=0?'<span class="tw-dead-badge">戦闘不能</span>':"")
+        +'</span><span>HP '+fmtNum(cur)+' / '+fmtNum(mh)+'（'+pct+'%）</span></div>'
+        +'<div class="tw-hpbar"><div class="tw-hpfill" style="width:'+pct+'%;background:'+barColor+'"></div></div></div>';
+    }).join("")
+    +'<p class="small" style="margin:8px 0 0">HPはキャラごとに持ち越されます。階をクリアすると手持ち全員が最大HPの50%回復します（戦闘で倒れたキャラも50%で復活）。各階の戦闘前に、手持ちから編成を選び直せます。</p>';
+  } else {
+    $("tower-room-roster").innerHTML='<p class="small" style="margin:0">進行中の挑戦はありません。手持ちは塔の開始時に7体選びます。</p>';
+  }
   var act="";
-  if(sv) act+='<button class="action tower-retry-big" id="room-continue" type="button">続きから（'+sv.floor+'階）― 直接バトルへ</button>';
-  act+='<button class="action'+(sv?" sub":" tower-retry-big")+'" id="room-again" type="button">もう一度登る（1階から・チーム選択へ）</button>';
+  if(sv) act+='<button class="action tower-retry-big" id="room-continue" type="button">続きから（'+sv.floor+'階）― 編成を選んでバトルへ</button>';
+  act+='<button class="action'+(sv?" sub":" tower-retry-big")+'" id="room-again" type="button">もう一度登る（1階から・手持ち選択へ）</button>';
   $("tower-room-actions").innerHTML='<div class="controls" style="flex-direction:column;align-items:stretch;margin-top:0">'+act+'</div>';
   if(sv) $("room-continue").onclick=function(){ var s2=loadTowerProgress(); if(s2) continueTower(s2); };
   $("room-again").onclick=function(){ enterTowerMode(); };
@@ -4338,17 +4460,94 @@ function towerBandData(b){
 
 function startTowerFresh(){
   clearTowerProgress();
-  tower.team=cpu.picked.slice();
-  tower.hp={}; tower.floor=1; tower.theme="normal"; tower.themeBlock=0;
+  tower.roster=cpu.picked.slice();
+  tower.partySize=cpu.towerPartySize||3;
+  if(tower.partySize>tower.roster.length) tower.partySize=tower.roster.length;
+  if(tower.partySize<1) tower.partySize=1;
+  tower.team=tower.roster.slice(0, tower.partySize);
+  tower.hp={}; tower.roster.forEach(function(k){ tower.hp[k]=towerMaxHp(k); });
+  tower.floor=1; tower.theme="normal"; tower.themeBlock=0;
   tower.runCleared=0; tower.learnHistory=[]; tower.counterLine=""; tower.counterFloor=0;
-  startTowerFloor(1);
+  openTowerParty(1);
 }
 function continueTower(sv){
-  tower.team=sv.team.slice(); tower.hp=sv.hp||{}; tower.theme=sv.theme||"normal"; tower.themeBlock=sv.themeBlock||0;
+  tower.roster=sv.roster.slice(); tower.team=sv.team.slice(); tower.partySize=sv.partySize||sv.team.length;
+  tower.hp=sv.hp||{}; tower.theme=sv.theme||"normal"; tower.themeBlock=sv.themeBlock||0;
   tower.runCleared=Math.max(0,(sv.floor||1)-1);
   tower.learnHistory=Array.isArray(sv.learn)?sv.learn.slice():[];
   tower.counterLine=""; tower.counterFloor=0;
-  startTowerFloor(sv.floor);
+  openTowerParty(sv.floor);
+}
+
+// ---- 各階の前の編成選択（手持ち7体から、その階の編成を選び直す） ----
+var towerPartySel=[], towerPartyFloor=1, towerPartyOpts={};
+function openTowerParty(floor, opts){
+  towerPartyFloor=floor; towerPartyOpts=opts||{};
+  tower.floor=floor;
+  towerPartySel=tower.team.filter(function(k){ return tower.roster.indexOf(k)>=0; }).slice(0, tower.partySize);
+  for(var i=0;i<tower.roster.length && towerPartySel.length<tower.partySize;i++){
+    if(towerPartySel.indexOf(tower.roster[i])<0) towerPartySel.push(tower.roster[i]);
+  }
+  show("view-tower-party");
+  renderTowerParty();
+}
+function towerPartyInfoText(floor){
+  if(floor>=101) return "101階：影の軍団戦。影の軍団は、ここで選んだ編成のコピーになります。";
+  if(floor%5===0) return floor+"階：ボス戦です。編成は"+tower.partySize+"人（塔の開始時に決定）。前回と同じ編成なら、そのまま「戦闘開始」を押すだけです。";
+  var bs=towerBlockStart(floor);
+  var themePart = (tower.themeBlock===bs) ? "テーマ："+towerThemeName(tower.theme)+"（"+(TOWER_THEME_INFO[tower.theme]||"")+"）。" : "テーマは入場時に決まります。";
+  return floor+"階："+themePart+"編成は"+tower.partySize+"人（塔の開始時に決定）。前回と同じ編成なら、そのまま「戦闘開始」を押すだけです。";
+}
+function renderTowerParty(){
+  $("tower-party-title").textContent=towerPartyFloor+"階の編成を選んでください";
+  $("tower-party-info").textContent=towerPartyInfoText(towerPartyFloor);
+  var list=$("tower-party-list"); list.innerHTML="";
+  tower.roster.forEach(function(key){
+    var p=params.c[key];
+    var mh=towerMaxHpIn(key, towerPartySel);
+    var cur=(typeof tower.hp[key]==="number") ? Math.max(0, Math.min(mh, tower.hp[key])) : mh;
+    var pct=mh>0?Math.max(0,Math.min(100,Math.round(cur/mh*100))):0;
+    var mine=towerPartySel.indexOf(key)>=0;
+    var btn=document.createElement("div");
+    btn.className="card"+(mine?" selected":"");
+    btn.setAttribute("role","button"); btn.setAttribute("tabindex","0");
+    var disabled=!mine && towerPartySel.length>=tower.partySize;
+    if(disabled) btn.style.opacity=".45";
+    var barColor=pct>50?"#3f9e6e":(pct>25?"#c7940a":"#c04545");
+    btn.innerHTML='<div class="name">'+esc(CHAR_META[key].displayName)+'（'+esc(key)+'）'+(mine?'<span class="tw-party-badge">編成中</span>':"")+(cur<=0?'<span class="tw-dead-badge">戦闘不能</span>':"")+'</div>'
+      +'<div class="stat">'+esc(CHAR_META[key].role)+'</div>'
+      +'<div class="tw-hpbar"><div class="tw-hpfill" style="width:'+pct+'%;background:'+barColor+'"></div></div>'
+      +'<div class="stat">HP '+fmtNum(cur)+' / '+fmtNum(mh)+'（'+pct+'%）</div>'
+      +'<div class="stat">HP上限 '+p.hp+' / ATK '+p.atk+' ・ JST '+p.jst+' / DFD '+p.dfd+'</div>'
+      +'<div class="stat">スキル：'+esc(CHAR_META[key].skillName)+'</div>'
+      +charCardExtra(key)
+      +'<button type="button" class="detail-btn" data-detail="'+esc(key)+'">詳細</button>';
+    btn.onclick=function(){
+      if(disabled) return;
+      var i=towerPartySel.indexOf(key);
+      if(i>=0) towerPartySel.splice(i,1);
+      else if(towerPartySel.length<tower.partySize) towerPartySel.push(key);
+      renderTowerParty();
+    };
+    var db=btn.querySelector(".detail-btn");
+    if(db) db.onclick=function(e){ e.stopPropagation(); openProfile(key); };
+    list.appendChild(btn);
+  });
+  var startBtn=$("btn-tower-party-start");
+  startBtn.disabled = towerPartySel.length!==tower.partySize;
+  startBtn.textContent="この編成で戦闘開始（"+towerPartyFloor+"階）";
+  startBtn.onclick=function(){ confirmTowerParty(); };
+  $("tower-party-msg").textContent="編成選択中："+towerPartySel.length+" / "+tower.partySize+"人 ・ 手持ち全員のHPは上のバーで確認できます";
+  $("btn-tower-party-back").onclick=function(){
+    tower.running=false;
+    if(cpu.tower) exitTowerMode();
+    show("view-home");
+  };
+}
+function confirmTowerParty(){
+  if(towerPartySel.length!==tower.partySize) return;
+  tower.team=towerPartySel.slice();
+  startTowerFloor(towerPartyFloor, towerPartyOpts);
 }
 function quitTowerBattle(){
   if(app.mode!=="tower") return;
@@ -4402,12 +4601,12 @@ function makeSoldier(floor, theme, idx){
   f.themeRegen=(theme==="regen");
   return f;
 }
-// ボス：HP=220×人数×(1+0.12×(出現回数-1))、ATK=75×(1+0.06×(出現回数-1))。特質2〜3個。形態は出現回数で解禁
+// ボス：HP=220×人数×1.09^(出現回数-1)、ATK=75×(1+0.06×(出現回数-1))。特質2〜3個。形態は出現回数で解禁
 function makeBoss(teamSize, appearance, playerKeys){
   var pool=TOWER_TRAITS.slice(), traits=[], nTraits=2+Math.floor(Math.random()*2), i;
   for(i=0;i<nTraits;i++){ traits.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
   var tids=traits.map(function(t){return t.id;});
-  var hp=r2(220*teamSize*(1+0.12*(appearance-1)));
+  var hp=r2(220*teamSize*Math.pow(1.09, appearance-1));
   var atk=r2(75*(1+0.06*(appearance-1)));
   if(tids.indexOf("atk")>=0) atk=r2(atk*1.3);
   var f=makeEnemyFighter({ key:"ボス", name:"ボス", hp:hp, atk:atk, jst:100, dfd:100, isBoss:true, role:"ボス", defeat:"ボスは倒れた…" });
@@ -4504,7 +4703,7 @@ function towerResultText(){
 }
 function towerResultNote(){
   var f=tower.floor;
-  if(tower.phase==="win") return "チーム全員のHPが30%回復した。進行を保存しました（次は"+(f+1)+"階）。";
+  if(tower.phase==="win") return "手持ち全員のHPが最大HPの50%回復した（倒れたキャラも50%で復活）。進行を保存しました（次は"+(f+1)+"階・編成は次の階の前に選び直せます）。";
   if(tower.phase==="clear100") return "100階のボスを倒した！「影の階層へ進む」と101階（影）に挑めます。進行を保存しました。";
   if(tower.phase==="clear101") return "影の軍団を討伐し、塔を完全制覇した！ 最高到達階：101階";
   return "";
@@ -4515,8 +4714,16 @@ function onTowerBattleEnd(b){
   hideTowerCard();
   var win=b.result==="A", f=tower.floor;
   if(win){
-    tower.hp={};
-    b.teamA.forEach(function(p){ tower.hp[p.key]=r2(Math.min(p.maxHp, p.hp + p.maxHp*0.3)); });
+    // 戦闘に出たメンバーの残HPを手持ちへ書き戻し、そのうえで手持ち全員が最大HPの50%回復する
+    // （戦闘で倒れたキャラは0から50%で復活。出撃しなかったメンバーのHPもそのまま持ち越される）
+    var foughtMax={};
+    b.teamA.forEach(function(p){ tower.hp[p.key]=Math.max(0, r2(p.hp)); foughtMax[p.key]=p.maxHp; });
+    var healTargets = tower.roster.length ? tower.roster : tower.team;
+    healTargets.forEach(function(k){
+      var mh=(typeof foughtMax[k]==="number") ? foughtMax[k] : towerMaxHp(k);
+      var cur=(typeof tower.hp[k]==="number") ? Math.max(0, tower.hp[k]) : mh;
+      tower.hp[k]=r2(Math.min(mh, cur + mh*0.5));
+    });
     // 「到達」はクリアした最大の階で統一：最高到達階はクリア時にだけ更新する
     tower.runCleared=Math.max(tower.runCleared, f);
     if(f>tower.best){ tower.best=f; saveTowerBest(); }
@@ -4572,12 +4779,6 @@ function towerBossTurnStart(boss, log){
       }
     }
   }
-}
-function towerBossClearStatus(boss, log){
-  var kinds=[SILENT,DFD_DOWN,ATK_DOWN,DEATH,JST_DOWN,DOT,YOKYA,JSTCUT,JST_ZERO];
-  var before=boss.statuses.length;
-  boss.statuses=boss.statuses.filter(function(s){ return kinds.indexOf(s.kind)<0; });
-  if(boss.statuses.length<before) log("  ボスは状態異常をすべて解除した（状態異常はボスのターン終了時に解除される）");
 }
 function towerBossFormCheck(boss, log){
   if(!boss.alive()) return;
@@ -4768,7 +4969,6 @@ async function runTowerBattle(b){
         towerBossAct(user, enemies, function(m){ battleLog(b,m); }, b.round);
         endTurnFx(user, function(m){ battleLog(b,m); });
         endTurnHyper(user, function(m){ battleLog(b,m); });
-        towerBossClearStatus(user, function(m){ battleLog(b,m); });
       } else if(user.isSoldier){
         towerSoldierAct(user, enemies, function(m){ battleLog(b,m); });
         endTurnFx(user, function(m){ battleLog(b,m); });
