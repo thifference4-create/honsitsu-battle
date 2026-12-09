@@ -2880,7 +2880,8 @@ function renderBattle(){
 }
 var uiFreeMode=null; // "gadget-target" 表示中かどうか
 var uiTargetMode=null, uiTargetCb=null, uiArmedAction=null, uiLastSig="";
-// 対象選択：下で行動を選んだあと、上のキャラカード（枠）をタップして対象を決める
+// 対象選択：単体対象の行動（単体スキル／単体ガジェット／無敵付与）だけ、下で行動を選んだあと上のキャラカード（枠）をタップして対象を決める。
+// 全体攻撃・全体ウルト・全体回復など全体が対象の行動は対象選択なしで即発動する
 function wireCardTargets(v){
   if(!uiTargetMode||!uiTargetCb) return;
   var listEl = uiTargetMode==="ally" ? $("self-list") : $("opp-list");
@@ -2931,11 +2932,15 @@ function useHyper(){
   activateHyper(user, function(m){ battleLog(b,m); });
   refreshLocalBattle();
 }
+// 全体が対象のウルト（敵全員／味方全員）のキャラ。単体選択ウルトと自分だけが対象のウルトは含まない
+var AOE_SKILL_KEYS={ dragon1:1, higashisu:1, cota:1, haruki:1, ryo:1, koshii:1, okzk:1 };
+function aoeMark(key){ return AOE_SKILL_KEYS[key] ? "（全体）" : ""; }
 function freeActionHtml(v,p,me){
   if(!me) return "";
   var silenced = p.kind==="pass";
   var gReady = !silenced && !me.gadgetUsed && (me.gadgetEffectTurns||0)<=0 && (me.gadgetCd||0)<=0 && me.hp>0;
-  var gLabel = "ガジェット";
+  // 全体が対象のガジェット（koshii＝味方全員／okzk＝敵全員）は「全体」と分かるようにする
+  var gLabel = "ガジェット" + ((p.key==="koshii"||p.key==="okzk") ? "（全体）" : "");
   if((me.gadgetEffectTurns||0)>0) gLabel+="（効果中）";
   else if((me.gadgetCd||0)>0) gLabel+="（クールダウン中）";
   else if(me.gadgetUsed) gLabel+="（使用済み）";
@@ -2999,12 +3004,12 @@ function renderActionArea(v){
     area.innerHTML=freeActionHtml(v,p,me)
       +'<p>スキル「'+esc(p.skillName||"")+'」がたまっていて、ハイチャーも発動できます。ウルトの使い方を選んでください。スキルを使わず通常攻撃することもできます（ガジェットはこの前後どちらでも使えます）。</p>'
       +'<div class="controls">'
-      +'<button class="action hyper-ready" id="act-ult-hyper">ハイチャーを使ってウルト（ハイチャウル）</button>'
-      +'<button class="action" id="act-ult-normal">そのままウルト</button>'
+      +'<button class="action hyper-ready" id="act-ult-hyper">ハイチャーを使ってウルト'+aoeMark(p.key)+'（ハイチャウル）</button>'
+      +'<button class="action" id="act-ult-normal">そのままウルト'+aoeMark(p.key)+'</button>'
       +'</div>'
       +'<div class="controls">'
-      +'<button class="action sub" id="act-ult-buffy">ハイチャーを使って通常攻撃（バフィー攻撃）</button>'
-      +'<button class="action sub" id="act-ult-attack">スキルを使わず通常攻撃</button>'
+      +'<button class="action sub" id="act-ult-buffy">ハイチャーを使って通常攻撃（全体・バフィー攻撃）</button>'
+      +'<button class="action sub" id="act-ult-attack">スキルを使わず通常攻撃（全体）</button>'
       +'</div>';
     wireFreeActions(v,p,me);
     $("act-ult-hyper").onclick=function(){ submitAction({type:"skill", useHyper:true, targetKey:p.targetKey||null}); };
@@ -3017,7 +3022,7 @@ function renderActionArea(v){
     label.textContent="無敵にする味方を選んでください（ハイチャウル「"+(p.skillName||"")+"」）";
     var aliveAlly=v.selfTeam.filter(function(f){return f.hp>0;});
     area.innerHTML=freeActionHtml(v,p,me)+'<p class="target-hint">上の味方カードをタップして、無敵にする味方を選んでください。</p>'
-      +'<div class="controls"><button class="action sub" id="act-skip-skill">'+((me&&me.hyperLeft>0)?"バフィー攻撃":"通常攻撃")+'（スキルを使わない）</button></div>';
+      +'<div class="controls"><button class="action sub" id="act-skip-skill">'+((me&&me.hyperLeft>0)?"バフィー攻撃（全体）":"通常攻撃（全体）")+'（スキルを使わない）</button></div>';
     wireFreeActions(v,p,me);
     $("act-skip-skill").onclick=function(){ submitAction({type:"attack"}); };
     uiTargetMode="ally";
@@ -3028,7 +3033,7 @@ function renderActionArea(v){
     label.textContent="対象を選んでください（スキル「"+(p.skillName||"")+"」）";
     var aliveOpp=v.oppTeam.filter(function(f){return f.hp>0;});
     area.innerHTML=freeActionHtml(v,p,me)+'<p class="target-hint">上の敵カードをタップして、対象を選んでください。</p>'
-      +'<div class="controls"><button class="action sub" id="act-skip-skill">'+((me&&me.hyperLeft>0)?"バフィー攻撃":"通常攻撃")+'（スキルを使わない）</button></div>';
+      +'<div class="controls"><button class="action sub" id="act-skip-skill">'+((me&&me.hyperLeft>0)?"バフィー攻撃（全体）":"通常攻撃（全体）")+'（スキルを使わない）</button></div>';
     wireFreeActions(v,p,me);
     $("act-skip-skill").onclick=function(){ submitAction({type:"attack"}); };
     uiTargetMode="enemy";
@@ -3039,9 +3044,9 @@ function renderActionArea(v){
     label.textContent="スキルがたまっています（"+p.key+" の行動）";
     var choiceSkillBtn = p.targetKey
       ? '<button class="action" id="act-choice-skill">スキル「'+esc(p.skillName||"")+'」を使う → '+esc(p.targetKey)+'</button>'
-      : '<button class="action" id="act-choice-skill">スキル「'+esc(p.skillName||"")+'」を使う</button>';
-    // takahashiの通常攻撃は全体攻撃のため、温存する場合も対象選択は不要（他の全体攻撃キャラと同じ単一ボタン）
-    var choiceAtkBtns='<button class="action sub" id="act-choice-atk">'+((me&&me.hyperLeft>0)?"バフィー攻撃":"通常攻撃")+'（スキルを使わない）</button>';
+      : '<button class="action" id="act-choice-skill">スキル「'+esc(p.skillName||"")+'」'+aoeMark(p.key)+'を使う</button>';
+    // 通常攻撃は全キャラとも全体攻撃のため、温存する場合も対象選択は不要（押すと即発動して敵全員に当たる）
+    var choiceAtkBtns='<button class="action sub" id="act-choice-atk">'+((me&&me.hyperLeft>0)?"バフィー攻撃（全体）":"通常攻撃（全体）")+'（スキルを使わない）</button>';
     area.innerHTML=freeActionHtml(v,p,me)
       +'<p>スキル「'+esc(p.skillName||"")+'」がたまっています。スキルを使うか、温存して通常攻撃するか選べます。</p>'
       +'<div class="controls">'+choiceSkillBtn+choiceAtkBtns+'</div>';
@@ -3050,20 +3055,13 @@ function renderActionArea(v){
     $("act-choice-atk").onclick=function(){ submitAction({type:"attack"}); };
     return;
   }
-  // attack：下のボタンで行動を選び、上の敵カードをタップして対象を決める
+  // attack：通常攻撃／バフィー攻撃は全キャラとも敵全員が対象の全体攻撃。
+  // 以前の形に戻し、対象選択なしでボタンを押すと即発動して敵全員に当たる
   label.textContent=p.key+" の行動"+((me&&me.hyperLeft>0)?"（ハイチャー中：バフィー攻撃）":"");
   var atkName=(me&&me.hyperLeft>0)?"バフィー攻撃":"通常攻撃";
-  if(uiArmedAction==="attack"){
-    area.innerHTML=freeActionHtml(v,p,me)+'<p class="target-hint">「'+atkName+'」を選択中。上の敵カードをタップして攻撃してください。</p><div class="controls"><button class="action sub" id="act-atk-cancel">やめる</button></div>';
-    wireFreeActions(v,p,me);
-    $("act-atk-cancel").onclick=function(){ uiArmedAction=null; renderBattle(); };
-    uiTargetMode="enemy";
-    uiTargetCb=function(){ uiArmedAction=null; submitAction({type:"attack"}); };
-  } else {
-    area.innerHTML=freeActionHtml(v,p,me)+'<div class="controls"><button class="action" id="act-atk">'+atkName+'</button></div><p class="small">ボタンを押してから、上の敵カードをタップして攻撃します。</p>';
-    wireFreeActions(v,p,me);
-    $("act-atk").onclick=function(){ uiArmedAction="attack"; renderBattle(); };
-  }
+  area.innerHTML=freeActionHtml(v,p,me)+'<div class="controls"><button class="action" id="act-atk">'+atkName+'（全体）</button></div><p class="small">全体攻撃です。ボタンを押すと対象を選ばず、敵全員に当たります。</p>';
+  wireFreeActions(v,p,me);
+  $("act-atk").onclick=function(){ submitAction({type:"attack"}); };
 }
 function renderBattleResult(v){
   var box=$("battle-result");
