@@ -1046,8 +1046,8 @@ function defaultParams(){
       haruki:  { hp:115, atk:65,  jst:140, dfd:100, atkCharge:1,   skillCharge:1.5, atkHeal:5, skillHeal:46, healTurns:1, gadgetCd:5 },
       koshii:  { hp:145, atk:90,  jst:80,  dfd:120, atkCharge:1.3, skillCharge:1.3, jstDown:3, shield:45, gadgetCd:3 },
       minagawa:{ hp:128, atk:80,  jst:150, dfd:122, atkCharge:1,   atkHyperCharge:1.5, skillCharge:2,   deathTurns:2, gadgetCd:3 },
-      cota:    { hp:120, atk:0,   jst:0,   dfd:170, atkCharge:0,   skillCharge:1,   dmgPct:51, dealtChargePct:4, takenChargePct:2, gadgetHeal:26, gadgetCd:3, skillDfdDownPct:30, skillDfdDownTurns:3, hyperDfdDownPct:50 },
-      ryo:     { hp:210, atk:65,  jst:170, dfd:100, atkCharge:0.5, skillCharge:1.5, takenChargePct:4, dfdBonus:45, shoulderPct:20, regen:3, gadgetCd:3, gadgetDmgCut:40, gadgetDfdUpPct:10, gadgetChargePct:40 },
+      cota:    { hp:120, atk:0,   jst:0,   dfd:150, atkCharge:0,   skillCharge:1,   dmgPct:51, dealtChargePct:4, takenChargePct:2, gadgetHeal:26, gadgetCd:3, skillDfdDownPct:30, skillDfdDownTurns:3, hyperDfdDownPct:50 },
+      ryo:     { hp:210, atk:65,  jst:170, dfd:90, atkCharge:0.5, skillCharge:1.5, takenChargePct:4, dfdBonus:45, allyDfdBonus:20, shoulderPct:20, regen:3, gadgetCd:3, gadgetDmgCut:40, gadgetDfdUpPct:10, gadgetChargePct:40 },
       fuji:    { hp:140, atk:110, jst:50,  dfd:90,  atkCharge:1.3, skillCharge:0,   gadgetCd:2, gadgetDmgUpPct:10, gadgetHeal:5, jiyuStatUp:10, jiyuTurns:2, jiyuCd:1, shunTurns:4, shunHeal:5, shunFixedDmg:5, hyperFixedDmg:15 },
       takahashi:{ hp:140, atk:90,  jst:120, dfd:105, atkCharge:2.5, skillCharge:0, stageAtk:15, buffyMult:0.7, buffyHeal:7, gadgetHeal:15, gadgetCd:2, hyperShield:20 },
       higashisu:{ hp:145, atk:50,  jst:150, dfd:140, atkCharge:1.25, atkHyperCharge:1.4, skillCharge:3, pctDmg:15, pctMin:5, buffyPct:25, ultPct:15, ultMin:15, hyperExtraPct:30, hyperShieldPiercePct:50, kthaHpBonus:15, gadgetJst:500, gadgetCd:3 },
@@ -1107,8 +1107,8 @@ var CHAR_META={
   haruki:  { displayName:"ハルキ", role:"耐久・回復", skillName:"《meow-meow-meow-meow》", skillReading:"ニャー・ニャー・ニャー・ニャー", share:true, formula:"normal", defeat:"meow......(sad)", profile:"趣味はプログラミングmeow。今けっこう色んな言語に興味を持っていて、勉強熱心であるmeow。", skillDesc:"地面から急に無数の猫があふれ出て、ハルキをいやすmeow。相手はただぼうって見ることしかできないmeow。ウルトは味方全員を46回復する（1回のみで、持続回復はない）。この回復でHPが最大HPを超えたハルキ以外の味方は、追加でシールド10を獲得する（すでに10より大きいシールドがある場合はそちらを維持し、重複しない。ハルキ本人は対象外）。また、ハルキは自分のターン開始時に自動でシールド15を獲得する（蓄積はせず毎ターン15に上書きされる。ただしすでに15より大きいシールドが付いている場合はそちらを維持する）。" },
   koshii:  { displayName:"コシー", role:"耐久・サポート", skillName:"虚（コシーダンス）", skillReading:"コシーダンス", share:true,  formula:"normal", defeat:"So that's the kind of person you are.", profile:"田舎住み、独身。本作の主人公である。常に優しい心を持って他人に接していた。趣味はリョウ君のメイド服である。", skillDesc:"コシーが虚（コシーダンス）をおどって自分にシールド45をつける。スキルを使った瞬間に味方全員のデバフ（状態異常）を解除する（解除はスキルを使った瞬間だけで、シールドが残っている間は再解除しない）。ステータス上昇はシールドが破られていない間だけ付く（最大2ターン、破れたら即終了。シールド自体は削れるまで残る）。通常スキルでは耐久（防御力）のみ+10%、ハイチャウルでは攻撃・回避・耐久すべて+10%。" },
   minagawa:{ displayName:"ミナガワ", role:"サブアタッカー、コントローラー", skillName:"《数学研究会》", skillReading:"ホンシツ", share:true, formula:"normal", defeat:"I wanted to do more math", profile:"数学研究会会長をつとめ、外見も成績も良い。努力家であるが、意外な一面があるかもしれない。", skillDesc:"ミナガワが相手に開成の過去問を投げつけて「死」を宣告する。通常試合では回避されなければ必ず成功する（確率1）。HP6倍試合では3分の1の確率でしか成功しない（回避されなかった相手にだけ判定し、外れたら何も起きない）。宣告が成功した相手は2ターン後、解除できなければ死ぬ。すでに「死」を宣告されている相手に再度宣告が成功すると、その相手は即死する。「死」は状態異常に属す。" },
-  cota:    { displayName:"CoTa", role:"メインアタッカー・タンク", skillName:"《陽キャ》", skillReading:"ヨウキャ", share:true, formula:"cota", defeat:"CoTa was A Bright Guy", profile:"ATK0・回避0の代わりにDFD170を持つタンク。その圧倒的な耐久（DFD）そのものを火力に変えて戦うメインアタッカー。", skillDesc:"敵チーム全員のDFDを3ターン30%下げる（状態異常。同名のスキルによる重複効果なし）。使用後1チャージする。CoTaの通常攻撃のダメージは通常式ではなく「自分の実効DFD − 相手の実効DFD」×51%（マイナスでも最低1）で計算し、敵全員にそれぞれ与える。ウルトチャージ・ハイチャーチャージは、与えたダメージ×4%と受けたダメージ×2%が両ゲージに同率でたまる。" },
-  ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。さらに、自分を含む味方全員（生存中）のハイチャーゲージを+2する（上限20。ハイチャー中のキャラには加算されない）。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの20%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×4%（受けたダメージ分は両ゲージにたまる）。" },
+  cota:    { displayName:"CoTa", role:"メインアタッカー・タンク", skillName:"《陽キャ》", skillReading:"ヨウキャ", share:true, formula:"cota", defeat:"CoTa was A Bright Guy", profile:"ATK0・回避0の代わりにDFD150を持つタンク。その圧倒的な耐久（DFD）そのものを火力に変えて戦うメインアタッカー。", skillDesc:"敵チーム全員のDFDを3ターン30%下げる（状態異常。同名のスキルによる重複効果なし）。使用後1チャージする。CoTaの通常攻撃のダメージは通常式ではなく「自分の実効DFD − 相手の実効DFD」×51%（マイナスでも最低1）で計算し、敵全員にそれぞれ与える。ウルトチャージ・ハイチャーチャージは、与えたダメージ×4%と受けたダメージ×2%が両ゲージに同率でたまる。" },
+  ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。さらに、自分を含む味方全員（生存中）のハイチャーゲージを+2する（上限20。ハイチャー中のキャラには加算されない）。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの20%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×4%（受けたダメージ分は両ゲージにたまる）。キャラ特性：味方全員のDFD常時+20（自分含む）。" },
   fuji:    { displayName:"Fuji-san", role:"アタッカー・コントローラー", skillName:"《フジシュン》", skillReading:"フジシュン", share:true, formula:"normal", defeat:"Bye Bye FUJI", profile:"ATK110のアタッカー・コントローラー。チャージ率は通常1.3。特殊スキル《自由へ》と大技《フジシュン》の2つのモードを使い分ける。", skillDesc:"4ターン中、自分がシュンモードに切り替わる（チャージは付かない）。毎ターン5回復。シュンモード中：(1)通常攻撃が固定5ダメージ（DFD無視）に変わる (2)ダメージを受けた相手はシールドを解除する (3)無敵になる (4)相手はシュンモード中の自分への通常攻撃ヒットではチャージがたまらなくなる（他の敵へのヒット分は通常どおりたまる。自分はウルトチャージだけできなくなる）。特殊スキル《自由へ》：味方がいない状態になるとターン関係なく自動発動し、作使モードに切り替わってATK・回避・DFDが10増加する（HPは含まない）。効果時間2ターン、クールタイムは効果終了後1ターン。" },
   takahashi:{ displayName:"タカハシ", role:"サブアタッカー", skillName:"ステージ上昇", skillReading:"", share:true, formula:"normal", defeat:"takahashi was A Stage Climber", profile:"ステージを上げながら戦うサブアタッカー。ウルトでステージが上がるたびに実効ATKが伸びていく。通常攻撃は敵全員への全体攻撃。", skillDesc:"通常攻撃は敵全員への全体攻撃（チャージは当たった回数×2.5）。ウルトはダメージを与えず、ステージが1つ上がる（ウルト名は上がった先のステージ名）。ステージは1《日本編》→2《未来編》→3《宇宙編》→4《旧レジェンド》→5《真レジェンド》→6《零レジェンド》で、実効ATK＝90＋ステージ×15（ステージ1で105、ステージ6で180）。ステージは永続し、ターンでは下がらない。ステージ6ではウルトがたまらなくなり、発動もできない（ハイチャーゲージはたまる）。ハイチャウルはステージが2つ上がり、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" },
   higashisu:{ displayName:"Higashisu", role:"サブアタッカー", skillName:"《クソゲー》", skillReading:"クソゲー", share:true, formula:"normal", defeat:"Higashisu was A Bassist", profile:"ベーシスト。ATKは低いが、相手の残りHPに応じた割合ダメージで、耐久の高い相手にも確実に仕事をする。K-Thaと組むと真価を発揮する。", skillDesc:"敵全員に、それぞれの総HPの15%ダメージ（下限15、DFD無視）を与え、与えた合計ダメージの1/3を自分が回復する。ハイチャウルでは、ウルトのダメージの後に敵全員へ残りHPの30%の追加ダメージも与える（追加ダメージも回復量の合計に含まれ、ベーシスト状態中の最終ダメージ+5%も乗る）。ハイチャウルのダメージ（総HP15%・追加ダメージとも）は50%がシールドを無視してHPに直接入り、残り50%は通常通りシールドが吸収する。味方K-Thaの集中モード中（覚醒モード中も含む）にウルト《クソゲー》を使うと、そのスキルは必中（回避判定なし）となり、ダメージがさらに5%上昇する（集中モードの味方全員ダメージ+5%とは別に重なる。ハイチャウルの追加ダメージと沈黙も必中になる）。通常攻撃は敵全員に残りHPの15%ダメージ（下限5、DFD無視・シールドは削る、回避判定あり）で、攻撃後にベーシスト状態（2ターン、重複不可・更新）に入り、状態中は自分の最終ダメージ+5%。割合ダメージはHP割合で計算するため、HP6倍試合でも通常試合と同じ数値になる。味方にK-Thaがいる場合、戦闘開始時にHP上限+15。味方に生存中のK-Thaがいると、《クソゲー》の発動時に自分とK-Thaにシールド5が付く（既存シールドの合計より大きい場合のみ上書き）。チャージは通常攻撃1ヒットあたりウルト1.25／ハイチャー1.4、スキル後+3（両ゲージ）。" },
@@ -1308,11 +1308,16 @@ function effectiveJst(f){
   if(focusAuraActive(f)) base += params.c.ktha.focusJst;
   return Math.max(0, base*kb - f.sum(JST_DOWN) - f.sum(JSTCUT) - focusEnemyJstDown(f) + f.sum(EVADE_UP));
 }
-// 実効DFD：基礎DFD＋固定ボーナス（fuji作使モード+10／ryo味方生存時+45）に、%系バフ・デバフを適用した値
+// ryo特性：ryoが生存している間、味方全員（ryo自身を含む）が対象（ryoが倒れると全員の分が消える）
+function ryoAuraActive(f){
+  return !!f && !!f.teamRef && f.teamRef.some(function(x){ return x.key==="ryo" && x.alive(); });
+}
+// 実効DFD：基礎DFD＋固定ボーナス（fuji作使モード+10／ryo味方生存時+45／ryo生存時の味方+allyDfdBonus）に、%系バフ・デバフを適用した値
 function flatDfdBonus(f){
   var b=0;
   if((f.jiyuLeft||0)>0) b+=params.c.fuji.jiyuStatUp;
   if(f.key==="ryo" && f.teamRef && f.teamRef.some(function(x){ return x!==f && x.alive(); })) b+=params.c.ryo.dfdBonus;
+  if(ryoAuraActive(f)) b+=params.c.ryo.allyDfdBonus||0;
   if(kthaTraitActive(f)) b+=params.c.ktha.traitBonus;
   b+=f.sum(FOCUSDFD);
   return b;
@@ -2391,6 +2396,7 @@ function statusParts(f){
   var parts=[], shield=f.statuses.filter(function(s){return s.kind===SHIELD;}).reduce(function(a,s){return a+s.value;},0);
   if(shield>0) parts.push({label:"シールド", cls:"buff"});
   if((f.hyperLeft||0)>0) parts.push({label:"ハイチャー中", cls:"buff", dots:Math.min(3,f.hyperLeft||0)});
+  if(f.ryoAura) parts.push({label:"ryoの加護", cls:"buff"});
   f.statuses.forEach(function(s){
     // 残り時間は数字で出さず、点の数（最大3つ）で目安だけ示す
     var L=null, C="buff";
@@ -2449,7 +2455,7 @@ function statusChipsHtml(f){
   }).join("");
 }
 function fighterSnap(f){
-  return { key:f.key, side:f.side, hp:f.hp, maxHp:f.maxHp, charge:f.charge, atk:f.atk, dfd:f.dfd, stage:f.stage||0,
+  return { key:f.key, side:f.side, hp:f.hp, maxHp:f.maxHp, charge:f.charge, atk:f.atk, dfd:f.dfd, effDfd:effDfdValue(f), ryoAura:ryoAuraActive(f), stage:f.stage||0,
     mode:f.mode||null, awakenLeft:f.awakenLeft||0, fashionLeft:f.fashionLeft||0, fashionPer:f.fashionPer||0,
     jiyuLeft:f.jiyuLeft||0, jiyuCd:f.jiyuCd||0, shunLeft:f.shunLeft||0,
     hyperGauge:f.hyperGauge||0, hyperLeft:f.hyperLeft||0, gadgetCd:f.gadgetCd||0,
@@ -2658,17 +2664,19 @@ function fighterHtml(f, kind, fx, activeCid, solo){
   var bossLearnChips = (f.bossLearnedKeys&&f.bossLearnedKeys.length) ? '<div class="learn-chips">'+f.bossLearnedKeys.map(function(k){ return '<span class="stchip debuff">学習済：'+esc(k)+'</span>'; }).join("")+'</div>' : '';
   var bossLine = f.isBoss ? '<div class="fnums">形態：'+esc(f.bossFormName||"第一形態")+(f.traitNames&&f.traitNames.length?' ・ 特質：'+esc(f.traitNames.join("／")):'')+bossEye+'</div>'+bossLearnChips : '';
   var hyperBadge = (f.hyperLeft||0)>0 ? '<div class="hyper-badge">ハイチャー発動中！</div>' : '';
+  // DFDの表示は実効値（ryoの加護などの固定ボーナスや%系バフ・デバフ込み）
+  var dispDfd = (typeof f.effDfd==="number") ? f.effDfd : (f.dfd||0);
   var meta;
   if(kind==="enemy"){
     // 相手のゲージは見せない。出す数字はATK・DFDだけ
-    meta='<div class="fstatline">ATK '+fmtNum(effAtk)+' ・ DFD '+fmtNum(f.dfd||0)+'</div>'
+    meta='<div class="fstatline">ATK '+fmtNum(effAtk)+' ・ DFD '+fmtNum(dispDfd)+'</div>'
       +'<div class="fnums">ガジェット '+gadgetTxt+'</div>'
       +stageLine+modeLine+bossLine+hyperBadge;
   } else {
     // 自陣のゲージは数値ではなく、ウルト＝区切り（セグメント）、ハイチャー＝バーの長さで示す
     var segN=5, segFill=Math.round(cpct/100*segN), segs="";
     for(var si=0;si<segN;si++) segs+='<i class="'+(si<segFill?"":"off")+'"></i>';
-    meta='<div class="fstatline">ATK '+fmtNum(effAtk)+' ・ DFD '+fmtNum(f.dfd||0)+'</div>'
+    meta='<div class="fstatline">ATK '+fmtNum(effAtk)+' ・ DFD '+fmtNum(dispDfd)+'</div>'
       +'<div class="gauge-row"><span class="gauge-label">ウルト</span><span class="segs" style="--cc:'+cc+'">'+segs+'</span></div>'
       +'<div class="gauge-row"><span class="gauge-label">ハイチャー</span><div class="fbar hyper mini"><div class="fill" data-target="'+hpct+'" style="width:'+hpct+'%"></div></div></div>'
       +'<div class="fnums">ガジェット '+gadgetTxt+'</div>'
@@ -3445,7 +3453,7 @@ var CHAR_FIELDS={
   koshii:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["jstDown","回避ダウン量"],["shield","シールド量"],["gadgetCd","ガジェットCD（効果終了後）"]],
   minagawa:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["atkHyperCharge","通常攻撃ハイチャーチャージ"],["skillCharge","スキルチャージ"],["deathTurns","死の宣言ターン"],["gadgetCd","ガジェットCD（効果終了後）"]],
   cota:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["dmgPct","ダメージ式の係数%（DFD差×この%）"],["dealtChargePct","与ダメチャージ%"],["takenChargePct","被ダメチャージ%"],["skillCharge","スキルチャージ"],["skillDfdDownPct","スキルDFDダウン%"],["skillDfdDownTurns","スキルDFDダウンターン"],["hyperDfdDownPct","ハイチャウルDFDダウン%"],["gadgetHeal","ガジェット合計回復量"],["gadgetCd","ガジェットCD（効果終了後）"]],
-  ryo:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["takenChargePct","被ダメチャージ%"],["dfdBonus","味方生存時のDFDボーナス"],["shoulderPct","肩替わり%"],["regen","毎ターン開始時の回復量"],["gadgetDmgCut","ガジェットダメージ減少%"],["gadgetDfdUpPct","ガジェットDFD上昇%"],["gadgetChargePct","ガジェットチャージ率上昇%"],["gadgetCd","ガジェットCD（効果終了後）"]],
+  ryo:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["takenChargePct","被ダメチャージ%"],["dfdBonus","味方生存時のDFDボーナス"],["allyDfdBonus","味方DFD上昇量"],["shoulderPct","肩替わり%"],["regen","毎ターン開始時の回復量"],["gadgetDmgCut","ガジェットダメージ減少%"],["gadgetDfdUpPct","ガジェットDFD上昇%"],["gadgetChargePct","ガジェットチャージ率上昇%"],["gadgetCd","ガジェットCD（効果終了後）"]],
   fuji:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["gadgetDmgUpPct","ガジェットダメージ増加%"],["gadgetHeal","ガジェット毎ターン回復量"],["gadgetCd","ガジェットCD（効果終了後）"],["jiyuStatUp","《自由へ》ステータス増加"],["jiyuTurns","《自由へ》効果ターン"],["jiyuCd","《自由へ》CD（効果終了後）"],["shunTurns","シュンモードターン"],["shunHeal","シュンモード毎ターン回復量"],["shunFixedDmg","シュンモード固定ダメージ"],["hyperFixedDmg","ハイチャウル固定ダメージ"]],
   takahashi:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","チャージ率"],["stageAtk","ステージ当たりATK上昇"],["buffyMult","バフィー倍率"],["buffyHeal","バフィー回復"],["gadgetHeal","ガジェット回復"],["gadgetCd","ガジェットCD"],["hyperShield","ハイチャウルシールド"]],
   higashisu:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["atkHyperCharge","通常攻撃ハイチャーチャージ"],["skillCharge","スキル後チャージ"],["pctDmg","通常攻撃の残りHP割合%"],["pctMin","通常攻撃の下限ダメージ"],["buffyPct","バフィー攻撃の残りHP割合%"],["ultPct","ウルトの総HP割合%"],["ultMin","ウルトの下限ダメージ"],["hyperExtraPct","ハイチャウル追加ダメージの残りHP割合%"],["hyperShieldPiercePct","ハイチャウルのシールド無視%"],["kthaHpBonus","ktha味方時のHP上限ボーナス"],["gadgetJst","ガジェット回避上昇"],["gadgetCd","ガジェットCD（効果終了後）"]],
