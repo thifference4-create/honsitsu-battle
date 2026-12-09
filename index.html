@@ -432,8 +432,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .detail-name{font-size:1.15rem;font-weight:bold}
   .profile-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .profile-stats strong{font-size:1.25rem}
-  /* バトル：HPは色の鮮明さで示す（数値・HPバーなし） */
-  .fvivid{filter:saturate(var(--sat,1)) brightness(var(--bri,1));transition:filter .6s ease}
+  /* バトル：HPはキャラ全体を横向きのゲージとして示す（数値・HPバーなし）
+     左側＝残りHP分の鮮やかな色（濃さは常に一定の強い彩度）、右側＝失ったHP分のグレイ。
+     下地は全面グレイ、その上に鮮やかな層を残りHPの割合で左から切り取って重ねる。
+     割合が変わるのは色の付いている範囲だけで、色の濃さ自体は変えない */
+  .fvivid{position:relative}
+  .fvivid-base{filter:grayscale(1) brightness(.84) contrast(.96)}
+  .fvivid-color{position:absolute;inset:0;filter:saturate(1.55) brightness(1.07);clip-path:inset(0 0 0 0);transition:clip-path .7s ease;pointer-events:none}
+  .hp-edge{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:rgba(255,255,255,.9);box-shadow:0 0 6px rgba(0,0,0,.35);transition:left .7s ease;pointer-events:none;z-index:2}
   .fstatline{font-weight:bold;font-size:.82rem;margin:3px 0 1px}
   .gauge-row{display:flex;align-items:center;gap:6px;justify-content:center;margin:3px 0}
   .gauge-label{font-size:.68rem;color:var(--muted);min-width:4.6em;text-align:right;font-weight:bold}
@@ -442,17 +448,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .segs i.off{background:rgba(127,127,127,.28)}
   .fbar.mini{flex:1 1 auto;height:8px;margin:0}
   .fighter .avatar{background:var(--cc)}
-  /* 死亡：全体グレイ＋「死亡」 */
+  /* 死亡：全体グレイ（鮮やかな層の幅0）＋「死亡」 */
   .fighter.dead{filter:none;opacity:1}
-  .fighter.dead .fvivid{filter:grayscale(1) brightness(.78)}
   .death-stamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(35,35,40,.30);z-index:4;pointer-events:none}
   .death-stamp span{color:#ff2a35;border:4px solid #ff2a35;border-radius:8px;padding:2px 12px 2px 16px;font-size:1.6rem;font-weight:900;letter-spacing:.35em;background:rgba(255,238,238,.38);box-shadow:0 2px 10px rgba(0,0,0,.35);transform:rotate(-11deg)}
-  /* 沈黙（スタン）：グレイ表示 */
-  .fighter.stunned .fvivid{filter:grayscale(.9) brightness(calc(var(--bri,1)*.95))}
+  /* 沈黙（スタン）：HPゲージより優先して全体グレイ表示（鮮やかな層の幅0で実現） */
   .fighter.stunned{border-color:#8a8f98}
-  /* ハイチャー：金色に溶けて燃える */
+  /* ハイチャー：金色に溶けて燃える（金色の演出は鮮やかな層＝残りHP部分にだけ重なる） */
   .fighter.hyper{border-color:#ffb300;background:linear-gradient(180deg,#fff6c9,#ffd94d);box-shadow:0 0 0 3px rgba(255,179,0,.85),0 0 26px rgba(255,150,0,.8);animation:hyperFlame 1.7s ease-in-out infinite}
-  .fighter.hyper .fvivid{filter:saturate(calc(var(--sat,1)*1.5)) brightness(calc(var(--bri,1)*1.08)) sepia(.5) hue-rotate(-14deg)}
+  .fighter.hyper .fvivid-color{filter:saturate(1.7) brightness(1.1) sepia(.55) hue-rotate(-14deg)}
   .fighter.hyper .avatar{filter:sepia(.65) hue-rotate(-28deg) saturate(2.4) brightness(1.12)}
   .fighter.hyper .fname{color:#8a5a00}
   .fighter.hyper::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-8px;height:30px;background:radial-gradient(ellipse at 50% 100%,rgba(255,230,120,.95),rgba(255,150,0,.55) 55%,transparent 75%);filter:blur(5px);opacity:.85;pointer-events:none;animation:flameFlicker 1.1s ease-in-out infinite}
@@ -470,9 +474,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   button.action.armed{background:#ffb300;color:#3a2a00;box-shadow:0 0 0 3px rgba(255,179,0,.5)}
   .fighter.hyper.dead{animation:none;background:var(--card)}
   .fighter.hyper.dead::after{display:none}
-  .fighter.dead .fvivid{filter:grayscale(1) brightness(.78)}
   .target-hint{font-weight:bold;color:var(--warn)}
-  @media (prefers-reduced-motion: reduce){ .fighter.hyper{animation:none} .fighter.hyper::after{animation:none} .fighter.targetable{animation:none} #profile-modal .modal-box{animation:none} #settings-drawer{transition:none} .fvivid{transition:none} }
+  @media (prefers-reduced-motion: reduce){ .fighter.hyper{animation:none} .fighter.hyper::after{animation:none} .fighter.targetable{animation:none} #profile-modal .modal-box{animation:none} #settings-drawer{transition:none} .fvivid-color{transition:none} .hp-edge{transition:none} }
   /* ===== 画面1：ログイン画面 ===== */
   .login-panel{max-width:520px;margin:26px auto 12px;padding:32px 22px 24px;text-align:center}
   .login-title{font-size:2.7rem;line-height:1.15;margin:0 0 4px;letter-spacing:.02em}
@@ -2623,7 +2626,7 @@ function analyzeFx(v){
     var pct=Math.max(0,Math.min(100,(f.hp/f.maxHp)*100));
     var cpct=Math.max(0,Math.min(100,(f.charge/params.g.skillCost)*100));
     if(p){
-      e.prevPct=p.pct; e.prevCpct=p.cpct;
+      e.prevPct=p.pct; e.prevCpct=p.cpct; e.prevSilenced=!!p.silenced; e.prevDead=p.hp<=0;
       var d=Math.round((f.hp-p.hp)*100)/100;
       if(p.hp>0 && f.hp<=0){ e.shake=true; e.float={text:"戦闘不能", cls:"dmg"}; }
       else if(d<0){ e.shake=true; e.float={text:"ダメージ！", cls:"dmg"}; }
@@ -2631,15 +2634,13 @@ function analyzeFx(v){
       if(!e.shake && JSON.stringify(f.statuses)!==p.statusJson) e.shake=true;
     }
     fx[cid]=e;
-    prevFighters[cid]={ hp:f.hp, charge:f.charge, statusJson:JSON.stringify(f.statuses), pct:pct, cpct:cpct };
+    prevFighters[cid]={ hp:f.hp, charge:f.charge, statusJson:JSON.stringify(f.statuses), pct:pct, cpct:cpct, silenced:!!(f.statuses && f.statuses.some(function(s){return s.kind===SILENT;})) };
   });
   return fx;
 }
 function fighterHtml(f, kind, fx, activeCid, solo){
   var cid=cidOf(f), dead=f.hp<=0;
   var ratio=f.maxHp>0?Math.max(0,Math.min(1,f.hp/f.maxHp)):0;
-  // HPは数字ではなく色の鮮明さで示す（満タン＝彩度を強く上げた濃い色、減るほど薄く・くすむ）
-  var sat=dead?0:(0.08+1.42*ratio), bri=dead?0.8:(0.60+0.52*ratio);
   var cpct=Math.max(0,Math.min(100,(f.charge/params.g.skillCost)*100));
   var hpct=Math.max(0,Math.min(100,((f.hyperGauge||0)/params.g.hyperNeed)*100));
   var silenced=f.statuses && f.statuses.some(function(s){return s.kind===SILENT;});
@@ -2677,8 +2678,19 @@ function fighterHtml(f, kind, fx, activeCid, solo){
   var status='<div class="stchips">'+statusChipsHtml(f)+'</div>';
   var flogText=charLastEvent[f.key]||"";
   var flog='<div class="flog" title="'+esc(flogText)+'">'+esc(flogText)+'</div>';
-  var vivid='<div class="fvivid" style="--sat:'+sat.toFixed(2)+';--bri:'+bri.toFixed(2)+'">'
-    + head + meta + (solo?"":status) + flog + '</div>';
+  // HP表示：キャラ全体を横向きのゲージとして扱う。左側が残りHP分の鮮やかな色（濃さは常に一定）、
+  // 右側が失ったHP分のグレイ。全面グレイの下地の上に鮮やかな層を左から残りHP分だけ重ね、
+  // 境界は前回の割合から今回の割合へ滑らかに横移動する（renderBattle側で最終位置をセット）。
+  // 沈黙中は全体グレイを優先し、死亡時は全体グレイ＋「死亡」スタンプ。
+  var dispPct=(dead||silenced)?0:ratio*100;
+  var startPct=dispPct;
+  if(fx&&fx.prevPct!=null) startPct=(fx.prevDead||fx.prevSilenced)?0:fx.prevPct;
+  var inner=head + meta + (solo?"":status) + flog;
+  var vivid='<div class="fvivid">'
+    + '<div class="fvivid-base">'+inner+'</div>'
+    + '<div class="fvivid-color" aria-hidden="true" data-hp-target="'+dispPct.toFixed(1)+'" style="clip-path:inset(0 '+(100-startPct).toFixed(1)+'% 0 0)">'+inner+'</div>'
+    + (((dispPct>0&&dispPct<100)||startPct!==dispPct)?'<span class="hp-edge" aria-hidden="true" data-hp-target="'+dispPct.toFixed(1)+'" style="left:'+startPct.toFixed(1)+'%"></span>':"")
+    + '</div>';
   var card='<div class="fighter '+kind+(dead?" dead":"")+(f.shadow?" shadow":"")+((f.hyperLeft||0)>0?" hyper":"")+(silenced?" stunned":"")+(gadgetOn?" gadget-on":"")+(activeCid===cid?" active":"")+((fx&&fx.shake)?" shake":"")+'" data-fkey="'+esc(f.key)+'" style="--cc:'+cc+'">'
     + (gadgetOn?'<span class="leaf-badge">'+LEAF_SVG+'</span>':"")
     + vivid
@@ -2870,9 +2882,14 @@ function renderBattle(){
   $("opp-list").classList.toggle("trio", v.oppTeam.length===3);
   $("self-list").classList.toggle("trio", v.selfTeam.length===3);
   // HP/チャージバーを前回の幅から滑らかに変化させる
+  // HPゲージ（キャラ全体の鮮やかな層の境界と境界線）も前回の割合から今回の割合へ滑らかに横移動させる
   var fills=document.querySelectorAll("#view-battle .fill");
+  var gauges=document.querySelectorAll("#view-battle .fvivid-color");
+  var edges=document.querySelectorAll("#view-battle .hp-edge");
   requestAnimationFrame(function(){ requestAnimationFrame(function(){
     fills.forEach(function(el){ el.style.width=el.getAttribute("data-target")+"%"; });
+    gauges.forEach(function(el){ var t=parseFloat(el.getAttribute("data-hp-target")); if(!isNaN(t)) el.style.clipPath="inset(0 "+(100-t).toFixed(1)+"% 0 0)"; });
+    edges.forEach(function(el){ var t=parseFloat(el.getAttribute("data-hp-target")); if(!isNaN(t)) el.style.left=t.toFixed(1)+"%"; });
   }); });
   renderActionArea(v);
   wireCardTargets(v);
