@@ -464,15 +464,61 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .fighter.dead .fvivid{filter:grayscale(1) brightness(.78)}
   .target-hint{font-weight:bold;color:var(--warn)}
   @media (prefers-reduced-motion: reduce){ .fighter.hyper{animation:none} .fighter.hyper::after{animation:none} .fighter.targetable{animation:none} #profile-modal .modal-box{animation:none} #settings-drawer{transition:none} .fvivid{transition:none} }
+  /* ===== 画面1：ログイン画面 ===== */
+  .login-panel{max-width:520px;margin:26px auto 12px;padding:32px 22px 24px;text-align:center}
+  .login-title{font-size:2.7rem;line-height:1.15;margin:0 0 4px;letter-spacing:.02em}
+  .login-sub{font-size:1rem;color:var(--muted);margin:0 0 6px;font-weight:bold}
+  .login-main-btn{display:block;width:100%;padding:14px 16px;font-size:1.1rem;border-radius:8px}
+  .login-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;margin:16px 0 12px}
+  .login-or::before,.login-or::after{content:"";flex:1;border-top:1.5px solid var(--line)}
+  .login-guest-btn{display:block;width:100%;padding:13px 16px;font-size:1.02rem;border-radius:8px}
+  /* ===== 画面2：アカウント表示バー／キャラスクロールを主役に大きく ===== */
+  .home-account-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--chip);border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:.9rem}
+  .home-account-bar span{flex:1 1 auto;font-weight:bold;min-width:0;overflow-wrap:anywhere}
+  .home-account-btn{padding:6px 12px;min-height:2rem}
+  .char-slide{width:152px;padding:14px 8px 12px;border-radius:16px}
+  .cs-ava{width:88px;height:88px;font-size:2rem}
+  .cs-ava .shape{width:24px;height:24px;font-size:.68rem}
+  .cs-name{font-size:1rem}
 </style>
 </head>
 <body>
 <main>
 
-  <!-- ===== トップ ===== -->
-  <section id="view-home">
+  <!-- ===== 画面1：ログイン画面（最初に出る画面） ===== -->
+  <section id="view-login">
+    <div class="panel login-panel">
+      <h1 class="login-title">手書きバトル</h1>
+      <p class="login-sub">対人戦 ― 手書きで戦う、ターン制バトル！</p>
+      <div id="auth-form" style="margin-top:18px;text-align:left">
+        <div class="field">
+          <label class="flabel" for="auth-name">名前</label>
+          <input type="text" id="auth-name" autocomplete="username" placeholder="名前を入力" maxlength="32" />
+          <p class="small" style="margin-top:4px">英数字・日本語などが使えます。以前のアカウントはメールアドレスでもログインできます。</p>
+        </div>
+        <div class="field">
+          <label class="flabel" for="auth-password">パスワード</label>
+          <input type="password" id="auth-password" autocomplete="current-password" placeholder="パスワード" />
+        </div>
+        <button class="action login-main-btn" id="btn-auth-login" type="button">ログイン</button>
+        <button class="action sub login-main-btn" id="btn-auth-signup" type="button" style="margin-top:8px">新規登録</button>
+        <p class="small" id="auth-msg" role="status"></p>
+      </div>
+      <div class="login-or"><span>または</span></div>
+      <button class="ghost login-guest-btn" id="btn-guest-start" type="button">ログインせずに始める</button>
+      <p class="small" style="margin-top:10px">ログインせずに始めた場合、進行や設定はこの端末にだけ保存されます。</p>
+    </div>
+  </section>
+
+  <!-- ===== 画面2：メイン画面（ログイン後） ===== -->
+  <section id="view-home" class="hidden">
     <div class="panel">
       <div class="home-topbar"><button class="ghost" id="btn-settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.28.4-1.51 1z"/></svg>設定</button></div>
+      <div id="home-account-bar" class="home-account-bar">
+        <span id="home-account-text">ゲストとしてプレイ中（ローカル保存のみ）</span>
+        <button class="ghost home-account-btn hidden" id="btn-home-logout" type="button">ログアウト</button>
+        <button class="ghost home-account-btn" id="btn-home-login" type="button">ログイン</button>
+      </div>
       <h1>手書きバトル</h1>
       <p class="home-sub">手書きで戦う、ターン制バトル！</p>
       <div id="home-welcome" class="welcome-box hidden">緑と金のボタン、そしてウルトの役割を知って、バトルを始めよう！まずは練習CPU対戦で試してみよう！</div>
@@ -506,6 +552,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <span class="thc-sub">編成を選んでバトルへ</span>
         </button>
       </div>
+    </div>
+    <div class="panel">
+      <button class="action cpu-hero" id="btn-room-hero" type="button" style="background:#6d28d9">ルーム対戦（友達と）</button>
+      <p class="small" style="text-align:center;margin-top:8px">ルームを作る／コードで参加する欄へ移動します</p>
     </div>
     <div class="panel">
       <h2>バトルの仕組み</h2>
@@ -543,7 +593,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <p class="small" style="margin-top:8px">戦闘画面のイメージです。光っているボタンが、いま説明している仕組みです。</p>
       </div>
     </div>
-    <div class="panel">
+    <div class="panel" id="panel-room">
       <h2>ルーム対戦（友達と）</h2>
       <div class="field" style="margin-bottom:8px">
         <label class="flabel" for="host-code">ルームコード（任意：自分で決められます）</label>
@@ -590,23 +640,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2>アカウント</h2>
       <p class="small" id="account-status">未ログイン</p>
       <div id="account-loggedout">
-        <div class="controls hidden" style="margin-top:0">
-          <button class="ghost" id="btn-show-auth">ログイン／新規登録</button>
-        </div>
-        <div id="auth-form" style="margin-top:10px">
-          <div class="field">
-            <label class="flabel" for="auth-email">メールアドレス</label>
-            <input type="email" id="auth-email" autocomplete="email" placeholder="you@example.com" />
-          </div>
-          <div class="field">
-            <label class="flabel" for="auth-password">パスワード</label>
-            <input type="password" id="auth-password" autocomplete="current-password" placeholder="パスワード" />
-          </div>
-          <div class="controls">
-            <button class="action" id="btn-auth-login">ログイン</button>
-            <button class="action sub" id="btn-auth-signup">新規登録</button>
-          </div>
-          <p class="small" id="auth-msg"></p>
+        <p class="small">ゲストとしてプレイ中です。ログインすると、バランス調整プリセットや塔の進捗をアカウントに保存できます。</p>
+        <div class="controls" style="margin-top:0">
+          <button class="ghost" id="btn-show-auth">ログイン画面へ</button>
         </div>
       </div>
       <div id="account-loggedin" class="hidden">
@@ -2266,7 +2302,7 @@ function cpuFreeActions(c, allies, enemies, log){
 <script>
 // ================= 画面共通 =================
 var $=function(id){ return document.getElementById(id); };
-var VIEWS=["view-home","view-balance","view-cpu-select","view-lobby","view-battle","view-tower-room","view-tower-party"];
+var VIEWS=["view-login","view-home","view-balance","view-cpu-select","view-lobby","view-battle","view-tower-room","view-tower-party"];
 function show(id){ VIEWS.forEach(function(v){ $(v).classList.toggle("hidden", v!==id); }); window.scrollTo(0,0); if(id==="view-home" && typeof refreshTowerHomeBtn==="function") refreshTowerHomeBtn(); }
 function fmtNum(x){ return String(Math.round(x*100)/100); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -3892,6 +3928,51 @@ function sanitizeParams(raw){
 function findPreset(id){ for(var i=0;i<cloudPresets.length;i++) if(cloudPresets[i].id===id) return cloudPresets[i]; return null; }
 function authMsg(t){ var el=$("auth-msg"); if(el) el.textContent=t||""; }
 function cloudMsg(t){ var el=$("cloud-msg"); if(el) el.textContent=t||""; }
+// ---- 名前ログイン：名前から決定的にメール形式の内部IDを生成する ----
+// 同じ名前からは常に同じ内部IDが作られる（UTF-8バイト列をbase64url化）。
+// 内部IDは表示に使わない。表示名はメタデータ→内部IDの復号→メールの順で決める。
+var NAME_EMAIL_DOMAIN="thifference4-create.github.io";
+function nameToEmail(name){
+  var bytes=new TextEncoder().encode(name);
+  var bin=""; for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+  var b64=btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  return "n-"+b64+"@"+NAME_EMAIL_DOMAIN;
+}
+function emailToName(email){
+  if(!email) return "";
+  var m=/^n-([A-Za-z0-9_-]+)@(?:thifference4-create\.github\.io|name\.tegaki-battle\.app)$/.exec(email);
+  if(!m) return null;
+  try{
+    var b64=m[1].replace(/-/g,"+").replace(/_/g,"/");
+    while(b64.length%4) b64+="=";
+    var bin=atob(b64);
+    var bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }catch(e){ return null; }
+}
+function accountDisplayName(user){
+  if(!user) return "";
+  var md=user.user_metadata||{};
+  if(md.display_name) return md.display_name;
+  if(md.name) return md.name;
+  var decoded=emailToName(user.email||"");
+  if(decoded) return decoded;
+  return user.email||"";
+}
+function friendlyAuthError(err, isSignup){
+  var msg=(err&&err.message)||"";
+  var low=msg.toLowerCase();
+  if(low.indexOf("already registered")>=0||low.indexOf("already exists")>=0||low.indexOf("user already")>=0){
+    return isSignup ? "その名前はすでに使われています。別の名前にするか、その名前でログインしてください。" : "その名前はすでに使われています。";
+  }
+  if(low.indexOf("invalid login credentials")>=0) return "名前またはパスワードが違います。";
+  if(low.indexOf("password should be at least")>=0||low.indexOf("password is too short")>=0||low.indexOf("weak password")>=0) return "パスワードは6文字以上で入力してください。";
+  if(low.indexOf("invalid email")>=0||low.indexOf("invalid format")>=0) return "名前が使えません。別の名前にしてください。";
+  if(low.indexOf("email not confirmed")>=0) return "このアカウントは登録が完了していません。同じ名前で新規登録し直してください。";
+  if(low.indexOf("rate limit")>=0||low.indexOf("too many")>=0) return "試行回数が多すぎます。少し待ってからもう一度お試しください。";
+  return msg ? ("エラー："+msg) : "通信に失敗しました。";
+}
 function renderLobbyPresetLabel(){
   var el=$("lobby-preset-name"); if(!el) return;
   if(app.mode==="guest" && guestState) el.textContent="ホストの使用中プリセット："+(guestState.presetName||"なし（ローカル設定）");
@@ -3902,7 +3983,7 @@ function renderAccount(){
   if(sbUser){
     $("account-loggedout").classList.add("hidden");
     $("account-loggedin").classList.remove("hidden");
-    $("account-email").textContent=sbUser.email||"";
+    $("account-email").textContent=accountDisplayName(sbUser);
     st.textContent="ログイン中です。バランス調整でアカウントにプリセットを保存できます。";
   } else {
     $("account-loggedin").classList.add("hidden");
@@ -3931,7 +4012,7 @@ function renderCloudPanel(){
     note.textContent="アカウントに保存するには、トップ画面からログインしてください（ローカル保存はログインなしで使えます）。";
     if(saveBtn) saveBtn.disabled=true; list.innerHTML=""; return;
   }
-  note.textContent="ログイン中："+(sbUser.email||"")+"。保存済みプリセットはこのアカウントでのみ読み書きできます。";
+  note.textContent="ログイン中："+accountDisplayName(sbUser)+"。保存済みプリセットはこのアカウントでのみ読み書きできます。";
   if(saveBtn) saveBtn.disabled=false;
   if(!cloudPresets.length){ list.innerHTML="<p class='small'>保存済みプリセットはまだありません。</p>"; return; }
   list.innerHTML=cloudPresets.map(function(p){
@@ -4008,16 +4089,28 @@ $("btn-cloud-save").onclick=function(){
 // ---- 認証 ----
 $("btn-show-auth").onclick=function(){ $("auth-form").classList.toggle("hidden"); };
 function authCredentials(){
-  var email=$("auth-email").value.trim(), pw=$("auth-password").value;
-  if(!email||!pw){ authMsg("メールアドレスとパスワードを入力してください。"); return null; }
-  return { email:email, password:pw };
+  var nameEl=$("auth-name")||$("auth-email");
+  var raw=nameEl?nameEl.value.trim():"", pw=$("auth-password").value;
+  if(!raw){ authMsg("名前を入力してください。"); return null; }
+  if(!pw){ authMsg("パスワードを入力してください。"); return null; }
+  if(pw.length<6){ authMsg("パスワードは6文字以上で入力してください。"); return null; }
+  // 互換性：@を含む入力はメールアドレスとしてそのまま認証する（既存アカウント用）
+  if(raw.indexOf("@")>=0){
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)){ authMsg("メールアドレスの形式が正しくありません。"); return null; }
+    return { email:raw, password:pw, displayName:raw, isEmail:true };
+  }
+  if(raw.length>32){ authMsg("名前は32文字以内で入力してください。"); return null; }
+  if(/[\u0000-\u001F\u007F\/\\<>]/.test(raw)){ authMsg("その名前は使えません。別の名前にしてください。"); return null; }
+  var enc=nameToEmail(raw);
+  if(enc.split("@")[0].length>64){ authMsg("名前が長すぎます。短い名前にしてください。"); return null; }
+  return { email:enc, password:pw, displayName:raw, isEmail:false };
 }
 $("btn-auth-login").onclick=function(){
   if(!sbClient){ authMsg("Supabaseが未設定のため、ログインは使えません。"); return; }
   var c=authCredentials(); if(!c) return;
   authMsg("ログインしています…");
-  sbClient.auth.signInWithPassword(c).then(function(res){
-    if(res.error){ authMsg("ログインに失敗しました："+res.error.message); return; }
+  sbClient.auth.signInWithPassword({email:c.email, password:c.password}).then(function(res){
+    if(res.error){ authMsg("ログインに失敗しました："+friendlyAuthError(res.error,false)); return; }
     authMsg("ログインしました。");
   });
 };
@@ -4025,10 +4118,16 @@ $("btn-auth-signup").onclick=function(){
   if(!sbClient){ authMsg("Supabaseが未設定のため、新規登録は使えません。"); return; }
   var c=authCredentials(); if(!c) return;
   authMsg("登録しています…");
-  sbClient.auth.signUp(c).then(function(res){
-    if(res.error){ authMsg("新規登録に失敗しました："+res.error.message); return; }
+  sbClient.auth.signUp({email:c.email, password:c.password, options:{data:{display_name:c.displayName}}}).then(function(res){
+    if(res.error){ authMsg("新規登録に失敗しました："+friendlyAuthError(res.error,true)); return; }
+    // 既存ユーザーの場合、Supabaseはエラーではなく identities が空のユーザーを返すことがある
+    var u=res.data&&res.data.user;
+    if(u && Array.isArray(u.identities) && u.identities.length===0){
+      authMsg("新規登録に失敗しました：その名前はすでに使われています。別の名前にするか、その名前でログインしてください。"); return;
+    }
     if(res.data && res.data.session){ authMsg("登録してログインしました。"); }
-    else { authMsg("確認メールを送りました。メール内のリンクを開いて確認してから、ログインしてください。"); }
+    else if(c.isEmail){ authMsg("確認メールを送りました。メール内のリンクを開いて確認してから、ログインしてください。"); }
+    else { authMsg("登録を完了できませんでした。時間をおいてもう一度試してください。"); }
   });
 };
 $("btn-logout").onclick=function(){
@@ -5276,7 +5375,7 @@ function refreshTowerHomeBtn(){
     var st=$("drawer-account-status"), btn=$("drawer-auth-btn");
     if(!st||!btn) return;
     if(typeof sbUser!=="undefined" && sbUser){
-      st.textContent="ログイン中："+(sbUser.email||"");
+      st.textContent="ログイン中："+(typeof accountDisplayName==="function"?accountDisplayName(sbUser):(sbUser.email||""));
       btn.textContent="ログアウト";
     } else {
       st.textContent="未ログイン";
@@ -5286,12 +5385,70 @@ function refreshTowerHomeBtn(){
   var dab=$("drawer-auth-btn");
   if(dab) dab.onclick=function(){
     if(typeof sbUser!=="undefined" && sbUser){ var lo=$("btn-logout"); if(lo) lo.click(); setTimeout(syncDrawerAccount,600); }
-    else { closeDrawer(); show("view-home"); var ap=$("auth-email"); if(ap){ ap.scrollIntoView({behavior:"smooth",block:"center"}); } }
+    else { closeDrawer(); show("view-login"); var ap=$("auth-name"); if(ap){ ap.scrollIntoView({behavior:"smooth",block:"center"}); ap.focus(); } }
   };
   if(typeof renderAccount==="function"){
     var _renderAccount=renderAccount;
     renderAccount=function(){ _renderAccount(); syncDrawerAccount(); };
     syncDrawerAccount();
+  }
+})();
+</script>
+<script>
+// ================= 画面1（ログイン）⇔画面2（メイン）の画面遷移 =================
+// 起動時は画面1を表示する。Supabaseのセッションが復元できたら画面1を飛ばして画面2から始める。
+// ログイン成功（SIGNED_IN）で画面2へ、ログアウト（SIGNED_OUT）で画面1へ戻る。
+// 「ログインせずに始める」を押した場合はゲストとして画面2へ進む（保存はローカルのみ）。
+(function(){
+  function goHome(){ show("view-home"); }
+  function goLogin(){ show("view-login"); }
+  var guest=$("btn-guest-start");
+  if(guest) guest.onclick=function(){ goHome(); };
+  var homeLogin=$("btn-home-login");
+  if(homeLogin) homeLogin.onclick=function(){ goLogin(); };
+  var homeLogout=$("btn-home-logout");
+  if(homeLogout) homeLogout.onclick=function(){ var lo=$("btn-logout"); if(lo) lo.click(); };
+  // アカウント欄の「ログイン画面へ」ボタン（既存の表示切替ハンドラを画面遷移に差し替える）
+  var showAuth=$("btn-show-auth");
+  if(showAuth) showAuth.onclick=function(){ goLogin(); };
+  // 設定ドロワーのアカウントボタン：未ログインならドロワーを閉じて画面1へ
+  var dab=$("drawer-auth-btn");
+  if(dab) dab.onclick=function(){
+    if(typeof sbUser!=="undefined" && sbUser){ var lo2=$("btn-logout"); if(lo2) lo2.click(); setTimeout(function(){ var sc=$("settings-close"); if(sc) sc.click(); },300); }
+    else { var sc2=$("settings-close"); if(sc2) sc2.click(); goLogin(); }
+  };
+  // ルーム対戦ボタン：ルーム作成／参加パネルへスクロール
+  var roomHero=$("btn-room-hero");
+  if(roomHero) roomHero.onclick=function(){ var p=$("panel-room"); if(p) p.scrollIntoView({behavior:"smooth",block:"start"}); };
+  // 画面2上部のアカウント表示バーをログイン状態と同期する
+  function syncHomeAccount(){
+    var bar=$("home-account-bar"), txt=$("home-account-text"), lo=$("btn-home-logout"), li=$("btn-home-login");
+    if(!bar||!txt) return;
+    if(typeof sbUser!=="undefined" && sbUser){
+      txt.textContent="ログイン中："+(typeof accountDisplayName==="function"?accountDisplayName(sbUser):(sbUser.email||""));
+      if(lo) lo.classList.remove("hidden");
+      if(li) li.classList.add("hidden");
+    } else {
+      txt.textContent="ゲストとしてプレイ中（ローカル保存のみ）";
+      if(lo) lo.classList.add("hidden");
+      if(li) li.classList.remove("hidden");
+    }
+  }
+  if(typeof renderAccount==="function"){
+    var _ra=renderAccount;
+    renderAccount=function(){ _ra(); syncHomeAccount(); };
+    syncHomeAccount();
+  }
+  // セッション復元・ログイン・ログアウトに追従する
+  if(typeof sbClient!=="undefined" && sbClient){
+    sbClient.auth.getSession().then(function(res){
+      var s=res.data&&res.data.session;
+      if(s&&s.user) goHome();
+    });
+    sbClient.auth.onAuthStateChange(function(event, session){
+      if(session&&session.user){ goHome(); }
+      else if(event==="SIGNED_OUT"){ goLogin(); }
+    });
   }
 })();
 </script>
