@@ -107,6 +107,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .stchip{display:inline-block;padding:1px 7px;border-radius:999px;font-size:.68rem;font-weight:bold;line-height:1.5;white-space:normal}
   .stchip.buff{background:rgba(47,125,79,.16);color:var(--ally);border:1px solid var(--ally)}
   .stchip.debuff{background:rgba(176,58,58,.13);color:var(--enemy);border:1px solid var(--enemy)}
+  .stchip.stun{background:rgba(127,127,127,.22);color:var(--muted);border:1px solid #8a8f98}
+  /* 残り時間は数字ではなく点の数と濃さで目安だけ示す */
+  .stdots{display:inline-flex;gap:2px;margin-left:5px;vertical-align:middle}
+  .stdots i{display:block;width:5px;height:5px;border-radius:50%;background:currentColor}
+  .stdots i:nth-child(2){opacity:.6}
+  .stdots i:nth-child(3){opacity:.32}
   .stchip.neutral{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
   .team-row.trio .stchip{font-size:.58rem;padding:0 5px}
   /* 1対1：カードの横に状態表示パネル */
@@ -395,7 +401,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .char-track{display:flex;gap:10px;width:max-content;padding:4px 2px}
   .char-slide{scroll-snap-align:start;flex:0 0 auto;width:118px;border:2.5px solid var(--line);border-radius:14px;background:var(--card);padding:10px 6px 8px;text-align:center;cursor:pointer;font:inherit;color:inherit}
   .char-slide:hover{border-color:var(--cc)}
-  .cs-ava{width:64px;height:64px;border-radius:50%;background:var(--cc);color:#fff;font-size:1.55rem;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;position:relative;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+  .cs-ava{width:64px;height:64px;border-radius:50%;background:var(--cc);color:#fff;font-size:1.55rem;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;position:relative;box-shadow:0 3px 10px rgba(0,0,0,.25);filter:saturate(1.35) brightness(1.05)}
+  /* キャラ選択カードの頭文字アイコン（濃く鮮明なキャラ色） */
+  .sel-ava{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:bold;font-size:1rem;margin-right:8px;vertical-align:-9px;filter:saturate(1.35) brightness(1.05);box-shadow:0 2px 6px rgba(0,0,0,.25)}
   .cs-ava .shape{position:absolute;right:-4px;bottom:-4px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:50%;width:20px;height:20px;font-size:.6rem;display:flex;align-items:center;justify-content:center}
   .cs-name{font-weight:bold;font-size:.92rem;display:block;line-height:1.3}
   .cs-role{color:var(--cc);display:flex;justify-content:center;margin-top:3px}
@@ -417,7 +425,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   #profile-modal .modal-box{animation:detailGrow .38s cubic-bezier(.2,.9,.3,1.15);transform-origin:50% 45%}
   @keyframes detailGrow{from{transform:scaleY(.45) scaleX(.94);opacity:0}to{transform:scaleY(1) scaleX(1);opacity:1}}
   .detail-hero{display:flex;align-items:center;gap:14px;margin:4px 0 6px}
-  .detail-ava{width:88px;height:88px;flex:0 0 auto;border-radius:50%;background:var(--cc);color:#fff;font-size:2.1rem;font-weight:bold;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .detail-ava{width:88px;height:88px;flex:0 0 auto;border-radius:50%;background:var(--cc);color:#fff;font-size:2.1rem;font-weight:bold;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.3);filter:saturate(1.35) brightness(1.05)}
   .detail-ava .shape{position:absolute;right:-4px;bottom:-4px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:50%;width:24px;height:24px;font-size:.68rem;display:flex;align-items:center;justify-content:center}
   .role-icon{width:52px;height:52px;flex:0 0 auto;border-radius:14px;background:var(--chip);border:2px solid var(--cc);color:var(--cc);display:flex;align-items:center;justify-content:center}
   .role-icon svg{width:30px;height:30px}
@@ -437,13 +445,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   /* 死亡：全体グレイ＋「死亡」 */
   .fighter.dead{filter:none;opacity:1}
   .fighter.dead .fvivid{filter:grayscale(1) brightness(.78)}
-  .death-stamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(35,35,40,.38);color:#fff;font-size:1.55rem;font-weight:900;letter-spacing:.45em;text-indent:.45em;text-shadow:0 2px 10px rgba(0,0,0,.8);z-index:4;pointer-events:none}
+  .death-stamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(35,35,40,.30);z-index:4;pointer-events:none}
+  .death-stamp span{color:#ff2a35;border:4px solid #ff2a35;border-radius:8px;padding:2px 12px 2px 16px;font-size:1.6rem;font-weight:900;letter-spacing:.35em;background:rgba(255,238,238,.38);box-shadow:0 2px 10px rgba(0,0,0,.35);transform:rotate(-11deg)}
   /* 沈黙（スタン）：グレイ表示 */
-  .fighter.stunned .fvivid{filter:grayscale(.9) brightness(.9)}
+  .fighter.stunned .fvivid{filter:grayscale(.9) brightness(calc(var(--bri,1)*.95))}
   .fighter.stunned{border-color:#8a8f98}
   /* ハイチャー：金色に溶けて燃える */
   .fighter.hyper{border-color:#ffb300;background:linear-gradient(180deg,#fff6c9,#ffd94d);box-shadow:0 0 0 3px rgba(255,179,0,.85),0 0 26px rgba(255,150,0,.8);animation:hyperFlame 1.7s ease-in-out infinite}
-  .fighter.hyper .fvivid{filter:saturate(1.45) brightness(1.07) sepia(.5) hue-rotate(-14deg)}
+  .fighter.hyper .fvivid{filter:saturate(calc(var(--sat,1)*1.5)) brightness(calc(var(--bri,1)*1.08)) sepia(.5) hue-rotate(-14deg)}
   .fighter.hyper .avatar{filter:sepia(.65) hue-rotate(-28deg) saturate(2.4) brightness(1.12)}
   .fighter.hyper .fname{color:#8a5a00}
   .fighter.hyper::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-8px;height:30px;background:radial-gradient(ellipse at 50% 100%,rgba(255,230,120,.95),rgba(255,150,0,.55) 55%,transparent 75%);filter:blur(5px);opacity:.85;pointer-events:none;animation:flameFlicker 1.1s ease-in-out infinite}
@@ -2309,8 +2318,8 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){retu
 function myName(fallback){ var v=$("name-input").value.trim(); return v||fallback; }
 
 // ================= 新デザイン用：キャラ色／役割アイコン／詳細ページの短い説明 =================
-var CHAR_COLOR={ takahiro:"#2563eb", koiku:"#db2777", dragon1:"#dc2626", haruki:"#d97706", koshii:"#7c3aed", minagawa:"#0891b2", cota:"#ea580c", ryo:"#059669", fuji:"#4f46e5", takahashi:"#c026d3", higashisu:"#0d9488", ktha:"#ca8a04", ayumu:"#e05299", okzk:"#16a34a" };
-function charColor(key){ return CHAR_COLOR[key]||"#64748b"; }
+var CHAR_COLOR={ takahiro:"#0047ff", koiku:"#ff007f", dragon1:"#ff1616", haruki:"#ff8a00", koshii:"#7b00ff", minagawa:"#00b2e0", cota:"#ff5a00", ryo:"#00b368", fuji:"#3d2bff", takahashi:"#e000e6", higashisu:"#00b39b", ktha:"#f5a800", ayumu:"#ff4da6", okzk:"#00c853" };
+function charColor(key){ return CHAR_COLOR[key]||"#5b6ee1"; }
 var ICON_BOLT='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg>';
 var ICON_SHIELD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.8-3.4 7.9-7 9.8-3.6-1.9-7-5-7-9.8V5.8L12 3z"/></svg>';
 var ICON_HEART='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.4C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>';
@@ -2375,42 +2384,45 @@ document.addEventListener("DOMContentLoaded",function(){
 function statusParts(f){
   var parts=[], shield=f.statuses.filter(function(s){return s.kind===SHIELD;}).reduce(function(a,s){return a+s.value;},0);
   if(shield>0) parts.push({label:"シールド", cls:"buff"});
-  if((f.hyperLeft||0)>0) parts.push({label:"ハイチャー中", cls:"buff"});
+  if((f.hyperLeft||0)>0) parts.push({label:"ハイチャー中", cls:"buff", dots:Math.min(3,f.hyperLeft||0)});
   f.statuses.forEach(function(s){
-    if(s.kind===SILENT) parts.push({label:"沈黙", cls:"debuff"});
-    else if(s.kind===DEATH) parts.push({label:"死の宣言", cls:"debuff"});
-    else if(s.kind===HEAL) parts.push({label:"持続回復", cls:"buff"});
-    else if(s.kind===DFD_UP) parts.push({label:"防御アップ", cls:"buff"});
-    else if(s.kind===ATK_UP) parts.push({label:"攻撃アップ", cls:"buff"});
-    else if(s.kind===INVINCIBLE) parts.push({label:"無敵", cls:"buff"});
-    else if(s.kind===DOT) parts.push({label:"固定ダメージ", cls:"debuff"});
-    else if(s.kind===EVADE_UP) parts.push({label:"回避アップ", cls:"buff"});
-    else if(s.kind===CHARGE_UP) parts.push({label:"チャージ率アップ", cls:"buff"});
-    else if(s.kind===KBUFF) parts.push({label:(s.all?"攻撃・回避・耐久アップ":"耐久アップ"), cls:"buff"});
-    else if(s.kind===YOKYA) parts.push({label:"《陽キャ》防御ダウン", cls:"debuff"});
-    else if(s.kind===DMG_CUT) parts.push({label:"ダメージ減少", cls:"buff"});
-    else if(s.kind===RYO_CHG) parts.push({label:"チャージ率アップ", cls:"buff"});
-    else if(s.kind===GCHG) parts.push({label:"チャージ率アップ", cls:"buff"});
-    else if(s.kind===DMG_UP) parts.push({label:"ダメージアップ", cls:"buff"});
-    else if(s.kind===REGEN) parts.push({label:"持続回復", cls:"buff"});
-    else if(s.kind===BASSIST) parts.push({label:"ベーシスト状態", cls:"buff"});
-    else if(s.kind===KBOOST) parts.push({label:"全ステータスアップ", cls:"buff"});
-    else if(s.kind===DMGBOOST) parts.push({label:"ダメージブースト", cls:"buff"});
-    else if(s.kind===JST_ZERO) parts.push({label:"回避ゼロ", cls:"debuff"});
-    else if(s.kind===JSTCUT) parts.push({label:"回避ダウン", cls:"debuff"});
-    else if(s.kind===FOCUSDFD) parts.push({label:"防御アップ（集中）", cls:"buff"});
-    else if(s.kind===FOCUSBOOST) parts.push({label:"集中ブースト", cls:"buff"});
+    // 残り時間は数字で出さず、点の数（最大3つ）で目安だけ示す
+    var L=null, C="buff";
+    if(s.kind===SILENT){ L="スタン（沈黙）"; C="stun"; }
+    else if(s.kind===DEATH){ L="死の宣言"; C="debuff"; }
+    else if(s.kind===HEAL){ L="持続回復"; }
+    else if(s.kind===DFD_UP){ L="防御アップ"; }
+    else if(s.kind===ATK_UP){ L="攻撃アップ"; }
+    else if(s.kind===INVINCIBLE){ L="無敵"; }
+    else if(s.kind===DOT){ L="固定ダメージ"; C="debuff"; }
+    else if(s.kind===EVADE_UP){ L="回避アップ"; }
+    else if(s.kind===CHARGE_UP){ L="チャージ率アップ"; }
+    else if(s.kind===KBUFF){ L=(s.all?"攻撃・回避・耐久アップ":"耐久アップ"); }
+    else if(s.kind===YOKYA){ L="《陽キャ》防御ダウン"; C="debuff"; }
+    else if(s.kind===DMG_CUT){ L="ダメージ減少"; }
+    else if(s.kind===RYO_CHG){ L="チャージ率アップ"; }
+    else if(s.kind===GCHG){ L="チャージ率アップ"; }
+    else if(s.kind===DMG_UP){ L="ダメージアップ"; }
+    else if(s.kind===REGEN){ L="持続回復"; }
+    else if(s.kind===BASSIST){ L="ベーシスト状態"; }
+    else if(s.kind===KBOOST){ L="全ステータスアップ"; }
+    else if(s.kind===DMGBOOST){ L="ダメージブースト"; }
+    else if(s.kind===JST_ZERO){ L="回避ゼロ"; C="debuff"; }
+    else if(s.kind===JSTCUT){ L="回避ダウン"; C="debuff"; }
+    else if(s.kind===FOCUSDFD){ L="防御アップ（集中）"; }
+    else if(s.kind===FOCUSBOOST){ L="集中ブースト"; }
+    if(L) parts.push({label:L, cls:C, dots:(typeof s.turns==="number"&&s.turns>0)?Math.min(3,s.turns):0});
   });
   var feDown=focusEnemyJstDown(f);
   if(feDown>0) parts.push({label:"回避ダウン（相手の集中）", cls:"debuff"});
   if(f.key==="ktha"){
-    if((f.awakenLeft||0)>0) parts.push({label:"覚醒モード", cls:"buff"});
+    if((f.awakenLeft||0)>0) parts.push({label:"覚醒モード", cls:"buff", dots:Math.min(3,f.awakenLeft||0)});
     else if(f.mode==="focus") parts.push({label:"集中モード", cls:"neutral"});
     else parts.push({label:"カラオケモード", cls:"neutral"});
   }
-  if(f.key==="ayumu" && (f.fashionLeft||0)>0) parts.push({label:"《ファッション》継続中", cls:"buff"});
-  if((f.shunLeft||0)>0) parts.push({label:"シュンモード（無敵）", cls:"buff"});
-  if((f.jiyuLeft||0)>0) parts.push({label:"作使モード", cls:"buff"});
+  if(f.key==="ayumu" && (f.fashionLeft||0)>0) parts.push({label:"《ファッション》継続中", cls:"buff", dots:Math.min(3,f.fashionLeft||0)});
+  if((f.shunLeft||0)>0) parts.push({label:"シュンモード（無敵）", cls:"buff", dots:Math.min(3,f.shunLeft||0)});
+  if((f.jiyuLeft||0)>0) parts.push({label:"作使モード", cls:"buff", dots:Math.min(3,f.jiyuLeft||0)});
   if(f.nextDmgPct>0) parts.push({label:"次の攻撃ダメージアップ", cls:"buff"});
   function sum(k){ return f.statuses.filter(function(s){return s.kind===k;}).reduce(function(a,s){return a+s.value;},0); }
   if(sum(DFD_DOWN)>0) parts.push({label:"防御ダウン", cls:"debuff"});
@@ -2424,7 +2436,11 @@ function statusText(f){
 function statusChipsHtml(f){
   var parts=statusParts(f);
   if(!parts.length) return '<span class="stchip neutral">状態なし</span>';
-  return parts.map(function(p){ return '<span class="stchip '+p.cls+'">'+esc(p.label)+'</span>'; }).join("");
+  return parts.map(function(p){
+    var dots="";
+    if(p.dots){ dots='<span class="stdots" aria-hidden="true">'; for(var i=0;i<p.dots;i++) dots+="<i></i>"; dots+="</span>"; }
+    return '<span class="stchip '+p.cls+'">'+esc(p.label)+dots+'</span>';
+  }).join("");
 }
 function fighterSnap(f){
   return { key:f.key, side:f.side, hp:f.hp, maxHp:f.maxHp, charge:f.charge, atk:f.atk, dfd:f.dfd, stage:f.stage||0,
@@ -2461,23 +2477,142 @@ function showSkillBanner(text){
   if(skillBannerTimer) clearTimeout(skillBannerTimer);
   skillBannerTimer=setTimeout(function(){ b.classList.add("hidden"); },1500);
 }
+// ===== バトルログの定性化（表示専用） =====
+// ダメージ量・回復量などの具体的な数字は対戦画面に出さない。大きさは、対象の最大HPに対する
+// 割合から「ほんの少しの／少しの／大きな／とてつもなく大きな」のような言葉で伝える。
+// エンジン内部のログ（数値計算・同期データ）は一切変えず、表示直前にここで変換する。
+function qualDmgWord(amount, maxHp){
+  var r=(maxHp&&maxHp>0)?amount/maxHp:0;
+  if(r>=0.45) return "とてつもなく大きな";
+  if(r>=0.22) return "大きな";
+  if(r>=0.08) return "";
+  if(r>=0.03) return "少しの";
+  return "ほんの少しの";
+}
+function qualHealWord(amount, maxHp){
+  var r=(maxHp&&maxHp>0)?amount/maxHp:0;
+  if(r>=0.45) return "とても大きく";
+  if(r>=0.22) return "大きく";
+  if(r>=0.08) return "";
+  if(r>=0.03) return "少し";
+  return "ほんの少し";
+}
+function qualifyLog(raw, hpMap, defScale){
+  var s=String(raw==null?"":raw);
+  if(!s) return s;
+  function mh(name){ return hpMap[name]||defScale||100; }
+  function dw(name, amt){ return qualDmgWord(parseFloat(amt), mh(name)); }
+  function hw(name, amt){ return qualHealWord(parseFloat(amt), name?mh(name):(defScale||100)); }
+  function hwS(name, amt){ var w=hw(name, amt); return w?w+"":""; }
+  // キャラ名に含まれる数字（dragon1）を汎用除去から守る
+  s=s.replace(/dragon1/g, "dragon\u0001");
+  // --- ダメージ ---
+  s=s.replace(/(\S+) に追加で ([\d.]+) ダメージ/g, function(m,n,a){ return n+" に追加で"+dw(n,a)+"ダメージ"; });
+  s=s.replace(/(\S+) に ([\d.]+) ダメージ/g, function(m,n,a){ return n+" に"+dw(n,a)+"ダメージ"; });
+  s=s.replace(/(\S+) は自傷で ([\d.]+) ダメージ/g, function(m,n,a){ return n+" は自傷で"+dw(n,a)+"ダメージを受けた"; });
+  s=s.replace(/(\S+) は固定ダメージ ([\d.]+) を受けた/g, function(m,n,a){ return n+" は"+dw(n,a)+"固定ダメージを受けた"; });
+  s=s.replace(/ボスへのダメージは [\d.]+ になった/g, "ボスへのダメージは軽減された");
+  s=s.replace(/受けたダメージの[\d.]+%＝[\d.]+ を/g, "受けたダメージの一部を");
+  s=s.replace(/へのダメージ [\d.]+ を肩替わりした/g, "へのダメージを肩替わりした");
+  s=s.replace(/はダメージを [\d.]+ 軽減した/g, "はダメージを軽減した");
+  s=s.replace(/のシールドで [\d.]+ 吸収（残り [\d.]+）/g, "のシールドで吸収した");
+  s=s.replace(/へのダメージ [\d.]+ はシールドを無視してHPに入った/g, "へのダメージの一部はシールドを無視してHPに入った");
+  s=s.replace(/最大HPの[\d.]+%＝[\d.]+ のダメージになった/g, "とてつもなく大きなダメージになった");
+  s=s.replace(/追加ダメージ \+[\d.]+/g, "追加ダメージ");
+  s=s.replace(/残りHPの[\d.]+%/g, "残りHPの割合");
+  s=s.replace(/総HPの[\d.]+%/g, "総HPの割合");
+  s=s.replace(/（バフィー攻撃 [\d.]+回目）/g, "（バフィー攻撃）");
+  s=s.replace(/DFDが[\d.]+を超える分で/g, "DFDが高い分で");
+  s=s.replace(/になった（[\d.]+ターン・無敵／通常攻撃は固定[\d.]+ダメージ） [\d.]+ 回復/g, "になった（しばらく無敵／通常攻撃は固定ダメージ・回復つき）");
+  s=s.replace(/（最大[\d.]+ターン・破れたら即終了）/g, "（破れたら即終了）");
+  // --- 回復 ---
+  s=s.replace(/（ktha自身とベーシスト状態の味方は追加で \+[\d.]+、合計 [\d.]+ 回復）/g, "（ktha自身とベーシスト状態の味方はさらに回復）");
+  s=s.replace(/(\S+) は与えた合計ダメージの1\/3＝[\d.]+ 回復した/g, "$1 は与えた合計ダメージの一部を回復した");
+  s=s.replace(/(\S+) は与えたダメージの[\d.]+% [\d.]+ を充てん（回復）した/g, "$1 は与えたダメージの一部を充てん（回復）した");
+  s=s.replace(/与えたダメージの[\d.]+%＝[\d.]+ ずつ回復/g, "与えたダメージ分だけ回復");
+  s=s.replace(/与えたダメージ分 [\d.]+ ずつ回復/g, "与えたダメージ分だけ回復");
+  s=s.replace(/ボスは与えたダメージの[\d.]+%＝[\d.]+ 回復した/g, "ボスは与えたダメージの一部を回復した");
+  s=s.replace(/ボスは再生で [\d.]+ 回復した/g, "ボスは再生で回復した");
+  s=s.replace(/(\S+) は持続回復 \+([\d.]+)/g, function(m,n,a){ return n+" は持続回復で"+hwS(n,a)+"回復した"; });
+  s=s.replace(/(\S+) は命中により ([\d.]+) 回復/g, function(m,n,a){ return n+" は命中により"+hwS(n,a)+"回復"; });
+  s=s.replace(/(\S+) は特性で ([\d.]+) 回復/g, function(m,n,a){ return n+" は特性で"+hwS(n,a)+"回復"; });
+  s=s.replace(/(\S+) はシュンモードで ([\d.]+) 回復/g, function(m,n,a){ return n+" はシュンモードで"+hwS(n,a)+"回復"; });
+  s=s.replace(/(\S+) が ([\d.]+) 回復/g, function(m,n,a){ return n+" が"+hwS(n,a)+"回復"; });
+  s=s.replace(/HP\s?([\d.]+)\s?回復/g, function(m,a){ return hwS(null,a)+"回復"; });
+  s=s.replace(/([\d.]+)\s?回復/g, function(m,a){ return hwS(null,a)+"回復"; });
+  // --- チャージ ---
+  s=s.replace(/(\S+) の自動チャージ：.*$/, "$1 の自動チャージでゲージがたまった");
+  s=s.replace(/ハイチャーゲージ \+[\d.]+（上限[\d.]+・ハイチャー中は加算なし）/g, "ハイチャーゲージが増えた（ハイチャー中は加算なし）");
+  s=s.replace(/(\S+) のチャージ \+[\d.]+/g, "$1 のチャージがたまった");
+  s=s.replace(/(\S+) のハイチャーゲージ \+[\d.]+/g, "$1 のハイチャーゲージがたまった");
+  s=s.replace(/初期チャージ \+[\d.]+/g, "初期チャージ");
+  // --- 個別の言い換え ---
+  s=s.replace(/全ステータス \+[\d.]+%（[\d.]+ターン）/g, "全ステータスアップ");
+  s=s.replace(/全ステータス \+[\d.]+%/g, "全ステータスアップ");
+  s=s.replace(/チャージ率 \+[\d.]+%/g, "チャージ率アップ");
+  s=s.replace(/ダメージブースト \+[\d.]+%/g, "ダメージブースト");
+  s=s.replace(/ダメージ\+[\d.]+%/g, "ダメージアップ");
+  s=s.replace(/回避\s?\+[\d.]+/g, "回避アップ");
+  s=s.replace(/回避-[\d.]+/g, "回避ダウン");
+  s=s.replace(/DFD\s?\+[\d.]+/g, "DFDアップ");
+  s=s.replace(/シールド\s?\+?[\d.]+/g, "シールド");
+  s=s.replace(/HP上限 \+[\d.]+（[\d.]+）/g, "HP上限アップ");
+  s=s.replace(/（回避率 [\d.]+%）/g, "");
+  s=s.replace(/残りHPが最大HPの[\d.]+%未満のため/g, "残りHPがわずかだったため");
+  s=s.replace(/（[\d.]+%の奇跡）/g, "（奇跡）");
+  s=s.replace(/[（(][\d.]+\/[\d.]+の抽選に失敗[）)]/g, "（抽選に失敗）");
+  s=s.replace(/(\S+) は [\d.]+ ターン沈黙（行動不可）/g, "$1 はしばらく沈黙（行動不可）");
+  s=s.replace(/に「死」を宣言（[\d.]+ ターン後に死亡）/g, "に「死」を宣言（やがて死亡）");
+  s=s.replace(/回避率が [\d.]+\/[\d.]+ 下がった/g, "回避率が下がった");
+  s=s.replace(/の回避 -[\d.]+（[\d.]+ターン・重複不可）/g, "の回避ダウン（重複不可）");
+  s=s.replace(/攻撃力が[\d.]+%上昇した（現在 [\d.]+・/g, "攻撃力が上昇した（");
+  s=s.replace(/力が [\d.]+% 上昇/g, "力が上昇");
+  s=s.replace(/味方[\d.]+人の防御力が上昇/g, "味方の防御力が上昇");
+  s=s.replace(/うばった回避 [\d.]+ を/g, "うばった回避を");
+  s=s.replace(/ステージが [\d.]+ → [\d.]+ /g, "ステージが上がって ");
+  s=s.replace(/（永続・現在 [\d.]+、残り [\d.]+ 回）/g, "（永続）");
+  s=s.replace(/[\d.]+ターンかけて毎ターン開始時に/g, "しばらくの間、ターン開始ごとに");
+  s=s.replace(/（合計 \+[\d.]+・永続）/g, "（永続）");
+  s=s.replace(/（クールタイム [\d.]+ターン）/g, "（しばらく再使用不可）");
+  s=s.replace(/は[\d.]+回目の行動/g, "は追加の行動");
+  s=s.replace(/2度目の宣告/g, "再びの宣告");
+  // --- 汎用クリーンアップ：残った数字・パーセント・ターン数はすべて取り除く ---
+  s=s.replace(/[\d.]+\s*ターン/g, "");
+  s=s.replace(/[0-9]+(\.[0-9]+)?%?/g, "");
+  s=s.replace(/\s\+\s*（/g, "（");
+  s=s.replace(/\s\+(?=[、。・！）]|$)/g, "");
+  s=s.replace(/（・/g, "（").replace(/・）/g, "）").replace(/（）/g, "");
+  s=s.replace(/（実効ATK\s*）/g, "");
+  s=s.replace(/シールド の/g, "シールドの");
+  s=s.replace(/\s+を/g, "を");
+  s=s.replace(/\s+）/g, "）");
+  s=s.replace(/\s+（/g, "（");
+  s=s.replace(/\s{2,}/g, " ");
+  s=s.replace(/^\s+|\s+$/g, "");
+  s=s.replace(/\u0001/g, "1");
+  return s;
+}
 // 新しいログ行とHP/状態の差分から、この描画で再生する演出を求める（ホスト・ゲスト共通）
 function analyzeFx(v){
   var fx={};
+  var hpMap={}, defScale=0;
+  v.selfTeam.concat(v.oppTeam).forEach(function(f){ hpMap[f.key]=f.maxHp; if(f.maxHp>defScale) defScale=f.maxHp; });
   var newBattle = !battleFxInit || v.logs.length < lastLogCount;
   if(newBattle){ prevFighters={}; charLastEvent={}; centerMsg="対戦開始！"; lastLogCount=0; }
   for(var i=lastLogCount;i<v.logs.length;i++){
     var line=String(v.logs[i]||"").trim(); if(!line) continue;
-    if(/の攻撃！$/.test(line)||/の「.+」！$/.test(line)||/の番/.test(line)||/ラウンド/.test(line)||/使用します/.test(line)||/ハイチャーを発動/.test(line)||/先攻は/.test(line)) centerMsg=line;
-    var m=line.match(/の「(.+)」！/); if(m) showSkillBanner(line);
+    // 表示用には数字を出さない定性表現へ変換してから使う（内部ログはそのまま）
+    var qline=qualifyLog(line, hpMap, defScale);
+    if(/の攻撃！$/.test(line)||/の「.+」！$/.test(line)||/の番/.test(line)||/ラウンド/.test(line)||/使用します/.test(line)||/ハイチャーを発動/.test(line)||/先攻は/.test(line)) centerMsg=qline;
+    var m=line.match(/の「(.+)」！/); if(m) showSkillBanner(qline);
     // ハイチャーを使ったときは、相手にも分かるようバナーでも知らせる
-    if(/ハイチャーを発動/.test(line)) showSkillBanner(line);
+    if(/ハイチャーを発動/.test(line)) showSkillBanner(qline);
     for(var k=0;k<CHAR_KEYS.length;k++){
       if(line.indexOf(CHAR_KEYS[k])>=0){
         // 相手のチャージ／ハイチャーゲージの増減は、相手カードの1行ログにも出さない
         var isOpp=v.oppTeam.some(function(f){return f.key===CHAR_KEYS[k];});
         if(isOpp && (/チャージ \+/.test(line)||/ハイチャーゲージ/.test(line))) break;
-        charLastEvent[CHAR_KEYS[k]]=line; break;
+        charLastEvent[CHAR_KEYS[k]]=qline; break;
       }
     }
   }
@@ -2491,8 +2626,8 @@ function analyzeFx(v){
       e.prevPct=p.pct; e.prevCpct=p.cpct;
       var d=Math.round((f.hp-p.hp)*100)/100;
       if(p.hp>0 && f.hp<=0){ e.shake=true; e.float={text:"戦闘不能", cls:"dmg"}; }
-      else if(d<0){ e.shake=true; e.float={text:"-"+fmtNum(-d), cls:"dmg"}; }
-      else if(d>0){ e.float={text:"+"+fmtNum(d), cls:"heal"}; }
+      else if(d<0){ e.shake=true; e.float={text:"ダメージ！", cls:"dmg"}; }
+      else if(d>0){ e.float={text:"回復！", cls:"heal"}; }
       if(!e.shake && JSON.stringify(f.statuses)!==p.statusJson) e.shake=true;
     }
     fx[cid]=e;
@@ -2503,15 +2638,15 @@ function analyzeFx(v){
 function fighterHtml(f, kind, fx, activeCid, solo){
   var cid=cidOf(f), dead=f.hp<=0;
   var ratio=f.maxHp>0?Math.max(0,Math.min(1,f.hp/f.maxHp)):0;
-  // HPは数字ではなく色の鮮明さで示す（満タン＝鮮明、減るほど薄く・くすむ）
-  var sat=dead?0:(0.18+0.97*ratio), bri=dead?0.8:(0.66+0.42*ratio);
+  // HPは数字ではなく色の鮮明さで示す（満タン＝彩度を強く上げた濃い色、減るほど薄く・くすむ）
+  var sat=dead?0:(0.08+1.42*ratio), bri=dead?0.8:(0.60+0.52*ratio);
   var cpct=Math.max(0,Math.min(100,(f.charge/params.g.skillCost)*100));
   var hpct=Math.max(0,Math.min(100,((f.hyperGauge||0)/params.g.hyperNeed)*100));
   var silenced=f.statuses && f.statuses.some(function(s){return s.kind===SILENT;});
   var gadgetOn=(f.gadgetEffectTurns||0)>0;
   var gadgetTxt = gadgetOn ? "効果中" : (f.gadgetCd>0 ? "クールダウン中" : "使用可");
   if(f.isBoss||f.isSoldier) gadgetTxt="―";
-  var cc = f.isBoss ? "#7c3aed" : (f.shadow ? "#574f75" : charColor(f.key));
+  var cc = f.isBoss ? "#8a00ff" : (f.shadow ? "#574f75" : charColor(f.key));
   var effAtk = f.key==="takahashi" ? (f.atk||0)+(f.stage||1)*((params.c.takahashi&&params.c.takahashi.stageAtk)||15) : (f.atk||0);
   var stageLine = f.key==="takahashi" ? '<div class="fnums">ステージ：'+esc(STAGE_NAMES[(f.stage||1)-1]||"")+'</div>' : '';
   var modeLine = f.key==="ktha" ? '<div class="fnums">モード：'+((f.awakenLeft||0)>0 ? "覚醒モード（カラオケ＋集中）" : (f.mode==="focus" ? "集中モード（イースト）" : "カラオケモード"))+'</div>' : '';
@@ -2540,14 +2675,14 @@ function fighterHtml(f, kind, fx, activeCid, solo){
     +'<span class="shape">'+esc(CHAR_SHAPE[f.key]||"●")+'</span></div>'
     +'<div class="fname">'+esc(dname)+'</div></div>';
   var status='<div class="stchips">'+statusChipsHtml(f)+'</div>';
-  var flogText=(charLastEvent[f.key]||"").replace(/[0-9]+(\.[0-9]+)?%?/g,"").replace(/\s+/g," ");
-  var flog='<div class="flog" title="'+esc(charLastEvent[f.key]||"")+'">'+esc(flogText)+'</div>';
+  var flogText=charLastEvent[f.key]||"";
+  var flog='<div class="flog" title="'+esc(flogText)+'">'+esc(flogText)+'</div>';
   var vivid='<div class="fvivid" style="--sat:'+sat.toFixed(2)+';--bri:'+bri.toFixed(2)+'">'
     + head + meta + (solo?"":status) + flog + '</div>';
   var card='<div class="fighter '+kind+(dead?" dead":"")+(f.shadow?" shadow":"")+((f.hyperLeft||0)>0?" hyper":"")+(silenced?" stunned":"")+(gadgetOn?" gadget-on":"")+(activeCid===cid?" active":"")+((fx&&fx.shake)?" shake":"")+'" data-fkey="'+esc(f.key)+'" style="--cc:'+cc+'">'
     + (gadgetOn?'<span class="leaf-badge">'+LEAF_SVG+'</span>':"")
     + vivid
-    + (dead?'<div class="death-stamp">死亡</div>':"")
+    + (dead?'<div class="death-stamp"><span>死亡</span></div>':"")
     + '</div>';
   if(solo){
     return '<div class="solo-wrap">'+card+'<div class="side-status"><div class="side-title">バフ・デバフ・状態</div><div class="stchips">'+statusChipsHtml(f)+'</div></div></div>';
@@ -2708,7 +2843,7 @@ function renderBattle(){
   var quitRow=$("cpu-quit-row");
   if(quitRow) quitRow.classList.toggle("hidden", !((app.mode==="cpu"||app.mode==="tower") && !v.finished));
   var fx=analyzeFx(v);
-  $("round-label").textContent=(v.floorLabel?v.floorLabel+" ・ ":"")+"ラウンド"+v.round+((v.hpMult||1)>1?"（HP"+v.hpMult+"倍試合）":"")+(v.finished?"（終了）":"");
+  $("round-label").textContent=(v.floorLabel?v.floorLabel+" ・ ":"")+(v.finished?"対戦終了":"対戦中");
   // 階層モードの進行帯（〇階・ボスまであと〇階／ボス戦中／最終戦）とテーマの色味
   var tbEl=$("tower-band");
   if(tbEl){
@@ -2809,7 +2944,7 @@ function freeActionHtml(v,p,me){
   return '<div class="controls" style="margin-bottom:8px">'
     +'<button class="action sub'+(gReady?" gadget-ready":"")+'" id="fa-gadget" '+(gReady?"":"disabled")+'>'+esc(gLabel)+'</button>'
     +'<button class="action sub'+(hReady?" hyper-ready":"")+'" id="fa-hyper" '+(hReady?"":"disabled")+'>'+esc(hLabel)+'</button>'
-    +'</div><p class="small">ガジェットとハイチャーはターンを使わない自由行動です（自分のターンに各1回まで）。</p>';
+    +'</div><p class="small">ガジェットとハイチャーはターンを使わない自由行動です（自分のターンにそれぞれ一度ずつ使えます）。</p>';
 }
 function wireFreeActions(v,p,me){
   var gb=$("fa-gadget"), hb=$("fa-hyper");
@@ -3134,7 +3269,7 @@ function renderCpuSelect(){
       disabled = !mine && cpu.picked.length>=pickCap;
     }
     if(disabled){ btn.style.opacity=".45"; }
-    btn.innerHTML='<div class="name">'+esc(CHAR_META[key].displayName)+'（'+esc(key)+'）</div><div class="stat">'+esc(CHAR_META[key].role)+'</div><div class="stat">HP '+p.hp+' / ATK '+p.atk+'</div><div class="stat">JST '+p.jst+' / DFD '+p.dfd+'</div><div class="stat">スキル：'+esc(CHAR_META[key].skillName)+'</div>'
+    btn.innerHTML='<div class="name"><span class="sel-ava" style="background:'+charColor(key)+'">'+esc(CHAR_META[key].displayName.charAt(0))+'</span>'+esc(CHAR_META[key].displayName)+'（'+esc(key)+'）</div><div class="stat">'+esc(CHAR_META[key].role)+'</div><div class="stat">HP '+p.hp+' / ATK '+p.atk+'</div><div class="stat">JST '+p.jst+' / DFD '+p.dfd+'</div><div class="stat">スキル：'+esc(CHAR_META[key].skillName)+'</div>'
       +charCardExtra(key)
       +(draftMode&&mine?'<div class="tag" style="color:var(--ally)">あなたの選択（ロック済み）</div>':draftMode&&cpuPicked?'<div class="tag" style="color:var(--enemy)">CPUの選択（ロック済み）</div>':"")
       +'<button type="button" class="detail-btn" data-detail="'+esc(key)+'">詳細</button>';
@@ -3691,7 +3826,7 @@ function renderLobbyChars(o){
     var disabled = opp || o.myReady || (!mine && o.mine.length>=currentLobbyTeamSize());
     if(draftMode) disabled = mine || opp || !myTurn;
     if(disabled){ btn.style.opacity=".55"; }
-    btn.innerHTML='<div class="name">'+esc(CHAR_META[key].displayName)+'（'+esc(key)+'）</div><div class="stat">'+esc(CHAR_META[key].role)+'</div><div class="stat">HP '+p.hp+' / ATK '+p.atk+'</div><div class="stat">JST '+p.jst+' / DFD '+p.dfd+'</div><div class="stat">スキル：'+esc(CHAR_META[key].skillName)+'</div>'
+    btn.innerHTML='<div class="name"><span class="sel-ava" style="background:'+charColor(key)+'">'+esc(CHAR_META[key].displayName.charAt(0))+'</span>'+esc(CHAR_META[key].displayName)+'（'+esc(key)+'）</div><div class="stat">'+esc(CHAR_META[key].role)+'</div><div class="stat">HP '+p.hp+' / ATK '+p.atk+'</div><div class="stat">JST '+p.jst+' / DFD '+p.dfd+'</div><div class="stat">スキル：'+esc(CHAR_META[key].skillName)+'</div>'
       +charCardExtra(key)
       +(mine?'<div class="tag" style="color:var(--ally)">あなたの選択'+(draftMode?"（ロック済み）":"")+'</div>':opp?'<div class="tag" style="color:var(--enemy)">'+(draftMode?"相手の選択（ロック済み）":"相手が選択中")+'</div>':"")
       +'<button type="button" class="detail-btn" data-detail="'+esc(key)+'">詳細</button>';
@@ -4784,7 +4919,7 @@ function renderTowerParty(){
     var disabled=!mine && towerPartySel.length>=tower.partySize;
     if(disabled) btn.style.opacity=".45";
     var barColor=pct>50?"#3f9e6e":(pct>25?"#c7940a":"#c04545");
-    btn.innerHTML='<div class="name">'+esc(CHAR_META[key].displayName)+'（'+esc(key)+'）'+(mine?'<span class="tw-party-badge">編成中</span>':"")+(cur<=0?'<span class="tw-dead-badge">戦闘不能</span>':"")+'</div>'
+    btn.innerHTML='<div class="name"><span class="sel-ava" style="background:'+charColor(key)+'">'+esc(CHAR_META[key].displayName.charAt(0))+'</span>'+esc(CHAR_META[key].displayName)+'（'+esc(key)+'）'+(mine?'<span class="tw-party-badge">編成中</span>':"")+(cur<=0?'<span class="tw-dead-badge">戦闘不能</span>':"")+'</div>'
       +'<div class="stat">'+esc(CHAR_META[key].role)+'</div>'
       +'<div class="tw-hpbar"><div class="tw-hpfill" style="width:'+pct+'%;background:'+barColor+'"></div></div>'
       +'<div class="stat">HP上限 '+p.hp+' / ATK '+p.atk+' ・ JST '+p.jst+' / DFD '+p.dfd+'</div>'
