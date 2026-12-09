@@ -432,14 +432,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .detail-name{font-size:1.15rem;font-weight:bold}
   .profile-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .profile-stats strong{font-size:1.25rem}
-  /* バトル：HPはキャラ全体を横向きのゲージとして示す（数値・HPバーなし）
-     左側＝残りHP分の鮮やかな色（濃さは常に一定の強い彩度）、右側＝失ったHP分のグレイ。
-     下地は全面グレイ、その上に鮮やかな層を残りHPの割合で左から切り取って重ねる。
-     割合が変わるのは色の付いている範囲だけで、色の濃さ自体は変えない */
+  /* バトル：HPはキャラカード全体を横向きのゲージとして示す（数値・HPバーなし）
+     境界より左側＝残りHP分は元の色のまま一切変えない。境界より右側＝失ったHP分は
+     カード全体（背景・アバター・名前・ATK/DFD・状態チップ・ログ行まで全部）がグレイになる。
+     コンテンツは全面グレイの下地の上に鮮やかな層を残りHP分だけ左から重ね、
+     カードの背景や余白までグレイに見せるため、失った範囲には backdrop-filter の
+     グレースケール＋薄いグレイの重ね色を被せる。境界線は細いグレイ系の線のみ（白い太線は使わない）。
+     割合が変わるのはグレイの範囲だけで、左側の色の濃さ自体は変えない */
   .fvivid{position:relative}
-  .fvivid-base{filter:grayscale(1) brightness(.84) contrast(.96)}
+  .fvivid-base{filter:grayscale(1) brightness(.9) contrast(.98)}
   .fvivid-color{position:absolute;inset:0;filter:saturate(1.55) brightness(1.07);clip-path:inset(0 0 0 0);transition:clip-path .7s ease;pointer-events:none}
-  .hp-edge{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:rgba(255,255,255,.9);box-shadow:0 0 6px rgba(0,0,0,.35);transition:left .7s ease;pointer-events:none;z-index:2}
+  .hp-lost{position:absolute;top:0;bottom:0;right:0;background:rgba(158,163,173,.34);-webkit-backdrop-filter:grayscale(1) brightness(1.1);backdrop-filter:grayscale(1) brightness(1.1);border-left:1px solid rgba(148,153,163,.6);transition:left .7s ease;pointer-events:none;z-index:2}
   .fstatline{font-weight:bold;font-size:.82rem;margin:3px 0 1px}
   .gauge-row{display:flex;align-items:center;gap:6px;justify-content:center;margin:3px 0}
   .gauge-label{font-size:.68rem;color:var(--muted);min-width:4.6em;text-align:right;font-weight:bold}
@@ -475,7 +478,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .fighter.hyper.dead{animation:none;background:var(--card)}
   .fighter.hyper.dead::after{display:none}
   .target-hint{font-weight:bold;color:var(--warn)}
-  @media (prefers-reduced-motion: reduce){ .fighter.hyper{animation:none} .fighter.hyper::after{animation:none} .fighter.targetable{animation:none} #profile-modal .modal-box{animation:none} #settings-drawer{transition:none} .fvivid-color{transition:none} .hp-edge{transition:none} }
+  @media (prefers-reduced-motion: reduce){ .fighter.hyper{animation:none} .fighter.hyper::after{animation:none} .fighter.targetable{animation:none} #profile-modal .modal-box{animation:none} #settings-drawer{transition:none} .fvivid-color{transition:none} .hp-lost{transition:none} }
   /* ===== 画面1：ログイン画面 ===== */
   .login-panel{max-width:520px;margin:26px auto 12px;padding:32px 22px 24px;text-align:center}
   .login-title{font-size:2.7rem;line-height:1.15;margin:0 0 4px;letter-spacing:.02em}
@@ -2678,8 +2681,10 @@ function fighterHtml(f, kind, fx, activeCid, solo){
   var status='<div class="stchips">'+statusChipsHtml(f)+'</div>';
   var flogText=charLastEvent[f.key]||"";
   var flog='<div class="flog" title="'+esc(flogText)+'">'+esc(flogText)+'</div>';
-  // HP表示：キャラ全体を横向きのゲージとして扱う。左側が残りHP分の鮮やかな色（濃さは常に一定）、
-  // 右側が失ったHP分のグレイ。全面グレイの下地の上に鮮やかな層を左から残りHP分だけ重ね、
+  // HP表示：キャラカード全体を横向きのゲージとして扱う。境界より左側が残りHP分で元の色のまま、
+  // 右側が失ったHP分でカード全体（背景・名前・ステータス・チップ・ログまで）がグレイになる。
+  // コンテンツは全面グレイの下地の上に鮮やかな層を左から残りHP分だけ重ね、カード背景や余白は
+  // .hp-lost オーバーレイ（グレースケール＋薄いグレイの重ね色）でグレイ化する。
   // 境界は前回の割合から今回の割合へ滑らかに横移動する（renderBattle側で最終位置をセット）。
   // 沈黙中は全体グレイを優先し、死亡時は全体グレイ＋「死亡」スタンプ。
   var dispPct=(dead||silenced)?0:ratio*100;
@@ -2689,11 +2694,12 @@ function fighterHtml(f, kind, fx, activeCid, solo){
   var vivid='<div class="fvivid">'
     + '<div class="fvivid-base">'+inner+'</div>'
     + '<div class="fvivid-color" aria-hidden="true" data-hp-target="'+dispPct.toFixed(1)+'" style="clip-path:inset(0 '+(100-startPct).toFixed(1)+'% 0 0)">'+inner+'</div>'
-    + (((dispPct>0&&dispPct<100)||startPct!==dispPct)?'<span class="hp-edge" aria-hidden="true" data-hp-target="'+dispPct.toFixed(1)+'" style="left:'+startPct.toFixed(1)+'%"></span>':"")
     + '</div>';
+  var lost=(dispPct<100||startPct<100)?'<span class="hp-lost" aria-hidden="true" data-hp-target="'+dispPct.toFixed(1)+'" style="left:'+startPct.toFixed(1)+'%"></span>':"";
   var card='<div class="fighter '+kind+(dead?" dead":"")+(f.shadow?" shadow":"")+((f.hyperLeft||0)>0?" hyper":"")+(silenced?" stunned":"")+(gadgetOn?" gadget-on":"")+(activeCid===cid?" active":"")+((fx&&fx.shake)?" shake":"")+'" data-fkey="'+esc(f.key)+'" style="--cc:'+cc+'">'
     + (gadgetOn?'<span class="leaf-badge">'+LEAF_SVG+'</span>':"")
     + vivid
+    + lost
     + (dead?'<div class="death-stamp"><span>死亡</span></div>':"")
     + '</div>';
   if(solo){
@@ -2882,14 +2888,15 @@ function renderBattle(){
   $("opp-list").classList.toggle("trio", v.oppTeam.length===3);
   $("self-list").classList.toggle("trio", v.selfTeam.length===3);
   // HP/チャージバーを前回の幅から滑らかに変化させる
-  // HPゲージ（キャラ全体の鮮やかな層の境界と境界線）も前回の割合から今回の割合へ滑らかに横移動させる
+  // HPゲージ（鮮やかな層の境界と、カード全体をグレイ化する .hp-lost の左端）も
+  // 前回の割合から今回の割合へ滑らかに横移動させる
   var fills=document.querySelectorAll("#view-battle .fill");
   var gauges=document.querySelectorAll("#view-battle .fvivid-color");
-  var edges=document.querySelectorAll("#view-battle .hp-edge");
+  var losts=document.querySelectorAll("#view-battle .hp-lost");
   requestAnimationFrame(function(){ requestAnimationFrame(function(){
     fills.forEach(function(el){ el.style.width=el.getAttribute("data-target")+"%"; });
     gauges.forEach(function(el){ var t=parseFloat(el.getAttribute("data-hp-target")); if(!isNaN(t)) el.style.clipPath="inset(0 "+(100-t).toFixed(1)+"% 0 0)"; });
-    edges.forEach(function(el){ var t=parseFloat(el.getAttribute("data-hp-target")); if(!isNaN(t)) el.style.left=t.toFixed(1)+"%"; });
+    losts.forEach(function(el){ var t=parseFloat(el.getAttribute("data-hp-target")); if(!isNaN(t)) el.style.left=t.toFixed(1)+"%"; });
   }); });
   renderActionArea(v);
   wireCardTargets(v);
