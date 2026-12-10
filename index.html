@@ -964,7 +964,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月9日（最新）</p>
+      <p class="update-date">2026年12月10日（最新）</p>
+      <ul class="update-list">
+        <li><strong>ダメージブーストを「最終ダメージ」方式に訂正</strong>：ブーストは%ダメージの率に足さず、すべて「最終ダメージ」の枠で足し算し、合計%分だけダメージが増えます（例：ベーシスト+5%＋集中切替+10%＝最終ダメージ+15%でダメージ×1.15）。higashisuの%ダメージ（15%／25%／ウルト15%／追加30%）は元の率の基礎ダメージに最終ダメージ倍率を掛け、通常ダメージ（cotaのDFD差ダメージ含む）も同じ合算方式になりました。あわせてK-Thaの集中モード（イースト）の味方へのブーストを+5%から+10%に変更しました。</li>
+      </ul>
+      <p class="update-date">2026年12月9日</p>
       <ul class="update-list">
         <li><strong>階層モード（塔）の編成システムを変更</strong>：塔の開始時に、まず手持ちのキャラを7体選ぶようになりました（各階の編成人数1〜3人は従来通り開始時に決定）。各階の戦闘前に、手持ち7体の中からその階の編成を選び直せる画面が出ます（前回と同じ編成なら1タップで戦闘開始でき、手持ち全員のHPが画面で確認できます）。HPは手持ち7体それぞれに持ち越され、階クリア後の回復は30%から50%に変更：手持ち7体全員が最大HPの50%回復し、戦闘で倒れたキャラも50%で復活します。101階の影の軍団は、101階で選んだ編成のコピーになります。作戦室でも手持ち7体とそのHPが確認できます。旧形式のセーブは、手持ち＝旧編成としてそのまま引き継げます。</li>
         <li><strong>K-Thaのカラオケモード切替回復を強化</strong>：集中モードからカラオケモードに切り替わったときの回復に、K-Tha自身とベーシスト状態の味方への追加回復+20を追加しました（従来のチーム全員HP15回復と合わせて、対象は合計35回復）。カラオケ→集中の切替・覚醒モード突入・戦闘開始時には従来通り発動しません。</li>
@@ -1051,7 +1055,7 @@ function defaultParams(){
       fuji:    { hp:140, atk:110, jst:50,  dfd:90,  atkCharge:1.3, skillCharge:0,   gadgetCd:2, gadgetDmgUpPct:10, gadgetHeal:5, jiyuStatUp:10, jiyuTurns:2, jiyuCd:1, shunTurns:4, shunHeal:5, shunFixedDmg:5, hyperFixedDmg:15 },
       takahashi:{ hp:140, atk:90,  jst:120, dfd:105, atkCharge:2.5, skillCharge:0, stageAtk:15, buffyMult:0.7, buffyHeal:7, gadgetHeal:15, gadgetCd:2, hyperShield:20 },
       higashisu:{ hp:145, atk:50,  jst:150, dfd:140, atkCharge:1.25, atkHyperCharge:1.4, skillCharge:3, pctDmg:15, pctMin:5, buffyPct:25, ultPct:15, ultMin:15, hyperExtraPct:30, hyperShieldPiercePct:50, kthaHpBonus:15, gadgetJst:500, gadgetCd:3 },
-      ktha:    { hp:180, atk:95,  jst:0,   dfd:100, atkCharge:0,   skillCharge:0, ultAuto:2.5, hyperAuto:2.23, traitBonus:30, boostPct:5, dmgBoostPct:15, auraBoostPct:10, karaokeHeal:10, karaokeSwitchHeal:15, karaokeSwitchBonusHeal:20, kusogameShield:5, karaokeDmgPct:5, focusJst:75, focusDfd:10, focusDmgPct:5, focusKusogamePct:5, focusSwitchBoostPct:10, focusEnemyJstDown:50, buffyHealPct:25, gadgetShield:15, gadgetCd:3 },
+      ktha:    { hp:180, atk:95,  jst:0,   dfd:100, atkCharge:0,   skillCharge:0, ultAuto:2.5, hyperAuto:2.23, traitBonus:30, boostPct:5, dmgBoostPct:15, auraBoostPct:10, karaokeHeal:10, karaokeSwitchHeal:15, karaokeSwitchBonusHeal:20, kusogameShield:5, karaokeDmgPct:5, focusJst:75, focusDfd:10, focusDmgPct:10, focusKusogamePct:5, focusSwitchBoostPct:10, focusEnemyJstDown:50, buffyHealPct:25, gadgetShield:15, gadgetCd:3 },
       ayumu:   { hp:100, atk:125, jst:200, dfd:105, atkCharge:1,   skillCharge:1, steal:85, buffyStealBonus:30, ultPer:75, ultTurns:2, hyperUltPer:325, gadgetCd:4 },
       okzk:    { hp:140, atk:115, jst:170, dfd:105, atkCharge:1,   skillCharge:1, gadgetJstDown:30, gadgetTurns:2, gadgetCd:3, suitouJst:100, suitouTurns:3, buffyDmgPct:15 }
     }
@@ -1111,8 +1115,8 @@ var CHAR_META={
   ryo:     { displayName:"Ryo-kun", role:"耐久・サポート", skillName:"《文芸部部長》", skillReading:"ブンゲイブブチョウ", share:true, formula:"normal", defeat:"Bye Bye RYO", profile:"HP210・回避170の耐久サポート。味方がいる限り固くなり、味方へのダメージを肩替わりして守る。毎ターン開始時に自分が3回復する。", skillDesc:"自分及び味方のすべてのデバフ・状態異常を解除する。さらに、自分を含む味方全員（生存中）のハイチャーゲージを+2する（上限20。ハイチャー中のキャラには加算されない）。使用後1.5チャージする。〈特殊〉自分のターンにおいて、自分が行動不能（沈黙）の状態でも発動できる。キャラ特性：味方が1人以上いるとき自分のDFD+45。チーム内の他のキャラが受けたダメージの20%をRyo-kunが肩替わりする（自分のシールドで吸収できる）。ウルト・ハイチャーチャージ率は通常0.5＋受けたダメージ×4%（受けたダメージ分は両ゲージにたまる）。キャラ特性：味方全員のDFD常時+20（自分含む）。" },
   fuji:    { displayName:"Fuji-san", role:"アタッカー・コントローラー", skillName:"《フジシュン》", skillReading:"フジシュン", share:true, formula:"normal", defeat:"Bye Bye FUJI", profile:"ATK110のアタッカー・コントローラー。チャージ率は通常1.3。特殊スキル《自由へ》と大技《フジシュン》の2つのモードを使い分ける。", skillDesc:"4ターン中、自分がシュンモードに切り替わる（チャージは付かない）。毎ターン5回復。シュンモード中：(1)通常攻撃が固定5ダメージ（DFD無視）に変わる (2)ダメージを受けた相手はシールドを解除する (3)無敵になる (4)相手はシュンモード中の自分への通常攻撃ヒットではチャージがたまらなくなる（他の敵へのヒット分は通常どおりたまる。自分はウルトチャージだけできなくなる）。特殊スキル《自由へ》：味方がいない状態になるとターン関係なく自動発動し、作使モードに切り替わってATK・回避・DFDが10増加する（HPは含まない）。効果時間2ターン、クールタイムは効果終了後1ターン。" },
   takahashi:{ displayName:"タカハシ", role:"サブアタッカー", skillName:"ステージ上昇", skillReading:"", share:true, formula:"normal", defeat:"takahashi was A Stage Climber", profile:"ステージを上げながら戦うサブアタッカー。ウルトでステージが上がるたびに実効ATKが伸びていく。通常攻撃は敵全員への全体攻撃。", skillDesc:"通常攻撃は敵全員への全体攻撃（チャージは当たった回数×2.5）。ウルトはダメージを与えず、ステージが1つ上がる（ウルト名は上がった先のステージ名）。ステージは1《日本編》→2《未来編》→3《宇宙編》→4《旧レジェンド》→5《真レジェンド》→6《零レジェンド》で、実効ATK＝90＋ステージ×15（ステージ1で105、ステージ6で180）。ステージは永続し、ターンでは下がらない。ステージ6ではウルトがたまらなくなり、発動もできない（ハイチャーゲージはたまる）。ハイチャウルはステージが2つ上がり、自分にシールド20（既存のシールドが大きい場合は大きい方を維持）。" },
-  higashisu:{ displayName:"Higashisu", role:"サブアタッカー", skillName:"《クソゲー》", skillReading:"クソゲー", share:true, formula:"normal", defeat:"Higashisu was A Bassist", profile:"ベーシスト。ATKは低いが、相手の残りHPに応じた割合ダメージで、耐久の高い相手にも確実に仕事をする。K-Thaと組むと真価を発揮する。", skillDesc:"敵全員に、それぞれの総HPの15%ダメージ（下限15、DFD無視）を与え、与えた合計ダメージの1/3を自分が回復する。ハイチャウルでは、ウルトのダメージの後に敵全員へ残りHPの30%の追加ダメージも与える（追加ダメージも回復量の合計に含まれ、ブーストは割合の率に足し算で加わる）。ハイチャウルのダメージ（総HP15%・追加ダメージとも）は50%がシールドを無視してHPに直接入り、残り50%は通常通りシールドが吸収する。味方K-Thaの集中モード中（覚醒モード中も含む）にウルト《クソゲー》を使うと、そのスキルは必中（回避判定なし）となり、割合ダメージの率がさらに5ポイント上がる（集中モードの味方全員ブースト+5ポイントとは別に重なる。ハイチャウルの追加ダメージと沈黙も必中になる）。通常攻撃は敵全員に残りHPの15%ダメージ（下限5、DFD無視・シールドは削る、回避判定あり）で、攻撃後にベーシスト状態（2ターン、重複不可・更新）に入り、状態中は割合ダメージの率+5ポイント。割合ダメージはHP割合で計算するため、HP6倍試合でも通常試合と同じ数値になる。味方にK-Thaがいる場合、戦闘開始時にHP上限+15。味方に生存中のK-Thaがいると、《クソゲー》の発動時に自分とK-Thaにシールド5が付く（既存シールドの合計より大きい場合のみ上書き）。チャージは通常攻撃1ヒットあたりウルト1.25／ハイチャー1.4、スキル後+3（両ゲージ）。" },
-  ktha:    { displayName:"K-Tha", role:"サポート・回復", skillName:"《カラオケモード》／《集中モード》", skillReading:"", share:true, formula:"normal", defeat:"Bye Bye K-THA", profile:"モードを切り替えて味方を支えるサポート。チャージは特殊で、戦闘開始時にウルトが満タンになり、自分のターン開始ごとに自動でたまっていく（通常攻撃・スキルでのチャージは0）。", skillDesc:"ウルトでカラオケモード⇔集中モード（イーストモード）を切り替える（開始時はカラオケモード）。集中モードからカラオケモードに切り替わった時、チーム全員（生存中、自分含む）のHPが15回復し、さらにK-Tha自身とベーシスト状態の味方は追加で20回復する（合計35回復。カラオケモードから集中モードへの切替時と、ハイチャウル《覚醒モード》突入時は回復しない）。カラオケモード：自分のダメージ+5%（モード中永続、味方の割合率にも+5）、通常攻撃すると味方全員がHP10回復。集中モード：味方全員 回避+75・ダメージ+5%（モード中永続。覚醒モード中も両モードの効果として有効）、通常攻撃すると味方全員DFD+10（1ターン、重複不可）。カラオケモードから集中モードに切り替わった時、仲間全員（生存中、自分含む）が1ターンだけダメージ追加+10%のブーストを得る（集中モードの味方全員ダメージ+5%とは別に重なる。重複不可・切替のたびに更新。ハイチャウル《覚醒モード》突入時には付かない）。集中モード中（覚醒モード中も含む）は、相手全員の回避が50下がる（モードが続く間ずっと有効で、モードが終わると戻る。回避の下限は0）。集中モード中（覚醒モード中も含む）に味方のHigashisuがウルト《クソゲー》を使うと、そのスキルは必中（回避判定なし）となり、割合ダメージの率がさらに5ポイント上がる（集中モードの味方全員ブースト+5ポイントとは別に重なる。ハイチャウルの追加ダメージと沈黙も必中になる）。自分のターン開始ごとにウルト+2.5（上限5）、ハイチャー+2.23（上限20、ハイチャー中は加算なし）。特性：味方がベーシスト状態の間、自分のHP以外の全ステータス+30。味方がベーシスト状態のときに通常攻撃すると、その味方の全ステータス+5%（2ターン、重複不可）と、自分とその味方にダメージブースト15%（2ターン、重複不可）を付ける。特殊効果：味方がベーシスト状態の間、自分とそのベーシスト状態の味方に常時ダメージブースト+10%が付く（割合ダメージでは率に足し算。ベーシスト状態が続く間ずっと有効で、通常攻撃で付くダメージブースト15%とは別に重なる）。特殊効果：味方のHigashisuがウルト《クソゲー》を発動したとき、自分とそのHigashisuにシールド5を付ける（既存シールドの合計より大きい場合のみ上書き。K-Thaが倒れている場合は発動しない）。" },
+  higashisu:{ displayName:"Higashisu", role:"サブアタッカー", skillName:"《クソゲー》", skillReading:"クソゲー", share:true, formula:"normal", defeat:"Higashisu was A Bassist", profile:"ベーシスト。ATKは低いが、相手の残りHPに応じた割合ダメージで、耐久の高い相手にも確実に仕事をする。K-Thaと組むと真価を発揮する。", skillDesc:"敵全員に、それぞれの総HPの15%ダメージ（下限15、DFD無視）を与え、与えた合計ダメージの1/3を自分が回復する。ハイチャウルでは、ウルトのダメージの後に敵全員へ残りHPの30%の追加ダメージも与える（追加ダメージも回復量の合計に含まれ、ブーストは最終ダメージに合算）。ハイチャウルのダメージ（総HP15%・追加ダメージとも）は50%がシールドを無視してHPに直接入り、残り50%は通常通りシールドが吸収する。味方K-Thaの集中モード中（覚醒モード中も含む）にウルト《クソゲー》を使うと、そのスキルは必中（回避判定なし）となり、最終ダメージがさらに+5%（集中の+10%と合算。ハイチャウルの追加ダメージと沈黙も必中になる）。通常攻撃は敵全員に残りHPの15%ダメージ（下限5、DFD無視・シールドは削る、回避判定あり）で、攻撃後にベーシスト状態（2ターン、重複不可・更新）に入り、状態中は最終ダメージ+5%。割合ダメージはHP割合で計算するため、HP6倍試合でも通常試合と同じ数値になる。味方にK-Thaがいる場合、戦闘開始時にHP上限+15。味方に生存中のK-Thaがいると、《クソゲー》の発動時に自分とK-Thaにシールド5が付く（既存シールドの合計より大きい場合のみ上書き）。チャージは通常攻撃1ヒットあたりウルト1.25／ハイチャー1.4、スキル後+3（両ゲージ）。" },
+  ktha:    { displayName:"K-Tha", role:"サポート・回復", skillName:"《カラオケモード》／《集中モード》", skillReading:"", share:true, formula:"normal", defeat:"Bye Bye K-THA", profile:"モードを切り替えて味方を支えるサポート。チャージは特殊で、戦闘開始時にウルトが満タンになり、自分のターン開始ごとに自動でたまっていく（通常攻撃・スキルでのチャージは0）。", skillDesc:"ウルトでカラオケモード⇔集中モード（イーストモード）を切り替える（開始時はカラオケモード）。集中モードからカラオケモードに切り替わった時、チーム全員（生存中、自分含む）のHPが15回復し、さらにK-Tha自身とベーシスト状態の味方は追加で20回復する（合計35回復。カラオケモードから集中モードへの切替時と、ハイチャウル《覚醒モード》突入時は回復しない）。カラオケモード：最終ダメージ+5%（自分・味方割合にも）、通常攻撃すると味方全員がHP10回復。集中モード：味方全員 回避+75・最終ダメージ+10%（モード中永続。覚醒モード中も両モードの効果として有効）、通常攻撃すると味方全員DFD+10（1ターン、重複不可）。カラオケモードから集中モードに切り替わった時、仲間全員（生存中、自分含む）が1ターンだけ最終ダメージ+10%を得る（集中の+10%と合算。重複不可・切替のたびに更新。ハイチャウル《覚醒モード》突入時には付かない）。集中モード中（覚醒モード中も含む）は、相手全員の回避が50下がる（モードが続く間ずっと有効で、モードが終わると戻る。回避の下限は0）。集中モード中（覚醒モード中も含む）に味方のHigashisuがウルト《クソゲー》を使うと、そのスキルは必中（回避判定なし）となり、最終ダメージがさらに+5%（集中の+10%と合算。ハイチャウルの追加ダメージと沈黙も必中になる）。自分のターン開始ごとにウルト+2.5（上限5）、ハイチャー+2.23（上限20、ハイチャー中は加算なし）。特性：味方がベーシスト状態の間、自分のHP以外の全ステータス+30。味方がベーシスト状態のときに通常攻撃すると、その味方の全ステータス+5%（2ターン、重複不可）と、自分とその味方にダメージブースト15%（2ターン、重複不可）を付ける。特殊効果：味方がベーシスト状態の間、自分とそのベーシスト状態の味方に常時最終ダメージ+10%が付く（割合にも適用。ベーシスト状態が続く間ずっと有効で、通常攻撃で付くダメージブースト15%とは別に合算）。特殊効果：味方のHigashisuがウルト《クソゲー》を発動したとき、自分とそのHigashisuにシールド5を付ける（既存シールドの合計より大きい場合のみ上書き。K-Thaが倒れている場合は発動しない）。" },
   ayumu:   { displayName:"Ayumu", role:"コントローラー", skillName:"《ファッション》", skillReading:"ファッション", share:true, formula:"normal", defeat:"Bye Bye AYUMU", profile:"相手の回避をうばい、味方全員で共有する回避コントローラー。回避200を持ち、ウルトでさらに回避を積み上げていく。", skillDesc:"2ターンかけて自分の回避+150（毎ターン開始時に+75ずつ、永続）。通常攻撃は普通の攻撃に加え、命中した相手の回避を85うばう（2ターン、重複あり）。うばった分は味方全員に回避+85（2ターン、重複あり）として共有される。チャージは通常攻撃1、スキル後+1。" },
   okzk:    { displayName:"OKZK", role:"サポート・コントローラー", skillName:"《すいとう》", skillReading:"スイトウ", share:true, formula:"normal", defeat:"Bye Bye OKZK", profile:"味方の回避を底上げし、相手の回避を下げる回避サポーター。堅実なステータスでチームの命中と回避を支える。", skillDesc:"味方全員の回避+100（3ターン、重複不可）。通常攻撃は普通の攻撃。チャージは通常攻撃1、スキル後+1。" }
 };
@@ -1280,7 +1284,7 @@ function kthaAuraBoostPct(f){
   }
   return 0;
 }
-// ktha集中モード（または覚醒モード中）の効果：味方全員のダメージ+focusDmgPct%（モード中常時有効）
+// ktha集中モード（または覚醒モード中）の効果：味方全員の最終ダメージ+focusDmgPct%（モード中常時有効）
 function focusDmgBoostPct(f){
   if(!focusAuraActive(f)) return 0;
   return params.c.ktha.focusDmgPct||0;
@@ -1289,7 +1293,7 @@ function focusDmgBoostPct(f){
 function focusKusogameGuaranteed(f){
   return !!f && f.key==="higashisu" && focusAuraActive(f);
 }
-// その際の追加ダメージ%（集中モードの味方全員ダメージ+focusDmgPct%とは別に重なる）
+// その際の追加分%（集中モードの味方全員最終ダメージ+focusDmgPct%とは別に最終ダメージへ合算）
 function focusKusogameBonusPct(f){
   if(!focusKusogameGuaranteed(f)) return 0;
   return params.c.ktha.focusKusogamePct||0;
@@ -1618,63 +1622,70 @@ function takahashiBuffyAttack(user, chosen, enemies, opts, log){
   }
   return {hits:hits, silenceLanded:false, totalDmg:totalDmg, hitTargets:hitTargets, landedTargets:[]};
 }
-// kthaカラオケモード（または覚醒モード中）の味方がチームにいるか：カラオケのダメージ+5%は割合ダメージの率にも乗る
+// kthaカラオケモード（または覚醒モード中）の味方がチームにいるか：カラオケ+5%はhigashisuの%ダメージにも最終ダメージとして乗る
 function karaokeAuraActive(f){
   return !!f && !!f.teamRef && f.teamRef.some(function(x){ return x.key==="ktha" && x.alive() && ((x.awakenLeft||0)>0 || x.mode==="karaoke"); });
 }
-// higashisuの割合ダメージ用ブースト合計（パーセントポイント）。ブーストは倍率として掛けず、割合ダメージの率そのものに足し算する。
-// 内訳：ベーシスト状態+5／与ダメージアップ（DMG_UP）の合計／ダメージブースト（DMGBOOST）の合計／集中切替ブースト（FOCUSBOOST）の合計／
-// ktha連携の常時ブースト／集中モードの味方全体ブースト／カラオケ+5（kthaがカラオケモードまたは覚醒中の間）
-function pctBoostPoints(f){
+// 「最終ダメージ」ブースト合計（%）。ブースト同士は掛け算せず足し算し、倍率＝1＋合計/100 を基礎ダメージに1回だけ掛ける。
+// 内訳：ベーシスト+5／DMG_UP合計（ktha攻撃+15はDMGBOOST、集中切替+10はFOCUSBOOST、fujiガジェット等はDMG_UP）／
+// ktha常時ブースト+10／イースト（集中）+10／カラオケ+5
+// isPct=true（higashisu%ダメージ）：カラオケはkthaがカラオケ/覚醒中の間チームに適用。isPct=false（通常ダメージ）：カラオケはktha自身のみ
+function finalBoostPct(f, isPct){
   var pts=0;
-  if(f.key==="higashisu" && f.has(BASSIST)) pts+=5;
+  if(isPct){ if(f.key==="higashisu" && f.has(BASSIST)) pts+=5; }
+  else if(f.has(BASSIST)) pts+=5;
   pts+=f.sum(DMG_UP);
   pts+=f.sum(DMGBOOST);
   pts+=f.sum(FOCUSBOOST);
   pts+=kthaAuraBoostPct(f);
   pts+=focusDmgBoostPct(f);
-  if(karaokeAuraActive(f)) pts+=(params.c.ktha.karaokeDmgPct||0);
+  if(isPct){ if(karaokeAuraActive(f)) pts+=(params.c.ktha.karaokeDmgPct||0); }
+  else if(f.key==="ktha" && ((f.awakenLeft||0)>0 || f.mode==="karaoke")) pts+=(params.c.ktha.karaokeDmgPct||0);
   return pts;
 }
+function pctBoostPoints(f){ return finalBoostPct(f, true); }
+function finalDmgMult(boostPct){ return 1+(boostPct||0)/100; }
 // higashisuの通常攻撃：敵全員に残りHP割合ダメージ（DFD無視・シールドは削る、回避判定あり）。
 // 割合はHP倍率で割って計算するので、HP6倍試合でも通常試合と同じ数値になる。攻撃後にベーシスト状態（2ターン）に入る
 function higashisuAttack(user, enemies, hyper, log){
   var p=params.c.higashisu;
   var boost=pctBoostPoints(user);
   var basePct=hyper?p.buffyPct:p.pctDmg;
-  var pct=basePct+boost, minD=p.pctMin;
+  var mult=finalDmgMult(boost), minD=p.pctMin;
   var hits=0, totalDmg=0, hitTargets=[];
   living(enemies).forEach(function(t){
     if(tryEvade(t,log,false)) return;
-    var dmg=Math.max(minD, r2((t.hp/(t.hpScale||1))*pct/100));
-    log("  "+t.key+" に "+dmg.toFixed(0)+" ダメージ（残りHPの"+pct+"%"+(boost>0?"＝基礎"+basePct+"%＋ブースト"+boost:"")+"・DFD無視）");
+    var baseDmg=r2((t.hp/(t.hpScale||1))*basePct/100);
+    var dmg=Math.max(minD, r2(baseDmg*mult));
+    log("  "+t.key+" に "+dmg.toFixed(0)+" ダメージ（残りHPの"+basePct+"%"+(boost>0?"×最終ダメージ"+mult.toFixed(2)+"（ブースト+"+boost+"%）":"")+"・DFD無視）");
     dealDamage(t,dmg,log,false,0,user); hits++; totalDmg=r2(totalDmg+dmg); hitTargets.push({t:t,dmg:dmg});
   });
   user.statuses=user.statuses.filter(function(s){return s.kind!==BASSIST;});
   user.statuses.push({kind:BASSIST,turns:2,value:5});
-  log("  "+user.key+" はベーシスト状態になった（2ターン・割合ダメージの率+5ポイント）");
+  log("  "+user.key+" はベーシスト状態になった（2ターン・最終ダメージ+5%）");
   return {hits:hits, silenceLanded:false, totalDmg:totalDmg, hitTargets:hitTargets, landedTargets:[]};
 }
 // higashisuのウルト《クソゲー》：敵全員に総HP割合ダメージ（DFD無視）、与えた合計の1/3を回復。ハイチャウルは敵全員1ターン沈黙に加え、
 // ウルトのダメージ後に残りHP割合の追加ダメージを与える（追加分も回復量の合計に含む。割合はHP倍率で割るのでHP6倍試合でも通常試合と同じ数値）。
 // ハイチャウルのダメージ（本体・追加とも）は hyperShieldPiercePct% がシールドを無視してHPに直接入る。
-// 味方kthaの集中モード中（覚醒モード中も含む）は必中（回避判定なし）となり、割合ダメージの率がさらに focusKusogamePct ポイント上がる
-// （集中モードの味方全員ブースト+focusDmgPctポイントとは別に重なる。ハイチャウルの追加ダメージと沈黙も必中になる）
-// ブーストは倍率ではなく率への足し算：実効の率 ＝ 基礎率 ＋ ブースト合計（パーセントポイント）
+// 味方kthaの集中モード中（覚醒モード中も含む）は必中（回避判定なし）となり、最終ダメージがさらに focusKusogamePct% 上がる
+// （集中モードの味方全員ブースト+focusDmgPct%とは別に最終ダメージへ合算。ハイチャウルの追加ダメージと沈黙も必中になる）
+// ブーストは率に足さず最終ダメージで合算：ダメージ ＝ 基礎ダメージ（HP×元の率）×（1＋ブースト合計/100）
 function higashisuUlt(user, enemies, hyper, log){
   var p=params.c.higashisu;
   var pierce=hyper?(p.hyperShieldPiercePct||0):0;
   var focusGuaranteed=focusKusogameGuaranteed(user);
   var focusBonusPct=focusKusogameBonusPct(user);
   var boost=pctBoostPoints(user)+focusBonusPct;
-  var ultPct=p.ultPct+boost, extraPct=(p.hyperExtraPct||0)+boost;
-  if(focusGuaranteed) log("  集中モードの効果で《クソゲー》は必中（回避判定なし）・割合率+"+focusBonusPct+"ポイント（集中モードの味方全員ブースト+"+(params.c.ktha.focusDmgPct||0)+"ポイントとは別に重なる）");
+  var mult=finalDmgMult(boost);
+  var ultPct=p.ultPct, extraPct=(p.hyperExtraPct||0);
+  if(focusGuaranteed) log("  集中モードの効果で《クソゲー》は必中（回避判定なし）・最終ダメージ+"+focusBonusPct+"%（集中の最終ダメージ+"+(params.c.ktha.focusDmgPct||0)+"%とは別に合算）");
   var total=0, hits=0, hitTargets=[];
   living(enemies).forEach(function(t){
     if(!focusGuaranteed && tryEvade(t,log,false)) return;
     var hpBefore=t.hp;
-    var dmg=Math.max(p.ultMin, r2((t.maxHp/(t.hpScale||1))*ultPct/100));
-    log("  "+t.key+" に "+dmg.toFixed(0)+" ダメージ（総HPの"+ultPct+"%"+(boost>0?"＝基礎"+p.ultPct+"%＋ブースト"+boost:"")+"・DFD無視"+(pierce>0?"・"+pierce+"%はシールド無視":"")+(focusGuaranteed?"・集中モードで必中":"")+"）");
+    var dmg=Math.max(p.ultMin, r2(r2((t.maxHp/(t.hpScale||1))*ultPct/100)*mult));
+    log("  "+t.key+" に "+dmg.toFixed(0)+" ダメージ（総HPの"+ultPct+"%"+(boost>0?"×最終ダメージ"+mult.toFixed(2)+"（ブースト+"+boost+"%）":"")+"・DFD無視"+(pierce>0?"・"+pierce+"%はシールド無視":"")+(focusGuaranteed?"・集中モードで必中":"")+"）");
     dealDamage(t,dmg,log,false,pierce,user); hits++; total=r2(total+dmg);
     var dealt=dmg;
     if(hyper && t.alive() && !t.has(INVINCIBLE) && !(t.shunLeft>0)){
@@ -1682,9 +1693,9 @@ function higashisuUlt(user, enemies, hyper, log){
       // 残りHPは通常スケール換算（被ダメ前のHP÷倍率 − 実際に減ったHP）で数える
       var hpLoss=r2(hpBefore-t.hp);
       var remBase=Math.max(0, r2(hpBefore/(t.hpScale||1)-hpLoss));
-      var extra=r2(remBase*extraPct/100);
+      var extra=r2(r2(remBase*extraPct/100)*mult);
       if(extra>0){
-        log("  "+t.key+" に追加で "+extra.toFixed(0)+" ダメージ（残りHPの"+extraPct+"%"+(boost>0?"＝基礎"+(p.hyperExtraPct||0)+"%＋ブースト"+boost:"")+"・DFD無視"+(pierce>0?"・"+pierce+"%はシールド無視":"")+(focusGuaranteed?"・集中モードで必中":"")+"）");
+        log("  "+t.key+" に追加で "+extra.toFixed(0)+" ダメージ（残りHPの"+extraPct+"%"+(boost>0?"×最終ダメージ"+mult.toFixed(2)+"（ブースト+"+boost+"%）":"")+"・DFD無視"+(pierce>0?"・"+pierce+"%はシールド無視":"")+(focusGuaranteed?"・集中モードで必中":"")+"）");
         dealDamage(t,extra,log,false,pierce,user); total=r2(total+extra); dealt=r2(dealt+extra);
       }
     }
@@ -1750,7 +1761,7 @@ function kthaUlt(user, hyper, log){
     user.mode="focus";
     log("  "+user.key+" は集中モード（イーストモード）に切り替わった（味方全員 回避+"+params.c.ktha.focusJst+"・ダメージ+"+params.c.ktha.focusDmgPct+"%・通常攻撃で味方全員DFD+"+params.c.ktha.focusDfd+"・味方higashisuのウルト《クソゲー》は必中＆ダメージ+"+(params.c.ktha.focusKusogamePct||0)+"%・相手全員の回避-"+(params.c.ktha.focusEnemyJstDown||0)+"）");
     // カラオケモード→集中モードへの切替時：仲間全員（生存中、自分含む）が1ターンだけダメージ追加ブーストを得る
-    // （集中モードの味方全員ダメージ+5%とは別に重なる。重複不可・切替のたびに付け直して更新）
+    // （集中モードの味方全員最終ダメージ+10%とは別に最終ダメージへ合算。重複不可・切替のたびに付け直して更新）
     if(user.teamRef){
       var swBoost=params.c.ktha.focusSwitchBoostPct||0;
       if(swBoost>0){
@@ -1759,7 +1770,7 @@ function kthaUlt(user, hyper, log){
           // 自分自身は切替に使ったこのターンの終了時に1減るため、自分の次のターンまで残るよう turns:2 で付ける（実質1ターン分）
           x.statuses.push({kind:FOCUSBOOST,turns:(x===user?2:1),value:swBoost});
         });
-        log("  集中モードへの切替：仲間全員のダメージ +"+swBoost+"%（1ターンだけ・集中モードのダメージ+"+params.c.ktha.focusDmgPct+"%とは別に重なる）");
+        log("  集中モードへの切替：仲間全員の最終ダメージ +"+swBoost+"%（1ターンだけ・集中の最終ダメージ+"+params.c.ktha.focusDmgPct+"%とは別に合算）");
       }
     }
   }
@@ -1773,22 +1784,14 @@ function performAction(user, action, allies, enemies, log){
   var buffed=buffTargets(user,allies), cfg, fixed=null, i, a;
   var hyper=user.hyperLeft>0;
   var opts={};
-  // dragon1ガジェット：次の攻撃のダメージ+30%（1回で消費）
-  if(user.nextDmgPct>0){ opts.dmgMult=1+user.nextDmgPct/100; }
-  // fujiガジェット：与えるダメージ+10%（シュンモードの固定ダメージには乗らない）
-  if(user.sum(DMG_UP)>0 && !(action.type!=="skill" && (user.shunLeft||0)>0)){ opts.dmgMult=(opts.dmgMult||1)*(1+user.sum(DMG_UP)/100); }
-  // ダメージブースト（kthaが付ける+15%など）
-  if(user.sum(DMGBOOST)>0){ opts.dmgMult=(opts.dmgMult||1)*(1+user.sum(DMGBOOST)/100); }
-  // ktha集中モード切替時の追加ブースト（切替直後の1ターンだけ・集中モードの味方全員ダメージ+5%とは別に重なる）
-  if(user.sum(FOCUSBOOST)>0){ opts.dmgMult=(opts.dmgMult||1)*(1+user.sum(FOCUSBOOST)/100); }
-  // ktha特殊効果：ベーシスト連携の常時ダメージブースト（ktha自身とベーシスト状態の味方のみ）
-  var auraPct=kthaAuraBoostPct(user);
-  if(auraPct>0){ opts.dmgMult=(opts.dmgMult||1)*(1+auraPct/100); }
-  // ktha集中モード（または覚醒モード中）：味方全員のダメージ+5%
-  var focusDmgPct=focusDmgBoostPct(user);
-  if(focusDmgPct>0){ opts.dmgMult=(opts.dmgMult||1)*(1+focusDmgPct/100); }
-  // kthaカラオケモード（または覚醒モード中）：自分のダメージ+5%
-  if(user.key==="ktha" && ((user.awakenLeft||0)>0 || user.mode==="karaoke")){ opts.dmgMult=(opts.dmgMult||1)*(1+params.c.ktha.karaokeDmgPct/100); }
+  // 「最終ダメージ」：ブースト同士は掛け算せず足し算し、倍率＝1＋合計/100 を1回だけ掛ける（通常ダメージ・cotaのDFD差ダメージ共通）
+  // 内訳は finalBoostPct（DMG_UP／DMGBOOST+15／FOCUSBOOST切替+10／常時+10／イースト+10／カラオケ+5(ktha自身)／ベーシスト+5）に
+  // dragon1ガジェット等の次回ダメージ+%も同じ枠へ合算する。fujiのDMG_UPはシュン固定ダメージには乗らない従来仕様を維持
+  var boostPct=finalBoostPct(user, false);
+  if(action.type!=="skill" && (user.shunLeft||0)>0) boostPct=Math.max(0, boostPct-user.sum(DMG_UP));
+  if(user.nextDmgPct>0) boostPct+=user.nextDmgPct;
+  opts.boostPct=boostPct;
+  if(boostPct>0) opts.dmgMult=finalDmgMult(boostPct);
   // dragon1のスキル（ハイチャウル含む）には残りHP12.5%未満の即死ルールを適用する。通常攻撃には適用しない
   if(action.type==="skill" && user.key==="dragon1") opts.dragonSkill=true;
   if(action.type==="skill"){
@@ -1885,8 +1888,8 @@ function performAction(user, action, allies, enemies, log){
       if(user.key==="takahiro") opts.ignoreEvade=true;
       if(user.key==="dragon1") opts.dfdIgnore=0.10;
       if(user.key==="haruki") opts.dfdIgnore=0.20;
-      if(user.key==="koshii") opts.dmgMult=(opts.dmgMult||1)*1.10;
-      if(user.key==="okzk") opts.dmgMult=(opts.dmgMult||1)*(1+params.c.okzk.buffyDmgPct/100);
+      if(user.key==="koshii"){ opts.boostPct=(opts.boostPct||0)+10; opts.dmgMult=finalDmgMult(opts.boostPct); }
+      if(user.key==="okzk"){ opts.boostPct=(opts.boostPct||0)+(params.c.okzk.buffyDmgPct||0); opts.dmgMult=finalDmgMult(opts.boostPct); }
       if(user.key==="koiku") opts.onHit=function(t,d,l){ t.statuses.push({kind:DOT,turns:3,value:10}); l("  "+t.key+" に固定ダメージ10/ターン（3ターン・重ねがけ可）"); };
     } else {
       log(user.key+" の攻撃！");
@@ -2477,7 +2480,7 @@ var CHAR_SHAPE={ takahiro:"◆", koiku:"▲", dragon1:"●", haruki:"■", koshi
 // キャラ選択カードの追加説明（takahashiのステージ制）
 function charCardExtra(key){
   if(key==="takahashi") return '<div class="stat">全体攻撃 ・ ステージ制（1〜6）：ウルトで上昇し、実効ATK＝ATK＋ステージ×15（最大180）</div>';
-  if(key==="higashisu") return '<div class="stat">割合ダメージ（残りHP15%・DFD無視）・ベーシスト状態で割合率+5。K-Thaと組むとHP上限+15</div>';
+  if(key==="higashisu") return '<div class="stat">割合ダメージ（残りHP15%・DFD無視）・ベーシストで最終ダメージ+5%。K-Thaと組むとHP上限+15</div>';
   if(key==="ktha") return '<div class="stat">開始時ウルト満タン＋ターン開始ごとに自動チャージ。ウルトでカラオケ⇔集中モード切替</div>';
   if(key==="ayumu") return '<div class="stat">命中で相手の回避85をうばい味方全員に共有。ウルトで回避が永続上昇</div>';
   if(key==="okzk") return '<div class="stat">ウルトで味方全員の回避+100、ガジェットで敵全員の回避-30</div>';
@@ -3462,7 +3465,7 @@ var CHAR_FIELDS={
   fuji:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["gadgetDmgUpPct","ガジェットダメージ増加%"],["gadgetHeal","ガジェット毎ターン回復量"],["gadgetCd","ガジェットCD（効果終了後）"],["jiyuStatUp","《自由へ》ステータス増加"],["jiyuTurns","《自由へ》効果ターン"],["jiyuCd","《自由へ》CD（効果終了後）"],["shunTurns","シュンモードターン"],["shunHeal","シュンモード毎ターン回復量"],["shunFixedDmg","シュンモード固定ダメージ"],["hyperFixedDmg","ハイチャウル固定ダメージ"]],
   takahashi:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","チャージ率"],["stageAtk","ステージ当たりATK上昇"],["buffyMult","バフィー倍率"],["buffyHeal","バフィー回復"],["gadgetHeal","ガジェット回復"],["gadgetCd","ガジェットCD"],["hyperShield","ハイチャウルシールド"]],
   higashisu:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["atkHyperCharge","通常攻撃ハイチャーチャージ"],["skillCharge","スキル後チャージ"],["pctDmg","通常攻撃の残りHP割合%"],["pctMin","通常攻撃の下限ダメージ"],["buffyPct","バフィー攻撃の残りHP割合%"],["ultPct","ウルトの総HP割合%"],["ultMin","ウルトの下限ダメージ"],["hyperExtraPct","ハイチャウル追加ダメージの残りHP割合%"],["hyperShieldPiercePct","ハイチャウルのシールド無視%"],["kthaHpBonus","ktha味方時のHP上限ボーナス"],["gadgetJst","ガジェット回避上昇"],["gadgetCd","ガジェットCD（効果終了後）"]],
-  ktha:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["ultAuto","ターン開始時ウルト自動チャージ"],["hyperAuto","ターン開始時ハイチャー自動チャージ"],["traitBonus","ベーシスト連携の全ステータス上昇"],["boostPct","ベーシスト味方の全ステータス上昇%"],["dmgBoostPct","ダメージブースト%"],["auraBoostPct","常時ダメージブースト%"],["karaokeHeal","カラオケ：通常攻撃時の味方全員回復"],["karaokeSwitchHeal","カラオケ切替時の回復量"],["karaokeSwitchBonusHeal","カラオケ切替時の追加回復（自分・ベーシスト状態の味方）"],["kusogameShield","《クソゲー》連携シールド量"],["karaokeDmgPct","カラオケ：自分のダメージ上昇%"],["focusJst","集中：味方全員の回避上昇"],["focusDfd","集中：通常攻撃時の味方全員DFD上昇"],["focusDmgPct","集中モードのダメージ上昇%"],["focusKusogamePct","集中モード中の《クソゲー》追加ダメージ%"],["focusSwitchBoostPct","集中切替時の追加ブースト%"],["focusEnemyJstDown","集中モード中の相手回避ダウン量"],["buffyHealPct","バフィー：回復に回るダメージ%"],["gadgetShield","ガジェットシールド量"],["gadgetCd","ガジェットCD"]],
+  ktha:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["ultAuto","ターン開始時ウルト自動チャージ"],["hyperAuto","ターン開始時ハイチャー自動チャージ"],["traitBonus","ベーシスト連携の全ステータス上昇"],["boostPct","ベーシスト味方の全ステータス上昇%"],["dmgBoostPct","ダメージブースト%"],["auraBoostPct","常時ダメージブースト%"],["karaokeHeal","カラオケ：通常攻撃時の味方全員回復"],["karaokeSwitchHeal","カラオケ切替時の回復量"],["karaokeSwitchBonusHeal","カラオケ切替時の追加回復（自分・ベーシスト状態の味方）"],["kusogameShield","《クソゲー》連携シールド量"],["karaokeDmgPct","カラオケ：自分のダメージ上昇%"],["focusJst","集中：味方全員の回避上昇"],["focusDfd","集中：通常攻撃時の味方全員DFD上昇"],["focusDmgPct","集中の最終ダメージ上昇%"],["focusKusogamePct","集中モード中の《クソゲー》追加ダメージ%"],["focusSwitchBoostPct","集中切替時の追加ブースト%"],["focusEnemyJstDown","集中モード中の相手回避ダウン量"],["buffyHealPct","バフィー：回復に回るダメージ%"],["gadgetShield","ガジェットシールド量"],["gadgetCd","ガジェットCD"]],
   ayumu:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["steal","うばう回避量"],["buffyStealBonus","バフィー追加うばい量"],["ultPer","ウルト1回あたりの回避上昇"],["ultTurns","ウルトの上昇回数"],["hyperUltPer","ハイチャウル1回あたりの回避上昇"],["gadgetCd","ガジェットCD（効果終了後）"]],
   okzk:[["hp","HP"],["atk","ATK"],["jst","JST"],["dfd","DFD"],["atkCharge","通常攻撃チャージ"],["skillCharge","スキルチャージ"],["gadgetJstDown","ガジェット回避ダウン量"],["gadgetTurns","ガジェット効果ターン"],["gadgetCd","ガジェットCD"],["suitouJst","ウルト回避上昇"],["suitouTurns","ウルト効果ターン"],["buffyDmgPct","バフィーダメージ上昇%"]]
 };
