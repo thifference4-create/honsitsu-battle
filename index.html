@@ -159,11 +159,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .fighter.enemy .fbar.hp .fill{background:var(--red)} .fighter.ally .fbar.hp .fill{background:var(--blue)}
   .fbar.chg .fill{background:#d9a92b}
   .fbar.hyper{height:8px}
-  .fbar.hyper .fill{background:#d6336c}
-  .fighter.hyper{box-shadow:0 0 0 3px rgba(214,51,108,.55),0 0 14px rgba(214,51,108,.45)}
-  .fighter.hyper .fname{color:#d6336c}
+  .fbar.hyper .fill{background:#9333ea}
+  .fighter.hyper{box-shadow:0 0 0 3px rgba(147,51,234,.55),0 0 14px rgba(147,51,234,.45)}
+  .fighter.hyper .fname{color:#7e22ce}
   .hyper-badge{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:#d6336c;color:#fff;font-size:.75rem;font-weight:bold}
-  .fighter.active.hyper{box-shadow:0 0 0 3px rgba(230,180,60,.85),0 0 18px rgba(230,180,60,.6)}
+  .fighter.active.hyper{box-shadow:0 0 0 3px rgba(233,213,255,.95),0 0 20px rgba(147,51,234,.8)}
   /* 影の軍団（101階）：暗い色調のカード */
   .fighter.shadow{background:#241f33;border-color:#574f75;color:#e6e1f2}
   .fighter.shadow .avatar{background:#453a63}
@@ -418,6 +418,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .drawer-sec{border-top:1.5px solid var(--line);padding:12px 0 4px;margin-top:12px}
   .drawer-sec h3{font-size:.95rem;color:var(--muted);margin-bottom:8px}
   .drawer-sec button.action,.drawer-sec button.ghost{width:100%;margin-bottom:8px;text-align:center}
+  .stats-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 2px;border-bottom:1px dashed var(--line);font-size:.92rem}
+  .stats-line b{white-space:nowrap}
   .theme-btns{display:flex;gap:6px}
   .theme-btn{flex:1;padding:9px 4px;font:inherit;font-weight:bold;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
   .theme-btn.on{border-color:var(--accent);background:var(--chip);color:var(--accent)}
@@ -457,15 +459,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .death-stamp span{color:#ff2a35;border:4px solid #ff2a35;border-radius:8px;padding:2px 12px 2px 16px;font-size:1.6rem;font-weight:900;letter-spacing:.35em;background:rgba(255,238,238,.38);box-shadow:0 2px 10px rgba(0,0,0,.35);transform:rotate(-11deg)}
   /* 沈黙（スタン）：HPゲージより優先して全体グレイ表示（鮮やかな層の幅0で実現） */
   .fighter.stunned{border-color:#8a8f98}
-  /* ハイチャー：金色に溶けて燃える（金色の演出は鮮やかな層＝残りHP部分にだけ重なる） */
-  .fighter.hyper{border-color:#ffb300;background:linear-gradient(180deg,#fff6c9,#ffd94d);box-shadow:0 0 0 3px rgba(255,179,0,.85),0 0 26px rgba(255,150,0,.8);animation:hyperFlame 1.7s ease-in-out infinite}
-  .fighter.hyper .fvivid-color{filter:saturate(1.7) brightness(1.1) sepia(.55) hue-rotate(-14deg)}
-  .fighter.hyper .avatar{filter:sepia(.65) hue-rotate(-28deg) saturate(2.4) brightness(1.12)}
-  .fighter.hyper .fname{color:#8a5a00}
-  .fighter.hyper::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-8px;height:30px;background:radial-gradient(ellipse at 50% 100%,rgba(255,230,120,.95),rgba(255,150,0,.55) 55%,transparent 75%);filter:blur(5px);opacity:.85;pointer-events:none;animation:flameFlicker 1.1s ease-in-out infinite}
-  @keyframes hyperFlame{0%,100%{transform:translateY(0) rotate(0deg);box-shadow:0 0 0 3px rgba(255,179,0,.85),0 0 20px rgba(255,160,0,.65)}50%{transform:translateY(-2px) rotate(.5deg);box-shadow:0 0 0 3px rgba(255,205,0,.95),0 0 34px rgba(255,130,0,.95)}}
+  /* ハイチャー：紫に溶けて燃える（カード全体が紫がかり、枠が溶けるようにゆらめく。
+     紫の色調は鮮やかな層＝残りHP部分にも重なる。アバターは肌がピンクに染まり、赤い目が光る） */
+  .fighter.hyper{border-color:#9333ea;background:linear-gradient(180deg,#f5eafd,#d9b8fb);box-shadow:0 0 0 3px rgba(147,51,234,.85),0 0 26px rgba(147,51,234,.8);animation:hyperFlame 1.7s ease-in-out infinite}
+  .fighter.hyper .fvivid-color{filter:saturate(1.7) brightness(1.08) sepia(.45) hue-rotate(218deg)}
+  .fighter.hyper .avatar{filter:sepia(.5) hue-rotate(278deg) saturate(2.3) brightness(1.14)}
+  .fighter.hyper .avatar::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 36%,rgba(255,205,228,.9),rgba(244,114,182,.5) 58%,rgba(244,114,182,0) 80%);pointer-events:none}
+  .fighter.hyper .avatar::after{content:"";position:absolute;left:0;right:0;top:33%;height:9px;background:radial-gradient(circle at 36% 50%,#ff2020 0 3.5px,rgba(255,32,32,.5) 5.5px,transparent 7.5px),radial-gradient(circle at 64% 50%,#ff2020 0 3.5px,rgba(255,32,32,.5) 5.5px,transparent 7.5px);filter:drop-shadow(0 0 4px rgba(255,0,0,.95));pointer-events:none}
+  .fighter.hyper .fname{color:#6b21a8}
+  .fighter.hyper::before{content:"";position:absolute;left:-4px;right:-4px;top:-6px;height:28px;background:radial-gradient(ellipse at 50% 0%,rgba(233,213,255,.95),rgba(168,85,247,.55) 55%,transparent 75%);filter:blur(5px);opacity:.8;pointer-events:none;z-index:1;animation:flameFlicker 1.3s ease-in-out infinite reverse}
+  .fighter.hyper::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-8px;height:30px;background:radial-gradient(ellipse at 50% 100%,rgba(233,213,255,.95),rgba(147,51,234,.55) 55%,transparent 75%);filter:blur(5px);opacity:.85;pointer-events:none;animation:flameFlicker 1.1s ease-in-out infinite}
+  @keyframes hyperFlame{0%,100%{transform:translateY(0) rotate(0deg);border-radius:12px 15px 12px 17px/15px 12px 17px 12px;box-shadow:0 0 0 3px rgba(147,51,234,.85),0 0 20px rgba(147,51,234,.65)}50%{transform:translateY(-2px) rotate(.5deg);border-radius:17px 10px 21px 11px/11px 19px 10px 16px;box-shadow:0 0 0 3px rgba(168,85,247,.95),0 0 34px rgba(147,51,234,.95)}}
   @keyframes flameFlicker{0%,100%{opacity:.65;transform:scaleY(.85)}50%{opacity:1;transform:scaleY(1.15)}}
-  .hyper-badge{background:#ffb300;color:#3a2a00;box-shadow:0 0 10px rgba(255,170,0,.8)}
+  .hyper-badge{background:#7e22ce;color:#fff;box-shadow:0 0 10px rgba(147,51,234,.8)}
   /* ガジェット効果中：緑＋葉アイコン */
   .fighter.gadget-on{border-color:#16c24a;box-shadow:0 0 0 2px rgba(22,194,74,.55),0 0 14px rgba(22,194,74,.45)}
   .leaf-badge{position:absolute;top:5px;right:5px;width:24px;height:24px;color:#12a63c;z-index:3;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
@@ -476,9 +482,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .fighter.targetable:hover{transform:scale(1.02)}
   button.action.armed{background:#ffb300;color:#3a2a00;box-shadow:0 0 0 3px rgba(255,179,0,.5)}
   .fighter.hyper.dead{animation:none;background:var(--card)}
-  .fighter.hyper.dead::after{display:none}
+  .fighter.hyper.dead::after,.fighter.hyper.dead::before{display:none}
+  .fighter.hyper.dead .avatar::before,.fighter.hyper.dead .avatar::after{display:none}
   .target-hint{font-weight:bold;color:var(--warn)}
-  @media (prefers-reduced-motion: reduce){ .fighter.hyper{animation:none} .fighter.hyper::after{animation:none} .fighter.targetable{animation:none} #profile-modal .modal-box{animation:none} #settings-drawer{transition:none} .fvivid-color{transition:none} .hp-lost{transition:none} }
+  @media (prefers-reduced-motion: reduce){ .fighter.hyper{animation:none} .fighter.hyper::after,.fighter.hyper::before{animation:none} .fighter.targetable{animation:none} #profile-modal .modal-box{animation:none} #settings-drawer{transition:none} .fvivid-color{transition:none} .hp-lost{transition:none} }
   /* ===== 画面1：ログイン画面 ===== */
   .login-panel{max-width:520px;margin:26px auto 12px;padding:32px 22px 24px;text-align:center}
   .login-title{font-size:2.7rem;line-height:1.15;margin:0 0 4px;letter-spacing:.02em}
@@ -941,6 +948,18 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <p class="small">「おまかせ」は端末の設定に合わせます。</p>
     </div>
     <div class="drawer-sec">
+      <h3>記録</h3>
+      <button class="ghost" id="drawer-stats-toggle" type="button" aria-expanded="false">戦績・プレイ時間を見る</button>
+      <div id="drawer-stats" class="hidden">
+        <p class="small" id="stats-account"></p>
+        <div class="stats-line"><span>勝率</span><b id="stats-rate">―</b></div>
+        <div class="stats-line"><span>戦績</span><b id="stats-record">0戦</b></div>
+        <div class="stats-line"><span>総プレイ時間</span><b id="stats-time">0秒</b></div>
+        <div class="stats-line"><span>塔（最高到達）</span><b id="stats-tower">―</b></div>
+        <p class="small">勝敗はCPU戦・対人戦の記録です（塔は勝率に含みません）。プレイ時間は対戦にかかった時間の合計です。</p>
+      </div>
+    </div>
+    <div class="drawer-sec">
       <h3>アカウント</h3>
       <p class="small" id="drawer-account-status">未ログイン</p>
       <button class="ghost" id="drawer-auth-btn" type="button">ログイン欄へ</button>
@@ -964,7 +983,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月10日（最新）</p>
+      <p class="update-date">2026年12月11日（最新）</p>
+      <ul class="update-list">
+        <li><strong>ハイチャーの演出を紫の炎に変更</strong>：ハイチャー中のキャラカード全体が紫がかるようになり、枠が溶けるようにゆらめきながら紫の炎が上下に燃える演出になりました。アバターは肌がピンク色に染まり、赤い目が光ります。ハイチャーのバッジ・バナー表示やHPゲージの仕様は従来通りです。</li>
+        <li><strong>設定に「記録」（勝率・総プレイ時間）を追加</strong>：設定ドロワーの「戦績・プレイ時間を見る」から、対戦（CPU戦・対人戦）の勝率と戦績、対戦にかかった時間の合計が見られるようになりました。記録はこの端末に保存され、ログイン中はアカウントごと、未ログイン時はゲスト用に分かれます。塔は勝率に含めず、最高到達階を併記します。</li>
+      </ul>
+      <p class="update-date">2026年12月10日</p>
       <ul class="update-list">
         <li><strong>ダメージブーストを「最終ダメージ」方式に訂正</strong>：ブーストは%ダメージの率に足さず、すべて「最終ダメージ」の枠で足し算し、合計%分だけダメージが増えます（例：ベーシスト+5%＋集中切替+10%＝最終ダメージ+15%でダメージ×1.15）。higashisuの%ダメージ（15%／25%／ウルト15%／追加30%）は元の率の基礎ダメージに最終ダメージ倍率を掛け、通常ダメージ（cotaのDFD差ダメージ含む）も同じ合算方式になりました。あわせてK-Thaの集中モード（イースト）の味方へのブーストを+5%から+10%に変更しました。</li>
       </ul>
@@ -3106,6 +3130,7 @@ function renderActionArea(v){
 function renderBattleResult(v){
   var box=$("battle-result");
   if(!v.finished){ box.classList.add("hidden"); return; }
+  statFinish(v);
   box.classList.remove("hidden");
   var winSide=v.result;
   var text = winSide==="draw" ? "引き分け" : (winSide===v.mySide ? "勝利！" : "敗北…");
@@ -3164,6 +3189,82 @@ function renderBattleResult(v){
     $("res-leave").onclick=function(){ leaveRoom(); };
   }
 }
+// ================= 戦績・総プレイ時間の記録（設定ドロワーの「記録」表示用） =================
+// 対戦（CPU戦・対人戦）の勝敗と、対戦にかかった時間を localStorage に保存する。
+// ログイン中はアカウントごと、未ログイン時はゲスト用に分けて保存する。
+// 塔は勝敗（勝率）に含めず、プレイ時間だけを加算する。練習CPUは結果を保存しない仕様のため記録しない。
+// 途中で退出した対戦は記録しない（対戦が最後まで終わったときだけ statFinish が記録する）。
+var PLAY_STATS_KEY="tegaki-play-stats-v1";
+var statSession=null; // {mode:"cpu"|"pvp"|"tower", startedAt, counted}
+function statsAccountKey(){
+  try{ if(typeof sbUser!=="undefined" && sbUser && sbUser.id) return "u:"+sbUser.id; }catch(e){}
+  return "guest";
+}
+function loadPlayStats(){
+  var all={};
+  try{ all=JSON.parse(localStorage.getItem(PLAY_STATS_KEY)||"{}")||{}; }catch(e){ all={}; }
+  var s=all[statsAccountKey()];
+  if(!s||typeof s!=="object") s={};
+  return { wins:s.wins|0, losses:s.losses|0, draws:s.draws|0, playSec:(typeof s.playSec==="number"&&s.playSec>0)?s.playSec:0 };
+}
+function savePlayStats(s){
+  var all={};
+  try{ all=JSON.parse(localStorage.getItem(PLAY_STATS_KEY)||"{}")||{}; }catch(e){ all={}; }
+  all[statsAccountKey()]=s;
+  try{ localStorage.setItem(PLAY_STATS_KEY, JSON.stringify(all)); }catch(e){}
+}
+function statBegin(mode){
+  statSession = mode ? { mode:mode, startedAt:Date.now(), counted:false } : null;
+}
+function statFinish(v){
+  if(!statSession || statSession.counted || !v || !v.finished) return;
+  statSession.counted=true;
+  var secs=Math.max(0, Math.round((Date.now()-statSession.startedAt)/1000));
+  var s=loadPlayStats();
+  s.playSec+=secs;
+  if(statSession.mode!=="tower"){
+    if(v.result==="draw") s.draws++;
+    else if(v.result===v.mySide) s.wins++;
+    else s.losses++;
+  }
+  savePlayStats(s);
+  renderDrawerStats();
+}
+function formatPlayTime(sec){
+  sec=Math.max(0,Math.floor(sec||0));
+  var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), ss=sec%60;
+  if(h>0) return h+"時間"+m+"分";
+  if(m>0) return m+"分"+(ss>0?ss+"秒":"");
+  return ss+"秒";
+}
+function renderDrawerStats(){
+  if(!$("drawer-stats")) return;
+  var s=loadPlayStats();
+  var total=s.wins+s.losses+s.draws;
+  var set=function(id,txt){ var el=$(id); if(el) el.textContent=txt; };
+  set("stats-rate", total>0 ? (s.wins/total*100).toFixed(1)+"%" : "―");
+  set("stats-record", total>0 ? (s.wins+"勝 "+s.losses+"敗"+(s.draws?" "+s.draws+"引き分け":"")+"（全"+total+"戦）") : "まだ対戦記録がありません");
+  set("stats-time", formatPlayTime(s.playSec));
+  var best=0; try{ if(typeof tower!=="undefined" && tower) best=tower.best|0; }catch(e){}
+  set("stats-tower", best>0 ? ("最高到達 "+best+"階") : "まだ記録がありません");
+  var acct=$("stats-account"), logged=false, name="";
+  try{ if(typeof sbUser!=="undefined" && sbUser){ logged=true; name=(typeof accountDisplayName==="function")?accountDisplayName(sbUser):(sbUser.email||""); } }catch(e){}
+  if(acct) acct.textContent = logged ? ("ログイン中（"+name+"）の記録です") : "ゲストの記録です（ログインするとアカウントごとに分かれます）";
+}
+(function(){
+  var t=$("drawer-stats-toggle"), box=$("drawer-stats");
+  if(t&&box){
+    t.onclick=function(){
+      var nowHidden=box.classList.toggle("hidden");
+      var open=!nowHidden;
+      t.setAttribute("aria-expanded", open?"true":"false");
+      t.textContent= open ? "戦績・プレイ時間を閉じる" : "戦績・プレイ時間を見る";
+      if(open) renderDrawerStats();
+    };
+  }
+  renderDrawerStats();
+})();
+
 function submitAction(action){
   if(action && typeof markMechUsed==="function"){
     if(action.type==="skill") markMechUsed("ult");
@@ -3339,6 +3440,7 @@ function stopCpu(){ cpu.running=false; if(battleActionCb){ battleActionCb=null; 
 function quitCpuBattle(){
   if(app.mode==="tower"){ quitTowerBattle(); return; }
   if(app.mode!=="cpu") return;
+  statSession=null;
   var cb=battleActionCb;
   cpu.session=(cpu.session||0)+1;
   cpu.running=false;
@@ -3351,6 +3453,7 @@ function quitCpuBattle(){
 }
 function startCpuBattle(){
   if(cpu.tower){ startTowerFresh(); return; }
+  statBegin(cpu.practice ? null : "cpu");
   var cpuKeys;
   if(cpu.practice){
     // 練習は固定CPU（弱め）：1対1で最も味方依存の ryo。プレイヤーが ryo を選んだ場合のみ takahiro にする
@@ -3952,6 +4055,7 @@ $("btn-join").onclick=function(){ joinRoom(); };
   if(jc){ jc.addEventListener("blur",function(){ jc.value=normalizeRoomCode(jc.value); }); }
 })();
 function leaveRoom(){
+  statSession=null;
   cleanupPeer();
   net.customCode=false; net.code=""; net.isHost=false;
   host.running=false; host.battle=null; guestState=null;
@@ -4023,6 +4127,7 @@ function syncBattle(){
     pending:vB.pending, acting:vB.acting||null, result:vB.result, finished:vB.finished, selfName:vB.selfName, oppName:vB.oppName, mySide:"B", hpMult:b.hpMult||1 });
 }
 function startPvpBattle(){
+  statBegin("pvp");
   host.battle=makeBattle(host.hostPicks.slice(), host.guestPicks.slice(), host.matchMode==="hp6"?6:1);
   host.running=true;
   battleFxInit=false;
@@ -4052,6 +4157,7 @@ function guestOnData(data){
   }
   if(s.kind==="battle"){
     params=s.params;
+    if(!s.finished && (!statSession || statSession.counted)) statBegin("pvp");
     battleView={ selfTeam:s.selfTeam, oppTeam:s.oppTeam, round:s.round, logs:s.logs, pending:s.pending, acting:s.acting||null,
       result:s.result, finished:s.finished, selfName:s.selfName, oppName:s.oppName, mySide:"B", hpMult:s.hpMult||1 };
     show("view-battle");
@@ -4993,6 +5099,7 @@ function confirmTowerParty(){
 }
 function quitTowerBattle(){
   if(app.mode!=="tower") return;
+  statSession=null;
   tower.session=(tower.session||0)+1;
   tower.running=false;
   tower.battle=null;
@@ -5074,6 +5181,7 @@ function startTowerFloor(floor, opts){
   tower.counterLine=""; tower.counterFloor=0;
   hideTowerCard();
   app.mode="tower";
+  statBegin("tower");
   var isBossFloor = floor%5===0 && floor<=100;
   var isShadow = floor>=101;
   var themeChanged=false;
