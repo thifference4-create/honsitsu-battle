@@ -502,6 +502,40 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .cs-ava{width:88px;height:88px;font-size:2rem}
   .cs-ava .shape{width:24px;height:24px;font-size:.68rem}
   .cs-name{font-size:1rem}
+  /* ===== キャッスルガーディングモード ===== */
+  .castle-hero{display:block;width:100%;margin-top:0;padding:16px;font:inherit;color:#fff;background:linear-gradient(135deg,#14532d,#166534 55%,#0e7490);border:2px solid #22c55e;border-radius:10px;cursor:pointer;text-align:center}
+  .castle-hero:hover{border-color:#86efac}
+  .castle-hero-title{display:block;font-weight:bold;font-size:1.2rem}
+  .castle-hero-desc{display:block;font-size:.82rem;opacity:.9;margin-top:2px;line-height:1.5}
+  .cg-canvas-wrap{max-width:520px;margin:0 auto;width:100%}
+  #cg-canvas{display:block;width:100%;height:auto;border-radius:10px;border:2px solid var(--line);background:#3f9e4d;touch-action:manipulation;cursor:pointer}
+  .cg-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:bold;margin-bottom:8px;flex-wrap:wrap}
+  .cg-crowns{font-size:1.05rem}
+  .cg-timer{font-size:1.15rem;background:var(--chip);border-radius:8px;padding:3px 14px}
+  .cg-timer.ot{color:#fff;background:var(--enemy)}
+  .cg-elixir{display:flex;align-items:center;gap:8px;margin:10px 0 6px}
+  .cg-elixir-bar{flex:1;display:flex;gap:3px}
+  .cg-elixir-bar i{flex:1;height:16px;border-radius:4px;background:rgba(127,127,127,.25)}
+  .cg-elixir-bar i.on{background:linear-gradient(180deg,#e879f9,#a21caf)}
+  .cg-elixir-num{font-weight:bold;min-width:2.2em;text-align:right}
+  .cg-hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 52px;gap:8px;align-items:stretch}
+  .cg-card{position:relative;border:2.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px 4px 6px;font:inherit;cursor:pointer;text-align:center;min-width:0}
+  .cg-card .cg-ava{width:44px;height:44px;border-radius:50%;margin:0 auto 3px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:1.1rem}
+  .cg-card .cg-cname{display:block;font-size:.78rem;font-weight:bold;line-height:1.25;word-break:break-word}
+  .cg-card .cg-cost{display:inline-block;margin-top:2px;padding:0 8px;border-radius:999px;background:#a21caf;color:#fff;font-size:.75rem;font-weight:bold}
+  .cg-card.sel{border-color:var(--actor-border);box-shadow:0 0 0 3px rgba(230,180,60,.55)}
+  .cg-card.cant{opacity:.45}
+  .cg-card.hypercard{border-color:#9333ea;background:linear-gradient(180deg,#f5eafd,#e9d5ff);animation:hyperFlame 1.7s ease-in-out infinite}
+  .cg-card.hypercard .cg-cname{color:#6b21a8}
+  .cg-next{border:1.5px dashed var(--line);border-radius:10px;padding:6px 2px;text-align:center;font-size:.68rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0}
+  .cg-next .cg-ava{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:.8rem}
+  .cg-log{background:var(--logbg);color:var(--logink);border-radius:8px;padding:8px 10px;font-size:.8rem;height:96px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;margin-top:10px}
+  .cg-result{border:2.5px solid var(--actor-border);border-radius:10px;padding:14px;text-align:center;margin-top:10px;background:var(--chip)}
+  .cg-result .cg-res-title{font-size:1.5rem;font-weight:bold}
+  .cg-deck-count{font-weight:bold}
+  .cg-diff-btn{display:block;width:100%;text-align:left;margin-bottom:10px}
+  .cg-diff-btn .sheet-option-title{font-size:1.05rem}
+
 </style>
 </head>
 <body>
@@ -575,7 +609,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         </button>
       </div>
     </div>
-    <div class="panel">
+        <div class="panel">
+      <button class="castle-hero" id="btn-castle-home" type="button">
+        <span class="castle-hero-title">キャッスルガーディング</span>
+        <span class="castle-hero-desc">クラッシュ・ロワイヤル風のリアルタイムレーン対戦（CPU戦＋ルームコード対人戦）。8体のデッキでタワーを守り、敵のキングタワーを落とそう。試合3分＋延長60秒</span>
+      </button>
+    </div>
+<div class="panel">
       <button class="action cpu-hero" id="btn-room-hero" type="button" style="background:#6d28d9">ルーム対戦（友達と）</button>
       <p class="small" style="text-align:center;margin-top:8px">ルームを作る／コードで参加する欄へ移動します</p>
     </div>
@@ -929,7 +969,100 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
   </section>
 
-  <!-- ===== キャラ詳細モーダル ===== -->
+    <!-- ===== キャッスルガーディング：デッキ編成 ===== -->
+  <section id="view-castle-deck" class="hidden">
+    <div class="panel">
+      <h2>キャッスルガーディング：デッキ編成</h2>
+      <p class="small">14キャラから8体選んでデッキを作ります。選んだデッキはこの端末に保存されます。各キャラの数字は配置コスト（エリクサー）です。</p>
+      <p>選択中：<span class="cg-deck-count" id="cg-deck-count">0 / 8</span></p>
+      <div id="cg-deck-list" class="chars"></div>
+      <p id="cg-deck-msg" class="status"></p>
+      <div class="controls">
+        <button class="action" id="btn-cg-deck-next" disabled>難易度選択へ（CPU戦）</button>
+        <button class="action" id="btn-cg-to-pvp" disabled style="background:#6d28d9">フレンドバトル（対人戦）へ</button>
+        <button class="action sub" id="btn-cg-deck-back">トップへ戻る</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>ルールメモ</h2>
+      <p class="small">エリクサーは最大10（開始5、1個/2.8秒回復。残り60秒で2倍速、延長は3倍速）。カードを選んで自陣をタップすると配置できます。ユニットは自動で敵陣へ進み、近い敵やタワーを攻撃します。キングタワーを落とすと即勝利（3クラウン）。同じキャラを3回置くと、次にそのキャラが手札に来たとき紫炎のハイチャ札になり、置くと20秒間ハイチャ状態になります。</p>
+    </div>
+  </section>
+
+  <!-- ===== キャッスルガーディング：難易度選択 ===== -->
+  <section id="view-castle-diff" class="hidden">
+    <div class="panel">
+      <h2>CPUの難易度を選ぶ</h2>
+      <p class="small">CPUもエリクサーは同条件です（チートなし）。難易度ごとに固定デッキが2種あり、試合ごとに切り替わります。</p>
+      <button class="sheet-option cg-diff-btn" data-cgdiff="yowai"><span class="sheet-option-title">よわい</span><span class="sheet-option-sub">反応2.5秒・ランダム配置。まずはここから。</span></button>
+      <button class="sheet-option cg-diff-btn" data-cgdiff="futsuu"><span class="sheet-option-title">ふつう</span><span class="sheet-option-sub">反応1.5秒・防衛するが配置が少しずれる。</span></button>
+      <button class="sheet-option cg-diff-btn" data-cgdiff="tsuyoi"><span class="sheet-option-title">つよい</span><span class="sheet-option-sub">反応0.8秒・役割に合わせた配置で守ってくる。</span></button>
+      <button class="sheet-option cg-diff-btn" data-cgdiff="oni"><span class="sheet-option-title">鬼</span><span class="sheet-option-sub">反応0.4秒・カウンター読みで攻めてくる最強CPU。</span></button>
+      <div class="controls">
+        <button class="action sub" id="btn-cg-diff-back">デッキ編成へ戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== キャッスルガーディング：フレンドバトル（対人戦） ===== -->
+  <section id="view-castle-pvp" class="hidden">
+    <div class="panel">
+      <h2>キャッスルガーディング：フレンドバトル</h2>
+      <p class="small">ルームコードで友達と対戦します。ホストが対戦を進行し（ホスト権威）、ゲストの配置はホストが検証してから反映されます。入力遅延200msは両者共通です。デッキは各自の保存デッキ（8体）を使います。</p>
+      <div class="field">
+        <label class="flabel" for="cg-host-code">ルームコード（任意：自分で決められます）</label>
+        <input type="text" id="cg-host-code" class="code-input" maxlength="16" placeholder="空欄ならランダムなコードになります" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      </div>
+      <div class="menu">
+        <button class="action" id="btn-cg-create">ルームを作る（ホスト）</button>
+      </div>
+      <div style="height:14px"></div>
+      <label class="flabel" for="cg-join-code">ルームコードで参加（ゲスト）</label>
+      <div class="joinrow">
+        <input type="text" id="cg-join-code" class="code-input" maxlength="16" placeholder="ルームコード（4〜16文字）" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button class="action" id="btn-cg-join">ルームに参加</button>
+      </div>
+      <p class="small" id="cg-pvp-status" style="margin-top:10px"></p>
+      <div id="cg-pvp-room" class="hidden">
+        <div class="codebox"><span class="small">ルームコード</span><span class="code" id="cg-room-code">------</span><span class="badge" id="cg-conn-badge">接続待ち</span></div>
+        <div id="cg-pvp-decks" style="margin-top:10px"></div>
+        <div class="controls">
+          <button class="action hidden" id="btn-cg-pvp-start" disabled>対戦開始（ホスト）</button>
+          <button class="action sub" id="btn-cg-pvp-leave">退出する</button>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="action sub" id="btn-cg-pvp-back">デッキ編成へ戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== キャッスルガーディング：対戦 ===== -->
+  <section id="view-castle-battle" class="hidden">
+    <div class="panel">
+      <div class="cg-topbar">
+        <span class="cg-crowns" id="cg-crowns">クラウン 0 ― 0</span>
+        <span class="cg-timer" id="cg-timer">3:00</span>
+        <button class="ghost" id="btn-cg-quit" type="button">退出</button>
+      </div>
+      <div class="cg-canvas-wrap"><canvas id="cg-canvas" width="750" height="1000"></canvas></div>
+      <div class="cg-elixir"><span class="small" style="font-weight:bold">エリクサー</span><div class="cg-elixir-bar" id="cg-elixir-bar"></div><span class="cg-elixir-num" id="cg-elixir-num">5</span></div>
+      <div class="cg-hand" id="cg-hand"></div>
+      <p class="small" id="cg-hint" style="margin-top:6px">カードを選んで、自陣（下半分）をタップして配置しよう。</p>
+      <div class="cg-result hidden" id="cg-result">
+        <div class="cg-res-title" id="cg-res-title">勝利！</div>
+        <p id="cg-res-detail" style="margin:4px 0"></p>
+        <div class="controls" style="justify-content:center">
+          <button class="action" id="btn-cg-rematch">もう一度戦う</button>
+          <button class="action sub" id="btn-cg-res-diff">難易度選択へ</button>
+          <button class="action sub" id="btn-cg-res-home">トップへ戻る</button>
+        </div>
+      </div>
+      <div class="cg-log" id="cg-log"></div>
+    </div>
+  </section>
+
+<!-- ===== キャラ詳細モーダル ===== -->
   <div id="settings-overlay" class="hidden"></div>
   <aside id="settings-drawer" aria-label="設定">
     <div class="drawer-head"><h2 style="margin:0">設定</h2><button class="drawer-close" id="settings-close" type="button" aria-label="閉じる">×</button></div>
@@ -985,6 +1118,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月11日（最新）</p>
       <ul class="update-list">
+        <li><strong>新モード「キャッスルガーディング」を追加</strong>：クラッシュ・ロワイヤル風のリアルタイムレーン対戦です。14キャラから8体のデッキを組み、エリクサーを管理しながらタワーを攻め落とします（CPU戦4段階＋ルームコード対人戦）。同じキャラを3回置くと次の札が紫炎のハイチャ札になり、置くと20秒間ハイチャ状態になります。キャラ別の特殊ルール（takahiroのテレポート《軍艦大和》、higashisuの突進、ryoの肩代わり半径250など）も実装しました。</li>
         <li><strong>ハイチャーの演出を紫の炎に変更</strong>：ハイチャー中のキャラカード全体が紫がかるようになり、枠が溶けるようにゆらめきながら紫の炎が上下に燃える演出になりました。アバターは肌がピンク色に染まり、赤い目が光ります。ハイチャーのバッジ・バナー表示やHPゲージの仕様は従来通りです。</li>
         <li><strong>設定に「記録」（勝率・総プレイ時間）を追加</strong>：設定ドロワーの「戦績・プレイ時間を見る」から、対戦（CPU戦・対人戦）の勝率と戦績、対戦にかかった時間の合計が見られるようになりました。記録はこの端末に保存され、ログイン中はアカウントごと、未ログイン時はゲスト用に分かれます。塔は勝率に含めず、最高到達階を併記します。</li>
       </ul>
@@ -5733,5 +5867,1033 @@ function refreshTowerHomeBtn(){
   }
 })();
 </script>
+<script>
+/* ================= キャッスルガーディングモード（CPU戦 v1） ================= */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var CG_VIEWS=["view-login","view-home","view-balance","view-cpu-select","view-lobby","view-battle","view-tower-room","view-tower-party","view-castle-deck","view-castle-diff","view-castle-battle","view-castle-pvp"];
+function cgShow(id){ CG_VIEWS.forEach(function(v){ var el=$(v); if(el) el.classList.toggle("hidden", v!==id); }); window.scrollTo(0,0); }
+var CG_COST={takahiro:3,koiku:4,dragon1:4,haruki:5,koshii:3,minagawa:5,cota:5,ryo:5,fuji:5,takahashi:3,higashisu:5,ktha:4,ayumu:3,okzk:4};
+var CG_INTERVAL={takahashi:1.4,cota:1.3,dragon1:1.25,ayumu:0.95};
+function cgInterval(k){ return CG_INTERVAL[k]||1.15; }
+function cgRadius(k){ if(k==="ryo"||k==="ktha") return 20; if(k==="cota") return 18; return 16; }
+var CG_CROSS={koiku:1,haruki:1,ktha:1,okzk:1,ayumu:1};
+var CG_COLORS={takahiro:"#2563eb",koiku:"#db2777",dragon1:"#dc2626",haruki:"#f59e0b",koshii:"#0891b2",minagawa:"#7c3aed",cota:"#0d9488",ryo:"#16a34a",fuji:"#ea580c",takahashi:"#4f46e5",higashisu:"#059669",ktha:"#be185d",ayumu:"#0284c7",okzk:"#9333ea"};
+var CG_DIFFS={
+  yowai:{name:"よわい",react:2.5,decks:[["takahiro","ayumu","okzk","haruki","fuji","cota","ktha","dragon1"],["koiku","haruki","koshii","takahashi","okzk","fuji","ayumu","takahiro"]]},
+  futsuu:{name:"ふつう",react:1.5,decks:[["ryo","koiku","haruki","koshii","takahashi","higashisu","ayumu","okzk"],["dragon1","minagawa","cota","ktha","fuji","takahiro","haruki","koshii"]]},
+  tsuyoi:{name:"つよい",react:0.8,decks:[["ryo","minagawa","higashisu","ktha","koiku","takahashi","cota","ayumu"],["dragon1","koiku","ryo","koshii","higashisu","fuji","takahashi","okzk"]]},
+  oni:{name:"鬼",react:0.4,decks:[["ryo","koiku","minagawa","higashisu","ktha","takahashi","dragon1","ayumu"],["ryo","dragon1","minagawa","ktha","higashisu","koiku","koshii","cota"]]}
+};
+function cgStats(k){ var p=(typeof params!=="undefined"&&params&&params.c&&params.c[k])?params.c[k]:defaultParams().c[k]; return p; }
+function cgName(k){ return (typeof CHAR_META!=="undefined"&&CHAR_META[k])?CHAR_META[k].displayName:k; }
+function cgSpeed(jst){ var s=45+Math.min(jst,200)*0.955+Math.max(0,jst-200)*0.35; return Math.max(45,Math.min(1000,s)); }
+function cgBaseDmg(atk,dfd){ return Math.max(1,0.5*atk-0.25*dfd); }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+/* ---------- デッキ編成 ---------- */
+var CG_LS="tegaki-castle-deck";
+var cgDeckSel=[];
+function cgLoadDeck(){ try{ var d=JSON.parse(localStorage.getItem(CG_LS)||"null"); if(Array.isArray(d)&&d.length===8&&d.every(function(k){return CHAR_KEYS.indexOf(k)>=0;})) return d.slice(); }catch(e){} return ["takahiro","koiku","haruki","ryo","takahashi","higashisu","ayumu","okzk"]; }
+function cgRenderDeck(){
+  var list=$("cg-deck-list"); if(!list) return; list.innerHTML="";
+  CHAR_KEYS.forEach(function(k){
+    var st=cgStats(k), sel=cgDeckSel.indexOf(k)>=0;
+    var b=document.createElement("button"); b.type="button"; b.className="card"+(sel?" selected":"");
+    b.innerHTML='<span class="sel-ava" style="background:'+CG_COLORS[k]+'">'+cgName(k).charAt(0)+'</span><span class="name">'+cgName(k)+'</span><br><span class="stat">コスト '+CG_COST[k]+' ／ HP'+st.hp+' ATK'+st.atk+' JST'+st.jst+' DFD'+st.dfd+'</span><br><span class="tag">'+(sel?"デッキ入り":"タップで追加")+'</span>';
+    b.onclick=function(){ var i=cgDeckSel.indexOf(k); if(i>=0) cgDeckSel.splice(i,1); else { if(cgDeckSel.length>=8){ $("cg-deck-msg").textContent="デッキは8体までです。"; return; } cgDeckSel.push(k); } $("cg-deck-msg").textContent=""; cgRenderDeck(); };
+    list.appendChild(b);
+  });
+  $("cg-deck-count").textContent=cgDeckSel.length+" / 8";
+  $("btn-cg-deck-next").disabled=cgDeckSel.length!==8;
+  var pv=$("btn-cg-to-pvp"); if(pv) pv.disabled=cgDeckSel.length!==8;
+}
+function openCastleDeck(){ cgDeckSel=cgLoadDeck(); cgRenderDeck(); cgShow("view-castle-deck"); }
+
+/* ---------- 対戦状態 ---------- */
+var G=null;
+function makeTower(side,kind,x,y){
+  var king=kind==="king";
+  return {side:side,kind:kind,x:x,y:y,r:king?52:40,maxHp:king?2400:1300,hp:king?2400:1300,dfd:king?120:100,atk:king?42:28,interval:king?1.0:0.85,range:king?240:220,alive:true,active:!king,cd:0,streakT:null,streak:0,shield:0,dfdDownPct:0,dfdDownUntil:0,atkDownPct:0,atkDownUntil:0,healTimes:[]};
+}
+function makeSide(deck,isCpu){
+  var d=deck.slice();
+  for(var i=d.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=d[i]; d[i]=d[j]; d[j]=t; }
+  return {isCpu:isCpu,elixir:5,deck:d,hand:[],queue:[],deployCount:{},units:[],
+    towers:isCpu?[makeTower("C","princess",187,250),makeTower("C","princess",563,250),makeTower("C","king",375,105)]
+                 :[makeTower("P","princess",187,750),makeTower("P","princess",563,750),makeTower("P","king",375,895)]};
+}
+function drawCard(S){
+  var k=S.queue.shift(); if(k==null) return null;
+  return {key:k,hyper:(S.deployCount[k]||0)>=3};
+}
+function initHand(S){ S.hand=[]; S.queue=S.deck.slice(); for(var i=0;i<4;i++) S.hand.push(drawCard(S)); }
+function laneOf(x){ return x<375?0:1; }
+function towerAt(S,kind,lane){ for(var i=0;i<S.towers.length;i++){ var t=S.towers[i]; if(t.kind===kind&&(kind==="king"||laneOf(t.x)===lane)) return t; } return null; }
+
+var cgDiffKey="futsuu", cgDeckAlt=0;
+function startCastleBattle(){
+  if(cgDeckSel.length!==8) cgDeckSel=cgLoadDeck();
+  var diff=CG_DIFFS[cgDiffKey];
+  var cpuDeck=diff.decks[cgDeckAlt%2]; cgDeckAlt++;
+  G={t:0,phase:"main",over:false,winner:null,reason:"",mode:"cpu",
+     P:makeSide(cgDeckSel.slice(),false), C:makeSide(cpuDeck.slice(),true),
+     sel:-1, aiT:0, aiNext:1.2, log:[], raf:0, lastTs:0, sudden:false,
+     deployQueue:[], snapT:0, uidC:1, deathTimers:[], acc:0, hudT:0};
+  initHand(G.P); initHand(G.C);
+  $("cg-result").classList.add("hidden");
+  cgLog("対戦開始！ 難易度："+diff.name);
+  cgShow("view-castle-battle");
+  updateHud(); updateHud();
+  cancelAnimationFrame(G.raf); G.lastTs=0;
+  G.raf=requestAnimationFrame(loop);
+}
+function cgLog(m){ if(!G) return; G.log.unshift(m); if(G.log.length>30) G.log.pop(); var el=$("cg-log"); if(el) el.textContent=G.log.join("\n"); }
+function elixirRate(){ if(!G) return 1/2.8; if(G.phase==="ot") return 3/2.8; var remain=180-G.t; return (remain<=60?2:1)/2.8; }
+function timeLeft(){ if(!G) return 180; return G.phase==="ot"?Math.max(0,60-(G.t-180)):Math.max(0,180-G.t); }
+function crowns(S,opp){ var n=0; opp.towers.forEach(function(t){ if(t.kind==="princess"&&!t.alive) n++; }); if(!towerAt(opp,"king",0).alive) n=3; return n; }
+function towerRatio(S){ var a=0,b=0; S.towers.forEach(function(t){ a+=Math.max(0,t.hp); b+=t.maxHp; }); return a/b; }
+
+function endBattle(winner,reason){
+  if(!G||G.over) return; G.over=true; G.winner=winner; G.reason=reason;
+  cancelAnimationFrame(G.raf);
+  var pc=crowns(G.P,G.C), cc=crowns(G.C,G.P);
+  $("cg-res-title").textContent=winner==="P"?"勝利！":(winner==="C"?"敗北…":"引き分け");
+  $("cg-res-detail").textContent="クラウン "+pc+" ― "+cc+" ／ "+reason;
+  $("cg-result").classList.remove("hidden");
+  cgLog((winner==="P"?"勝利！":winner==="C"?"敗北…":"引き分け")+"（"+reason+"）");
+  updateHud();
+}
+
+/* ---------- 配置 ---------- */
+function canDeployAt(S,x,y){
+  var top=S.isCpu;
+  var minY=top?15:505, maxY=top?495:985;
+  if(!top){ // 自陣：敵プリンセス破壊後はそのレーン側のみ拡張
+    var lane=laneOf(x); var et=towerAt(G.C,"princess",lane);
+    if(et&&!et.alive) minY=180;
+  } else {
+    var lane2=laneOf(x); var pt=towerAt(G.P,"princess",lane2);
+    if(pt&&!pt.alive) maxY=820;
+  }
+  return y>=minY&&y<=maxY&&x>=20&&x<=730;
+}
+function deploy(S,handIdx,x,y){
+  var card=S.hand[handIdx]; if(!card) return false;
+  var cost=CG_COST[card.key];
+  if(S.elixir<cost) return false;
+  if(S.units.filter(function(u){return u.hp>0;}).length>=16) return false;
+  if(!canDeployAt(S,x,y)) return false;
+  S.elixir-=cost;
+  var st=cgStats(card.key);
+  var u={key:card.key,side:S.isCpu?"C":"P",x:x,y:y,vx:0,vy:0,r:cgRadius(card.key),
+    maxHp:st.hp,hp:st.hp,atk:st.atk,jst:st.jst,dfd:st.dfd,age:0,cd:0.5,charge:card.hyper?5:0,
+    silenceUntil:0,shield:0,shieldDecay:0,hyperUntil:0,hyper:!!card.hyper,
+    gadgetAt:1.5,gadgetDone:false,stage:0,jstMod:0,jstModUntil:0,boostPct:0,boostUntil:0,
+    dfdDownPct:0,dfdDownUntil:0,atkDownPct:0,atkDownUntil:0,invUntil:0,dash:null,deathTimers:[],
+    auraT:0,shoulderWin:0,shoulderUsed:0,nextAtkBoost:0,dmgCutUntil:0,retarget:0,target:null};
+  if(card.hyper&&card.key==="ryo"){ u.maxHp=Math.round(st.hp*2.5); u.hp=u.maxHp; }
+  u.uid=G.uidC++;
+  if(card.hyper) u.hyperUntil=G.t+20;
+  S.units.push(u);
+  S.deployCount[card.key]=(S.deployCount[card.key]||0)+1;
+  if(card.hyper){ S.deployCount[card.key]=0; cgLog((S.isCpu?"CPU":"あなた")+"の "+cgName(card.key)+" がハイチャ状態で登場！（20秒）"); }
+  S.queue.push(card.key);
+  S.hand[handIdx]=drawCard(S);
+  if(!S.isCpu){ G.sel=-1; updateHud(); }
+  return true;
+}
+
+/* ---------- 戦闘ヘルパー ---------- */
+function foeOf(S){ return S===G.P?G.C:G.P; }
+function sideOfUnit(u){ return u.side==="P"?G.P:G.C; }
+function dist2(ax,ay,bx,by){ var dx=ax-bx,dy=ay-by; return Math.sqrt(dx*dx+dy*dy); }
+function edgeD(ax,ay,ar,bx,by,br){ return dist2(ax,ay,bx,by)-ar-br; }
+function hittable(u){ return u.hp>0&&u.age>=0.3; }
+function effJst(u){ var j=u.jst+(G.t<u.jstModUntil?u.jstMod:0); return Math.max(0,j); }
+function effAtk(u){ var a=u.atk+(u.key==="takahashi"?(u.stage||0)*15:0); if(G.t<u.atkDownUntil) a*=1-(u.atkDownPct||0)/100; return Math.max(0,a); }
+function effDfdU(u){ var d=u.dfd; if(G.t<u.dfdDownUntil) d*=1-(u.dfdDownPct||0)/100; if(G.t<(u.dfdBuffUntil||0)) d*=1+(u.dfdBuffPct||0)/100; return Math.max(0,d); }
+function effDfdT(tw){ var d=tw.dfd; if(G.t<tw.dfdDownUntil) d*=1-(tw.dfdDownPct||0)/100; return Math.max(0,d); }
+function boostMult(u){ var b=0; if(G.t<u.boostUntil) b+=u.boostPct||0; if(u.nextAtkBoost){ b+=u.nextAtkBoost; } return 1+Math.min(40,b)/100; }
+function aliveUnits(S){ return S.units.filter(function(u){return u.hp>0;}); }
+function nearestEnemy(u,maxD,unitsOnly){
+  var F=foeOf(sideOfUnit(u)), best=null, bd=1e9;
+  F.units.forEach(function(e){ if(!hittable(e)) return; var d=edgeD(u.x,u.y,u.r,e.x,e.y,e.r); if(d<bd){bd=d;best={type:"unit",o:e,d:d};} });
+  if(!unitsOnly){ F.towers.forEach(function(t){ if(!t.alive) return; var d=edgeD(u.x,u.y,u.r,t.x,t.y,t.r); if(d<bd){bd=d;best={type:"tower",o:t,d:d};} }); }
+  if(best&&bd<=maxD) return best; return null;
+}
+function laneTowerTarget(u){
+  var F=foeOf(sideOfUnit(u)), lane=laneOf(u.x);
+  var p=towerAt(F,"princess",lane); if(p&&p.alive) return p;
+  return towerAt(F,"king",0);
+}
+function healTower(tw,amt){
+  if(!tw.alive||amt<=0) return;
+  tw.healTimes=tw.healTimes.filter(function(t){return G.t-t<10;});
+  var mult=[1,0.7,0.4][Math.min(tw.healTimes.length,2)];
+  tw.healTimes.push(G.t);
+  tw.hp=Math.min(tw.maxHp,tw.hp+amt*0.7*mult);
+}
+function cleanseUnit(u){ u.silenceUntil=0; u.dfdDownUntil=0; u.atkDownUntil=0; u.jstModUntil=0; u.jstMod=0; G.deathTimers=G.deathTimers.filter(function(d){return d.target!==u;}); }
+function alliesWithin(u,range,unitsOnly){
+  var S=sideOfUnit(u), out=[];
+  S.units.forEach(function(a){ if(a.hp>0&&edgeD(u.x,u.y,u.r,a.x,a.y,a.r)<=range) out.push({type:"unit",o:a}); });
+  if(!unitsOnly) S.towers.forEach(function(t){ if(t.alive&&edgeD(u.x,u.y,u.r,t.x,t.y,t.r)<=range) out.push({type:"tower",o:t}); });
+  return out;
+}
+function enemiesWithin(u,range,unitsOnly){
+  var F=foeOf(sideOfUnit(u)), out=[];
+  F.units.forEach(function(a){ if(hittable(a)&&edgeD(u.x,u.y,u.r,a.x,a.y,a.r)<=range) out.push({type:"unit",o:a}); });
+  if(!unitsOnly) F.towers.forEach(function(t){ if(t.alive&&edgeD(u.x,u.y,u.r,t.x,t.y,t.r)<=range) out.push({type:"tower",o:t}); });
+  return out;
+}
+function rawDamageUnit(u,dmg,src){
+  if(u.hp<=0) return 0;
+  if(src&&src.isUnit&&G.t<u.invUntil) return 0;
+  var absorbed=Math.min(u.shield,dmg); u.shield-=absorbed; dmg-=absorbed;
+  if(dmg>0){ u.hp-=dmg; u.charge=Math.min(5,u.charge+dmg*0.01); }
+  return dmg;
+}
+function damageUnit(atkU,tgt,dmg,opts){
+  opts=opts||{};
+  if(tgt.hp<=0) return 0;
+  if(G.t<tgt.invUntil) return 0;
+  // ryo肩代わり
+  var S=sideOfUnit(tgt);
+  if(tgt.key!=="ryo"){
+    var ryos=S.units.filter(function(a){return a.key==="ryo"&&a.hp>0;});
+    for(var i=0;i<ryos.length;i++){
+      var r=ryos[i], inRange=dist2(r.x,r.y,tgt.x,tgt.y)<=250||(r.hyper&&((r.side==="P"&&tgt.y>=500)||(r.side==="C"&&tgt.y<=500)));
+      if(!inRange) continue;
+      if(G.t-r.shoulderWin>=1){ r.shoulderWin=G.t; r.shoulderUsed=0; }
+      var pct=r.hyper?0.65:0.20, cap=r.maxHp*0.04-r.shoulderUsed;
+      if(cap<=0) break;
+      var red=Math.min(dmg*pct,cap); r.shoulderUsed+=red; dmg-=red;
+      rawDamageUnit(r,red,null);
+      break;
+    }
+  }
+  if(tgt.key==="ryo"&&G.t<tgt.dmgCutUntil) dmg*=0.6;
+  return rawDamageUnit(tgt,dmg,atkU?{isUnit:true}:null);
+}
+function damageTower(atkU,tw,dmg){
+  if(!tw.alive) return 0;
+  var absorbed=Math.min(tw.shield,dmg); tw.shield-=absorbed; dmg-=absorbed;
+  if(dmg<=0) return 0;
+  tw.hp-=dmg;
+  if(tw.kind==="king") tw.active=true;
+  if(tw.hp<=0){
+    tw.hp=0; tw.alive=false;
+    var winnerSide=tw.side==="P"?"C":"P";
+    cgLog((tw.side==="P"?"自陣":"敵陣")+"の"+(tw.kind==="king"?"キング":"プリンセス")+"タワーが破壊された！");
+    if(tw.kind==="princess"){ var k=towerAt(tw.side==="P"?G.P:G.C,"king",0); if(k) k.active=true; }
+    if(tw.kind==="king"){ endBattle(winnerSide,"キングタワー破壊（3クラウン）"); }
+    else if(G.phase==="ot"){ endBattle(winnerSide,"延長サドンデス：タワー破壊"); }
+  }
+  return dmg;
+}
+function unitAttackDmg(u,tgtIsTower,tgtDfd,tgtHp){
+  var st=cgStats(u.key), mult=boostMult(u); u.nextAtkBoost=0;
+  if(u.key==="cota"){ return Math.max(1,(effDfdU(u)-tgtDfd)*0.51)*mult; }
+  if(u.key==="higashisu"){ var d=Math.max(5,(tgtHp||0)*0.15)*mult; if(tgtIsTower) d=Math.min(45,d); return d; }
+  return cgBaseDmg(effAtk(u),tgtDfd)*mult;
+}
+function gainCharge(u,amt){ u.charge=Math.min(5,u.charge+amt); }
+
+/* ---------- スキル（ウルト）自動発動 ---------- */
+function fireSkill(u){
+  var st=cgStats(u.key), S=sideOfUnit(u);
+  if(u.key==="takahashi"&&(u.stage||0)>=6){ return; } // ステージ6は発動不可・チャージ温存
+  u.charge=0;
+  var ne;
+  switch(u.key){
+    case "takahiro":{
+      ne=nearestEnemy(u,1e9,false); if(!ne) break;
+      var t=ne.o, dir=u.side==="P"?1:-1;
+      u.x=t.x; u.y=t.y+dir*(t.r+u.r+2);
+      if(u.hyper){ // テレポート直後、半径30以内の敵（タワー除く）を目の前に集める
+        enemiesWithin(u,30+40,true).forEach(function(e){ e.o.x=u.x+(Math.random()*16-8); e.o.y=u.y-dir*(u.r+e.o.r+2); });
+      }
+      var dmg=st.skillDmg||30;
+      if(ne.type==="unit"){ damageUnit(u,t,dmg*boostMult(u)); if(t.hp>0) t.silenceUntil=G.t+2; }
+      else damageTower(u,t,dmg*boostMult(u));
+      cgLog(cgName(u.key)+"《軍艦大和》！ テレポートして沈黙を与えた");
+      break; }
+    case "koiku":{
+      ne=nearestEnemy(u,320,true);
+      if(ne){ ne.o.silenceUntil=G.t+4; u.boostPct=15; u.boostUntil=G.t+6;
+        alliesWithin(u,40,true).forEach(function(a){ a.o.dfdBuffPct=15; a.o.dfdBuffUntil=G.t+6; });
+        cgLog(cgName(u.key)+" のスキル："+cgName(ne.o.key)+" を沈黙させた"); }
+      break; }
+    case "dragon1":{
+      ne=nearestEnemy(u,1e9,false); if(!ne) break;
+      var dd=Math.min(65,30+35*(1-u.hp/u.maxHp))*boostMult(u), tt=ne.o;
+      if(ne.type==="unit"){ var before=tt.hp; damageUnit(u,tt,dd);
+        if(tt.hp>0&&tt.hp<tt.maxHp*0.125){ tt.hp=0; cgLog(cgName(u.key)+" の処刑！ "+cgName(tt.key)+" は即死した"); } }
+      else damageTower(u,tt,dd*1.5); // タワーへは処刑無効の代わりにその1発+50%
+      rawDamageUnit(u,10,null);
+      cgLog(cgName(u.key)+"《お釣りはいらねぇ》！");
+      break; }
+    case "haruki":{
+      alliesWithin(u,40,false).forEach(function(a){
+        if(a.type==="unit"){ var o=a.o, over=o.hp+46-o.maxHp; o.hp=Math.min(o.maxHp,o.hp+46); if(over>0&&o!==u) o.shield=Math.max(o.shield,10); }
+        else healTower(a.o,46);
+      });
+      cgLog(cgName(u.key)+" のウルト：味方を回復した"); break; }
+    case "koshii":{
+      alliesWithin(u,45,true).forEach(function(a){ a.o.shield=Math.max(a.o.shield,45); a.o.shieldDecay=4.5; cleanseUnit(a.o); });
+      var S2=sideOfUnit(u); S2.towers.forEach(function(t){ if(t.alive&&edgeD(u.x,u.y,u.r,t.x,t.y,t.r)<=45) t.shield=Math.max(t.shield,60); });
+      cgLog(cgName(u.key)+" のスキル：シールド45を付与（10秒で減衰）"); break; }
+    case "minagawa":{
+      ne=nearestEnemy(u,1e9,false); if(!ne) break;
+      G.deathTimers.push({target:ne.o,isTower:ne.type==="tower",at:G.t+4});
+      cgLog(cgName(u.key)+" の死の宣言！ 4秒後に発動する"); break; }
+    case "cota":{
+      enemiesWithin(u,40,false).forEach(function(e){ if(e.type==="unit"){ e.o.dfdDownPct=30; e.o.dfdDownUntil=G.t+6; } else { e.o.dfdDownPct=30; e.o.dfdDownUntil=G.t+6; } });
+      cgLog(cgName(u.key)+" のウルト：周囲のDFDを下げた"); break; }
+    case "ryo":{
+      alliesWithin(u,40,true).forEach(function(a){ cleanseUnit(a.o); a.o.hp=Math.min(a.o.maxHp,a.o.hp+10); });
+      u.dmgCutUntil=G.t+4; cgLog(cgName(u.key)+" のウルト：味方の状態異常を解除した"); break; }
+    case "fuji":{ u.invUntil=G.t+4; cgLog(cgName(u.key)+" はシュンモード（4秒無敵）"); break; }
+    case "takahashi":{ u.stage=(u.stage||0)+1; cgLog(cgName(u.key)+" のステージが "+u.stage+" に上がった"); break; }
+    case "higashisu":{
+      ne=nearestEnemy(u,50,true);
+      if(ne){ var e=ne.o, dx=e.x-u.x, dy=e.y-u.y, dl=Math.sqrt(dx*dx+dy*dy)||1;
+        u.dash={t:0,dur:u.hyper?3/2.5:3,sx:u.x,sy:u.y,dx:dx/dl,dy:dy/dl,hitOut:{},hitBack:{}};
+        cgLog(cgName(u.key)+" が突進した！");
+      } else {
+        enemiesWithin(u,40,false).forEach(function(en){ var o=en.o;
+          if(en.type==="unit") damageUnit(u,o,Math.max(15,o.maxHp*0.15));
+          else damageTower(u,o,Math.min(o.maxHp*0.08,Math.max(15,o.maxHp*0.15))); });
+        cgLog(cgName(u.key)+"《クソゲー》！");
+      }
+      break; }
+    case "ktha":{
+      u.modeFocus=!u.modeFocus;
+      if(u.modeFocus){ u.jstMod=75; u.jstModUntil=G.t+6; u.dfdBuffPct=10; u.dfdBuffUntil=G.t+6; cgLog(cgName(u.key)+" は集中モード"); }
+      else { alliesWithin(u,40,true).forEach(function(a){ a.o.hp=Math.min(a.o.maxHp,a.o.hp+15); }); u.boostPct=10; u.boostUntil=G.t+6; cgLog(cgName(u.key)+" はカラオケモード：味方を回復"); }
+      break; }
+    case "ayumu":{
+      ne=nearestEnemy(u,200,true);
+      if(ne){ ne.o.jstMod=-85; ne.o.jstModUntil=G.t+4; u.jstMod=85; u.jstModUntil=G.t+4; cgLog(cgName(u.key)+" は回避をうばった"); }
+      break; }
+    case "okzk":{
+      enemiesWithin(u,40,true).forEach(function(e){ e.o.jstMod=-50; e.o.jstModUntil=G.t+4; });
+      alliesWithin(u,40,true).forEach(function(a){ if(a.o!==u){ a.o.jstMod=30; a.o.jstModUntil=G.t+4; } });
+      cgLog(cgName(u.key)+" のウルト：周囲の回避を操作した"); break; }
+  }
+}
+/* ---------- ガジェット（配置1.5秒後に1回） ---------- */
+function fireGadget(u){
+  var st=cgStats(u.key), ne;
+  switch(u.key){
+    case "takahiro": u.shield=Math.max(u.shield,20); break;
+    case "koiku": gainCharge(u,4); break;
+    case "dragon1": u.nextAtkBoost=30; break;
+    case "haruki": ne=nearestEnemy(u,200,true); if(ne){ ne.o.atkDownPct=40; ne.o.atkDownUntil=G.t+4; } break;
+    case "koshii": alliesWithin(u,40,true).forEach(function(a){ a.o.shield=Math.max(a.o.shield,10); }); break;
+    case "minagawa": gainCharge(u,1.5); break;
+    case "cota": u.hp=Math.min(u.maxHp,u.hp+26); break;
+    case "ryo": u.dmgCutUntil=G.t+4; break;
+    case "fuji": u.boostPct=10; u.boostUntil=G.t+6; u.hp=Math.min(u.maxHp,u.hp+15); break;
+    case "takahashi": u.hp=Math.min(u.maxHp,u.hp+15); break;
+    case "higashisu": u.jstMod=500; u.jstModUntil=G.t+2; break;
+    case "ktha": u.shield=Math.max(u.shield,15); break;
+    case "ayumu": gainCharge(u,1.5); break;
+    case "okzk": enemiesWithin(u,40,true).forEach(function(e){ e.o.jstMod=-30; e.o.jstModUntil=G.t+4; }); break;
+  }
+  cgLog(cgName(u.key)+" のガジェットが発動した");
+}
+
+/* ---------- ユニット更新 ---------- */
+function updateUnit(u,dt){
+  var S=sideOfUnit(u), F=foeOf(S);
+  u.age+=dt;
+  if(u.shield>0&&u.shieldDecay>0) u.shield=Math.max(0,u.shield-u.shieldDecay*dt);
+  if(u.key==="ktha") gainCharge(u,1.25*dt); // 自動チャージ（1ターン2.5→秒換算）
+  if(!u.gadgetDone&&u.age>=u.gadgetAt){ u.gadgetDone=true; fireGadget(u); }
+  if(u.key==="haruki"){ // 半径20以内の味方を2秒ごとに10回復（タワー含む）
+    u.auraT+=dt;
+    if(u.auraT>=2){ u.auraT-=2;
+      alliesWithin(u,20,false).forEach(function(a){ if(a.o===u) return;
+        if(a.type==="unit") a.o.hp=Math.min(a.o.maxHp,a.o.hp+10); else healTower(a.o,10); });
+    }
+  }
+  if(u.charge>=5&&u.age>=0.6&&!u.dash) fireSkill(u);
+  if(u.hp<=0) return;
+  var silenced=G.t<u.silenceUntil;
+  // --- higashisuダッシュ ---
+  if(u.dash){
+    var d=u.dash; d.t+=dt;
+    var ph=d.t/d.dur, off=ph<0.5?ph*2:(1-ph)*2;
+    u.x=d.sx+d.dx*50*off; u.y=d.sy+d.dy*50*off; u.vx=0; u.vy=0;
+    var leg=ph<0.5?"hitOut":"hitBack";
+    F.units.forEach(function(e){ if(!hittable(e)||d[leg][e.uid]) return;
+      if(edgeD(u.x,u.y,u.r,e.x,e.y,e.r)<=2){ d[leg][e.uid]=1;
+        var dd=unitAttackDmg(u,false,effDfdU(e),e.hp); damageUnit(u,e,dd); gainCharge(u,cgStats(u.key).atkCharge||1);
+        var push=50, px=e.x-u.x, py=e.y-u.y, pl=Math.sqrt(px*px+py*py)||1;
+        e.x=clamp(e.x+px/pl*push,20,730); e.y=clamp(e.y+py/pl*push,20,980);
+      } });
+    if(d.t>=d.dur){ u.x=d.sx; u.y=d.sy; u.dash=null; }
+    return;
+  }
+  // --- 索敵（0.15秒ごとに再評価） ---
+  u.retarget-=dt;
+  if(u.retarget<=0||!u.target||(u.target.hp!==undefined&&u.target.hp<=0)||(u.target.alive!==undefined&&!u.target.alive)){
+    u.retarget=0.15;
+    var ne=nearestEnemy(u,160,true);
+    var newT=null;
+    if(u.key==="ktha"&&!ne){ // 敵がいないときはhigashisuに追随
+      var hi=S.units.filter(function(a){return a.key==="higashisu"&&a.hp>0;})[0];
+      newT=hi?{type:"follow",o:hi}:null;
+      if(!newT){ var tw0=laneTowerTarget(u); newT=tw0?{type:"tower",o:tw0}:null; }
+    } else if(ne){ newT=ne; }
+    else { var tw=laneTowerTarget(u); newT=tw?{type:"tower",o:tw}:null; }
+    var changed=!u.target||!newT||u.target.type!==newT.type||u.target.o!==newT.o;
+    u.target=newT;
+    if(changed&&u.cd<0.3) u.cd=0.3; // 初撃遅延は対象が変わったときだけ
+  }
+  var tgt=u.target; if(!tgt) return;
+  var tx=tgt.o.x, ty=tgt.o.y, tr=tgt.o.r||16;
+  var cdist=dist2(u.x,u.y,tx,ty), edist=cdist-u.r-tr;
+  var inRange=tgt.type!=="follow"&&edist<=25;
+  // --- 攻撃 ---
+  if(inRange){
+    u.vx*=0.8; u.vy*=0.8;
+    if(!silenced&&u.age>=0.6){
+      u.cd-=dt;
+      if(u.cd<=0){
+        u.cd=u.hyper&&G.t<u.hyperUntil?1.0:cgInterval(u.key);
+        if(tgt.type==="unit"){
+          var ev=clamp(5+(effJst(tgt.o)-effJst(u))*0.08,0,40);
+          if(Math.random()*100>=ev){
+            var dmg=unitAttackDmg(u,false,effDfdU(tgt.o),tgt.o.hp);
+            damageUnit(u,tgt.o,dmg);
+            gainCharge(u,u.key==="cota"?dmg*0.04:(cgStats(u.key).atkCharge||0));
+            if(u.key==="cota") gainCharge(u,dmg*0.04);
+          }
+        } else {
+          var dmg2=unitAttackDmg(u,true,effDfdT(tgt.o),tgt.o.hp);
+          damageTower(u,tgt.o,dmg2);
+          gainCharge(u,u.key==="cota"?dmg2*0.04:(cgStats(u.key).atkCharge||0));
+        }
+      }
+    }
+    return;
+  }
+  // --- 移動（橋経由・サブステップ） ---
+  var wx=tx, wy=ty;
+  if(tgt.type==="follow"){ if(cdist<u.r+tr+6){ u.vx*=0.8; u.vy*=0.8; return; } }
+  var needCross=(u.y-500)*(ty-500)<0&&Math.abs(u.y-500)>30||(u.y>470&&u.y<530)!==(ty>470&&ty<530)&&((u.y-500)*(ty-500)<0);
+  if(!CG_CROSS[u.key]&&((u.y<470&&ty>530)||(u.y>530&&ty<470))){
+    var bx=tx<375?187:563;
+    if(!(Math.abs(u.x-bx)<48&&u.y>440&&u.y<560)){ wx=bx; wy=500; }
+  }
+  var dx=wx-u.x, dy=wy-u.y, dl=Math.sqrt(dx*dx+dy*dy)||1;
+  var spd=cgSpeed(effJst(u)), dvx=dx/dl*spd, dvy=dy/dl*spd;
+  var maxDv=400*dt;
+  u.vx+=clamp(dvx-u.vx,-maxDv,maxDv); u.vy+=clamp(dvy-u.vy,-maxDv,maxDv);
+  var steps=Math.max(1,Math.ceil(Math.sqrt(u.vx*u.vx+u.vy*u.vy)*dt/4));
+  for(var s2=0;s2<steps;s2++){ u.x+=u.vx*dt/steps; u.y+=u.vy*dt/steps; }
+  u.x=clamp(u.x,18,732); u.y=clamp(u.y,18,982);
+  // 川：渡河不可キャラは橋の上以外では川に入れない
+  if(!CG_CROSS[u.key]&&u.y>470&&u.y<530&&Math.abs(u.x-187)>=48&&Math.abs(u.x-563)>=48){
+    u.y=u.y<500?470:530;
+  }
+}
+/* ---------- タワー更新 ---------- */
+function updateTower(tw,dt){
+  if(!tw.alive||!tw.active) return;
+  var mySide=tw.side==="P"?G.P:G.C, F=foeOf(mySide);
+  tw.cd-=dt;
+  var best=null,bd=1e9;
+  F.units.forEach(function(e){ if(!hittable(e)) return; var d=edgeD(tw.x,tw.y,tw.r,e.x,e.y,e.r); if(d<bd){bd=d;best=e;} });
+  if(!best||bd>tw.range){ tw.streakT=null; tw.streak=0; return; }
+  if(tw.streakT!==best){ tw.streakT=best; tw.streak=0; }
+  if(tw.cd<=0){
+    tw.cd=tw.interval;
+    var mult=1+Math.min(1,0.2*tw.streak); tw.streak++;
+    var atk=tw.atk; if(G.t<tw.atkDownUntil) atk*=1-(tw.atkDownPct||0)/100;
+    damageUnit(null,best,atk*mult);
+  }
+}
+/* ---------- CPU AI（強化版） ---------- */
+function cardRole(k){
+  var st=cgStats(k);
+  if(k==="haruki"||k==="koshii") return "support";
+  if(st.hp>=145||k==="ryo"||k==="ktha") return "tank";
+  if(k==="minagawa"||k==="cota") return "special";
+  return "dps";
+}
+function cardDpsVs(k,targetKey){
+  var st=cgStats(k), tst=targetKey?cgStats(targetKey):{dfd:100};
+  var d;
+  if(k==="cota") d=Math.max(1,(st.dfd-tst.dfd)*0.51);
+  else if(k==="higashisu") d=30; // %ダメージの平均見積もり
+  else d=cgBaseDmg(st.atk,tst.dfd);
+  return d/cgInterval(k);
+}
+function counterScore(k,threatKey,threatHp){
+  var st=cgStats(k);
+  var dps=cardDpsVs(k,threatKey);
+  var ttk=threatHp/Math.max(1,dps); // 倒すまでの時間
+  var survive=st.hp/Math.max(1,cardDpsVs(threatKey,k)*cgInterval(threatKey||"takahiro")); // 脅威に倒されるまでの概算
+  var score=100-Math.min(60,ttk*6)+Math.min(30,survive*2)-CG_COST[k]*2;
+  if(cardRole(k)==="tank") score+=10; // 防衛はタンクが受け止めやすい
+  if(threatKey==="ryo"&&(k==="ayumu"||k==="dragon1"||k==="higashisu")) score+=18; // 高HPには高火力・%ダメ
+  if(threatKey==="higashisu"&&(k==="koiku"||k==="minagawa")) score+=14; // 沈黙・死の宣言で止める
+  if(threatKey==="ayumu"&&st.hp>=140) score+=12; // 高火力低耐久はタンクで受ける
+  return score;
+}
+function cpuEvaluate(){
+  // 0.5秒ごとの脅威評価＋相手エリクサー推定（出した札のコストを数える正攻法）
+  var C=G.C,P=G.P;
+  if(G.estP==null){ G.estP=5; G.seenUids={}; }
+  G.estP=Math.min(10,G.estP+elixirRate()*0.5);
+  P.units.forEach(function(u){ if(!G.seenUids[u.uid]){ G.seenUids[u.uid]=1; G.estP=Math.max(0,G.estP-CG_COST[u.key]); } });
+  var threat=[0,0], big=[null,null], bigHp=[0,0];
+  P.units.forEach(function(u){ if(u.hp<=0) return;
+    var lane=laneOf(u.x);
+    var w=cardDpsVs(u.key,null)*10+u.hp*0.25;
+    if(u.y<560) w*=1.6; else w*=0.7; // 自陣に迫るほど重い
+    threat[lane]+=w;
+    if(u.hp>bigHp[lane]){ bigHp[lane]=u.hp; big[lane]=u; }
+  });
+  var myDef=[0,0];
+  C.units.forEach(function(u){ if(u.hp>0) myDef[laneOf(u.x)]+=u.hp; });
+  G.threat={lanes:threat,big:big,bigHp:bigHp,myDef:myDef};
+}
+function cpuThink(){
+  var C=G.C, P=G.P, th=G.threat||{lanes:[0,0],big:[null,null],bigHp:[0,0],myDef:[0,0]};
+  var lvl=cgDiffKey, err=lvl==="yowai"?70:(lvl==="futsuu"?40:(lvl==="tsuyoi"?15:5));
+  var saveLine=lvl==="yowai"?2:(lvl==="futsuu"?3:4); // 防衛用に残す目安
+  function affCards(){ var out=[]; C.hand.forEach(function(c,i){ if(c&&CG_COST[c.key]<=C.elixir) out.push(i); }); return out; }
+  function jitter(v){ return v+(Math.random()*2-1)*err; }
+  var worstLane=th.lanes[0]>=th.lanes[1]?0:1, worst=th.lanes[worstLane];
+  var needDef=worst>55&&th.myDef[worstLane]<th.bigHp[worstLane]*0.8;
+  // ---- 防衛（最優先） ----
+  if(needDef){
+    var aff=affCards(); if(!aff.length) return;
+    var threatU=th.big[worstLane];
+    var pick=aff[0], bestScore=-1e9;
+    aff.forEach(function(i){ var k=C.hand[i].key;
+      var sc=counterScore(k,threatU?threatU.key:null,th.bigHp[worstLane]||100);
+      if(lvl==="yowai") sc+=Math.random()*40; // よわいは相性判断が雑
+      if(sc>bestScore){ bestScore=sc; pick=i; }
+    });
+    var tw=towerAt(C,"princess",worstLane);
+    var px,py;
+    if(threatU&&(lvl==="tsuyoi"||lvl==="oni")){
+      // 敵の進路上・橋前で受ける：敵とタワーの中間で、敵寄りに迎撃
+      px=jitter(threatU.x*0.45+(tw?tw.x:375)*0.55);
+      py=jitter(Math.min(455,Math.max(90,threatU.y+110)));
+      if(cardRole(C.hand[pick].key)==="support"){ px=jitter(tw?tw.x:375); py=jitter((tw?tw.y:250)+70); }
+    } else {
+      px=jitter(tw?tw.x:375); py=jitter((tw?tw.y:250)+120);
+    }
+    deploy(C,pick,clamp(px,40,710),clamp(py,35,480));
+    G.lastDefT=G.t; G.defSurvived=false;
+    return;
+  }
+  // ---- 防衛成功直後のカウンター攻め ----
+  var survivors=C.units.filter(function(u){return u.hp>u.maxHp*0.5;});
+  if((lvl==="tsuyoi"||lvl==="oni")&&G.lastDefT&&G.t-G.lastDefT<6&&survivors.length&&worst<25){
+    var sup=affCards().filter(function(i){ var r=cardRole(C.hand[i].key); return r==="support"||r==="dps"; })[0];
+    if(sup!=null){
+      var front=survivors.slice().sort(function(a,b){return a.y-b.y;})[0]; // 最も進んだ味方の後ろへ
+      deploy(C,sup,clamp(jitter(front.x),40,710),clamp(front.y+70,35,480));
+      G.lastDefT=0; return;
+    }
+  }
+  // ---- エリクサー管理：あふれそうなら背面にタンクを置いて攻めの形を作る ----
+  if(C.elixir>=9.4){
+    var aff2=affCards(); if(!aff2.length) return;
+    var tankIdx=aff2.filter(function(i){return cardRole(C.hand[i].key)==="tank";})[0];
+    var pickB=tankIdx!=null?tankIdx:aff2.slice().sort(function(a,b){return CG_COST[C.hand[a].key]-CG_COST[C.hand[b].key];})[0];
+    var laneB=Math.random()<0.5?0:1;
+    deploy(C,pickB,laneB?563:187,430); // 自陣奥からゆっくり進軍（CRの背面展開）
+    return;
+  }
+  // ---- 攻め：タンク＋後衛コンボ／相手エリクサー低下時 ----
+  var estP=(lvl==="tsuyoi"||lvl==="oni")?(G.estP==null?5:G.estP):5;
+  var wantAttack=C.elixir>=8||estP<=3.5&&C.elixir>=5;
+  if(wantAttack){
+    var aff3=affCards(); if(!aff3.length) return;
+    // 場に自分のタンクが進軍中なら、その後ろに後衛を足す
+    var myTank=C.units.filter(function(u){return cardRole(u.key)==="tank"&&u.hp>0;}).sort(function(a,b){return a.y-b.y;})[0];
+    if(myTank){
+      var back=aff3.filter(function(i){ var r=cardRole(C.hand[i].key); return r==="dps"||r==="support"; })[0];
+      if(back!=null){ deploy(C,back,clamp(jitter(myTank.x),40,710),clamp(myTank.y+75,35,480)); return; }
+    }
+    var tank=aff3.filter(function(i){return cardRole(C.hand[i].key)==="tank";})[0];
+    if(tank!=null){
+      var weakLane=towerAt(P,"princess",0)&&towerAt(P,"princess",1)
+        ? ((towerAt(P,"princess",0).hp<=towerAt(P,"princess",1).hp)?0:1) : 0;
+      var laneA=(lvl==="oni"&&estP<=3.5)?(th.lanes[0]<=th.lanes[1]?0:1):weakLane; // 相手が薄いレーンを突く
+      deploy(C,tank,laneA?563:187,estP<=3.5?455:400); // 相手が少ないときは橋前に置いて速攻
+      return;
+    }
+    if(C.elixir>=9){ var anyD=aff3[0]; deploy(C,anyD,Math.random()<0.5?187:563,420); return; }
+  }
+  // ---- よわい・ふつうの緩い攻め ----
+  if(lvl==="yowai"&&Math.random()<0.4){
+    var aff4=affCards(); if(aff4.length) deploy(C,aff4[Math.floor(Math.random()*aff4.length)],60+Math.random()*630,40+Math.random()*420);
+    return;
+  }
+  if(lvl==="futsuu"&&C.elixir>=8.5){
+    var aff5=affCards(); if(aff5.length){ var p5=aff5[Math.floor(Math.random()*aff5.length)]; deploy(C,p5,Math.random()<0.5?187:563,430); }
+    return;
+  }
+  // それ以外はエリクサーを溜めて待つ（無駄遣いしない）
+}
+
+/* ---------- シミュレーション1ステップ（20Hz固定） ---------- */
+function step(dt){
+  G.t+=dt;
+  // 延長・終了判定
+  if(G.phase==="main"&&G.t>=180){
+    var pc=crowns(G.P,G.C), cc=crowns(G.C,G.P);
+    if(pc!==cc){ endBattle(pc>cc?"P":"C","クラウン数 "+pc+"―"+cc); return; }
+    G.phase="ot"; cgLog("延長戦（サドンデス）：先にタワーを1基落とした側の勝利");
+  }
+  if(G.phase==="ot"&&G.t>=240){
+    var rp=towerRatio(G.P), rc=towerRatio(G.C);
+    if(Math.abs(rp-rc)<0.0001) endBattle("D","タワー残存率が同点");
+    else endBattle(rp>rc?"P":"C","タワー残存率で判定（"+Math.round(rp*100)+"% ― "+Math.round(rc*100)+"%）");
+    return;
+  }
+  var rate=elixirRate();
+  [G.P,G.C].forEach(function(S){ S.elixir=Math.min(10,S.elixir+rate*dt); });
+  // 入力遅延キュー（対人戦：両者200ms）
+  for(var qi=G.deployQueue.length-1;qi>=0;qi--){
+    var q=G.deployQueue[qi];
+    if(G.t>=q.at){
+      G.deployQueue.splice(qi,1);
+      var idx=-1; q.S.hand.forEach(function(c,i){ if(c&&c.key===q.key) idx=i; });
+      if(idx>=0) deploy(q.S,idx,q.x,q.y);
+    }
+  }
+  // 死の宣言
+  for(var di=G.deathTimers.length-1;di>=0;di--){
+    var dd=G.deathTimers[di];
+    if(G.t>=dd.at){ G.deathTimers.splice(di,1);
+      if(dd.isTower){ if(dd.target.alive) damageTower(null,dd.target,dd.target.maxHp*0.12); }
+      else if(dd.target.hp>0){ rawDamageUnit(dd.target,dd.target.maxHp*0.35,null); cgLog(cgName(dd.target.key)+" に死の宣言が発動した"); }
+    }
+  }
+  // ユニット更新はサブステップ（射程飛び越し防止）
+  var subs=2;
+  for(var ss=0;ss<subs;ss++){
+    G.P.units.forEach(function(u){ if(u.hp>0) updateUnit(u,dt/subs); });
+    G.C.units.forEach(function(u){ if(u.hp>0) updateUnit(u,dt/subs); });
+    // 衝突・押し合い（味方・敵共通）
+    var all=G.P.units.concat(G.C.units);
+    for(var i=0;i<all.length;i++) for(var j=i+1;j<all.length;j++){
+      var a=all[i], b=all[j]; if(a.hp<=0||b.hp<=0) continue;
+      var dx=b.x-a.x, dy=b.y-a.y, dl=Math.sqrt(dx*dx+dy*dy), min=a.r+b.r;
+      if(dl>0.01&&dl<min){ var push=(min-dl)/2, ux=dx/dl, uy=dy/dl;
+        if(!a.dash){ a.x-=ux*push; a.y-=uy*push; }
+        if(!b.dash){ b.x+=ux*push; b.y+=uy*push; }
+        a.x=clamp(a.x,18,732); a.y=clamp(a.y,18,982); b.x=clamp(b.x,18,732); b.y=clamp(b.y,18,982);
+      }
+    }
+  }
+  G.P.units=G.P.units.filter(function(u){return u.hp>0;});
+  G.C.units=G.C.units.filter(function(u){return u.hp>0;});
+  G.P.towers.forEach(function(t){ updateTower(t,dt); });
+  G.C.towers.forEach(function(t){ updateTower(t,dt); });
+  // CPU AI：0.5秒ごとに脅威評価、反応間隔ごとに配置判断
+  if(G.mode==="cpu"){
+    G.aiEvalT=(G.aiEvalT||0)+dt;
+    if(G.aiEvalT>=0.5){ G.aiEvalT=0; cpuEvaluate(); }
+    G.aiT+=dt;
+    var diff=CG_DIFFS[cgDiffKey];
+    if(G.aiT>=diff.react){ G.aiT=0; cpuThink(); }
+  }
+  // ホスト：100msごとにスナップショット送信
+  if(G.mode==="host"){
+    G.snapT+=dt;
+    if(G.snapT>=0.1){ G.snapT=0; cgHostSendSnap(); }
+  }
+}
+
+/* ---------- 描画 ---------- */
+var cgGuest={active:false,cur:null,prev:null,disp:{},raf:0,lastTs:0,sel:-1,over:false};
+function viewerFlip(){ return cgGuest.active; }
+function mySideObj(){ return cgGuest.active?G.C:G.P; }
+function VY(y){ return viewerFlip()?1000-y:y; }
+function drawArena(ctx,W,H,state,now){
+  // state: {P:{units,towers}, C:{units,towers}}
+  var flip=viewerFlip();
+  ctx.clearRect(0,0,W,H);
+  // 芝（上下で色味を変え、横ストライプ）
+  for(var i=0;i<10;i++){ ctx.fillStyle=i%2?"#43a047":"#4caf50"; ctx.fillRect(0,i*100,W,100); }
+  ctx.fillStyle="rgba(21,101,192,.16)"; ctx.fillRect(0,flip?500:0,W,500); // 敵陣の色味
+  // 川と橋
+  ctx.fillStyle="#29b6f6"; ctx.fillRect(0,470,W,60);
+  ctx.fillStyle="#8d6e63"; [187,563].forEach(function(bx){ ctx.fillRect(bx-48,462,96,76); });
+  ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.beginPath(); ctx.moveTo(0,500); ctx.lineTo(W,500); ctx.stroke();
+  function drawTower(tw,own){
+    if(!tw.alive) { ctx.fillStyle="rgba(0,0,0,.25)"; ctx.beginPath(); ctx.arc(tw.x,VY(tw.y),tw.r,0,7); ctx.fill(); return; }
+    var y=VY(tw.y);
+    ctx.fillStyle=tw.kind==="king"?"#f9a825":(own?"#1565c0":"#c62828");
+    ctx.beginPath(); ctx.arc(tw.x,y,tw.r,0,7); ctx.fill();
+    ctx.lineWidth=4; ctx.strokeStyle=tw.kind==="king"?"#ffe082":"rgba(0,0,0,.3)"; ctx.stroke();
+    if(tw.kind==="king"){ // 王冠
+      ctx.fillStyle="#fff59d"; ctx.beginPath();
+      ctx.moveTo(tw.x-18,y-10); ctx.lineTo(tw.x-18,y+8); ctx.lineTo(tw.x+18,y+8); ctx.lineTo(tw.x+18,y-10);
+      ctx.lineTo(tw.x+9,y-2); ctx.lineTo(tw.x,y-12); ctx.lineTo(tw.x-9,y-2); ctx.closePath(); ctx.fill();
+      if(!tw.active){ ctx.fillStyle="rgba(0,0,0,.45)"; ctx.beginPath(); ctx.arc(tw.x,y,tw.r,0,7); ctx.fill();
+        ctx.fillStyle="#fff"; ctx.font="bold 15px sans-serif"; ctx.textAlign="center"; ctx.fillText("Zzz",tw.x,y+5); }
+    } else { ctx.fillStyle="#fff"; ctx.font="bold 16px sans-serif"; ctx.textAlign="center"; ctx.fillText("塔",tw.x,y+6); }
+    // HPバー
+    var w=tw.r*2, pct=Math.max(0,tw.hp/tw.maxHp);
+    ctx.fillStyle="rgba(0,0,0,.45)"; ctx.fillRect(tw.x-w/2,y-tw.r-18,w,10);
+    ctx.fillStyle=own?"#42a5f5":"#ef5350"; ctx.fillRect(tw.x-w/2,y-tw.r-18,w*pct,10);
+    if(tw.shield>0){ ctx.fillStyle="#4dd0e1"; ctx.fillRect(tw.x-w/2,y-tw.r-26,w*Math.min(1,tw.shield/tw.maxHp),5); }
+    ctx.fillStyle="#fff"; ctx.font="bold 11px sans-serif"; ctx.textAlign="center";
+    ctx.fillText(Math.ceil(tw.hp),tw.x,y-tw.r-21);
+  }
+  function drawUnit(u){
+    var y=VY(u.y), own=(u.side===(flip?"C":"P"));
+    var scale=u.age<0.6?0.5+0.5*(u.age/0.6):1;
+    if(u.hyper&&(!u.hyperUntil||now<u.hyperUntil)){ // 紫炎
+      ctx.save(); ctx.globalAlpha=0.75+0.25*Math.sin(now*22+u.uid);
+      ctx.fillStyle="#a855f7"; ctx.beginPath(); ctx.arc(u.x,y,u.r*scale+7+2*Math.sin(now*17+u.uid*2),0,7); ctx.fill();
+      ctx.fillStyle="#7c3aed"; ctx.beginPath(); ctx.arc(u.x,y-4,u.r*scale+3,0,7); ctx.fill(); ctx.restore();
+    }
+    ctx.fillStyle=own?"#1565c0":"#c62828";
+    ctx.beginPath(); ctx.arc(u.x,y,u.r*scale,0,7); ctx.fill();
+    ctx.lineWidth=2.5; ctx.strokeStyle=CG_COLORS[u.key]||"#fff"; ctx.stroke();
+    if(u.shield>0){ ctx.lineWidth=2; ctx.strokeStyle="#4dd0e1"; ctx.beginPath(); ctx.arc(u.x,y,u.r*scale+3,0,7); ctx.stroke(); }
+    ctx.fillStyle="#fff"; ctx.font="bold "+Math.round(u.r*0.95)+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText(cgName(u.key).charAt(0),u.x,y+1); ctx.textBaseline="alphabetic";
+    if(u.silenceUntil&&now<u.silenceUntil){ ctx.fillStyle="#616161"; ctx.font="bold 11px sans-serif"; ctx.fillText("沈黙",u.x,y-u.r-16); }
+    var w=u.r*2, pct=Math.max(0,u.hp/u.maxHp);
+    ctx.fillStyle="rgba(0,0,0,.45)"; ctx.fillRect(u.x-w/2,y-u.r-13,w,6);
+    ctx.fillStyle=own?"#42a5f5":"#ef5350"; ctx.fillRect(u.x-w/2,y-u.r-13,w*pct,6);
+    if(own){ ctx.fillStyle="rgba(0,0,0,.35)"; ctx.fillRect(u.x-w/2,y+u.r+5,w,4);
+      ctx.fillStyle="#ffd54f"; ctx.fillRect(u.x-w/2,y+u.r+5,w*Math.min(1,(u.charge||0)/5),4); }
+  }
+  ["P","C"].forEach(function(sd){ state[sd].towers.forEach(function(tw){ drawTower(tw, sd===(flip?"C":"P")); }); });
+  // 配置可能域ハイライト（自分のカード選択中）
+  var selIdx=cgGuest.active?cgGuest.sel:(G?G.sel:-1);
+  if(selIdx>=0&&state.me){
+    ctx.fillStyle="rgba(255,255,255,.13)";
+    var topHalf=flip; // ゲストは画面下半分＝絶対座標の上半分
+    ctx.fillRect(0,flip?0:505,W,flip?495:480);
+  }
+  ["P","C"].forEach(function(sd){ state[sd].units.forEach(function(u){ if(u.hp>0) drawUnit(u); }); });
+}
+function localStateForDraw(){
+  return {P:{units:G.P.units,towers:G.P.towers},C:{units:G.C.units,towers:G.C.towers},me:true};
+}
+/* ---------- HUD・手札 ---------- */
+function fmtTime(sec){ sec=Math.max(0,Math.ceil(sec)); return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2); }
+function renderElixirBar(el){
+  var bar=$("cg-elixir-bar"); if(!bar) return;
+  if(!bar.children.length){ for(var i=0;i<10;i++){ var s=document.createElement("i"); bar.appendChild(s); } }
+  var full=Math.floor(el);
+  for(var j=0;j<10;j++) bar.children[j].className=j<full?"on":"";
+  $("cg-elixir-num").textContent=el.toFixed(1);
+}
+function handHtml(hand,nextKey,elixir,sel,cb){
+  var wrap=$("cg-hand"); if(!wrap) return; wrap.innerHTML="";
+  hand.forEach(function(c,i){
+    var b=document.createElement("button"); b.type="button";
+    b.className="cg-card"+(i===sel?" sel":"")+(c&&CG_COST[c.key]>elixir?" cant":"")+(c&&c.hyper?" hypercard":"");
+    if(c) b.innerHTML='<span class="cg-ava" style="background:'+CG_COLORS[c.key]+'">'+cgName(c.key).charAt(0)+'</span><span class="cg-cname">'+cgName(c.key)+(c.hyper?"（ハイチャ）":"")+'</span><br><span class="cg-cost">'+CG_COST[c.key]+'</span>';
+    b.onclick=function(){ cb(i); };
+    wrap.appendChild(b);
+  });
+  var n=document.createElement("div"); n.className="cg-next";
+  n.innerHTML="次<br>"+(nextKey?'<span class="cg-ava" style="background:'+CG_COLORS[nextKey]+'">'+cgName(nextKey).charAt(0)+'</span>'+cgName(nextKey):"―");
+  wrap.appendChild(n);
+}
+function updateHud(){
+  if(!G) return;
+  var mine=mySideObj(), foe=foeOf(mine);
+  var mc=crowns(mine,foe), fc=crowns(foe,mine);
+  $("cg-crowns").textContent="クラウン 自 "+mc+" ― 敵 "+fc+(G.phase==="ot"?" ／ 延長サドンデス":"");
+  var tm=$("cg-timer"); tm.textContent=fmtTime(timeLeft()); tm.className="cg-timer"+(G.phase==="ot"?" ot":"");
+  renderElixirBar(mine.elixir);
+  var sig=mine.hand.map(function(c){return c?c.key+(c.hyper?"H":""):"-";}).join(",")+"|"+Math.floor(mine.elixir)+"|"+G.sel+"|"+(mine.queue[0]||"");
+  if(sig!==updateHud._sig){ updateHud._sig=sig; handHtml(mine.hand,mine.queue[0],mine.elixir,G.sel,function(i){ G.sel=(G.sel===i?-1:i); updateHud._sig=null; updateHud(); }); }
+  var hint=$("cg-hint");
+  if(hint) hint.textContent=G.sel>=0?"配置する場所（自陣）をタップしてください。":"カードを選んで、自陣（下半分）をタップして配置しよう。";
+}
+/* ---------- メインループ（20Hz固定ステップ＋描画） ---------- */
+function loop(ts){
+  if(!G||G.over&&G.mode==="guest") return;
+  if(!G.lastTs) G.lastTs=ts;
+  var dt=Math.min(0.1,(ts-G.lastTs)/1000); G.lastTs=ts;
+  G.acc+=dt;
+  var guard=0;
+  while(G.acc>=0.05&&guard<8){ step(0.05); G.acc-=0.05; guard++; if(G.over){ G.acc=0; break; } }
+  var cv=$("cg-canvas");
+  if(cv){ var ctx=cv.getContext("2d"); drawArena(ctx,750,1000,localStateForDraw(),G.t); }
+  G.hudT+=dt; if(G.hudT>0.12){ G.hudT=0; if(!G.over) updateHud(); }
+  if(!G.over) G.raf=requestAnimationFrame(loop);
+  else { var cv2=$("cg-canvas"); if(cv2) drawArena(cv2.getContext("2d"),750,1000,localStateForDraw(),G.t); }
+}
+/* ---------- 配置入力 ---------- */
+function cgCanvasPoint(ev){
+  var cv=$("cg-canvas"), r=cv.getBoundingClientRect();
+  var cx=(ev.touches?ev.touches[0].clientX:ev.clientX), cy=(ev.touches?ev.touches[0].clientY:ev.clientY);
+  var x=(cx-r.left)/r.width*750, y=(cy-r.top)/r.height*1000;
+  if(viewerFlip()) y=1000-y;
+  return {x:x,y:y};
+}
+function onCanvasTap(ev){
+  ev.preventDefault();
+  var p=cgCanvasPoint(ev);
+  if(cgGuest.active){
+    if(cgGuest.over||cgGuest.sel<0||!cgGuest.cur) return;
+    var hand=cgGuest.cur.C.hand, card=hand[cgGuest.sel]; if(!card) return;
+    cgSend({k:"cg-deploy",hand:cgGuest.sel,key:card.key,x:Math.round(p.x),y:Math.round(p.y)});
+    cgGuest.sel=-1; guestUpdateHud();
+    return;
+  }
+  if(!G||G.over||G.sel<0) return;
+  var card=G.P.hand[G.sel]; if(!card) return;
+  if(G.mode==="host"){ // 入力遅延200ms（ホスト自身も共通）
+    G.deployQueue.push({S:G.P,key:card.key,x:p.x,y:p.y,at:G.t+0.2});
+    G.sel=-1; updateHud(); return;
+  }
+  if(deploy(G.P,G.sel,p.x,p.y)) updateHud();
+}
+
+/* ---------- 対人戦（フレンドバトル：ホスト権威＋スナップショット同期） ---------- */
+var cgNet={peer:null,conn:null,isHost:false,code:"",hostDeck:null,guestDeck:null,hostName:"",guestName:"",connected:false,snapTimer:0};
+function cgSend(obj){ if(cgNet.conn&&cgNet.connected){ try{ cgNet.conn.send({type:"cg",msg:obj}); }catch(e){} } }
+function cgPvpStatus(t){ var el=$("cg-pvp-status"); if(el) el.textContent=t; }
+function cgEsc(t){ if(typeof esc==="function") return esc(t); return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function cgRenderPvpDecks(){
+  var el=$("cg-pvp-decks"); if(!el) return;
+  function list(name,deck){ return "<p style='margin:4px 0'><strong>"+cgEsc(name)+"</strong>：" +(deck?deck.map(function(k){return cgEsc(cgName(k));}).join(" / "):"未接続")+"</p>"; }
+  el.innerHTML=list("ホスト（"+(cgNet.hostName||"ホスト")+"）のデッキ",cgNet.hostDeck)+list("ゲスト（"+(cgNet.guestName||"ゲスト")+"）のデッキ",cgNet.guestDeck);
+}
+function sideSnap(S){
+  return { elixir:Math.round(S.elixir*100)/100, hand:S.hand.map(function(c){return c?{key:c.key,hyper:!!c.hyper}:null;}), next:S.queue[0]||null,
+    units:S.units.filter(function(u){return u.hp>0;}).map(function(u){ return {uid:u.uid,key:u.key,side:u.side,x:Math.round(u.x),y:Math.round(u.y),r:u.r,hp:Math.round(u.hp),maxHp:u.maxHp,shield:Math.round(u.shield),charge:Math.round(u.charge*10)/10,hyper:!!u.hyper,hyperUntil:u.hyperUntil,silenceUntil:u.silenceUntil,age:Math.round(u.age*10)/10}; }),
+    towers:S.towers.map(function(t){ return {x:t.x,y:t.y,r:t.r,kind:t.kind,side:t.side,hp:Math.round(t.hp),maxHp:t.maxHp,alive:t.alive,active:t.active,shield:Math.round(t.shield)}; }) };
+}
+function cgHostSendSnap(){
+  if(!G||G.mode!=="host") return;
+  cgSend({k:"cg-snap",t:Math.round(G.t*100)/100,phase:G.phase,over:G.over,winner:G.winner,reason:G.reason,
+    P:sideSnap(G.P),C:sideSnap(G.C),log:G.log.slice(0,8)});
+}
+function startCastlePvpBattle(){
+  cgDeckSel=cgLoadDeck();
+  G={t:0,phase:"main",over:false,winner:null,reason:"",mode:"host",
+     P:makeSide(cgNet.hostDeck.slice(),false), C:makeSide(cgNet.guestDeck.slice(),true),
+     sel:-1, aiT:0, aiNext:0, log:[], raf:0, lastTs:0, sudden:false,
+     deployQueue:[], snapT:0, uidC:1, deathTimers:[], acc:0, hudT:0};
+  initHand(G.P); initHand(G.C);
+  $("cg-result").classList.add("hidden");
+  cgLog("フレンドバトル開始！（ホスト権威・入力遅延200ms）");
+  cgSend({k:"cg-start",hostDeck:cgNet.hostDeck,guestDeck:cgNet.guestDeck});
+  cgShow("view-castle-battle");
+  updateHud();
+  cancelAnimationFrame(G.raf); G.lastTs=0;
+  G.raf=requestAnimationFrame(loop);
+  if(cgNet.snapTimer) clearInterval(cgNet.snapTimer);
+  cgNet.snapTimer=setInterval(cgHostSendSnap,100);
+}
+function cgCleanupNet(){
+  if(cgNet.snapTimer){ clearInterval(cgNet.snapTimer); cgNet.snapTimer=0; }
+  try{ if(cgNet.conn) cgNet.conn.close(); }catch(e){}
+  try{ if(cgNet.peer) cgNet.peer.destroy(); }catch(e){}
+  cgNet.conn=null; cgNet.peer=null; cgNet.connected=false; cgNet.guestDeck=null;
+  cgGuest.active=false; if(cgGuest.raf) cancelAnimationFrame(cgGuest.raf);
+}
+function cgGenCode(){ var ch="abcdefghjkmnpqrstuvwxyz23456789",s=""; for(var i=0;i<6;i++) s+=ch[Math.floor(Math.random()*ch.length)]; return s; }
+function cgSetupConn(conn,isHostSide){
+  conn.on("open",function(){
+    cgNet.connected=true;
+    var b=$("cg-conn-badge"); if(b){ b.textContent="接続中"; b.className="badge ok"; }
+    if(isHostSide){ cgPvpStatus("ゲストが接続しました。相手のデッキ確認を待っています…"); }
+    else { cgSend({k:"cg-hello",name:(typeof myName==="function"?myName("ゲスト"):"ゲスト"),deck:cgLoadDeck()}); cgPvpStatus("接続しました。ホストの応答を待っています…"); }
+  });
+  conn.on("data",function(data){
+    if(!data||data.type!=="cg") return;
+    var m=data.msg||{};
+    if(isHostSide) cgHostOnMsg(m); else cgGuestOnMsg(m);
+  });
+  function onDisc(){
+    cgNet.connected=false;
+    var b=$("cg-conn-badge"); if(b){ b.textContent="切断"; b.className="badge ng"; }
+    if(isHostSide){
+      cgPvpStatus("相手が切断しました。再接続を待つか、退出してください。");
+      if(G&&G.mode==="host"&&!G.over) endBattle("P","相手が切断しました");
+      var st=$("btn-cg-pvp-start"); if(st) st.disabled=true;
+    } else {
+      cgPvpStatus("ホストとの接続が切れました。");
+      if(cgGuest.active&&!cgGuest.over) guestShowResult("C","ホストが切断しました");
+    }
+  }
+  conn.on("close",onDisc); conn.on("error",onDisc);
+}
+function cgHostOnMsg(m){
+  if(m.k==="cg-hello"){
+    cgNet.guestDeck=(m.deck||[]).slice(); cgNet.guestName=m.name||"ゲスト";
+    cgSend({k:"cg-lobby",hostDeck:cgNet.hostDeck,guestDeck:cgNet.guestDeck,hostName:cgNet.hostName,guestName:cgNet.guestName});
+    cgRenderPvpDecks();
+    cgPvpStatus("ゲスト「"+cgNet.guestName+"」が参加しました。両者のデッキを確認して対戦開始を押してください。");
+    var st=$("btn-cg-pvp-start"); if(st) st.disabled=false;
+    return;
+  }
+  if(m.k==="cg-deploy"){
+    if(!G||G.mode!=="host"||G.over) return;
+    var c=G.C.hand[m.hand]; if(!c||c.key!==m.key) return; // 手札検証（コスト・配置域は実行時にdeploy()が検証）
+    G.deployQueue.push({S:G.C,key:m.key,x:m.x,y:m.y,at:G.t+0.2});
+    return;
+  }
+  if(m.k==="cg-rematch"){ if(G&&G.over&&cgNet.guestDeck) startCastlePvpBattle(); return; }
+  if(m.k==="cg-quit"){ if(G&&G.mode==="host"&&!G.over) endBattle("P","相手が退出しました"); cgPvpStatus("相手が退出しました。"); return; }
+}
+function cgGuestOnMsg(m){
+  if(m.k==="cg-lobby"){
+    cgNet.hostDeck=m.hostDeck; cgNet.guestDeck=m.guestDeck; cgNet.hostName=m.hostName||"ホスト"; cgNet.guestName=m.guestName||"ゲスト";
+    cgRenderPvpDecks();
+    cgPvpStatus("接続完了。両者のデッキを確認できます。ホストが対戦を開始するのを待っています…");
+    return;
+  }
+  if(m.k==="cg-start"){
+    cgGuest.active=true; cgGuest.cur=null; cgGuest.disp={}; cgGuest.sel=-1; cgGuest.over=false;
+    $("cg-result").classList.add("hidden");
+    cgShow("view-castle-battle");
+    if(cgGuest.raf) cancelAnimationFrame(cgGuest.raf);
+    cgGuest.lastTs=0; cgGuest.raf=requestAnimationFrame(guestLoop);
+    return;
+  }
+  if(m.k==="cg-snap"){
+    cgGuest.cur=m;
+    var lg=$("cg-log"); if(lg&&m.log) lg.textContent=m.log.join("\n");
+    if(m.over&&!cgGuest.over) guestShowResult(m.winner,m.reason);
+    return;
+  }
+  if(m.k==="cg-hostquit"){ if(cgGuest.active&&!cgGuest.over) guestShowResult("C","ホストが退出しました"); return; }
+}
+function guestShowResult(winner,reason){
+  cgGuest.over=true;
+  $("cg-res-title").textContent=winner==="C"?"勝利！":(winner==="P"?"敗北…":"引き分け");
+  $("cg-res-detail").textContent=reason||"";
+  $("cg-result").classList.remove("hidden");
+}
+function guestUpdateHud(){
+  var s=cgGuest.cur; if(!s) return;
+  var mc=0,fc=0;
+  s.P.towers.forEach(function(t){ if(t.kind==="princess"&&!t.alive) fc++; });
+  s.C.towers.forEach(function(t){ if(t.kind==="princess"&&!t.alive) mc++; });
+  if(!s.C.towers[2].alive&&s.C.towers.length) {}
+  $("cg-crowns").textContent="クラウン 自 "+mc+" ― 敵 "+fc+(s.phase==="ot"?" ／ 延長サドンデス":"");
+  var remain=s.phase==="ot"?Math.max(0,60-(s.t-180)):Math.max(0,180-s.t);
+  var tm=$("cg-timer"); tm.textContent=fmtTime(remain); tm.className="cg-timer"+(s.phase==="ot"?" ot":"");
+  renderElixirBar(s.C.elixir);
+  var gsig=s.C.hand.map(function(c){return c?c.key+(c.hyper?"H":""):"-";}).join(",")+"|"+Math.floor(s.C.elixir)+"|"+cgGuest.sel+"|"+(s.C.next||"");
+  if(gsig!==guestUpdateHud._sig){ guestUpdateHud._sig=gsig; handHtml(s.C.hand,s.C.next,s.C.elixir,cgGuest.sel,function(i){ cgGuest.sel=(cgGuest.sel===i?-1:i); guestUpdateHud._sig=null; guestUpdateHud(); }); }
+  var hint=$("cg-hint"); if(hint) hint.textContent=cgGuest.sel>=0?"配置する場所（自陣）をタップしてください。":"カードを選んで、自陣（下半分）をタップして配置しよう。";
+}
+function guestLoop(ts){
+  if(!cgGuest.active) return;
+  if(!cgGuest.lastTs) cgGuest.lastTs=ts;
+  var dt=Math.min(0.1,(ts-cgGuest.lastTs)/1000); cgGuest.lastTs=ts;
+  var s=cgGuest.cur;
+  if(s){
+    // 補間：表示位置をスナップショット位置へ滑らかに追従させる
+    var k=1-Math.exp(-12*dt), seen={};
+    ["P","C"].forEach(function(sd){
+      s[sd].units.forEach(function(u){
+        seen[u.uid]=1;
+        var d=cgGuest.disp[u.uid];
+        if(!d){ cgGuest.disp[u.uid]={uid:u.uid,key:u.key,side:u.side,x:u.x,y:u.y,r:u.r,hp:u.hp,maxHp:u.maxHp,shield:u.shield,charge:u.charge,hyper:u.hyper,hyperUntil:u.hyperUntil,silenceUntil:u.silenceUntil,age:u.age}; }
+        else { d.x+=(u.x-d.x)*k; d.y+=(u.y-d.y)*k; d.hp=u.hp; d.shield=u.shield; d.charge=u.charge; d.hyper=u.hyper; d.hyperUntil=u.hyperUntil; d.silenceUntil=u.silenceUntil; d.age=u.age; }
+      });
+    });
+    Object.keys(cgGuest.disp).forEach(function(id){ if(!seen[id]) delete cgGuest.disp[id]; });
+    var state={P:{units:[],towers:s.P.towers},C:{units:[],towers:s.C.towers},me:true};
+    Object.keys(cgGuest.disp).forEach(function(id){ var d=cgGuest.disp[id]; state[d.side].units.push(d); });
+    var cv=$("cg-canvas");
+    if(cv) drawArena(cv.getContext("2d"),750,1000,state,s.t);
+    guestUpdateHud();
+  }
+  cgGuest.raf=requestAnimationFrame(guestLoop);
+}
+function cgCreateRoom(){
+  if(typeof Peer==="undefined"){ cgPvpStatus("通信ライブラリ（PeerJS）を読み込めませんでした。ページを再読み込みしてください。"); return; }
+  cgCleanupNet();
+  var inp=$("cg-host-code"), code=(inp?inp.value.trim().toLowerCase():"")||cgGenCode();
+  if(code.length<4||code.length>16||!/^[a-z0-9_-]+$/.test(code)){ cgPvpStatus("ルームコードは4〜16文字の半角英数字（-と_も可）で入力してください。"); return; }
+  cgNet.isHost=true; cgNet.code=code; cgNet.hostDeck=cgLoadDeck(); cgNet.guestDeck=null;
+  cgNet.hostName=(typeof myName==="function"?myName("ホスト"):"ホスト");
+  $("cg-room-code").textContent=code;
+  $("cg-pvp-room").classList.remove("hidden");
+  cgRenderPvpDecks();
+  cgPvpStatus("ルームを作成しました。このコードを相手に伝えてください。");
+  cgNet.peer=new Peer("tegaki-castle-"+code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  cgNet.peer.on("connection",function(conn){ if(cgNet.conn){ try{conn.close();}catch(e){} return; } cgNet.conn=conn; cgSetupConn(conn,true); });
+  cgNet.peer.on("error",function(err){ cgPvpStatus("接続エラー（"+err.type+"）。コードが使用中の場合は別のコードにしてください。"); });
+}
+function cgJoinRoom(){
+  if(typeof Peer==="undefined"){ cgPvpStatus("通信ライブラリ（PeerJS）を読み込めませんでした。ページを再読み込みしてください。"); return; }
+  var code=$("cg-join-code").value.trim().toLowerCase();
+  if(code.length<4||code.length>16||!/^[a-z0-9_-]+$/.test(code)){ cgPvpStatus("ルームコードは4〜16文字の半角英数字で入力してください。"); return; }
+  cgCleanupNet();
+  cgNet.isHost=false; cgNet.code=code; cgNet.guestDeck=cgLoadDeck();
+  $("cg-room-code").textContent=code;
+  $("cg-pvp-room").classList.remove("hidden");
+  cgPvpStatus("ホストに接続しています…");
+  cgNet.peer=new Peer(undefined, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  cgNet.peer.on("open",function(){
+    var conn=cgNet.peer.connect("tegaki-castle-"+code,{reliable:true});
+    cgNet.conn=conn; cgSetupConn(conn,false);
+    setTimeout(function(){ if(!cgNet.connected) cgPvpStatus("接続できませんでした。コードとホストの待機状態を確認してください。"); },15000);
+  });
+  cgNet.peer.on("error",function(err){ cgPvpStatus(err.type==="peer-unavailable"?"そのコードのルームが見つかりませんでした。":"接続エラー（"+err.type+"）"); });
+}
+/* ---------- 画面遷移・配線 ---------- */
+function cgSaveDeck(){ try{ localStorage.setItem(CG_LS,JSON.stringify(cgDeckSel)); }catch(e){} }
+function cgStopBattle(){
+  if(G){ G.over=true; if(G.raf) cancelAnimationFrame(G.raf); }
+  if(cgGuest.raf) cancelAnimationFrame(cgGuest.raf);
+  cgGuest.active=false;
+}
+$("btn-castle-home").onclick=function(){ openCastleDeck(); };
+$("btn-cg-deck-back").onclick=function(){ cgShow("view-home"); };
+$("btn-cg-deck-next").onclick=function(){ cgSaveDeck(); cgShow("view-castle-diff"); };
+$("btn-cg-to-pvp").onclick=function(){ cgSaveDeck(); cgShow("view-castle-pvp"); };
+$("btn-cg-diff-back").onclick=function(){ cgShow("view-castle-deck"); };
+document.querySelectorAll("[data-cgdiff]").forEach(function(b){
+  b.onclick=function(){ cgDiffKey=b.getAttribute("data-cgdiff"); startCastleBattle(); };
+});
+$("cg-canvas").addEventListener("click",onCanvasTap);
+$("btn-cg-quit").onclick=function(){
+  if(cgGuest.active){ cgSend({k:"cg-quit"}); cgCleanupNet(); }
+  else if(G&&G.mode==="host"){ cgSend({k:"cg-hostquit"}); cgCleanupNet(); }
+  cgStopBattle(); cgShow("view-home");
+};
+$("btn-cg-rematch").onclick=function(){
+  if(cgGuest.active){ cgSend({k:"cg-rematch"}); cgGuest.over=false; $("cg-result").classList.add("hidden"); return; }
+  if(G&&G.mode==="host"){ if(cgNet.guestDeck) startCastlePvpBattle(); return; }
+  startCastleBattle();
+};
+$("btn-cg-res-diff").onclick=function(){
+  cgStopBattle();
+  if(cgNet.isHost||cgGuest.active||(G&&G.mode==="host")) cgShow("view-castle-pvp"); else cgShow("view-castle-diff");
+};
+$("btn-cg-res-home").onclick=function(){ cgStopBattle(); cgCleanupNet(); cgShow("view-home"); };
+$("btn-cg-create").onclick=cgCreateRoom;
+$("btn-cg-join").onclick=cgJoinRoom;
+$("btn-cg-pvp-start").onclick=function(){ if(cgNet.isHost&&cgNet.guestDeck) startCastlePvpBattle(); };
+$("btn-cg-pvp-leave").onclick=function(){ cgCleanupNet(); $("cg-pvp-room").classList.add("hidden"); cgPvpStatus("退出しました。"); };
+$("btn-cg-pvp-back").onclick=function(){ cgShow("view-castle-deck"); };
+window.CG_TEST={ version:1, costs:CG_COST, loadDeck:cgLoadDeck,
+  get state(){ return G; }, get guest(){ return cgGuest; },
+  startCpu:startCastleBattle, startPvp:startCastlePvpBattle, deploy:deploy, drawCard:drawCard, step:step };
+})();
+</script>
+
 </body>
 </html>
