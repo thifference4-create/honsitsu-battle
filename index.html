@@ -5889,7 +5889,7 @@ function refreshTowerHomeBtn(){
 var $=function(id){return document.getElementById(id);};
 var CG_VIEWS=["view-login","view-home","view-balance","view-cpu-select","view-lobby","view-battle","view-tower-room","view-tower-party","view-castle-deck","view-castle-diff","view-castle-battle","view-castle-pvp"];
 function cgShow(id){ CG_VIEWS.forEach(function(v){ var el=$(v); if(el) el.classList.toggle("hidden", v!==id); }); window.scrollTo(0,0); }
-var CG_COST={takahiro:3,koiku:4,dragon1:4,haruki:5,koshii:3,minagawa:5,cota:5,ryo:5,fuji:5,takahashi:3,higashisu:5,ktha:4,ayumu:3,okzk:4};
+var CG_COST={takahiro:3,koiku:3,dragon1:3,haruki:4,koshii:3,minagawa:4,cota:4,ryo:4,fuji:4,takahashi:2,higashisu:4,ktha:3,ayumu:2,okzk:3};
 var CG_INTERVAL={takahashi:1.4,cota:1.3,dragon1:1.25,ayumu:0.95};
 function cgInterval(k){ return CG_INTERVAL[k]||1.15; }
 function cgRadius(k){ if(k==="ryo"||k==="ktha") return 20; if(k==="cota") return 18; return 16; }
