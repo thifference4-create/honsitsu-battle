@@ -627,7 +627,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <div class="panel">
       <button class="castle-hero" id="btn-castle-home" type="button">
         <span class="castle-hero-title">キャッスルガーディング</span>
-        <span class="castle-hero-desc">クラッシュ・ロワイヤル風のリアルタイムレーン対戦（CPU戦＋ルームコード対人戦）。8体のデッキでタワーを守り、敵のキングタワーを落とそう。試合3分＋延長60秒</span>
+        <span class="castle-hero-desc">クラッシュ・ロワイヤル風のリアルタイムレーン対戦（CPU戦＋ルームコード対人戦）。8体のデッキでタワーを守り、敵のキングタワーを落とそう。試合6分＋延長120秒</span>
       </button>
     </div>
 <div class="panel">
@@ -1000,7 +1000,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
     <div class="panel">
       <h2>ルールメモ</h2>
-      <p class="small">エリクサーは最大10（開始5、1個/2.8秒回復。残り60秒で2倍速、延長は3倍速）。カードを選んで自陣をタップすると配置できます。ユニットは自動で敵陣へ進み、近い敵やタワーを攻撃します。キングタワーを落とすと即勝利（3クラウン）。同じキャラを3回置くと、次にそのキャラが手札に来たとき紫炎のハイチャ札になり、置くと20秒間ハイチャ状態になります。</p>
+      <p class="small">エリクサーは最大10（開始5、1個/2.8秒回復。残り120秒で2倍速、延長は3倍速）。カードを選んで自陣をタップすると配置できます。ユニットは自動で敵陣へ進み、近い敵やタワーを攻撃します。キングタワーを落とすと即勝利（3クラウン）。同じキャラを3回置くと、次にそのキャラが手札に来たとき紫炎のハイチャ札になり、置くと20秒間ハイチャ状態になります。</p>
     </div>
   </section>
 
@@ -5965,8 +5965,8 @@ function startCastleBattle(){
   G.raf=requestAnimationFrame(loop);
 }
 function cgLog(m){ if(!G) return; G.log.unshift(m); if(G.log.length>30) G.log.pop(); var el=$("cg-log"); if(el) el.textContent=G.log.join("\n"); }
-function elixirRate(){ if(!G) return 1/2.8; if(G.phase==="ot") return 3/2.8; var remain=180-G.t; return (remain<=60?2:1)/2.8; }
-function timeLeft(){ if(!G) return 180; return G.phase==="ot"?Math.max(0,60-(G.t-180)):Math.max(0,180-G.t); }
+function elixirRate(){ if(!G) return 1/2.8; if(G.phase==="ot") return 3/2.8; var remain=360-G.t; return (remain<=120?2:1)/2.8; }
+function timeLeft(){ if(!G) return 360; return G.phase==="ot"?Math.max(0,120-(G.t-360)):Math.max(0,360-G.t); }
 function crowns(S,opp){ var n=0; opp.towers.forEach(function(t){ if(t.kind==="princess"&&!t.alive) n++; }); if(!towerAt(opp,"king",0).alive) n=3; return n; }
 function towerRatio(S){ var a=0,b=0; S.towers.forEach(function(t){ a+=Math.max(0,t.hp); b+=t.maxHp; }); return a/b; }
 
@@ -6563,12 +6563,12 @@ function cpuThink(){
 function step(dt){
   G.t+=dt;
   // 延長・終了判定
-  if(G.phase==="main"&&G.t>=180){
+  if(G.phase==="main"&&G.t>=360){
     var pc=crowns(G.P,G.C), cc=crowns(G.C,G.P);
     if(pc!==cc){ endBattle(pc>cc?"P":"C","クラウン数 "+pc+"―"+cc); return; }
     G.phase="ot"; cgLog("延長戦（サドンデス）：先にタワーを1基落とした側の勝利");
   }
-  if(G.phase==="ot"&&G.t>=240){
+  if(G.phase==="ot"&&G.t>=480){
     var rp=towerRatio(G.P), rc=towerRatio(G.C);
     if(Math.abs(rp-rc)<0.0001) endBattle("D","タワー残存率が同点");
     else endBattle(rp>rc?"P":"C","タワー残存率で判定（"+Math.round(rp*100)+"% ― "+Math.round(rc*100)+"%）");
@@ -7061,7 +7061,7 @@ function guestUpdateHud(){
   s.C.towers.forEach(function(t){ if(t.kind==="princess"&&!t.alive) mc++; });
   if(!s.C.towers[2].alive&&s.C.towers.length) {}
   $("cg-crowns").innerHTML=cgCrownsHtml(mc,fc,s.phase==="ot");
-  var remain=s.phase==="ot"?Math.max(0,60-(s.t-180)):Math.max(0,180-s.t);
+  var remain=s.phase==="ot"?Math.max(0,120-(s.t-360)):Math.max(0,360-s.t);
   var tm=$("cg-timer"); tm.textContent=fmtTime(remain); tm.className="cg-timer"+(s.phase==="ot"?" ot":"");
   renderElixirBar(s.C.elixir);
   var gsig=s.C.hand.map(function(c){return c?c.key+(c.hyper?"H":""):"-";}).join(",")+"|"+Math.floor(s.C.elixir)+"|"+cgGuest.sel+"|"+(s.C.next||"");
