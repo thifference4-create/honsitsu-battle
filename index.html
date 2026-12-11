@@ -5930,7 +5930,7 @@ function openCastleDeck(){ cgDeckSel=cgLoadDeck(); cgRenderDeck(); cgShow("view-
 var G=null;
 function makeTower(side,kind,x,y){
   var king=kind==="king";
-  return {side:side,kind:kind,x:x,y:y,r:king?52:40,maxHp:king?2400:1300,hp:king?2400:1300,dfd:king?120:100,atk:king?42:28,interval:king?1.0:0.85,range:king?240:220,alive:true,active:!king,cd:0,streakT:null,streak:0,shield:0,dfdDownPct:0,dfdDownUntil:0,atkDownPct:0,atkDownUntil:0,healTimes:[]};
+  return {side:side,kind:kind,x:x,y:y,r:king?52:40,maxHp:king?2400:1300,hp:king?2400:1300,dfd:king?120:100,atk:king?28:18,interval:king?1.0:0.85,range:king?240:220,alive:true,active:!king,cd:0,streakT:null,streak:0,shield:0,dfdDownPct:0,dfdDownUntil:0,atkDownPct:0,atkDownUntil:0,healTimes:[]};
 }
 function makeSide(deck,isCpu){
   var d=deck.slice();
@@ -6376,7 +6376,7 @@ function updateTower(tw,dt){
   if(tw.streakT!==best){ tw.streakT=best; tw.streak=0; }
   if(tw.cd<=0){
     tw.cd=tw.interval;
-    var mult=1+Math.min(1,0.2*tw.streak); tw.streak++;
+    var mult=1+Math.min(0.5,0.1*tw.streak); tw.streak++;
     var atk=tw.atk; if(G.t<tw.atkDownUntil) atk*=1-(tw.atkDownPct||0)/100;
     damageUnit(null,best,atk*mult);
     fxShot(tw.x,tw.y,best.x,best.y,tw.side,false);
