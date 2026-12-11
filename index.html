@@ -5955,7 +5955,7 @@ function startCastleBattle(){
   G={t:0,phase:"main",over:false,winner:null,reason:"",mode:"cpu",
      P:makeSide(cgDeckSel.slice(),false), C:makeSide(cpuDeck.slice(),true),
      sel:-1, aiT:0, aiNext:1.2, log:[], raf:0, lastTs:0, sudden:false,
-     deployQueue:[], snapT:0, uidC:1, deathTimers:[], acc:0, hudT:0};
+     deployQueue:[], snapT:0, uidC:1, deathTimers:[], acc:0, hudT:0, fx:[], fxPend:[]};
   initHand(G.P); initHand(G.C);
   $("cg-result").classList.add("hidden");
   cgLog("対戦開始！ 難易度："+diff.name);
@@ -6116,6 +6116,39 @@ function unitAttackDmg(u,tgtIsTower,tgtDfd,tgtHp){
 }
 function gainCharge(u,amt){ u.charge=Math.min(5,u.charge+amt); }
 
+/* ---------- 攻撃エフェクト（描画のみ：玉・糸・範囲円。ダメージや判定には一切触れない） ---------- */
+function pushFx(fx,pend){
+  if(!G) return;
+  if(!G.fx) G.fx=[];
+  G.fx.push(fx);
+  if(G.fx.length>400) G.fx.splice(0,G.fx.length-400);
+  if(pend&&G.mode==="host"){ if(!G.fxPend) G.fxPend=[]; G.fxPend.push(pend); if(G.fxPend.length>200) G.fxPend.splice(0,G.fxPend.length-200); }
+}
+// 攻撃の玉：攻撃者(ax,ay)から対象(bx,by)へ飛ぶ。着弾の瞬間に糸（線）を短時間表示する。回避時は玉が対象を外れて薄くなる
+function fxShot(ax,ay,bx,by,side,evaded){
+  if(!G) return;
+  var d=dist2(ax,ay,bx,by), dur=Math.min(0.32,Math.max(0.13,d/1600));
+  var ex=bx, ey=by;
+  if(evaded){ var px=-(by-ay), py=(bx-ax), pl=Math.sqrt(px*px+py*py)||1, sg=Math.random()<0.5?-1:1;
+    ex=bx+px/pl*36*sg; ey=by+py/pl*36*sg; }
+  pushFx({k:"s",x1:ax,y1:ay,x2:ex,y2:ey,side:side,t0:G.t,dur:dur,ev:!!evaded},
+         {k:"s",x1:Math.round(ax),y1:Math.round(ay),x2:Math.round(ex),y2:Math.round(ey),side:side,dur:dur,ev:!!evaded,rel:0});
+  if(!evaded){
+    pushFx({k:"t",x1:ax,y1:ay,x2:bx,y2:by,side:side,t0:G.t+dur,dur:0.22},
+           {k:"t",x1:Math.round(ax),y1:Math.round(ay),x2:Math.round(bx),y2:Math.round(by),side:side,dur:0.22,rel:dur});
+  }
+}
+// 糸だけを即時表示（突進ヒットや対象指定スキル用）
+function fxThread(ax,ay,bx,by,side){
+  pushFx({k:"t",x1:ax,y1:ay,x2:bx,y2:by,side:side,t0:G.t,dur:0.22},
+         {k:"t",x1:Math.round(ax),y1:Math.round(ay),x2:Math.round(bx),y2:Math.round(by),side:side,dur:0.22,rel:0});
+}
+// 範囲攻撃・範囲効果の円を一瞬表示
+function fxRing(x,y,r,side){
+  pushFx({k:"r",x:x,y:y,r:r,side:side,t0:G.t,dur:0.38},
+         {k:"r",x:Math.round(x),y:Math.round(y),r:Math.round(r),side:side,dur:0.38,rel:0});
+}
+
 /* ---------- スキル（ウルト）自動発動 ---------- */
 function fireSkill(u){
   var st=cgStats(u.key), S=sideOfUnit(u);
@@ -6133,11 +6166,12 @@ function fireSkill(u){
       var dmg=st.skillDmg||30;
       if(ne.type==="unit"){ damageUnit(u,t,dmg*boostMult(u)); if(t.hp>0) t.silenceUntil=G.t+2; }
       else damageTower(u,t,dmg*boostMult(u));
+      fxShot(u.x,u.y,t.x,t.y,u.side,false);
       cgLog(cgName(u.key)+"《軍艦大和》！ テレポートして沈黙を与えた");
       break; }
     case "koiku":{
       ne=nearestEnemy(u,320,true);
-      if(ne){ ne.o.silenceUntil=G.t+4; u.boostPct=15; u.boostUntil=G.t+6;
+      if(ne){ ne.o.silenceUntil=G.t+4; fxThread(u.x,u.y,ne.o.x,ne.o.y,u.side); u.boostPct=15; u.boostUntil=G.t+6;
         alliesWithin(u,40,true).forEach(function(a){ a.o.dfdBuffPct=15; a.o.dfdBuffUntil=G.t+6; });
         cgLog(cgName(u.key)+" のスキル："+cgName(ne.o.key)+" を沈黙させた"); }
       break; }
@@ -6147,27 +6181,33 @@ function fireSkill(u){
       if(ne.type==="unit"){ var before=tt.hp; damageUnit(u,tt,dd);
         if(tt.hp>0&&tt.hp<tt.maxHp*0.125){ tt.hp=0; cgLog(cgName(u.key)+" の処刑！ "+cgName(tt.key)+" は即死した"); } }
       else damageTower(u,tt,dd*1.5); // タワーへは処刑無効の代わりにその1発+50%
+      fxShot(u.x,u.y,tt.x,tt.y,u.side,false);
       rawDamageUnit(u,10,null);
       cgLog(cgName(u.key)+"《お釣りはいらねぇ》！");
       break; }
     case "haruki":{
+      fxRing(u.x,u.y,40+u.r,u.side);
       alliesWithin(u,40,false).forEach(function(a){
         if(a.type==="unit"){ var o=a.o, over=o.hp+46-o.maxHp; o.hp=Math.min(o.maxHp,o.hp+46); if(over>0&&o!==u) o.shield=Math.max(o.shield,10); }
         else healTower(a.o,46);
       });
       cgLog(cgName(u.key)+" のウルト：味方を回復した"); break; }
     case "koshii":{
+      fxRing(u.x,u.y,45+u.r,u.side);
       alliesWithin(u,45,true).forEach(function(a){ a.o.shield=Math.max(a.o.shield,45); a.o.shieldDecay=4.5; cleanseUnit(a.o); });
       var S2=sideOfUnit(u); S2.towers.forEach(function(t){ if(t.alive&&edgeD(u.x,u.y,u.r,t.x,t.y,t.r)<=45) t.shield=Math.max(t.shield,60); });
       cgLog(cgName(u.key)+" のスキル：シールド45を付与（10秒で減衰）"); break; }
     case "minagawa":{
       ne=nearestEnemy(u,1e9,false); if(!ne) break;
       G.deathTimers.push({target:ne.o,isTower:ne.type==="tower",at:G.t+4});
+      fxThread(u.x,u.y,ne.o.x,ne.o.y,u.side);
       cgLog(cgName(u.key)+" の死の宣言！ 4秒後に発動する"); break; }
     case "cota":{
+      fxRing(u.x,u.y,40+u.r,u.side);
       enemiesWithin(u,40,false).forEach(function(e){ if(e.type==="unit"){ e.o.dfdDownPct=30; e.o.dfdDownUntil=G.t+6; } else { e.o.dfdDownPct=30; e.o.dfdDownUntil=G.t+6; } });
       cgLog(cgName(u.key)+" のウルト：周囲のDFDを下げた"); break; }
     case "ryo":{
+      fxRing(u.x,u.y,40+u.r,u.side);
       alliesWithin(u,40,true).forEach(function(a){ cleanseUnit(a.o); a.o.hp=Math.min(a.o.maxHp,a.o.hp+10); });
       u.dmgCutUntil=G.t+4; cgLog(cgName(u.key)+" のウルト：味方の状態異常を解除した"); break; }
     case "fuji":{ u.invUntil=G.t+4; cgLog(cgName(u.key)+" はシュンモード（4秒無敵）"); break; }
@@ -6175,9 +6215,10 @@ function fireSkill(u){
     case "higashisu":{
       ne=nearestEnemy(u,50,true);
       if(ne){ var e=ne.o, dx=e.x-u.x, dy=e.y-u.y, dl=Math.sqrt(dx*dx+dy*dy)||1;
-        u.dash={t:0,dur:u.hyper?3/2.5:3,sx:u.x,sy:u.y,dx:dx/dl,dy:dy/dl,hitOut:{},hitBack:{}};
+        u.dash={t:0,dur:u.hyper?1/2.5:1,sx:u.x,sy:u.y,dx:dx/dl,dy:dy/dl,hitOut:{},hitBack:{}};
         cgLog(cgName(u.key)+" が突進した！");
       } else {
+        fxRing(u.x,u.y,40+u.r,u.side);
         enemiesWithin(u,40,false).forEach(function(en){ var o=en.o;
           if(en.type==="unit") damageUnit(u,o,Math.max(15,o.maxHp*0.15));
           else damageTower(u,o,Math.min(o.maxHp*0.08,Math.max(15,o.maxHp*0.15))); });
@@ -6187,13 +6228,14 @@ function fireSkill(u){
     case "ktha":{
       u.modeFocus=!u.modeFocus;
       if(u.modeFocus){ u.jstMod=75; u.jstModUntil=G.t+6; u.dfdBuffPct=10; u.dfdBuffUntil=G.t+6; cgLog(cgName(u.key)+" は集中モード"); }
-      else { alliesWithin(u,40,true).forEach(function(a){ a.o.hp=Math.min(a.o.maxHp,a.o.hp+15); }); u.boostPct=10; u.boostUntil=G.t+6; cgLog(cgName(u.key)+" はカラオケモード：味方を回復"); }
+      else { fxRing(u.x,u.y,40+u.r,u.side); alliesWithin(u,40,true).forEach(function(a){ a.o.hp=Math.min(a.o.maxHp,a.o.hp+15); }); u.boostPct=10; u.boostUntil=G.t+6; cgLog(cgName(u.key)+" はカラオケモード：味方を回復"); }
       break; }
     case "ayumu":{
       ne=nearestEnemy(u,200,true);
-      if(ne){ ne.o.jstMod=-85; ne.o.jstModUntil=G.t+4; u.jstMod=85; u.jstModUntil=G.t+4; cgLog(cgName(u.key)+" は回避をうばった"); }
+      if(ne){ ne.o.jstMod=-85; ne.o.jstModUntil=G.t+4; fxThread(u.x,u.y,ne.o.x,ne.o.y,u.side); u.jstMod=85; u.jstModUntil=G.t+4; cgLog(cgName(u.key)+" は回避をうばった"); }
       break; }
     case "okzk":{
+      fxRing(u.x,u.y,40+u.r,u.side);
       enemiesWithin(u,40,true).forEach(function(e){ e.o.jstMod=-50; e.o.jstModUntil=G.t+4; });
       alliesWithin(u,40,true).forEach(function(a){ if(a.o!==u){ a.o.jstMod=30; a.o.jstModUntil=G.t+4; } });
       cgLog(cgName(u.key)+" のウルト：周囲の回避を操作した"); break; }
@@ -6230,7 +6272,7 @@ function updateUnit(u,dt){
   if(!u.gadgetDone&&u.age>=u.gadgetAt){ u.gadgetDone=true; fireGadget(u); }
   if(u.key==="haruki"){ // 半径20以内の味方を2秒ごとに10回復（タワー含む）
     u.auraT+=dt;
-    if(u.auraT>=2){ u.auraT-=2;
+    if(u.auraT>=2){ u.auraT-=2; fxRing(u.x,u.y,20+u.r,u.side);
       alliesWithin(u,20,false).forEach(function(a){ if(a.o===u) return;
         if(a.type==="unit") a.o.hp=Math.min(a.o.maxHp,a.o.hp+10); else healTower(a.o,10); });
     }
@@ -6246,7 +6288,7 @@ function updateUnit(u,dt){
     var leg=ph<0.5?"hitOut":"hitBack";
     F.units.forEach(function(e){ if(!hittable(e)||d[leg][e.uid]) return;
       if(edgeD(u.x,u.y,u.r,e.x,e.y,e.r)<=2){ d[leg][e.uid]=1;
-        var dd=unitAttackDmg(u,false,effDfdU(e),e.hp); damageUnit(u,e,dd); gainCharge(u,cgStats(u.key).atkCharge||1);
+        var dd=unitAttackDmg(u,false,effDfdU(e),e.hp); damageUnit(u,e,dd); fxThread(u.x,u.y,e.x,e.y,u.side); gainCharge(u,cgStats(u.key).atkCharge||1);
         var push=50, px=e.x-u.x, py=e.y-u.y, pl=Math.sqrt(px*px+py*py)||1;
         e.x=clamp(e.x+px/pl*push,20,730); e.y=clamp(e.y+py/pl*push,20,980);
       } });
@@ -6285,12 +6327,18 @@ function updateUnit(u,dt){
           if(Math.random()*100>=ev){
             var dmg=unitAttackDmg(u,false,effDfdU(tgt.o),tgt.o.hp);
             damageUnit(u,tgt.o,dmg);
+            fxShot(u.x,u.y,tgt.o.x,tgt.o.y,u.side,false);
+            if(u.key==="cota"||u.key==="takahashi") fxRing(tgt.o.x,tgt.o.y,(tgt.o.r||16)+16,u.side); // 範囲攻撃キャラは着弾点にも円を表示
             gainCharge(u,u.key==="cota"?dmg*0.04:(cgStats(u.key).atkCharge||0));
             if(u.key==="cota") gainCharge(u,dmg*0.04);
+          } else {
+            fxShot(u.x,u.y,tgt.o.x,tgt.o.y,u.side,true); // 回避：玉が外れて薄くなる
           }
         } else {
           var dmg2=unitAttackDmg(u,true,effDfdT(tgt.o),tgt.o.hp);
           damageTower(u,tgt.o,dmg2);
+          fxShot(u.x,u.y,tgt.o.x,tgt.o.y,u.side,false);
+          if(u.key==="cota"||u.key==="takahashi") fxRing(tgt.o.x,tgt.o.y,(tgt.o.r||40)+10,u.side);
           gainCharge(u,u.key==="cota"?dmg2*0.04:(cgStats(u.key).atkCharge||0));
         }
       }
@@ -6331,6 +6379,7 @@ function updateTower(tw,dt){
     var mult=1+Math.min(1,0.2*tw.streak); tw.streak++;
     var atk=tw.atk; if(G.t<tw.atkDownUntil) atk*=1-(tw.atkDownPct||0)/100;
     damageUnit(null,best,atk*mult);
+    fxShot(tw.x,tw.y,best.x,best.y,tw.side,false);
   }
 }
 /* ---------- CPU AI（強化版） ---------- */
@@ -6534,7 +6583,7 @@ function step(dt){
 }
 
 /* ---------- 描画 ---------- */
-var cgGuest={active:false,cur:null,prev:null,disp:{},raf:0,lastTs:0,sel:-1,over:false};
+var cgGuest={active:false,cur:null,prev:null,disp:{},raf:0,lastTs:0,sel:-1,over:false,fxList:[],fxNow:0};
 function viewerFlip(){ return cgGuest.active; }
 function mySideObj(){ return cgGuest.active?G.C:G.P; }
 function VY(y){ return viewerFlip()?1000-y:y; }
@@ -6717,6 +6766,38 @@ function drawArena(ctx,W,H,state,now){
   }
   ["P","C"].forEach(function(sd){ state[sd].units.forEach(function(u){ if(u.hp>0) drawUnit(u); }); });
 }
+/* ---------- 攻撃エフェクト描画（玉・糸・範囲円） ---------- */
+function drawFx(ctx,fx,now){
+  if(!fx||!fx.length) return;
+  var ownKey=viewerFlip()?"C":"P"; // 見る側の陣営＝青系、相手＝赤系
+  for(var i=fx.length-1;i>=0;i--){ if(now-fx[i].t0>fx[i].dur+0.05) fx.splice(i,1); }
+  fx.forEach(function(f){
+    var age=now-f.t0; if(age<0||age>f.dur) return;
+    var p=Math.min(1,age/f.dur);
+    var col=(f.side===ownKey)?"47,140,255":"255,64,48";
+    if(f.k==="t"){ // 糸：攻撃者と対象を結ぶ薄い線＋着弾点
+      var a=Math.sin(Math.PI*p)*0.55;
+      ctx.strokeStyle="rgba("+col+","+a.toFixed(3)+")"; ctx.lineWidth=1.6;
+      ctx.beginPath(); ctx.moveTo(f.x1,VY(f.y1)); ctx.lineTo(f.x2,VY(f.y2)); ctx.stroke();
+      ctx.fillStyle="rgba("+col+","+(a*0.95).toFixed(3)+")";
+      ctx.beginPath(); ctx.arc(f.x2,VY(f.y2),3.4,0,7); ctx.fill();
+    } else if(f.k==="s"){ // 玉：攻撃者から対象へ飛ぶ弾（回避時は外れて薄くなる）
+      var e=1-(1-p)*(1-p);
+      var x=f.x1+(f.x2-f.x1)*e, y=f.y1+(f.y2-f.y1)*e;
+      var al=f.ev?(1-p*0.85):1;
+      var bx=f.x1+(f.x2-f.x1)*Math.max(0,e-0.14), by=f.y1+(f.y2-f.y1)*Math.max(0,e-0.14);
+      ctx.strokeStyle="rgba("+col+","+(0.35*al).toFixed(3)+")"; ctx.lineWidth=3; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(bx,VY(by)); ctx.lineTo(x,VY(y)); ctx.stroke(); ctx.lineCap="butt";
+      ctx.fillStyle="rgba("+col+","+(0.32*al).toFixed(3)+")"; ctx.beginPath(); ctx.arc(x,VY(y),7.5,0,7); ctx.fill();
+      ctx.fillStyle="rgba("+col+","+(0.95*al).toFixed(3)+")"; ctx.beginPath(); ctx.arc(x,VY(y),4.2,0,7); ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,"+(0.9*al).toFixed(3)+")"; ctx.beginPath(); ctx.arc(x-1.2,VY(y)-1.2,1.7,0,7); ctx.fill();
+    } else if(f.k==="r"){ // 範囲円：一瞬広がって消える
+      var rp=f.r*(0.55+0.45*p), a2=Math.sin(Math.PI*p)*0.5;
+      ctx.fillStyle="rgba("+col+","+(a2*0.32).toFixed(3)+")"; ctx.beginPath(); ctx.arc(f.x,VY(f.y),rp,0,7); ctx.fill();
+      ctx.strokeStyle="rgba("+col+","+a2.toFixed(3)+")"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(f.x,VY(f.y),rp,0,7); ctx.stroke();
+    }
+  });
+}
 function localStateForDraw(){
   return {P:{units:G.P.units,towers:G.P.towers},C:{units:G.C.units,towers:G.C.towers},me:true};
 }
@@ -6774,10 +6855,10 @@ function loop(ts){
   var guard=0;
   while(G.acc>=0.05&&guard<8){ step(0.05); G.acc-=0.05; guard++; if(G.over){ G.acc=0; break; } }
   var cv=$("cg-canvas");
-  if(cv){ var ctx=cv.getContext("2d"); drawArena(ctx,750,1000,localStateForDraw(),G.t); }
+  if(cv){ var ctx=cv.getContext("2d"); drawArena(ctx,750,1000,localStateForDraw(),G.t); drawFx(ctx,G.fx,G.t); }
   G.hudT+=dt; if(G.hudT>0.12){ G.hudT=0; if(!G.over) updateHud(); }
   if(!G.over) G.raf=requestAnimationFrame(loop);
-  else { var cv2=$("cg-canvas"); if(cv2) drawArena(cv2.getContext("2d"),750,1000,localStateForDraw(),G.t); }
+  else { var cv2=$("cg-canvas"); if(cv2){ var ctx2=cv2.getContext("2d"); drawArena(ctx2,750,1000,localStateForDraw(),G.t); drawFx(ctx2,G.fx,G.t); } }
 }
 /* ---------- 配置入力 ---------- */
 function cgCanvasPoint(ev){
@@ -6824,14 +6905,15 @@ function sideSnap(S){
 function cgHostSendSnap(){
   if(!G||G.mode!=="host") return;
   cgSend({k:"cg-snap",t:Math.round(G.t*100)/100,phase:G.phase,over:G.over,winner:G.winner,reason:G.reason,
-    P:sideSnap(G.P),C:sideSnap(G.C),log:G.log.slice(0,8)});
+    P:sideSnap(G.P),C:sideSnap(G.C),log:G.log.slice(0,8),fx:(G.fxPend||[]).slice()});
+  G.fxPend=[];
 }
 function startCastlePvpBattle(){
   cgDeckSel=cgLoadDeck();
   G={t:0,phase:"main",over:false,winner:null,reason:"",mode:"host",
      P:makeSide(cgNet.hostDeck.slice(),false), C:makeSide(cgNet.guestDeck.slice(),true),
      sel:-1, aiT:0, aiNext:0, log:[], raf:0, lastTs:0, sudden:false,
-     deployQueue:[], snapT:0, uidC:1, deathTimers:[], acc:0, hudT:0};
+     deployQueue:[], snapT:0, uidC:1, deathTimers:[], acc:0, hudT:0, fx:[], fxPend:[]};
   initHand(G.P); initHand(G.C);
   $("cg-result").classList.add("hidden");
   cgLog("フレンドバトル開始！（ホスト権威・入力遅延200ms）");
@@ -6903,7 +6985,7 @@ function cgGuestOnMsg(m){
     return;
   }
   if(m.k==="cg-start"){
-    cgGuest.active=true; cgGuest.cur=null; cgGuest.disp={}; cgGuest.sel=-1; cgGuest.over=false;
+    cgGuest.active=true; cgGuest.cur=null; cgGuest.disp={}; cgGuest.sel=-1; cgGuest.over=false; cgGuest.fxList=[]; cgGuest.fxNow=0;
     $("cg-result").classList.add("hidden");
     cgShow("view-castle-battle");
     if(cgGuest.raf) cancelAnimationFrame(cgGuest.raf);
@@ -6912,6 +6994,7 @@ function cgGuestOnMsg(m){
   }
   if(m.k==="cg-snap"){
     cgGuest.cur=m;
+    if(m.fx&&m.fx.length){ m.fx.forEach(function(f){ var c={}; for(var kk in f) c[kk]=f[kk]; c.t0=cgGuest.fxNow+(f.rel||0); cgGuest.fxList.push(c); }); }
     var lg=$("cg-log"); if(lg&&m.log) lg.textContent=m.log.join("\n");
     if(m.over&&!cgGuest.over) guestShowResult(m.winner,m.reason);
     return;
@@ -6942,6 +7025,7 @@ function guestLoop(ts){
   if(!cgGuest.active) return;
   if(!cgGuest.lastTs) cgGuest.lastTs=ts;
   var dt=Math.min(0.1,(ts-cgGuest.lastTs)/1000); cgGuest.lastTs=ts;
+  cgGuest.fxNow+=dt;
   var s=cgGuest.cur;
   if(s){
     // 補間：表示位置をスナップショット位置へ滑らかに追従させる
@@ -6958,7 +7042,7 @@ function guestLoop(ts){
     var state={P:{units:[],towers:s.P.towers},C:{units:[],towers:s.C.towers},me:true};
     Object.keys(cgGuest.disp).forEach(function(id){ var d=cgGuest.disp[id]; state[d.side].units.push(d); });
     var cv=$("cg-canvas");
-    if(cv) drawArena(cv.getContext("2d"),750,1000,state,s.t);
+    if(cv){ var gctx=cv.getContext("2d"); drawArena(gctx,750,1000,state,s.t); drawFx(gctx,cgGuest.fxList,cgGuest.fxNow); }
     guestUpdateHud();
   }
   cgGuest.raf=requestAnimationFrame(guestLoop);
