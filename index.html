@@ -502,29 +502,44 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .cs-ava{width:88px;height:88px;font-size:2rem}
   .cs-ava .shape{width:24px;height:24px;font-size:.68rem}
   .cs-name{font-size:1rem}
-  /* ===== キャッスルガーディングモード ===== */
-  .castle-hero{display:block;width:100%;margin-top:0;padding:16px;font:inherit;color:#fff;background:linear-gradient(135deg,#14532d,#166534 55%,#0e7490);border:2px solid #22c55e;border-radius:10px;cursor:pointer;text-align:center}
-  .castle-hero:hover{border-color:#86efac}
+  /* ===== キャッスルガーディングモード（クラロワ風アリーナ配色） ===== */
+  .castle-hero{display:block;width:100%;margin-top:0;padding:16px;font:inherit;color:#fff;background:linear-gradient(180deg,#35a2ff,#1668c4 60%,#0f4f9e);border:3px solid #ffc93c;border-radius:12px;cursor:pointer;text-align:center;box-shadow:0 4px 0 #a97b12,0 6px 14px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+  .castle-hero:hover{border-color:#ffe082}
   .castle-hero-title{display:block;font-weight:bold;font-size:1.2rem}
-  .castle-hero-desc{display:block;font-size:.82rem;opacity:.9;margin-top:2px;line-height:1.5}
+  .castle-hero-desc{display:block;font-size:.82rem;opacity:.95;margin-top:2px;line-height:1.5}
   .cg-canvas-wrap{max-width:520px;margin:0 auto;width:100%}
-  #cg-canvas{display:block;width:100%;height:auto;border-radius:10px;border:2px solid var(--line);background:#3f9e4d;touch-action:manipulation;cursor:pointer}
+  #cg-canvas{display:block;width:100%;height:auto;border-radius:12px;border:4px solid #5d4037;box-shadow:0 0 0 2px #ffc93c,0 6px 18px rgba(0,0,0,.35);background:#79c144;touch-action:manipulation;cursor:pointer}
   .cg-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:bold;margin-bottom:8px;flex-wrap:wrap}
-  .cg-crowns{font-size:1.05rem}
-  .cg-timer{font-size:1.15rem;background:var(--chip);border-radius:8px;padding:3px 14px}
-  .cg-timer.ot{color:#fff;background:var(--enemy)}
-  .cg-elixir{display:flex;align-items:center;gap:8px;margin:10px 0 6px}
+  /* クラウン表示：獲得分は金、未獲得はグレイの王冠（JSがSVGを差し込む） */
+  .cg-crowns{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;background:#232946;border:2px solid #ffc93c;border-radius:999px;padding:4px 12px;color:#fff}
+  .cg-crowns .cg-cr-side{display:inline-flex;align-items:center;gap:2px}
+  .cg-crowns .cg-cr-side b{min-width:1em;text-align:center}
+  .cg-crowns svg{width:17px;height:17px;display:block}
+  .cg-crowns .cg-cr-vs{opacity:.75;font-size:.8rem}
+  .cg-crowns .cg-cr-ot{color:#ff8a80;font-size:.78rem}
+  /* 試合タイマー：クラロワ風の濃紺ピル＋金の縁。延長は赤 */
+  .cg-timer{font-size:1.15rem;background:#232946;color:#fff;border:2px solid #ffc93c;border-radius:999px;padding:3px 16px;font-variant-numeric:tabular-nums;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+  .cg-timer.ot{color:#fff;background:#c62828;border-color:#ff8a80;animation:cgOtPulse 1s ease-in-out infinite}
+  @keyframes cgOtPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  @media (prefers-reduced-motion: reduce){ .cg-timer.ot{animation:none} }
+  /* エリクサーバー：紫〜ピンクのグラデーション＋雫型の数値バッジ */
+  .cg-elixir{display:flex;align-items:center;gap:8px;margin:10px 0 6px;background:#2b2135;border-radius:10px;padding:6px 8px}
+  .cg-elixir .cg-elixir-label{color:#f0abfc;font-weight:bold;font-size:.8rem;white-space:nowrap}
   .cg-elixir-bar{flex:1;display:flex;gap:3px}
-  .cg-elixir-bar i{flex:1;height:16px;border-radius:4px;background:rgba(127,127,127,.25)}
-  .cg-elixir-bar i.on{background:linear-gradient(180deg,#e879f9,#a21caf)}
-  .cg-elixir-num{font-weight:bold;min-width:2.2em;text-align:right}
+  .cg-elixir-bar i{flex:1;height:16px;border-radius:4px;background:#4a3b57;box-shadow:inset 0 2px 3px rgba(0,0,0,.5);position:relative;overflow:hidden}
+  .cg-elixir-bar i.on{background:linear-gradient(180deg,#ff7bf3 0%,#e93fe9 45%,#b517c7 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(90,0,110,.45)}
+  .cg-elixir-bar i.part{background:#4a3b57}
+  .cg-elixir-bar i.part::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--frac,0%);background:linear-gradient(180deg,#ff7bf3,#b517c7)}
+  .cg-elixir-num{font-weight:bold;min-width:2em;text-align:center;color:#fff;background:radial-gradient(circle at 35% 30%,#ff9df7,#d61ee0 55%,#8e0fa8);border:2px solid #ffd7fb;border-radius:50% 50% 50% 6px;padding:2px 4px;transform:rotate(-4deg);box-shadow:0 2px 5px rgba(0,0,0,.4)}
   .cg-hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 52px;gap:8px;align-items:stretch}
-  .cg-card{position:relative;border:2.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px 4px 6px;font:inherit;cursor:pointer;text-align:center;min-width:0}
-  .cg-card .cg-ava{width:44px;height:44px;border-radius:50%;margin:0 auto 3px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:1.1rem}
+  .cg-card{position:relative;border:3px solid #8d9bb5;border-radius:10px;background:linear-gradient(180deg,#fdfdff,#dfe6f2);color:#131a30;padding:12px 4px 6px;font:inherit;cursor:pointer;text-align:center;min-width:0;box-shadow:0 3px 0 rgba(20,30,60,.35)}
+  .cg-card .cg-ava{width:44px;height:44px;border-radius:50%;margin:0 auto 3px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:1.1rem;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),0 2px 5px rgba(0,0,0,.3)}
   .cg-card .cg-cname{display:block;font-size:.78rem;font-weight:bold;line-height:1.25;word-break:break-word}
-  .cg-card .cg-cost{display:inline-block;margin-top:2px;padding:0 8px;border-radius:999px;background:#a21caf;color:#fff;font-size:.75rem;font-weight:bold}
-  .cg-card.sel{border-color:var(--actor-border);box-shadow:0 0 0 3px rgba(230,180,60,.55)}
-  .cg-card.cant{opacity:.45}
+  /* コストは左上のエリクサー雫バッジ */
+  .cg-card .cg-cost{position:absolute;top:-9px;left:-7px;min-width:26px;height:26px;padding:0 4px;display:flex;align-items:center;justify-content:center;border-radius:50% 50% 50% 4px;transform:rotate(-4deg);background:radial-gradient(circle at 35% 30%,#ff9df7,#d61ee0 55%,#8e0fa8);border:2px solid #ffd7fb;color:#fff;font-size:.85rem;font-weight:bold;box-shadow:0 2px 5px rgba(0,0,0,.4);z-index:2}
+  .cg-card.sel{border-color:#ffc93c;box-shadow:0 0 0 3px rgba(255,201,60,.75),0 8px 14px rgba(0,0,0,.35);transform:translateY(-6px)}
+  .cg-card.cant{filter:grayscale(.55);opacity:.6}
+  .cg-card.cant .cg-cost{filter:none}
   .cg-card.hypercard{border-color:#9333ea;background:linear-gradient(180deg,#f5eafd,#e9d5ff);animation:hyperFlame 1.7s ease-in-out infinite}
   .cg-card.hypercard .cg-cname{color:#6b21a8}
   .cg-next{border:1.5px dashed var(--line);border-radius:10px;padding:6px 2px;text-align:center;font-size:.68rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0}
@@ -1046,7 +1061,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <button class="ghost" id="btn-cg-quit" type="button">退出</button>
       </div>
       <div class="cg-canvas-wrap"><canvas id="cg-canvas" width="750" height="1000"></canvas></div>
-      <div class="cg-elixir"><span class="small" style="font-weight:bold">エリクサー</span><div class="cg-elixir-bar" id="cg-elixir-bar"></div><span class="cg-elixir-num" id="cg-elixir-num">5</span></div>
+      <div class="cg-elixir"><span class="cg-elixir-label">エリクサー</span><div class="cg-elixir-bar" id="cg-elixir-bar"></div><span class="cg-elixir-num" id="cg-elixir-num">5</span></div>
       <div class="cg-hand" id="cg-hand"></div>
       <p class="small" id="cg-hint" style="margin-top:6px">カードを選んで、自陣（下半分）をタップして配置しよう。</p>
       <div class="cg-result hidden" id="cg-result">
@@ -6524,65 +6539,181 @@ function viewerFlip(){ return cgGuest.active; }
 function mySideObj(){ return cgGuest.active?G.C:G.P; }
 function VY(y){ return viewerFlip()?1000-y:y; }
 function drawArena(ctx,W,H,state,now){
-  // state: {P:{units,towers}, C:{units,towers}}
+  // state: {P:{units,towers}, C:{units,towers}} ／ クラロワ風アリーナ配色
   var flip=viewerFlip();
   ctx.clearRect(0,0,W,H);
-  // 芝（上下で色味を変え、横ストライプ）
-  for(var i=0;i<10;i++){ ctx.fillStyle=i%2?"#43a047":"#4caf50"; ctx.fillRect(0,i*100,W,100); }
-  ctx.fillStyle="rgba(21,101,192,.16)"; ctx.fillRect(0,flip?500:0,W,500); // 敵陣の色味
-  // 川と橋
-  ctx.fillStyle="#29b6f6"; ctx.fillRect(0,470,W,60);
-  ctx.fillStyle="#8d6e63"; [187,563].forEach(function(bx){ ctx.fillRect(bx-48,462,96,76); });
-  ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.beginPath(); ctx.moveTo(0,500); ctx.lineTo(W,500); ctx.stroke();
+  function rr(x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  // ---- 芝生：明るい緑の市松（チェッカー）模様 ----
+  var TILE=62.5;
+  for(var gy=0;gy*TILE<H;gy++){ for(var gx=0;gx*TILE<W;gx++){
+    ctx.fillStyle=((gx+gy)%2===0)?"#8bd450":"#74c33d";
+    ctx.fillRect(gx*TILE,gy*TILE,TILE+1,TILE+1);
+  } }
+  // レーン中央のうっすらした明暗（奥行き感）
+  ctx.fillStyle="rgba(255,255,255,.05)"; ctx.fillRect(345,0,60,H);
+  // ---- 川：鮮やかな青（グラデーション＋波のハイライト） ----
+  var riverGrad=ctx.createLinearGradient(0,470,0,530);
+  riverGrad.addColorStop(0,"#1b9bf0"); riverGrad.addColorStop(.5,"#33b5ff"); riverGrad.addColorStop(1,"#1287e0");
+  ctx.fillStyle=riverGrad; ctx.fillRect(0,470,W,60);
+  ctx.fillStyle="rgba(255,255,255,.5)"; ctx.fillRect(0,470,W,3); ctx.fillRect(0,527,W,3);
+  ctx.strokeStyle="rgba(255,255,255,.6)"; ctx.lineWidth=2.5; ctx.lineCap="round"; ctx.beginPath();
+  for(var wv=0;wv<6;wv++){ var wx=36+wv*126; ctx.moveTo(wx,489); ctx.lineTo(wx+36,489); ctx.moveTo(wx+58,511); ctx.lineTo(wx+94,511); }
+  ctx.stroke(); ctx.lineCap="butt";
+  // ---- 橋：木の板張り（茶系・横板＋レール＋釘） ----
+  [187,563].forEach(function(bx){
+    ctx.save();
+    ctx.shadowColor="rgba(0,0,0,.35)"; ctx.shadowBlur=6; ctx.shadowOffsetY=3;
+    ctx.fillStyle="#8a5a2b"; ctx.fillRect(bx-50,460,100,80);
+    ctx.restore();
+    ctx.fillStyle="#c68a4a"; ctx.fillRect(bx-46,464,92,72);
+    // 横板の継ぎ目
+    ctx.strokeStyle="#8a5a2b"; ctx.lineWidth=2;
+    for(var pl=1;pl<5;pl++){ ctx.beginPath(); ctx.moveTo(bx-46,464+pl*14.4); ctx.lineTo(bx+46,464+pl*14.4); ctx.stroke(); }
+    // 木目
+    ctx.strokeStyle="rgba(138,90,43,.5)"; ctx.lineWidth=1;
+    for(var gr=0;gr<4;gr++){ var gy2=471+gr*18; ctx.beginPath(); ctx.moveTo(bx-40,gy2); ctx.bezierCurveTo(bx-14,gy2+3,bx+14,gy2-3,bx+40,gy2); ctx.stroke(); }
+    // 両側レール
+    ctx.fillStyle="#7a4a21"; ctx.fillRect(bx-50,460,9,80); ctx.fillRect(bx+41,460,9,80);
+    ctx.fillStyle="#a06a33"; ctx.fillRect(bx-50,460,3,80); ctx.fillRect(bx+41,460,3,80);
+    // 釘
+    ctx.fillStyle="#5d3a17";
+    [-38,38].forEach(function(nx){ [472,500,528].forEach(function(ny){ ctx.beginPath(); ctx.arc(bx+nx,ny,2.2,0,7); ctx.fill(); }); });
+    ctx.lineWidth=3; ctx.strokeStyle="#5d3a17"; ctx.strokeRect(bx-50,460,100,80);
+  });
+  // ---- タワー ----
+  function drawCrown(cx,cy,scale,fill,stroke){
+    ctx.save(); ctx.translate(cx,cy); ctx.scale(scale,scale);
+    ctx.beginPath();
+    ctx.moveTo(-16,8); ctx.lineTo(-16,-6); ctx.lineTo(-8,1); ctx.lineTo(0,-10); ctx.lineTo(8,1); ctx.lineTo(16,-6); ctx.lineTo(16,8); ctx.closePath();
+    ctx.fillStyle=fill; ctx.fill(); ctx.lineWidth=1.6; ctx.strokeStyle=stroke; ctx.stroke();
+    ctx.fillStyle=stroke;
+    [-16,0,16].forEach(function(px){ ctx.beginPath(); ctx.arc(px,px===0?-11:-7,2.4,0,7); ctx.fill(); });
+    ctx.fillStyle="#e53935"; ctx.beginPath(); ctx.arc(0,3.5,2.6,0,7); ctx.fill();
+    ctx.restore();
+  }
   function drawTower(tw,own){
-    if(!tw.alive) { ctx.fillStyle="rgba(0,0,0,.25)"; ctx.beginPath(); ctx.arc(tw.x,VY(tw.y),tw.r,0,7); ctx.fill(); return; }
-    var y=VY(tw.y);
-    ctx.fillStyle=tw.kind==="king"?"#f9a825":(own?"#1565c0":"#c62828");
-    ctx.beginPath(); ctx.arc(tw.x,y,tw.r,0,7); ctx.fill();
-    ctx.lineWidth=4; ctx.strokeStyle=tw.kind==="king"?"#ffe082":"rgba(0,0,0,.3)"; ctx.stroke();
-    if(tw.kind==="king"){ // 王冠
-      ctx.fillStyle="#fff59d"; ctx.beginPath();
-      ctx.moveTo(tw.x-18,y-10); ctx.lineTo(tw.x-18,y+8); ctx.lineTo(tw.x+18,y+8); ctx.lineTo(tw.x+18,y-10);
-      ctx.lineTo(tw.x+9,y-2); ctx.lineTo(tw.x,y-12); ctx.lineTo(tw.x-9,y-2); ctx.closePath(); ctx.fill();
-      if(!tw.active){ ctx.fillStyle="rgba(0,0,0,.45)"; ctx.beginPath(); ctx.arc(tw.x,y,tw.r,0,7); ctx.fill();
-        ctx.fillStyle="#fff"; ctx.font="bold 15px sans-serif"; ctx.textAlign="center"; ctx.fillText("Zzz",tw.x,y+5); }
-    } else { ctx.fillStyle="#fff"; ctx.font="bold 16px sans-serif"; ctx.textAlign="center"; ctx.fillText("塔",tw.x,y+6); }
-    // HPバー
-    var w=tw.r*2, pct=Math.max(0,tw.hp/tw.maxHp);
-    ctx.fillStyle="rgba(0,0,0,.45)"; ctx.fillRect(tw.x-w/2,y-tw.r-18,w,10);
-    ctx.fillStyle=own?"#42a5f5":"#ef5350"; ctx.fillRect(tw.x-w/2,y-tw.r-18,w*pct,10);
-    if(tw.shield>0){ ctx.fillStyle="#4dd0e1"; ctx.fillRect(tw.x-w/2,y-tw.r-26,w*Math.min(1,tw.shield/tw.maxHp),5); }
-    ctx.fillStyle="#fff"; ctx.font="bold 11px sans-serif"; ctx.textAlign="center";
-    ctx.fillText(Math.ceil(tw.hp),tw.x,y-tw.r-21);
+    var y=VY(tw.y), cx=tw.x;
+    var isKing=tw.kind==="king";
+    var teamMain=own?"#2f7de1":"#e83a30", teamDark=own?"#144a9e":"#9e1b14", teamLight=own?"#7ab3ff":"#ff8a7a";
+    if(!tw.alive){ // 破壊後：石の瓦礫
+      ctx.fillStyle="rgba(0,0,0,.18)"; ctx.beginPath(); ctx.ellipse(cx,y+6,tw.r+10,tw.r*0.62,0,0,7); ctx.fill();
+      ctx.fillStyle="#8f959e"; rr(cx-tw.r*0.85,y-tw.r*0.5,tw.r*1.7,tw.r*0.95,8); ctx.fill();
+      ctx.fillStyle="#a9aeb6"; rr(cx-tw.r*0.6,y-tw.r*0.62,tw.r*1.05,tw.r*0.6,6); ctx.fill();
+      ctx.strokeStyle="#5f646c"; ctx.lineWidth=2; ctx.beginPath();
+      ctx.moveTo(cx-tw.r*0.5,y-tw.r*0.45); ctx.lineTo(cx-tw.r*0.1,y+2); ctx.lineTo(cx+tw.r*0.25,y-tw.r*0.3);
+      ctx.moveTo(cx+tw.r*0.1,y+2); ctx.lineTo(cx+tw.r*0.45,y+tw.r*0.3); ctx.stroke();
+      ctx.fillStyle="rgba(255,255,255,.75)"; ctx.font="bold 12px sans-serif"; ctx.textAlign="center"; ctx.fillText("破壊",cx,y+tw.r*0.72);
+      return;
+    }
+    var base=isKing?64:50, body=isKing?54:42;
+    // 影
+    ctx.fillStyle="rgba(0,0,0,.22)"; ctx.beginPath(); ctx.ellipse(cx,y+base*0.72,base*1.02,base*0.4,0,0,7); ctx.fill();
+    // 土台（石のプラットフォーム）
+    ctx.fillStyle="#767b85"; rr(cx-base,y-base*0.78,base*2,base*1.62,10); ctx.fill();
+    ctx.fillStyle="#a7adb8"; rr(cx-base+5,y-base*0.78+5,base*2-10,base*1.62-10,7); ctx.fill();
+    // 石の質感：ブロックの継ぎ目
+    ctx.strokeStyle="rgba(70,75,84,.55)"; ctx.lineWidth=1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx-base+6,y-2); ctx.lineTo(cx+base-6,y-2);
+    ctx.moveTo(cx-base+6,y+base*0.42); ctx.lineTo(cx+base-6,y+base*0.42);
+    ctx.moveTo(cx-14,y-base*0.72); ctx.lineTo(cx-14,y-2); ctx.moveTo(cx+16,y-base*0.72); ctx.lineTo(cx+16,y-2);
+    ctx.moveTo(cx,y-2); ctx.lineTo(cx,y+base*0.42); ctx.stroke();
+    // 本体（石壁）
+    var wallGrad=ctx.createLinearGradient(0,y-body,0,y+body*0.6);
+    wallGrad.addColorStop(0,"#eef0f4"); wallGrad.addColorStop(1,"#c3c9d2");
+    ctx.fillStyle=wallGrad; rr(cx-body,y-body,body*2,body*1.55,8); ctx.fill();
+    ctx.lineWidth=2.5; ctx.strokeStyle="#6d727c"; ctx.stroke();
+    // 屋根／胸壁：陣営色
+    ctx.fillStyle=teamMain; rr(cx-body,y-body,body*2,body*0.78,8); ctx.fill();
+    ctx.fillStyle=teamLight; rr(cx-body,y-body,body*2,body*0.3,8); ctx.fill();
+    ctx.lineWidth=2; ctx.strokeStyle=teamDark; rr(cx-body,y-body,body*2,body*0.78,8); ctx.stroke();
+    // 胸壁の切り欠き
+    ctx.fillStyle=teamDark;
+    for(var nt=-1;nt<=1;nt++){ ctx.fillRect(cx+nt*body*0.62-3,y-body-5,6,7); }
+    // 中央の紋章ドーム
+    ctx.fillStyle="#f4f6f9"; ctx.beginPath(); ctx.arc(cx,y+body*0.28,body*0.34,0,7); ctx.fill();
+    ctx.lineWidth=2; ctx.strokeStyle=teamDark; ctx.stroke();
+    ctx.fillStyle=teamMain; ctx.beginPath(); ctx.arc(cx,y+body*0.28,body*0.22,0,7); ctx.fill();
+    if(isKing){
+      drawCrown(cx,y-body-16,1.45,"#ffd83d","#c9930a");
+      if(!tw.active){ ctx.fillStyle="rgba(20,20,30,.42)"; rr(cx-base,y-base*0.78,base*2,base*1.62,10); ctx.fill();
+        ctx.fillStyle="#fff"; ctx.font="bold 16px sans-serif"; ctx.textAlign="center"; ctx.fillText("Zzz",cx,y+6); }
+    } else {
+      drawCrown(cx,y-body-9,0.82,"#ffd83d","#c9930a");
+    }
+    // HPバー（クラロワ風：黒枠＋角丸）：味方＝緑／敵＝赤
+    var w=tw.r*2+16, pct=Math.max(0,tw.hp/tw.maxHp), barY=y-base-34;
+    if(barY<16) barY=y+base+8; // 上端のキングタワーはバーが画面外に出ないよう下側に置く
+    if(tw.shield>0){ ctx.fillStyle="#4dd0e1"; rr(tw.x-w/2,barY-8,w*Math.min(1,tw.shield/tw.maxHp),5,2); ctx.fill(); }
+    ctx.fillStyle="#14161c"; rr(tw.x-w/2-2,barY-2,w+4,15,6); ctx.fill();
+    ctx.fillStyle="#3a3f47"; rr(tw.x-w/2,barY,w,11,5); ctx.fill();
+    if(pct>0){ ctx.fillStyle=own?"#35d42e":"#ff2d2d"; rr(tw.x-w/2,barY,w*pct,11,5); ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.4)"; rr(tw.x-w/2,barY,w*pct,5,3); ctx.fill(); }
+    ctx.save(); ctx.font="bold 11px sans-serif"; ctx.textAlign="center";
+    ctx.lineWidth=3; ctx.strokeStyle="rgba(0,0,0,.65)"; ctx.strokeText(Math.ceil(tw.hp),tw.x,barY-5);
+    ctx.fillStyle="#fff"; ctx.fillText(Math.ceil(tw.hp),tw.x,barY-5); ctx.restore();
   }
   function drawUnit(u){
     var y=VY(u.y), own=(u.side===(flip?"C":"P"));
     var scale=u.age<0.6?0.5+0.5*(u.age/0.6):1;
-    if(u.hyper&&(!u.hyperUntil||now<u.hyperUntil)){ // 紫炎
-      ctx.save(); ctx.globalAlpha=0.75+0.25*Math.sin(now*22+u.uid);
-      ctx.fillStyle="#a855f7"; ctx.beginPath(); ctx.arc(u.x,y,u.r*scale+7+2*Math.sin(now*17+u.uid*2),0,7); ctx.fill();
-      ctx.fillStyle="#7c3aed"; ctx.beginPath(); ctx.arc(u.x,y-4,u.r*scale+3,0,7); ctx.fill(); ctx.restore();
+    if(u.hyper&&(!u.hyperUntil||now<u.hyperUntil)){ // ハイチャ：紫の炎（3層の炎＋上向きの炎の舌）
+      var fl=Math.sin(now*17+u.uid*2), fl2=Math.sin(now*23+u.uid*3.7);
+      ctx.save();
+      ctx.globalAlpha=0.5+0.18*fl; ctx.fillStyle="#7c3aed";
+      ctx.beginPath(); ctx.arc(u.x,y,u.r*scale+11+2.5*fl,0,7); ctx.fill();
+      ctx.globalAlpha=0.75+0.2*fl2; ctx.fillStyle="#a855f7";
+      ctx.beginPath(); ctx.arc(u.x,y-2,u.r*scale+6+2*fl2,0,7); ctx.fill();
+      ctx.globalAlpha=0.9; ctx.fillStyle="#d8b4fe";
+      for(var tg=0;tg<3;tg++){ var tx=u.x+(tg-1)*u.r*0.55, th=u.r*(0.85+0.3*Math.sin(now*19+u.uid+tg*2.1));
+        ctx.beginPath(); ctx.moveTo(tx-6,y-u.r*scale-2); ctx.lineTo(tx,y-u.r*scale-2-th); ctx.lineTo(tx+6,y-u.r*scale-2); ctx.closePath(); ctx.fill(); }
+      ctx.restore();
     }
-    ctx.fillStyle=own?"#1565c0":"#c62828";
+    // 本体＝キャラカラー（下に陣営色の太リング＋キャラ色の縁を重ねて視認性を上げる）
+    ctx.fillStyle=own?"#2f7de1":"#e83a30";
+    ctx.beginPath(); ctx.arc(u.x,y,u.r*scale+3.5,0,7); ctx.fill();
+    ctx.fillStyle=CG_COLORS[u.key]||"#888888";
     ctx.beginPath(); ctx.arc(u.x,y,u.r*scale,0,7); ctx.fill();
-    ctx.lineWidth=2.5; ctx.strokeStyle=CG_COLORS[u.key]||"#fff"; ctx.stroke();
-    if(u.shield>0){ ctx.lineWidth=2; ctx.strokeStyle="#4dd0e1"; ctx.beginPath(); ctx.arc(u.x,y,u.r*scale+3,0,7); ctx.stroke(); }
+    ctx.lineWidth=2; ctx.strokeStyle="rgba(0,0,0,.4)"; ctx.beginPath(); ctx.arc(u.x,y,u.r*scale,0,7); ctx.stroke();
+    ctx.lineWidth=2.5; ctx.strokeStyle=own?"#bcd8ff":"#ffc4bd"; ctx.beginPath(); ctx.arc(u.x,y,u.r*scale-1.5,0,7); ctx.stroke();
+    if(u.shield>0){ ctx.lineWidth=2; ctx.strokeStyle="#4dd0e1"; ctx.beginPath(); ctx.arc(u.x,y,u.r*scale+6,0,7); ctx.stroke(); }
+    ctx.save(); ctx.shadowColor="rgba(0,0,0,.5)"; ctx.shadowBlur=3;
     ctx.fillStyle="#fff"; ctx.font="bold "+Math.round(u.r*0.95)+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.fillText(cgName(u.key).charAt(0),u.x,y+1); ctx.textBaseline="alphabetic";
-    if(u.silenceUntil&&now<u.silenceUntil){ ctx.fillStyle="#616161"; ctx.font="bold 11px sans-serif"; ctx.fillText("沈黙",u.x,y-u.r-16); }
-    var w=u.r*2, pct=Math.max(0,u.hp/u.maxHp);
-    ctx.fillStyle="rgba(0,0,0,.45)"; ctx.fillRect(u.x-w/2,y-u.r-13,w,6);
-    ctx.fillStyle=own?"#42a5f5":"#ef5350"; ctx.fillRect(u.x-w/2,y-u.r-13,w*pct,6);
-    if(own){ ctx.fillStyle="rgba(0,0,0,.35)"; ctx.fillRect(u.x-w/2,y+u.r+5,w,4);
-      ctx.fillStyle="#ffd54f"; ctx.fillRect(u.x-w/2,y+u.r+5,w*Math.min(1,(u.charge||0)/5),4); }
+    ctx.fillText(cgName(u.key).charAt(0),u.x,y+1); ctx.restore(); ctx.textBaseline="alphabetic";
+    if(u.silenceUntil&&now<u.silenceUntil){ ctx.fillStyle="#616161"; ctx.font="bold 11px sans-serif"; ctx.textAlign="center"; ctx.fillText("沈黙",u.x,y-u.r-20); }
+    // HPバー（クラロワ風：黒枠＋角丸）：味方＝緑／敵＝赤
+    var w=u.r*2+8, pct=Math.max(0,u.hp/u.maxHp), barY=y-u.r-18;
+    ctx.fillStyle="#14161c"; rr(u.x-w/2-1.5,barY-1.5,w+3,11,5); ctx.fill();
+    ctx.fillStyle="#3a3f47"; rr(u.x-w/2,barY,w,8,4); ctx.fill();
+    if(pct>0){ ctx.fillStyle=own?"#35d42e":"#ff2d2d"; rr(u.x-w/2,barY,w*pct,8,4); ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.4)"; rr(u.x-w/2,barY,w*pct,3.5,2); ctx.fill(); }
+    if(own){ ctx.fillStyle="rgba(0,0,0,.35)"; ctx.fillRect(u.x-w/2,y+u.r+6,w,4);
+      ctx.fillStyle="#ffd54f"; ctx.fillRect(u.x-w/2,y+u.r+6,w*Math.min(1,(u.charge||0)/5),4); }
   }
   ["P","C"].forEach(function(sd){ state[sd].towers.forEach(function(tw){ drawTower(tw, sd===(flip?"C":"P")); }); });
-  // 配置可能域ハイライト（自分のカード選択中）
+  // 配置可能域ハイライト：カード選択中だけ、自陣側を明るく（白く）照らす。敵プリンセス破壊後の拡張レーンも含む
   var selIdx=cgGuest.active?cgGuest.sel:(G?G.sel:-1);
   if(selIdx>=0&&state.me){
-    ctx.fillStyle="rgba(255,255,255,.13)";
-    var topHalf=flip; // ゲストは画面下半分＝絶対座標の上半分
-    ctx.fillRect(0,flip?0:505,W,flip?495:480);
+    var myKey=flip?"C":"P", foeKey=flip?"P":"C";
+    var zones=[];
+    if(myKey==="P") zones.push({x:0,y:505,w:W,h:480}); else zones.push({x:0,y:15,w:W,h:480});
+    state[foeKey].towers.forEach(function(tw){
+      if(tw.kind==="princess"&&!tw.alive){
+        var zx=tw.x<375?0:375;
+        if(myKey==="P") zones.push({x:zx,y:180,w:375,h:325}); else zones.push({x:zx,y:495,w:375,h:325});
+      }
+    });
+    ctx.save();
+    zones.forEach(function(z){
+      var dy=flip?(1000-(z.y+z.h)):z.y;
+      ctx.fillStyle="rgba(255,255,255,.24)"; ctx.fillRect(z.x,dy,z.w,z.h);
+      ctx.fillStyle="rgba(255,235,150,.10)"; ctx.fillRect(z.x,dy,z.w,z.h);
+    });
+    zones.forEach(function(z){
+      var dy=flip?(1000-(z.y+z.h)):z.y;
+      ctx.shadowColor="rgba(255,220,80,.9)"; ctx.shadowBlur=10;
+      ctx.lineWidth=3.5; ctx.strokeStyle="#ffe45e"; ctx.strokeRect(z.x+2,dy+2,z.w-4,z.h-4);
+    });
+    ctx.restore();
   }
   ["P","C"].forEach(function(sd){ state[sd].units.forEach(function(u){ if(u.hp>0) drawUnit(u); }); });
 }
@@ -6591,12 +6722,23 @@ function localStateForDraw(){
 }
 /* ---------- HUD・手札 ---------- */
 function fmtTime(sec){ sec=Math.max(0,Math.ceil(sec)); return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2); }
+function cgCrownSvg(earned){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 L2 7 L7.5 11 L12 4 L16.5 11 L22 7 L21 17 Z" fill="'+(earned?"#ffd83d":"#6b7280")+'" stroke="'+(earned?"#c9930a":"#9aa0ab")+'" stroke-width="1.4" stroke-linejoin="round"/><rect x="3" y="17.6" width="18" height="2.6" rx="1" fill="'+(earned?"#ffd83d":"#6b7280")+'" stroke="'+(earned?"#c9930a":"#9aa0ab")+'" stroke-width="1"/></svg>';
+}
+function cgCrownsHtml(mc,fc,isOt){
+  function side(n,color){ var h='<span class="cg-cr-side">'; for(var i=0;i<3;i++) h+=cgCrownSvg(i<n); return h+'<b style="color:'+color+'">'+n+'</b></span>'; }
+  return side(mc,"#7ab3ff")+'<span class="cg-cr-vs">―</span>'+side(fc,"#ff8a7a")+(isOt?'<span class="cg-cr-ot">延長</span>':"");
+}
 function renderElixirBar(el){
   var bar=$("cg-elixir-bar"); if(!bar) return;
   if(!bar.children.length){ for(var i=0;i<10;i++){ var s=document.createElement("i"); bar.appendChild(s); } }
-  var full=Math.floor(el);
-  for(var j=0;j<10;j++) bar.children[j].className=j<full?"on":"";
-  $("cg-elixir-num").textContent=el.toFixed(1);
+  var full=Math.floor(el), frac=el-full;
+  for(var j=0;j<10;j++){ var seg=bar.children[j];
+    if(j<full){ seg.className="on"; seg.style.removeProperty("--frac"); }
+    else if(j===full&&frac>0.02&&full<10){ seg.className="part"; seg.style.setProperty("--frac",(frac*100).toFixed(0)+"%"); }
+    else { seg.className=""; seg.style.removeProperty("--frac"); }
+  }
+  $("cg-elixir-num").textContent=Math.floor(el);
 }
 function handHtml(hand,nextKey,elixir,sel,cb){
   var wrap=$("cg-hand"); if(!wrap) return; wrap.innerHTML="";
@@ -6615,7 +6757,7 @@ function updateHud(){
   if(!G) return;
   var mine=mySideObj(), foe=foeOf(mine);
   var mc=crowns(mine,foe), fc=crowns(foe,mine);
-  $("cg-crowns").textContent="クラウン 自 "+mc+" ― 敵 "+fc+(G.phase==="ot"?" ／ 延長サドンデス":"");
+  $("cg-crowns").innerHTML=cgCrownsHtml(mc,fc,G.phase==="ot");
   var tm=$("cg-timer"); tm.textContent=fmtTime(timeLeft()); tm.className="cg-timer"+(G.phase==="ot"?" ot":"");
   renderElixirBar(mine.elixir);
   var sig=mine.hand.map(function(c){return c?c.key+(c.hyper?"H":""):"-";}).join(",")+"|"+Math.floor(mine.elixir)+"|"+G.sel+"|"+(mine.queue[0]||"");
@@ -6788,7 +6930,7 @@ function guestUpdateHud(){
   s.P.towers.forEach(function(t){ if(t.kind==="princess"&&!t.alive) fc++; });
   s.C.towers.forEach(function(t){ if(t.kind==="princess"&&!t.alive) mc++; });
   if(!s.C.towers[2].alive&&s.C.towers.length) {}
-  $("cg-crowns").textContent="クラウン 自 "+mc+" ― 敵 "+fc+(s.phase==="ot"?" ／ 延長サドンデス":"");
+  $("cg-crowns").innerHTML=cgCrownsHtml(mc,fc,s.phase==="ot");
   var remain=s.phase==="ot"?Math.max(0,60-(s.t-180)):Math.max(0,180-s.t);
   var tm=$("cg-timer"); tm.textContent=fmtTime(remain); tm.className="cg-timer"+(s.phase==="ot"?" ot":"");
   renderElixirBar(s.C.elixir);
