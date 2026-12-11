@@ -5930,7 +5930,7 @@ function openCastleDeck(){ cgDeckSel=cgLoadDeck(); cgRenderDeck(); cgShow("view-
 var G=null;
 function makeTower(side,kind,x,y){
   var king=kind==="king";
-  return {side:side,kind:kind,x:x,y:y,r:king?52:40,maxHp:king?2400:1300,hp:king?2400:1300,dfd:king?120:100,atk:king?28:18,interval:king?1.0:0.85,range:king?240:220,alive:true,active:!king,cd:0,streakT:null,streak:0,shield:0,dfdDownPct:0,dfdDownUntil:0,atkDownPct:0,atkDownUntil:0,healTimes:[]};
+  return {side:side,kind:kind,x:x,y:y,r:king?52:40,maxHp:king?2400:1300,hp:king?2400:1300,dfd:king?120:100,atk:king?28:18,interval:king?1.0:0.85,range:king?96:88,alive:true,active:!king,cd:0,streakT:null,streak:0,shield:0,dfdDownPct:0,dfdDownUntil:0,atkDownPct:0,atkDownUntil:0,healTimes:[]};
 }
 function makeSide(deck,isCpu){
   var d=deck.slice();
@@ -6007,7 +6007,7 @@ function deploy(S,handIdx,x,y){
     silenceUntil:0,shield:0,shieldDecay:0,hyperUntil:0,hyper:!!card.hyper,
     gadgetAt:1.5,gadgetDone:false,stage:0,jstMod:0,jstModUntil:0,boostPct:0,boostUntil:0,
     dfdDownPct:0,dfdDownUntil:0,atkDownPct:0,atkDownUntil:0,invUntil:0,dash:null,deathTimers:[],
-    auraT:0,shoulderWin:0,shoulderUsed:0,nextAtkBoost:0,dmgCutUntil:0,retarget:0,target:null};
+    auraT:0,shoulderWin:0,shoulderUsed:0,nextAtkBoost:0,dmgCutUntil:0,retarget:0,target:null,suitouT:0};
   if(card.hyper&&card.key==="ryo"){ u.maxHp=Math.round(st.hp*2.5); u.hp=u.maxHp; }
   u.uid=G.uidC++;
   if(card.hyper) u.hyperUntil=G.t+20;
@@ -6079,7 +6079,7 @@ function damageUnit(atkU,tgt,dmg,opts){
   if(tgt.key!=="ryo"){
     var ryos=S.units.filter(function(a){return a.key==="ryo"&&a.hp>0;});
     for(var i=0;i<ryos.length;i++){
-      var r=ryos[i], inRange=dist2(r.x,r.y,tgt.x,tgt.y)<=250||(r.hyper&&((r.side==="P"&&tgt.y>=500)||(r.side==="C"&&tgt.y<=500)));
+      var r=ryos[i], inRange=dist2(r.x,r.y,tgt.x,tgt.y)<=500||(r.hyper&&((r.side==="P"&&tgt.y>=500)||(r.side==="C"&&tgt.y<=500)));
       if(!inRange) continue;
       if(G.t-r.shoulderWin>=1){ r.shoulderWin=G.t; r.shoulderUsed=0; }
       var pct=r.hyper?0.65:0.20, cap=r.maxHp*0.04-r.shoulderUsed;
@@ -6108,9 +6108,14 @@ function damageTower(atkU,tw,dmg){
   }
   return dmg;
 }
-function unitAttackDmg(u,tgtIsTower,tgtDfd,tgtHp){
+function unitAttackDmg(u,tgtIsTower,tgtDfd,tgtHp,tgtMaxHp){
   var st=cgStats(u.key), mult=boostMult(u); u.nextAtkBoost=0;
-  if(u.key==="cota"){ return Math.max(1,(effDfdU(u)-tgtDfd)*0.51)*mult; }
+  if(u.key==="cota"){
+    if(tgtIsTower) return 8; // タワーへは固定8/発
+    var cd=Math.max(3,(effDfdU(u)-tgtDfd)*0.51)*mult; // ダメージ＝max(3, (自DFD−相手DFD)×0.51)
+    if(tgtMaxHp) cd=Math.min(cd,tgtMaxHp*0.18); // 1発上限は相手最大HPの18%
+    return cd;
+  }
   if(u.key==="higashisu"){ var d=Math.max(5,(tgtHp||0)*0.15)*mult; if(tgtIsTower) d=Math.min(45,d); return d; }
   return cgBaseDmg(effAtk(u),tgtDfd)*mult;
 }
@@ -6148,6 +6153,13 @@ function fxRing(x,y,r,side){
   pushFx({k:"r",x:x,y:y,r:r,side:side,t0:G.t,dur:0.38},
          {k:"r",x:Math.round(x),y:Math.round(y),r:Math.round(r),side:side,dur:0.38,rel:0});
 }
+// 着弾点(cx,cy)から半径radius以内の敵ユニット・敵タワーを集める（対象の縁までの距離で判定。範囲攻撃の実対象）
+function splashTargets(cx,cy,radius,F){
+  var units=[], towers=[];
+  F.units.forEach(function(e){ if(hittable(e)&&dist2(cx,cy,e.x,e.y)-e.r<=radius) units.push(e); });
+  F.towers.forEach(function(t){ if(t.alive&&dist2(cx,cy,t.x,t.y)-t.r<=radius) towers.push(t); });
+  return {units:units,towers:towers};
+}
 
 /* ---------- スキル（ウルト）自動発動 ---------- */
 function fireSkill(u){
@@ -6160,8 +6172,8 @@ function fireSkill(u){
       ne=nearestEnemy(u,1e9,false); if(!ne) break;
       var t=ne.o, dir=u.side==="P"?1:-1;
       u.x=t.x; u.y=t.y+dir*(t.r+u.r+2);
-      if(u.hyper){ // テレポート直後、半径30以内の敵（タワー除く）を目の前に集める
-        enemiesWithin(u,30+40,true).forEach(function(e){ e.o.x=u.x+(Math.random()*16-8); e.o.y=u.y-dir*(u.r+e.o.r+2); });
+      if(u.hyper){ // テレポート直後、半径60以内の敵（タワー除く）を目の前に集める
+        enemiesWithin(u,60+40,true).forEach(function(e){ e.o.x=u.x+(Math.random()*16-8); e.o.y=u.y-dir*(u.r+e.o.r+2); });
       }
       var dmg=st.skillDmg||30;
       if(ne.type==="unit"){ damageUnit(u,t,dmg*boostMult(u)); if(t.hp>0) t.silenceUntil=G.t+2; }
@@ -6170,9 +6182,9 @@ function fireSkill(u){
       cgLog(cgName(u.key)+"《軍艦大和》！ テレポートして沈黙を与えた");
       break; }
     case "koiku":{
-      ne=nearestEnemy(u,320,true);
+      ne=nearestEnemy(u,640,true);
       if(ne){ ne.o.silenceUntil=G.t+4; fxThread(u.x,u.y,ne.o.x,ne.o.y,u.side); u.boostPct=15; u.boostUntil=G.t+6;
-        alliesWithin(u,40,true).forEach(function(a){ a.o.dfdBuffPct=15; a.o.dfdBuffUntil=G.t+6; });
+        alliesWithin(u,80,true).forEach(function(a){ a.o.dfdBuffPct=15; a.o.dfdBuffUntil=G.t+6; });
         cgLog(cgName(u.key)+" のスキル："+cgName(ne.o.key)+" を沈黙させた"); }
       break; }
     case "dragon1":{
@@ -6186,16 +6198,16 @@ function fireSkill(u){
       cgLog(cgName(u.key)+"《お釣りはいらねぇ》！");
       break; }
     case "haruki":{
-      fxRing(u.x,u.y,40+u.r,u.side);
-      alliesWithin(u,40,false).forEach(function(a){
+      fxRing(u.x,u.y,80+u.r,u.side);
+      alliesWithin(u,80,false).forEach(function(a){
         if(a.type==="unit"){ var o=a.o, over=o.hp+46-o.maxHp; o.hp=Math.min(o.maxHp,o.hp+46); if(over>0&&o!==u) o.shield=Math.max(o.shield,10); }
         else healTower(a.o,46);
       });
       cgLog(cgName(u.key)+" のウルト：味方を回復した"); break; }
     case "koshii":{
-      fxRing(u.x,u.y,45+u.r,u.side);
-      alliesWithin(u,45,true).forEach(function(a){ a.o.shield=Math.max(a.o.shield,45); a.o.shieldDecay=4.5; cleanseUnit(a.o); });
-      var S2=sideOfUnit(u); S2.towers.forEach(function(t){ if(t.alive&&edgeD(u.x,u.y,u.r,t.x,t.y,t.r)<=45) t.shield=Math.max(t.shield,60); });
+      fxRing(u.x,u.y,90+u.r,u.side);
+      alliesWithin(u,90,true).forEach(function(a){ a.o.shield=Math.max(a.o.shield,45); a.o.shieldDecay=4.5; cleanseUnit(a.o); });
+      var S2=sideOfUnit(u); S2.towers.forEach(function(t){ if(t.alive&&edgeD(u.x,u.y,u.r,t.x,t.y,t.r)<=90) t.shield=Math.max(t.shield,60); });
       cgLog(cgName(u.key)+" のスキル：シールド45を付与（10秒で減衰）"); break; }
     case "minagawa":{
       ne=nearestEnemy(u,1e9,false); if(!ne) break;
@@ -6203,23 +6215,23 @@ function fireSkill(u){
       fxThread(u.x,u.y,ne.o.x,ne.o.y,u.side);
       cgLog(cgName(u.key)+" の死の宣言！ 4秒後に発動する"); break; }
     case "cota":{
-      fxRing(u.x,u.y,40+u.r,u.side);
-      enemiesWithin(u,40,false).forEach(function(e){ if(e.type==="unit"){ e.o.dfdDownPct=30; e.o.dfdDownUntil=G.t+6; } else { e.o.dfdDownPct=30; e.o.dfdDownUntil=G.t+6; } });
+      fxRing(u.x,u.y,80+u.r,u.side);
+      enemiesWithin(u,80,false).forEach(function(e){ if(e.type==="unit"){ e.o.dfdDownPct=30; e.o.dfdDownUntil=G.t+6; } else { e.o.dfdDownPct=30; e.o.dfdDownUntil=G.t+6; } });
       cgLog(cgName(u.key)+" のウルト：周囲のDFDを下げた"); break; }
     case "ryo":{
-      fxRing(u.x,u.y,40+u.r,u.side);
-      alliesWithin(u,40,true).forEach(function(a){ cleanseUnit(a.o); a.o.hp=Math.min(a.o.maxHp,a.o.hp+10); });
+      fxRing(u.x,u.y,80+u.r,u.side);
+      alliesWithin(u,80,true).forEach(function(a){ cleanseUnit(a.o); a.o.hp=Math.min(a.o.maxHp,a.o.hp+10); });
       u.dmgCutUntil=G.t+4; cgLog(cgName(u.key)+" のウルト：味方の状態異常を解除した"); break; }
     case "fuji":{ u.invUntil=G.t+4; cgLog(cgName(u.key)+" はシュンモード（4秒無敵）"); break; }
     case "takahashi":{ u.stage=(u.stage||0)+1; cgLog(cgName(u.key)+" のステージが "+u.stage+" に上がった"); break; }
     case "higashisu":{
-      ne=nearestEnemy(u,50,true);
+      ne=nearestEnemy(u,100,true);
       if(ne){ var e=ne.o, dx=e.x-u.x, dy=e.y-u.y, dl=Math.sqrt(dx*dx+dy*dy)||1;
         u.dash={t:0,dur:u.hyper?1/2.5:1,sx:u.x,sy:u.y,dx:dx/dl,dy:dy/dl,hitOut:{},hitBack:{}};
         cgLog(cgName(u.key)+" が突進した！");
       } else {
-        fxRing(u.x,u.y,40+u.r,u.side);
-        enemiesWithin(u,40,false).forEach(function(en){ var o=en.o;
+        fxRing(u.x,u.y,80+u.r,u.side);
+        enemiesWithin(u,80,false).forEach(function(en){ var o=en.o;
           if(en.type==="unit") damageUnit(u,o,Math.max(15,o.maxHp*0.15));
           else damageTower(u,o,Math.min(o.maxHp*0.08,Math.max(15,o.maxHp*0.15))); });
         cgLog(cgName(u.key)+"《クソゲー》！");
@@ -6228,16 +6240,16 @@ function fireSkill(u){
     case "ktha":{
       u.modeFocus=!u.modeFocus;
       if(u.modeFocus){ u.jstMod=75; u.jstModUntil=G.t+6; u.dfdBuffPct=10; u.dfdBuffUntil=G.t+6; cgLog(cgName(u.key)+" は集中モード"); }
-      else { fxRing(u.x,u.y,40+u.r,u.side); alliesWithin(u,40,true).forEach(function(a){ a.o.hp=Math.min(a.o.maxHp,a.o.hp+15); }); u.boostPct=10; u.boostUntil=G.t+6; cgLog(cgName(u.key)+" はカラオケモード：味方を回復"); }
+      else { fxRing(u.x,u.y,80+u.r,u.side); alliesWithin(u,80,true).forEach(function(a){ a.o.hp=Math.min(a.o.maxHp,a.o.hp+15); }); u.boostPct=10; u.boostUntil=G.t+6; cgLog(cgName(u.key)+" はカラオケモード：味方を回復"); }
       break; }
     case "ayumu":{
-      ne=nearestEnemy(u,200,true);
+      ne=nearestEnemy(u,400,true);
       if(ne){ ne.o.jstMod=-85; ne.o.jstModUntil=G.t+4; fxThread(u.x,u.y,ne.o.x,ne.o.y,u.side); u.jstMod=85; u.jstModUntil=G.t+4; cgLog(cgName(u.key)+" は回避をうばった"); }
       break; }
     case "okzk":{
-      fxRing(u.x,u.y,40+u.r,u.side);
-      enemiesWithin(u,40,true).forEach(function(e){ e.o.jstMod=-50; e.o.jstModUntil=G.t+4; });
-      alliesWithin(u,40,true).forEach(function(a){ if(a.o!==u){ a.o.jstMod=30; a.o.jstModUntil=G.t+4; } });
+      fxRing(u.x,u.y,80+u.r,u.side);
+      enemiesWithin(u,80,true).forEach(function(e){ e.o.jstMod=-50; e.o.jstModUntil=G.t+4; });
+      alliesWithin(u,80,true).forEach(function(a){ if(a.o!==u){ a.o.jstMod=30; a.o.jstModUntil=G.t+4; } });
       cgLog(cgName(u.key)+" のウルト：周囲の回避を操作した"); break; }
   }
 }
@@ -6248,8 +6260,8 @@ function fireGadget(u){
     case "takahiro": u.shield=Math.max(u.shield,20); break;
     case "koiku": gainCharge(u,4); break;
     case "dragon1": u.nextAtkBoost=30; break;
-    case "haruki": ne=nearestEnemy(u,200,true); if(ne){ ne.o.atkDownPct=40; ne.o.atkDownUntil=G.t+4; } break;
-    case "koshii": alliesWithin(u,40,true).forEach(function(a){ a.o.shield=Math.max(a.o.shield,10); }); break;
+    case "haruki": ne=nearestEnemy(u,400,true); if(ne){ ne.o.atkDownPct=40; ne.o.atkDownUntil=G.t+4; } break;
+    case "koshii": alliesWithin(u,80,true).forEach(function(a){ a.o.shield=Math.max(a.o.shield,10); }); break;
     case "minagawa": gainCharge(u,1.5); break;
     case "cota": u.hp=Math.min(u.maxHp,u.hp+26); break;
     case "ryo": u.dmgCutUntil=G.t+4; break;
@@ -6258,7 +6270,7 @@ function fireGadget(u){
     case "higashisu": u.jstMod=500; u.jstModUntil=G.t+2; break;
     case "ktha": u.shield=Math.max(u.shield,15); break;
     case "ayumu": gainCharge(u,1.5); break;
-    case "okzk": enemiesWithin(u,40,true).forEach(function(e){ e.o.jstMod=-30; e.o.jstModUntil=G.t+4; }); break;
+    case "okzk": enemiesWithin(u,80,true).forEach(function(e){ e.o.jstMod=-30; e.o.jstModUntil=G.t+4; }); break;
   }
   cgLog(cgName(u.key)+" のガジェットが発動した");
 }
@@ -6270,11 +6282,28 @@ function updateUnit(u,dt){
   if(u.shield>0&&u.shieldDecay>0) u.shield=Math.max(0,u.shield-u.shieldDecay*dt);
   if(u.key==="ktha") gainCharge(u,1.25*dt); // 自動チャージ（1ターン2.5→秒換算）
   if(!u.gadgetDone&&u.age>=u.gadgetAt){ u.gadgetDone=true; fireGadget(u); }
-  if(u.key==="haruki"){ // 半径20以内の味方を2秒ごとに10回復（タワー含む）
+  if(u.key==="haruki"){ // 半径40以内の味方を2秒ごとに10回復（タワー含む）
     u.auraT+=dt;
-    if(u.auraT>=2){ u.auraT-=2; fxRing(u.x,u.y,20+u.r,u.side);
-      alliesWithin(u,20,false).forEach(function(a){ if(a.o===u) return;
+    if(u.auraT>=2){ u.auraT-=2; fxRing(u.x,u.y,40+u.r,u.side);
+      alliesWithin(u,40,false).forEach(function(a){ if(a.o===u) return;
         if(a.type==="unit") a.o.hp=Math.min(a.o.maxHp,a.o.hp+10); else healTower(a.o,10); });
+    }
+  }
+  if(u.key==="okzk"){ // 《すいとう》：5秒ごとに最も近い敵へ投げ、着弾点の半径110に8ダメージ（範囲攻撃のため回避不可）。命中した敵は3秒間回避-10
+    u.suitouT=(u.suitouT||0)+dt;
+    if(u.suitouT>=5&&G.t>=u.silenceUntil){
+      var sne=nearestEnemy(u,320,true);
+      if(sne){
+        u.suitouT=0;
+        var sx=sne.o.x, sy=sne.o.y;
+        fxShot(u.x,u.y,sx,sy,u.side,false);
+        fxRing(sx,sy,110,u.side); // 表示円は実際の範囲半径と一致させる
+        splashTargets(sx,sy,110,F).units.forEach(function(e){
+          damageUnit(u,e,8);
+          if(!(G.t<e.jstModUntil&&e.jstMod<=-10)){ e.jstMod=-10; e.jstModUntil=G.t+3; }
+        });
+        cgLog(cgName(u.key)+" は《すいとう》を投げた！");
+      }
     }
   }
   if(u.charge>=5&&u.age>=0.6&&!u.dash) fireSkill(u);
@@ -6284,12 +6313,12 @@ function updateUnit(u,dt){
   if(u.dash){
     var d=u.dash; d.t+=dt;
     var ph=d.t/d.dur, off=ph<0.5?ph*2:(1-ph)*2;
-    u.x=d.sx+d.dx*50*off; u.y=d.sy+d.dy*50*off; u.vx=0; u.vy=0;
+    u.x=d.sx+d.dx*100*off; u.y=d.sy+d.dy*100*off; u.vx=0; u.vy=0;
     var leg=ph<0.5?"hitOut":"hitBack";
     F.units.forEach(function(e){ if(!hittable(e)||d[leg][e.uid]) return;
       if(edgeD(u.x,u.y,u.r,e.x,e.y,e.r)<=2){ d[leg][e.uid]=1;
         var dd=unitAttackDmg(u,false,effDfdU(e),e.hp); damageUnit(u,e,dd); fxThread(u.x,u.y,e.x,e.y,u.side); gainCharge(u,cgStats(u.key).atkCharge||1);
-        var push=50, px=e.x-u.x, py=e.y-u.y, pl=Math.sqrt(px*px+py*py)||1;
+        var push=100, px=e.x-u.x, py=e.y-u.y, pl=Math.sqrt(px*px+py*py)||1;
         e.x=clamp(e.x+px/pl*push,20,730); e.y=clamp(e.y+py/pl*push,20,980);
       } });
     if(d.t>=d.dur){ u.x=d.sx; u.y=d.sy; u.dash=null; }
@@ -6299,7 +6328,7 @@ function updateUnit(u,dt){
   u.retarget-=dt;
   if(u.retarget<=0||!u.target||(u.target.hp!==undefined&&u.target.hp<=0)||(u.target.alive!==undefined&&!u.target.alive)){
     u.retarget=0.15;
-    var ne=nearestEnemy(u,160,true);
+    var ne=nearestEnemy(u,320,true);
     var newT=null;
     if(u.key==="ktha"&&!ne){ // 敵がいないときはhigashisuに追随
       var hi=S.units.filter(function(a){return a.key==="higashisu"&&a.hp>0;})[0];
@@ -6314,7 +6343,7 @@ function updateUnit(u,dt){
   var tgt=u.target; if(!tgt) return;
   var tx=tgt.o.x, ty=tgt.o.y, tr=tgt.o.r||16;
   var cdist=dist2(u.x,u.y,tx,ty), edist=cdist-u.r-tr;
-  var inRange=tgt.type!=="follow"&&edist<=25;
+  var inRange=tgt.type!=="follow"&&edist<=(u.key==="higashisu"?80:50);
   // --- 攻撃 ---
   if(inRange){
     u.vx*=0.8; u.vy*=0.8;
@@ -6322,15 +6351,34 @@ function updateUnit(u,dt){
       u.cd-=dt;
       if(u.cd<=0){
         u.cd=u.hyper&&G.t<u.hyperUntil?1.0:cgInterval(u.key);
-        if(tgt.type==="unit"){
+        // 範囲攻撃（回避不可）：cota＝半径110／takahashi＝半径140（最大4体・タワーへは40%）／kthaカラオケ時＝半径100
+        var splashR=u.key==="cota"?110:(u.key==="takahashi"?140:(u.key==="ktha"&&!u.modeFocus?100:0));
+        if(splashR>0){
+          var ix=tgt.o.x, iy=tgt.o.y;
+          fxShot(u.x,u.y,ix,iy,u.side,false);
+          fxRing(ix,iy,splashR,u.side); // 表示円は実際の範囲半径と一致させる
+          var hits=splashTargets(ix,iy,splashR,F), dealt=0, ulist=hits.units;
+          if(u.key==="takahashi"&&ulist.length>4){ // 最大4体：着弾点に近い順に選ぶ
+            ulist=ulist.slice().sort(function(a,b){ return dist2(ix,iy,a.x,a.y)-dist2(ix,iy,b.x,b.y); }).slice(0,4);
+          }
+          ulist.forEach(function(e){
+            dealt+=damageUnit(u,e,unitAttackDmg(u,false,effDfdU(e),e.hp,e.maxHp))||0;
+          });
+          hits.towers.forEach(function(tw){
+            if(u.key==="cota") dealt+=damageTower(u,tw,8)||0; // タワーへは固定8/発
+            else if(u.key==="takahashi") damageTower(u,tw,unitAttackDmg(u,true,effDfdT(tw),tw.hp)*0.4); // タワーへは40%ダメージ
+            else damageTower(u,tw,unitAttackDmg(u,true,effDfdT(tw),tw.hp));
+          });
+          if(u.key==="cota"){ gainCharge(u,dealt*0.04); gainCharge(u,dealt*0.04); } // 与えたダメージ×4%（両ゲージ分）
+          else gainCharge(u,cgStats(u.key).atkCharge||0);
+        }
+        else if(tgt.type==="unit"){
           var ev=clamp(5+(effJst(tgt.o)-effJst(u))*0.08,0,40);
           if(Math.random()*100>=ev){
             var dmg=unitAttackDmg(u,false,effDfdU(tgt.o),tgt.o.hp);
             damageUnit(u,tgt.o,dmg);
             fxShot(u.x,u.y,tgt.o.x,tgt.o.y,u.side,false);
-            if(u.key==="cota"||u.key==="takahashi") fxRing(tgt.o.x,tgt.o.y,(tgt.o.r||16)+16,u.side); // 範囲攻撃キャラは着弾点にも円を表示
-            gainCharge(u,u.key==="cota"?dmg*0.04:(cgStats(u.key).atkCharge||0));
-            if(u.key==="cota") gainCharge(u,dmg*0.04);
+            gainCharge(u,cgStats(u.key).atkCharge||0);
           } else {
             fxShot(u.x,u.y,tgt.o.x,tgt.o.y,u.side,true); // 回避：玉が外れて薄くなる
           }
@@ -6338,8 +6386,7 @@ function updateUnit(u,dt){
           var dmg2=unitAttackDmg(u,true,effDfdT(tgt.o),tgt.o.hp);
           damageTower(u,tgt.o,dmg2);
           fxShot(u.x,u.y,tgt.o.x,tgt.o.y,u.side,false);
-          if(u.key==="cota"||u.key==="takahashi") fxRing(tgt.o.x,tgt.o.y,(tgt.o.r||40)+10,u.side);
-          gainCharge(u,u.key==="cota"?dmg2*0.04:(cgStats(u.key).atkCharge||0));
+          gainCharge(u,cgStats(u.key).atkCharge||0);
         }
       }
     }
