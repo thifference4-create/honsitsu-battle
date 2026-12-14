@@ -1001,7 +1001,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="panel">
       <h2>ルールメモ</h2>
       <p class="small">エリクサーは最大10（開始5、1個/2.8秒回復。残り120秒で2倍速、延長は3倍速）。カードを選んで自陣をタップすると配置できます。ユニットは自動で敵陣へ進み、近い敵やタワーを攻撃します。キングタワーを落とすと即勝利（3クラウン）。同じキャラを3回置くと、次にそのキャラが手札に来たとき紫炎のハイチャ札になり、置くと20秒間ハイチャ状態になります（攻撃頻度アップ＋配置時にスキルチャージ済み）。</p>
-      <p class="small">ハイチャ中の特別効果：タカヒロ＝《軍艦大和》でタワーを含む一番近い敵へテレポートし沈黙4秒（最も近いのがタワーならタワーへダメージのみで連鎖なし。沈黙成功時のみ一番近い沈黙でない敵へ連鎖テレポート、チャージ消費は連鎖全体で1回）、コイク＝スキルが半径80の範囲沈黙（3秒）、ドラゴンワン＝出現時半径50以内の敵全員（タワー含む）に120ダメージ、ハルキ＝回復範囲80・20/2秒・溢れた分はシールド、コシー＝シールド範囲140・量1.5倍・減衰20秒、ミナガワ＝死の宣言で30%即死、CoTa＝範囲攻撃160・ダメージ上限が最大HP25%、Ryo-kun＝HP2.5倍・肩代わり65%・範囲拡大、Fuji-san＝シュンモード固定15ダメージ、タカハシ＝配置時ステージ+2・範囲180・対象無制限、Higashisu＝%ダメージ+5ポイント＋突進速度2.5倍、K-Tha＝覚醒（カラオケ＋イースト両方）、Ayumu＝回避奪取2倍、OKZK＝《すいとう》2.5秒ごと・回避-25。</p>
+      <p class="small">ハイチャ中の特別効果：タカヒロ＝《軍艦大和》でタワーを含む一番近い敵へテレポートし沈黙4秒（最も近いのがタワーならタワーへダメージのみで連鎖なし。沈黙成功時のみ一番近い沈黙でない敵へ連鎖テレポート、チャージ消費は連鎖全体で1回）、コイク＝ハイチャ中は射程4倍（50→200）・スキルは従来どおり沈黙付与、ドラゴンワン＝出現時半径50以内の敵全員（タワー含む）に120ダメージ、ハルキ＝回復範囲80・20/2秒・溢れた分はシールド、コシー＝シールド範囲140・量1.5倍・減衰20秒、ミナガワ＝死の宣言で30%即死、CoTa＝範囲攻撃160・ダメージ上限が最大HP25%、Ryo-kun＝HP2.5倍・肩代わり65%・範囲拡大、Fuji-san＝シュンモード固定15ダメージ、タカハシ＝配置時ステージ+2・範囲180・対象無制限、Higashisu＝%ダメージ+5ポイント＋突進速度2.5倍、K-Tha＝覚醒（カラオケ＋イースト両方）、Ayumu＝回避奪取2倍、OKZK＝《すいとう》2.5秒ごと・回避-25。</p>
     </div>
   </section>
 
@@ -1134,6 +1134,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月14日（最新）</p>
       <ul class="update-list">
+        <li><strong>キャッスルガーディング：コイクのハイチャ特別効果を変更</strong>：半径80の範囲沈黙（3秒）を廃止し、ハイチャ状態の間だけ射程が4倍（50→200）になるようになりました。スキルはハイチャ中も従来どおり一番近い敵1体へ沈黙を付与します（ハイチャ終了後は射程が通常の50に戻ります）。CPU戦・フレンドバトルでも同じ効果です。</li>
         <li><strong>キャッスルガーディング：タカヒロの連鎖テレポートの対象選択を修正</strong>：ハイチャ中の《軍艦大和》の最初のテレポート先は、ユニット優先ではなく、タワーを含む「一番近い敵」になりました。最も近い敵がタワーの場合はタワーへテレポートしてダメージを与え、沈黙が付かないため連鎖は始まりません。沈黙付与に成功した場合に限り、沈黙でない敵への連鎖が始まります。</li>
         <li><strong>キャッスルガーディング：タカヒロ／ドラゴンワンのハイチャ特別効果を変更</strong>：タカヒロは《軍艦大和》で一番近い敵にテレポートしてダメージ＋沈黙4秒を与え、沈黙付与に成功し、かつ沈黙でない敵が残っている限り、一番近い沈黙でない敵へ連鎖テレポートして同じ効果を繰り返します（スキルチャージの消費は連鎖全体で1回。非ハイチャ時は従来どおり1回だけ）。ドラゴンワンは即死ライン25%を廃止し（通常の12.5%に戻ります）、ハイチャ札で出現した瞬間に半径50以内の敵全員（タワー含む）へ120ダメージを与えるようになりました。CPU戦・フレンドバトルでも同じ効果です。</li>
         <li><strong>キャッスルガーディング：ハイチャ特別効果を追加</strong>：紫炎のハイチャ札で登場したキャラは、ハイチャ中（20秒）の共通効果（攻撃頻度アップ＋配置時にスキルチャージ済み）に加えて、キャラ別の特別効果を持ちます。タカヒロ＝《軍艦大和》の沈黙4秒、コイク＝半径80の範囲沈黙（3秒）、ドラゴンワン＝即死ライン25%未満、ハルキ＝回復範囲80・20/2秒・溢れはシールド、コシー＝シールド範囲140・量1.5倍・減衰20秒、ミナガワ＝死の宣言で30%即死、CoTa＝範囲160・上限25%、Fuji-san＝シュン固定15、タカハシ＝配置時ステージ+2・範囲180・対象無制限、Higashisu＝%ダメージ+5、K-Tha＝覚醒（両モード）、Ayumu＝奪取2倍、OKZK＝《すいとう》2.5秒ごと・回避-25（Ryo-kunは従来のHP2.5倍・肩代わり65%のまま）。CPU戦・フレンドバトルでも同じ効果です。</li>
@@ -5902,7 +5903,7 @@ function cgInterval(k){ return CG_INTERVAL[k]||1.15; }
 function cgRadius(k){ if(k==="ryo"||k==="ktha") return 20; if(k==="cota") return 18; return 16; }
 var CG_CROSS={koiku:1,haruki:1,ktha:1,okzk:1,ayumu:1};
 // ハイチャ札で登場したキャラの特別効果（ハイチャ中＝20秒間。ryoは既存効果のみ）
-var CG_HYPER_DESC={takahiro:"《軍艦大和》一番近い敵（タワー含む）へ沈黙4秒・成功で連鎖",koiku:"スキルが半径80の範囲沈黙（3秒）",dragon1:"出現時半径50以内の敵に120ダメージ",haruki:"回復範囲80・20/2秒・溢れはシールド",koshii:"シールド範囲140・量1.5倍・減衰20秒",minagawa:"死の宣言で即死30%",cota:"範囲160・ダメージ上限25%",ryo:"HP2.5倍・肩代わり65%・範囲拡大",fuji:"シュンモード固定15ダメージ",takahashi:"配置時ステージ+2・範囲180・対象無制限",higashisu:"%ダメージ+5ポイント",ktha:"覚醒（カラオケ＋イースト両方）",ayumu:"回避奪取2倍",okzk:"《すいとう》2.5秒ごと・回避-25"};
+var CG_HYPER_DESC={takahiro:"《軍艦大和》一番近い敵（タワー含む）へ沈黙4秒・成功で連鎖",koiku:"ハイチャ中は射程4倍（50→200）・スキル沈黙成功で半径20へ連鎖沈黙（1ターン・累積なし）",dragon1:"出現時半径50以内の敵に120ダメージ",haruki:"回復範囲80・20/2秒・溢れはシールド",koshii:"シールド範囲140・量1.5倍・減衰20秒",minagawa:"死の宣言で即死30%",cota:"範囲160・ダメージ上限25%",ryo:"HP2.5倍・肩代わり65%・範囲拡大",fuji:"シュンモード固定15ダメージ",takahashi:"配置時ステージ+2・範囲180・対象無制限",higashisu:"%ダメージ+5ポイント",ktha:"覚醒（カラオケ＋イースト両方）",ayumu:"回避奪取2倍",okzk:"《すいとう》2.5秒ごと・回避-25"};
 var CG_COLORS={takahiro:"#2563eb",koiku:"#db2777",dragon1:"#dc2626",haruki:"#f59e0b",koshii:"#0891b2",minagawa:"#7c3aed",cota:"#0d9488",ryo:"#16a34a",fuji:"#ea580c",takahashi:"#4f46e5",higashisu:"#059669",ktha:"#be185d",ayumu:"#0284c7",okzk:"#9333ea"};
 var CG_DIFFS={
   yowai:{name:"よわい",react:2.5,decks:[["takahiro","ayumu","okzk","haruki","fuji","cota","ktha","dragon1"],["koiku","haruki","koshii","takahashi","okzk","fuji","ayumu","takahiro"]]},
@@ -6218,14 +6219,30 @@ function fireSkill(u){
       ne=nearestEnemy(u,640,true);
       if(ne){ fxThread(u.x,u.y,ne.o.x,ne.o.y,u.side); u.boostPct=15; u.boostUntil=G.t+6;
         alliesWithin(u,80,true).forEach(function(a){ a.o.dfdBuffPct=15; a.o.dfdBuffUntil=G.t+6; });
-        if(hyperActive(u)){ // ハイチャ特別：対象を中心に半径80の範囲沈黙（3秒）
-          fxRing(ne.o.x,ne.o.y,80,u.side);
-          splashTargets(ne.o.x,ne.o.y,80,foeOf(S)).units.forEach(function(e){ e.silenceUntil=Math.max(e.silenceUntil,G.t+3); });
-          cgLog(cgName(u.key)+" のスキル：半径80の範囲沈黙（3秒）！");
-        } else {
-          ne.o.silenceUntil=Math.max(ne.o.silenceUntil,G.t+4);
-          cgLog(cgName(u.key)+" のスキル："+cgName(ne.o.key)+" を沈黙させた");
-        } }
+        // スキル本体は従来どおり一番近い敵1体へ沈黙付与（4秒）。ハイチャ特別は射程4倍＋連鎖沈黙
+        var wasSilenced=G.t<ne.o.silenceUntil;
+        ne.o.silenceUntil=Math.max(ne.o.silenceUntil,G.t+4);
+        var chainN=0;
+        if(hyperActive(u)&&!wasSilenced){
+          // ハイチャ特別：沈黙付与に成功したら、その敵の半径20以内の敵へ1ターン（2秒）の連鎖沈黙。
+          // 連鎖で沈黙した敵からもさらに半径20以内の敵へ連鎖する。すでに沈黙中の敵には付与せず
+          // 残り時間も延びない（累積なし）ため、その敵からは連鎖も続かない
+          var cF=foeOf(S), cSeen={}, cQueue=[ne.o];
+          cSeen[ne.o.uid]=1;
+          while(cQueue.length){
+            var cSrc=cQueue.shift(), cHit=false;
+            cF.units.forEach(function(e){
+              if(cSeen[e.uid]||!hittable(e)||G.t<e.silenceUntil) return;
+              if(edgeD(cSrc.x,cSrc.y,cSrc.r,e.x,e.y,e.r)>20) return;
+              cSeen[e.uid]=1; e.silenceUntil=G.t+2; chainN++; cHit=true;
+              fxThread(cSrc.x,cSrc.y,e.x,e.y,u.side);
+              cQueue.push(e);
+            });
+            if(cHit) fxRing(cSrc.x,cSrc.y,20+cSrc.r,u.side);
+          }
+        }
+        cgLog(cgName(u.key)+" のスキル："+cgName(ne.o.key)+" を沈黙させた"+(chainN?"（連鎖沈黙でさらに"+chainN+"体）":""));
+      }
       break; }
     case "dragon1":{
       ne=nearestEnemy(u,1e9,false); if(!ne) break;
@@ -6398,7 +6415,8 @@ function updateUnit(u,dt){
   var tgt=u.target; if(!tgt) return;
   var tx=tgt.o.x, ty=tgt.o.y, tr=tgt.o.r||16;
   var cdist=dist2(u.x,u.y,tx,ty), edist=cdist-u.r-tr;
-  var inRange=tgt.type!=="follow"&&edist<=(u.key==="higashisu"?80:50);
+  var atkRange=u.key==="higashisu"?80:(u.key==="koiku"&&hyperActive(u)?200:50); // ハイチャ特別：koikuはハイチャ中だけ射程4倍（50→200）。終了後は通常の50に戻る
+  var inRange=tgt.type!=="follow"&&edist<=atkRange;
   // --- 攻撃 ---
   if(inRange){
     u.vx*=0.8; u.vy*=0.8;
