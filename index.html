@@ -1000,7 +1000,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
     <div class="panel">
       <h2>ルールメモ</h2>
-      <p class="small">エリクサーは最大10（開始5、1個/2.8秒回復。残り120秒で2倍速、延長は3倍速）。カードを選んで自陣をタップすると配置できます。ユニットは自動で敵陣へ進み、近い敵やタワーを攻撃します。キングタワーを落とすと即勝利（3クラウン）。同じキャラを3回置くと、次にそのキャラが手札に来たとき紫炎のハイチャ札になり、置くと20秒間ハイチャ状態になります。</p>
+      <p class="small">エリクサーは最大10（開始5、1個/2.8秒回復。残り120秒で2倍速、延長は3倍速）。カードを選んで自陣をタップすると配置できます。ユニットは自動で敵陣へ進み、近い敵やタワーを攻撃します。キングタワーを落とすと即勝利（3クラウン）。同じキャラを3回置くと、次にそのキャラが手札に来たとき紫炎のハイチャ札になり、置くと20秒間ハイチャ状態になります（攻撃頻度アップ＋配置時にスキルチャージ済み）。</p>
+      <p class="small">ハイチャ中の特別効果：タカヒロ＝《軍艦大和》でタワーを含む一番近い敵へテレポートし沈黙4秒（最も近いのがタワーならタワーへダメージのみで連鎖なし。沈黙成功時のみ一番近い沈黙でない敵へ連鎖テレポート、チャージ消費は連鎖全体で1回）、コイク＝スキルが半径80の範囲沈黙（3秒）、ドラゴンワン＝出現時半径50以内の敵全員（タワー含む）に120ダメージ、ハルキ＝回復範囲80・20/2秒・溢れた分はシールド、コシー＝シールド範囲140・量1.5倍・減衰20秒、ミナガワ＝死の宣言で30%即死、CoTa＝範囲攻撃160・ダメージ上限が最大HP25%、Ryo-kun＝HP2.5倍・肩代わり65%・範囲拡大、Fuji-san＝シュンモード固定15ダメージ、タカハシ＝配置時ステージ+2・範囲180・対象無制限、Higashisu＝%ダメージ+5ポイント＋突進速度2.5倍、K-Tha＝覚醒（カラオケ＋イースト両方）、Ayumu＝回避奪取2倍、OKZK＝《すいとう》2.5秒ごと・回避-25。</p>
     </div>
   </section>
 
@@ -1131,7 +1132,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月11日（最新）</p>
+      <p class="update-date">2026年12月14日（最新）</p>
+      <ul class="update-list">
+        <li><strong>キャッスルガーディング：タカヒロの連鎖テレポートの対象選択を修正</strong>：ハイチャ中の《軍艦大和》の最初のテレポート先は、ユニット優先ではなく、タワーを含む「一番近い敵」になりました。最も近い敵がタワーの場合はタワーへテレポートしてダメージを与え、沈黙が付かないため連鎖は始まりません。沈黙付与に成功した場合に限り、沈黙でない敵への連鎖が始まります。</li>
+        <li><strong>キャッスルガーディング：タカヒロ／ドラゴンワンのハイチャ特別効果を変更</strong>：タカヒロは《軍艦大和》で一番近い敵にテレポートしてダメージ＋沈黙4秒を与え、沈黙付与に成功し、かつ沈黙でない敵が残っている限り、一番近い沈黙でない敵へ連鎖テレポートして同じ効果を繰り返します（スキルチャージの消費は連鎖全体で1回。非ハイチャ時は従来どおり1回だけ）。ドラゴンワンは即死ライン25%を廃止し（通常の12.5%に戻ります）、ハイチャ札で出現した瞬間に半径50以内の敵全員（タワー含む）へ120ダメージを与えるようになりました。CPU戦・フレンドバトルでも同じ効果です。</li>
+        <li><strong>キャッスルガーディング：ハイチャ特別効果を追加</strong>：紫炎のハイチャ札で登場したキャラは、ハイチャ中（20秒）の共通効果（攻撃頻度アップ＋配置時にスキルチャージ済み）に加えて、キャラ別の特別効果を持ちます。タカヒロ＝《軍艦大和》の沈黙4秒、コイク＝半径80の範囲沈黙（3秒）、ドラゴンワン＝即死ライン25%未満、ハルキ＝回復範囲80・20/2秒・溢れはシールド、コシー＝シールド範囲140・量1.5倍・減衰20秒、ミナガワ＝死の宣言で30%即死、CoTa＝範囲160・上限25%、Fuji-san＝シュン固定15、タカハシ＝配置時ステージ+2・範囲180・対象無制限、Higashisu＝%ダメージ+5、K-Tha＝覚醒（両モード）、Ayumu＝奪取2倍、OKZK＝《すいとう》2.5秒ごと・回避-25（Ryo-kunは従来のHP2.5倍・肩代わり65%のまま）。CPU戦・フレンドバトルでも同じ効果です。</li>
+      </ul>
+      <p class="update-date">2026年12月11日</p>
       <ul class="update-list">
         <li><strong>新モード「キャッスルガーディング」を追加</strong>：クラッシュ・ロワイヤル風のリアルタイムレーン対戦です。14キャラから8体のデッキを組み、エリクサーを管理しながらタワーを攻め落とします（CPU戦4段階＋ルームコード対人戦）。同じキャラを3回置くと次の札が紫炎のハイチャ札になり、置くと20秒間ハイチャ状態になります。キャラ別の特殊ルール（takahiroのテレポート《軍艦大和》、higashisuの突進、ryoの肩代わり半径250など）も実装しました。</li>
         <li><strong>ハイチャーの演出を紫の炎に変更</strong>：ハイチャー中のキャラカード全体が紫がかるようになり、枠が溶けるようにゆらめきながら紫の炎が上下に燃える演出になりました。アバターは肌がピンク色に染まり、赤い目が光ります。ハイチャーのバッジ・バナー表示やHPゲージの仕様は従来通りです。</li>
@@ -5894,6 +5901,8 @@ var CG_INTERVAL={takahashi:1.4,cota:1.3,dragon1:1.25,ayumu:0.95};
 function cgInterval(k){ return CG_INTERVAL[k]||1.15; }
 function cgRadius(k){ if(k==="ryo"||k==="ktha") return 20; if(k==="cota") return 18; return 16; }
 var CG_CROSS={koiku:1,haruki:1,ktha:1,okzk:1,ayumu:1};
+// ハイチャ札で登場したキャラの特別効果（ハイチャ中＝20秒間。ryoは既存効果のみ）
+var CG_HYPER_DESC={takahiro:"《軍艦大和》一番近い敵（タワー含む）へ沈黙4秒・成功で連鎖",koiku:"スキルが半径80の範囲沈黙（3秒）",dragon1:"出現時半径50以内の敵に120ダメージ",haruki:"回復範囲80・20/2秒・溢れはシールド",koshii:"シールド範囲140・量1.5倍・減衰20秒",minagawa:"死の宣言で即死30%",cota:"範囲160・ダメージ上限25%",ryo:"HP2.5倍・肩代わり65%・範囲拡大",fuji:"シュンモード固定15ダメージ",takahashi:"配置時ステージ+2・範囲180・対象無制限",higashisu:"%ダメージ+5ポイント",ktha:"覚醒（カラオケ＋イースト両方）",ayumu:"回避奪取2倍",okzk:"《すいとう》2.5秒ごと・回避-25"};
 var CG_COLORS={takahiro:"#2563eb",koiku:"#db2777",dragon1:"#dc2626",haruki:"#f59e0b",koshii:"#0891b2",minagawa:"#7c3aed",cota:"#0d9488",ryo:"#16a34a",fuji:"#ea580c",takahashi:"#4f46e5",higashisu:"#059669",ktha:"#be185d",ayumu:"#0284c7",okzk:"#9333ea"};
 var CG_DIFFS={
   yowai:{name:"よわい",react:2.5,decks:[["takahiro","ayumu","okzk","haruki","fuji","cota","ktha","dragon1"],["koiku","haruki","koshii","takahashi","okzk","fuji","ayumu","takahiro"]]},
@@ -6009,11 +6018,19 @@ function deploy(S,handIdx,x,y){
     dfdDownPct:0,dfdDownUntil:0,atkDownPct:0,atkDownUntil:0,invUntil:0,dash:null,deathTimers:[],
     auraT:0,shoulderWin:0,shoulderUsed:0,nextAtkBoost:0,dmgCutUntil:0,retarget:0,target:null,suitouT:0};
   if(card.hyper&&card.key==="ryo"){ u.maxHp=Math.round(st.hp*2.5); u.hp=u.maxHp; }
+  if(card.hyper&&card.key==="takahashi") u.stage=2; // ハイチャ特別：配置時にステージ+2
   u.uid=G.uidC++;
   if(card.hyper) u.hyperUntil=G.t+20;
   S.units.push(u);
   S.deployCount[card.key]=(S.deployCount[card.key]||0)+1;
-  if(card.hyper){ S.deployCount[card.key]=0; cgLog((S.isCpu?"CPU":"あなた")+"の "+cgName(card.key)+" がハイチャ状態で登場！（20秒）"); }
+  if(card.hyper){ S.deployCount[card.key]=0; cgLog((S.isCpu?"CPU":"あなた")+"の "+cgName(card.key)+" がハイチャ状態で登場！（20秒・特別効果："+(CG_HYPER_DESC[card.key]||"")+"）"); }
+  if(card.hyper&&card.key==="dragon1"){ // ハイチャ特別：出現した瞬間、半径50以内の敵全員（タワー含む）に120ダメージ
+    fxRing(u.x,u.y,50,u.side);
+    var sp=splashTargets(u.x,u.y,50,foeOf(S));
+    sp.units.forEach(function(e){ damageUnit(u,e,120); });
+    sp.towers.forEach(function(tw){ damageTower(u,tw,120); });
+    if(sp.units.length||sp.towers.length) cgLog(cgName(u.key)+" の出現ダメージ！ 半径50以内の敵に120ダメージ");
+  }
   S.queue.push(card.key);
   S.hand[handIdx]=drawCard(S);
   if(!S.isCpu){ G.sel=-1; updateHud(); }
@@ -6027,6 +6044,7 @@ function dist2(ax,ay,bx,by){ var dx=ax-bx,dy=ay-by; return Math.sqrt(dx*dx+dy*dy
 function edgeD(ax,ay,ar,bx,by,br){ return dist2(ax,ay,bx,by)-ar-br; }
 function hittable(u){ return u.hp>0&&u.age>=0.3; }
 function effJst(u){ var j=u.jst+(G.t<u.jstModUntil?u.jstMod:0); return Math.max(0,j); }
+function hyperActive(u){ return !!u.hyper&&!!G&&G.t<u.hyperUntil; } // ハイチャ特別効果は20秒のハイチャ中だけ効く
 function effAtk(u){ var a=u.atk+(u.key==="takahashi"?(u.stage||0)*15:0); if(G.t<u.atkDownUntil) a*=1-(u.atkDownPct||0)/100; return Math.max(0,a); }
 function effDfdU(u){ var d=u.dfd; if(G.t<u.dfdDownUntil) d*=1-(u.dfdDownPct||0)/100; if(G.t<(u.dfdBuffUntil||0)) d*=1+(u.dfdBuffPct||0)/100; return Math.max(0,d); }
 function effDfdT(tw){ var d=tw.dfd; if(G.t<tw.dfdDownUntil) d*=1-(tw.dfdDownPct||0)/100; return Math.max(0,d); }
@@ -6110,13 +6128,14 @@ function damageTower(atkU,tw,dmg){
 }
 function unitAttackDmg(u,tgtIsTower,tgtDfd,tgtHp,tgtMaxHp){
   var st=cgStats(u.key), mult=boostMult(u); u.nextAtkBoost=0;
+  if(u.key==="fuji"&&!tgtIsTower&&hyperActive(u)&&G.t<u.invUntil) return 15; // ハイチャ特別：シュンモード中は固定15ダメージ（DFD無視）
   if(u.key==="cota"){
     if(tgtIsTower) return 8; // タワーへは固定8/発
     var cd=Math.max(3,(effDfdU(u)-tgtDfd)*0.51)*mult; // ダメージ＝max(3, (自DFD−相手DFD)×0.51)
-    if(tgtMaxHp) cd=Math.min(cd,tgtMaxHp*0.18); // 1発上限は相手最大HPの18%
+    if(tgtMaxHp) cd=Math.min(cd,tgtMaxHp*(hyperActive(u)?0.25:0.18)); // 1発上限は相手最大HPの18%（ハイチャ特別：25%）
     return cd;
   }
-  if(u.key==="higashisu"){ var d=Math.max(5,(tgtHp||0)*0.15)*mult; if(tgtIsTower) d=Math.min(45,d); return d; }
+  if(u.key==="higashisu"){ var d=Math.max(5,(tgtHp||0)*(hyperActive(u)?0.20:0.15))*mult; if(tgtIsTower) d=Math.min(45,d); return d; } // ハイチャ特別：%ダメージ+5ポイント（通常・突進）
   return cgBaseDmg(effAtk(u),tgtDfd)*mult;
 }
 function gainCharge(u,amt){ u.charge=Math.min(5,u.charge+amt); }
@@ -6169,23 +6188,44 @@ function fireSkill(u){
   var ne;
   switch(u.key){
     case "takahiro":{
-      ne=nearestEnemy(u,1e9,false); if(!ne) break;
-      var t=ne.o, dir=u.side==="P"?1:-1;
-      u.x=t.x; u.y=t.y+dir*(t.r+u.r+2);
-      if(u.hyper){ // テレポート直後、半径60以内の敵（タワー除く）を目の前に集める
-        enemiesWithin(u,60+40,true).forEach(function(e){ e.o.x=u.x+(Math.random()*16-8); e.o.y=u.y-dir*(u.r+e.o.r+2); });
+      var tHyp=hyperActive(u);
+      // ハイチャ特別：沈黙4秒。最初のテレポート先はタワーを含む一番近い敵（ユニット優先にしない）。
+      // 最も近い敵がタワーの場合はタワーへテレポートしてダメージを与え、沈黙が成立しないので連鎖は始まらない。
+      // 沈黙付与に成功した場合に限り、沈黙でない敵ユニットへの連鎖を開始し、成功が続く限り繰り返す（チャージ消費は連鎖全体で1回）
+      ne=nearestEnemy(u,1e9,false);
+      if(!ne) break;
+      var dmg=st.skillDmg||30, hops=0, hitTower=false;
+      while(ne&&hops<32){
+        var t=ne.o, dir=u.side==="P"?1:-1, ox=u.x, oy=u.y;
+        u.x=t.x; u.y=t.y+dir*(t.r+u.r+2);
+        if(hops>0) fxThread(ox,oy,u.x,u.y,u.side); // 連鎖テレポートの軌跡
+        hops++;
+        var silencedOk=false;
+        if(ne.type==="unit"){
+          damageUnit(u,t,dmg*boostMult(u));
+          if(t.hp>0&&G.t>=t.invUntil){ t.silenceUntil=Math.max(t.silenceUntil,G.t+(tHyp?4:2)); silencedOk=true; }
+          else if(!tHyp&&t.hp>0) t.silenceUntil=Math.max(t.silenceUntil,G.t+2); // 非ハイチャ時は従来どおり
+        } else { hitTower=true; damageTower(u,t,dmg*boostMult(u)); } // タワーには沈黙が付かないため silencedOk は false のまま＝連鎖は始まらない
+        fxShot(u.x,u.y,t.x,t.y,u.side,false);
+        if(!tHyp||!silencedOk||G.over||u.hp<=0) break;
+        var F=foeOf(S), best=null, bd=1e9;
+        F.units.forEach(function(e){ if(!hittable(e)||G.t<e.silenceUntil) return; var d=edgeD(u.x,u.y,u.r,e.x,e.y,e.r); if(d<bd){bd=d;best=e;} });
+        ne=best?{type:"unit",o:best}:null;
       }
-      var dmg=st.skillDmg||30;
-      if(ne.type==="unit"){ damageUnit(u,t,dmg*boostMult(u)); if(t.hp>0) t.silenceUntil=G.t+2; }
-      else damageTower(u,t,dmg*boostMult(u));
-      fxShot(u.x,u.y,t.x,t.y,u.side,false);
-      cgLog(cgName(u.key)+"《軍艦大和》！ テレポートして沈黙を与えた");
+      cgLog(cgName(u.key)+"《軍艦大和》！ "+(hops>1?hops+"体に連鎖テレポートして沈黙を与えた":(hitTower?"タワーへテレポートしてダメージを与えた（沈黙は付かず連鎖なし）":"テレポートして沈黙を与えた")));
       break; }
     case "koiku":{
       ne=nearestEnemy(u,640,true);
-      if(ne){ ne.o.silenceUntil=G.t+4; fxThread(u.x,u.y,ne.o.x,ne.o.y,u.side); u.boostPct=15; u.boostUntil=G.t+6;
+      if(ne){ fxThread(u.x,u.y,ne.o.x,ne.o.y,u.side); u.boostPct=15; u.boostUntil=G.t+6;
         alliesWithin(u,80,true).forEach(function(a){ a.o.dfdBuffPct=15; a.o.dfdBuffUntil=G.t+6; });
-        cgLog(cgName(u.key)+" のスキル："+cgName(ne.o.key)+" を沈黙させた"); }
+        if(hyperActive(u)){ // ハイチャ特別：対象を中心に半径80の範囲沈黙（3秒）
+          fxRing(ne.o.x,ne.o.y,80,u.side);
+          splashTargets(ne.o.x,ne.o.y,80,foeOf(S)).units.forEach(function(e){ e.silenceUntil=Math.max(e.silenceUntil,G.t+3); });
+          cgLog(cgName(u.key)+" のスキル：半径80の範囲沈黙（3秒）！");
+        } else {
+          ne.o.silenceUntil=Math.max(ne.o.silenceUntil,G.t+4);
+          cgLog(cgName(u.key)+" のスキル："+cgName(ne.o.key)+" を沈黙させた");
+        } }
       break; }
     case "dragon1":{
       ne=nearestEnemy(u,1e9,false); if(!ne) break;
@@ -6205,13 +6245,14 @@ function fireSkill(u){
       });
       cgLog(cgName(u.key)+" のウルト：味方を回復した"); break; }
     case "koshii":{
-      fxRing(u.x,u.y,90+u.r,u.side);
-      alliesWithin(u,90,true).forEach(function(a){ a.o.shield=Math.max(a.o.shield,45); a.o.shieldDecay=4.5; cleanseUnit(a.o); });
-      var S2=sideOfUnit(u); S2.towers.forEach(function(t){ if(t.alive&&edgeD(u.x,u.y,u.r,t.x,t.y,t.r)<=90) t.shield=Math.max(t.shield,60); });
-      cgLog(cgName(u.key)+" のスキル：シールド45を付与（10秒で減衰）"); break; }
+      var kHyp=hyperActive(u), kRange=kHyp?140:90, kShield=kHyp?67.5:45; // ハイチャ特別：範囲140・シールド量1.5倍・減衰20秒
+      fxRing(u.x,u.y,kRange+u.r,u.side);
+      alliesWithin(u,kRange,true).forEach(function(a){ a.o.shield=Math.max(a.o.shield,kShield); a.o.shieldDecay=kShield/(kHyp?20:10); cleanseUnit(a.o); });
+      var S2=sideOfUnit(u); S2.towers.forEach(function(t){ if(t.alive&&edgeD(u.x,u.y,u.r,t.x,t.y,t.r)<=kRange) t.shield=Math.max(t.shield,kHyp?90:60); });
+      cgLog(cgName(u.key)+" のスキル：シールド"+kShield+"を付与（"+(kHyp?20:10)+"秒で減衰）"); break; }
     case "minagawa":{
       ne=nearestEnemy(u,1e9,false); if(!ne) break;
-      G.deathTimers.push({target:ne.o,isTower:ne.type==="tower",at:G.t+4});
+      G.deathTimers.push({target:ne.o,isTower:ne.type==="tower",at:G.t+4,prob:hyperActive(u)?0.30:0}); // ハイチャ特別：発動時に30%で即死
       fxThread(u.x,u.y,ne.o.x,ne.o.y,u.side);
       cgLog(cgName(u.key)+" の死の宣言！ 4秒後に発動する"); break; }
     case "cota":{
@@ -6231,20 +6272,29 @@ function fireSkill(u){
         cgLog(cgName(u.key)+" が突進した！");
       } else {
         fxRing(u.x,u.y,80+u.r,u.side);
+        var hPct=hyperActive(u)?0.20:0.15; // ハイチャ特別：%ダメージ+5ポイント（ウルト）
         enemiesWithin(u,80,false).forEach(function(en){ var o=en.o;
-          if(en.type==="unit") damageUnit(u,o,Math.max(15,o.maxHp*0.15));
-          else damageTower(u,o,Math.min(o.maxHp*0.08,Math.max(15,o.maxHp*0.15))); });
+          if(en.type==="unit") damageUnit(u,o,Math.max(15,o.maxHp*hPct));
+          else damageTower(u,o,Math.min(o.maxHp*0.08,Math.max(15,o.maxHp*hPct))); });
         cgLog(cgName(u.key)+"《クソゲー》！");
       }
       break; }
     case "ktha":{
-      u.modeFocus=!u.modeFocus;
-      if(u.modeFocus){ u.jstMod=75; u.jstModUntil=G.t+6; u.dfdBuffPct=10; u.dfdBuffUntil=G.t+6; cgLog(cgName(u.key)+" は集中モード"); }
-      else { fxRing(u.x,u.y,80+u.r,u.side); alliesWithin(u,80,true).forEach(function(a){ a.o.hp=Math.min(a.o.maxHp,a.o.hp+15); }); u.boostPct=10; u.boostUntil=G.t+6; cgLog(cgName(u.key)+" はカラオケモード：味方を回復"); }
+      if(hyperActive(u)){ // ハイチャ特別：覚醒状態＝カラオケ＋集中（イースト）両方の効果（モード切替はしない）
+        u.jstMod=75; u.jstModUntil=G.t+6; u.dfdBuffPct=10; u.dfdBuffUntil=G.t+6;
+        fxRing(u.x,u.y,80+u.r,u.side); alliesWithin(u,80,true).forEach(function(a){ a.o.hp=Math.min(a.o.maxHp,a.o.hp+15); });
+        u.boostPct=10; u.boostUntil=G.t+6;
+        cgLog(cgName(u.key)+" は覚醒モード（カラオケ＋イースト両方）！");
+      } else {
+        u.modeFocus=!u.modeFocus;
+        if(u.modeFocus){ u.jstMod=75; u.jstModUntil=G.t+6; u.dfdBuffPct=10; u.dfdBuffUntil=G.t+6; cgLog(cgName(u.key)+" は集中モード"); }
+        else { fxRing(u.x,u.y,80+u.r,u.side); alliesWithin(u,80,true).forEach(function(a){ a.o.hp=Math.min(a.o.maxHp,a.o.hp+15); }); u.boostPct=10; u.boostUntil=G.t+6; cgLog(cgName(u.key)+" はカラオケモード：味方を回復"); }
+      }
       break; }
     case "ayumu":{
       ne=nearestEnemy(u,400,true);
-      if(ne){ ne.o.jstMod=-85; ne.o.jstModUntil=G.t+4; fxThread(u.x,u.y,ne.o.x,ne.o.y,u.side); u.jstMod=85; u.jstModUntil=G.t+4; cgLog(cgName(u.key)+" は回避をうばった"); }
+      if(ne){ var stealAmt=hyperActive(u)?170:85; // ハイチャ特別：JST奪取量2倍
+        ne.o.jstMod=-stealAmt; ne.o.jstModUntil=G.t+4; fxThread(u.x,u.y,ne.o.x,ne.o.y,u.side); u.jstMod=stealAmt; u.jstModUntil=G.t+4; cgLog(cgName(u.key)+" は回避をうばった"); }
       break; }
     case "okzk":{
       fxRing(u.x,u.y,80+u.r,u.side);
@@ -6282,16 +6332,21 @@ function updateUnit(u,dt){
   if(u.shield>0&&u.shieldDecay>0) u.shield=Math.max(0,u.shield-u.shieldDecay*dt);
   if(u.key==="ktha") gainCharge(u,1.25*dt); // 自動チャージ（1ターン2.5→秒換算）
   if(!u.gadgetDone&&u.age>=u.gadgetAt){ u.gadgetDone=true; fireGadget(u); }
-  if(u.key==="haruki"){ // 半径40以内の味方を2秒ごとに10回復（タワー含む）
+  if(u.key==="haruki"){ // 半径40以内の味方を2秒ごとに10回復（タワー含む）。ハイチャ特別：半径80・20回復・溢れた分はシールド
     u.auraT+=dt;
-    if(u.auraT>=2){ u.auraT-=2; fxRing(u.x,u.y,40+u.r,u.side);
-      alliesWithin(u,40,false).forEach(function(a){ if(a.o===u) return;
-        if(a.type==="unit") a.o.hp=Math.min(a.o.maxHp,a.o.hp+10); else healTower(a.o,10); });
+    if(u.auraT>=2){ u.auraT-=2;
+      var haHyp=hyperActive(u), haRange=haHyp?80:40, haHeal=haHyp?20:10;
+      fxRing(u.x,u.y,haRange+u.r,u.side);
+      alliesWithin(u,haRange,false).forEach(function(a){ if(a.o===u) return;
+        if(a.type==="unit"){ var over=a.o.hp+haHeal-a.o.maxHp; a.o.hp=Math.min(a.o.maxHp,a.o.hp+haHeal);
+          if(haHyp&&over>0) a.o.shield=Math.max(a.o.shield,over); }
+        else healTower(a.o,haHeal); });
     }
   }
-  if(u.key==="okzk"){ // 《すいとう》：5秒ごとに最も近い敵へ投げ、着弾点の半径110に8ダメージ（範囲攻撃のため回避不可）。命中した敵は3秒間回避-10
+  if(u.key==="okzk"){ // 《すいとう》：5秒ごとに最も近い敵へ投げ、着弾点の半径110に8ダメージ（範囲攻撃のため回避不可）。命中した敵は3秒間回避-10。ハイチャ特別：2.5秒ごと・回避-25
     u.suitouT=(u.suitouT||0)+dt;
-    if(u.suitouT>=5&&G.t>=u.silenceUntil){
+    var okHyp=hyperActive(u), okInt=okHyp?2.5:5, okDown=okHyp?-25:-10;
+    if(u.suitouT>=okInt&&G.t>=u.silenceUntil){
       var sne=nearestEnemy(u,320,true);
       if(sne){
         u.suitouT=0;
@@ -6300,7 +6355,7 @@ function updateUnit(u,dt){
         fxRing(sx,sy,110,u.side); // 表示円は実際の範囲半径と一致させる
         splashTargets(sx,sy,110,F).units.forEach(function(e){
           damageUnit(u,e,8);
-          if(!(G.t<e.jstModUntil&&e.jstMod<=-10)){ e.jstMod=-10; e.jstModUntil=G.t+3; }
+          if(!(G.t<e.jstModUntil&&e.jstMod<=okDown)){ e.jstMod=okDown; e.jstModUntil=G.t+3; }
         });
         cgLog(cgName(u.key)+" は《すいとう》を投げた！");
       }
@@ -6351,14 +6406,14 @@ function updateUnit(u,dt){
       u.cd-=dt;
       if(u.cd<=0){
         u.cd=u.hyper&&G.t<u.hyperUntil?1.0:cgInterval(u.key);
-        // 範囲攻撃（回避不可）：cota＝半径110／takahashi＝半径140（最大4体・タワーへは40%）／kthaカラオケ時＝半径100
-        var splashR=u.key==="cota"?110:(u.key==="takahashi"?140:(u.key==="ktha"&&!u.modeFocus?100:0));
+        // 範囲攻撃（回避不可）：cota＝半径110（ハイチャ160）／takahashi＝半径140（ハイチャ180・最大4体→無制限、タワーへは40%）／kthaカラオケ時＝半径100（ハイチャ覚醒中は集中時も範囲）
+        var splashR=u.key==="cota"?(hyperActive(u)?160:110):(u.key==="takahashi"?(hyperActive(u)?180:140):(u.key==="ktha"&&(!u.modeFocus||hyperActive(u))?100:0));
         if(splashR>0){
           var ix=tgt.o.x, iy=tgt.o.y;
           fxShot(u.x,u.y,ix,iy,u.side,false);
           fxRing(ix,iy,splashR,u.side); // 表示円は実際の範囲半径と一致させる
           var hits=splashTargets(ix,iy,splashR,F), dealt=0, ulist=hits.units;
-          if(u.key==="takahashi"&&ulist.length>4){ // 最大4体：着弾点に近い順に選ぶ
+          if(u.key==="takahashi"&&!hyperActive(u)&&ulist.length>4){ // 最大4体：着弾点に近い順に選ぶ（ハイチャ特別：無制限）
             ulist=ulist.slice().sort(function(a,b){ return dist2(ix,iy,a.x,a.y)-dist2(ix,iy,b.x,b.y); }).slice(0,4);
           }
           ulist.forEach(function(e){
@@ -6590,7 +6645,10 @@ function step(dt){
     var dd=G.deathTimers[di];
     if(G.t>=dd.at){ G.deathTimers.splice(di,1);
       if(dd.isTower){ if(dd.target.alive) damageTower(null,dd.target,dd.target.maxHp*0.12); }
-      else if(dd.target.hp>0){ rawDamageUnit(dd.target,dd.target.maxHp*0.35,null); cgLog(cgName(dd.target.key)+" に死の宣言が発動した"); }
+      else if(dd.target.hp>0){
+        if(dd.prob&&Math.random()<dd.prob&&G.t>=dd.target.invUntil){ dd.target.hp=0; cgLog(cgName(dd.target.key)+" は死の宣言で即死した！"); }
+        else { rawDamageUnit(dd.target,dd.target.maxHp*0.35,null); cgLog(cgName(dd.target.key)+" に死の宣言が発動した"); }
+      }
     }
   }
   // ユニット更新はサブステップ（射程飛び越し防止）
