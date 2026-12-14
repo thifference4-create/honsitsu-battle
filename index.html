@@ -1134,6 +1134,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月14日（最新）</p>
       <ul class="update-list">
+        <li><strong>キャッスルガーディング：Higashisuの突進距離を2倍に変更</strong>：スキルで発動する突進（ダッシュ）の距離が100→200になりました（往復で400）。当たった敵を押し出す距離も200に合わせています。発動条件（敵が半径100以内）と往復にかかる時間（1秒。ハイチャ中は突進速度2.5倍で0.4秒）は従来どおりで、突進の速度が2倍になります。CPU戦・フレンドバトルでも同じ挙動です。</li>
         <li><strong>キャッスルガーディング：ミナガワの死の宣言、タワーへの即死を廃止</strong>：死の宣言がタワーにかかった場合は即死せず、宣言から4秒後に最大HPの20%ダメージを受けるようになりました（キングタワーも同じです）。ユニットへの即死と、ハイチャ時に死の宣言が対象の半径50以内の敵全員（タワー含む）にかかる特別効果はそのままです。CPU戦・フレンドバトルでも同じ効果です。</li>
         <li><strong>キャッスルガーディング：ユニットの攻撃対象を「近いほう」に変更</strong>：従来は索敵範囲（320）内に敵ユニットがいればタワーより優先して攻撃していましたが、索敵範囲内の敵ユニットと進む先のタワーのうち、近いほう（縁までの距離で比較）を攻撃対象にするようになりました。移動先もその対象に向かうため、タワーのほうが近ければ、敵ユニットが索敵範囲内にいてもタワーを攻撃し続けます。K-Thaが敵ユニット不在時にHigashisuへ追随する特殊ルールは従来どおりです。CPU戦・フレンドバトルでも同じ挙動です。</li>
         <li><strong>バランス調整</strong>：AyumuのATKを125→112に下げました（全体変更。通常バトル・階層モード（塔）・キャッスルガーディングすべてに適用され、キャラ詳細の表示も112になります）。</li>
@@ -6441,16 +6442,16 @@ function updateUnit(u,dt){
   if(u.charge>=5&&u.age>=0.6&&!u.dash) fireSkill(u);
   if(u.hp<=0) return;
   var silenced=G.t<u.silenceUntil;
-  // --- higashisuダッシュ ---
+  // --- higashisuダッシュ（突進距離200・往復400。発動条件＝敵が半径100以内、往復1秒は従来どおりで速度が2倍） ---
   if(u.dash){
     var d=u.dash; d.t+=dt;
     var ph=d.t/d.dur, off=ph<0.5?ph*2:(1-ph)*2;
-    u.x=d.sx+d.dx*100*off; u.y=d.sy+d.dy*100*off; u.vx=0; u.vy=0;
+    u.x=d.sx+d.dx*200*off; u.y=d.sy+d.dy*200*off; u.vx=0; u.vy=0;
     var leg=ph<0.5?"hitOut":"hitBack";
     F.units.forEach(function(e){ if(!hittable(e)||d[leg][e.uid]) return;
       if(edgeD(u.x,u.y,u.r,e.x,e.y,e.r)<=2){ d[leg][e.uid]=1;
         var dd=unitAttackDmg(u,false,effDfdU(e),e.hp); damageUnit(u,e,dd); fxThread(u.x,u.y,e.x,e.y,u.side); gainCharge(u,cgStats(u.key).atkCharge||1);
-        var push=100, px=e.x-u.x, py=e.y-u.y, pl=Math.sqrt(px*px+py*py)||1;
+        var push=200, px=e.x-u.x, py=e.y-u.y, pl=Math.sqrt(px*px+py*py)||1; // 敵を押し出す距離も突進距離に合わせて200
         e.x=clamp(e.x+px/pl*push,20,730); e.y=clamp(e.y+py/pl*push,20,980);
       } });
     if(d.t>=d.dur){ u.x=d.sx; u.y=d.sy; u.dash=null; }
