@@ -1000,8 +1000,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
     <div class="panel">
       <h2>ルールメモ</h2>
-      <p class="small">エリクサーは最大10（開始5、1個/2.8秒回復。残り120秒で2倍速、延長は3倍速）。カードを選んで自陣をタップすると配置できます。ユニットは自動で敵陣へ進み、索敵範囲内の敵ユニットとタワーのうち近いほうを攻撃します（移動先もその対象に向かいます）。キングタワーを落とすと即勝利（3クラウン）。同じキャラを3回置くと、次にそのキャラが手札に来たとき紫炎のハイチャ札になり、置くと20秒間ハイチャ状態になります（攻撃頻度アップ＋配置時にスキルチャージ済み）。ミナガワのウルト《数学研究会》の死の宣言は、宣言から4秒後に対象ユニットを即死させます（タワーにかかった場合は即死せず、最大HPの20%ダメージを受けます。キングタワーも同じです。無敵中のユニットには効きません）。タワーも沈黙状態になり、沈黙中のタワーは攻撃できません。</p>
-      <p class="small">ハイチャ中の特別効果：タカヒロ＝《軍艦大和》でタワーを含む一番近い敵へテレポートし沈黙4秒（タワーにも沈黙が付き、付与成功として連鎖は続く。連鎖先はタワーを含む一番近い沈黙でない敵。チャージ消費は連鎖全体で1回）、コイク＝ハイチャ中は射程4倍（50→200）・スキル沈黙成功で半径20へ連鎖沈黙（1ターン・累積なし。スキル沈黙も連鎖沈黙もタワーに効く）、ドラゴンワン＝出現時半径50以内の敵全員（タワー含む）に120ダメージ、ハルキ＝回復範囲80・20/2秒・溢れた分はシールド、コシー＝出現時半径30以内の敵（タワー除く）を60ノックバック、ミナガワ＝死の宣言が対象の半径50（通常攻撃の射程と同じ）以内の敵全員（タワー含む）にかかる（タワーは最大HPの20%ダメージ）、CoTa＝ハイチャ中は移動速度・攻撃頻度+30%（範囲攻撃は通常の半径110・ダメージ上限は最大HP18%）、Ryo-kun＝HP2.5倍・肩代わり65%・範囲拡大・被ダメージ20%軽減、Fuji-san＝シュンモード固定15ダメージ、タカハシ＝配置時ステージ+2・範囲180・対象無制限、Higashisu＝%ダメージ+5ポイント＋突進速度2.5倍、K-Tha＝覚醒（カラオケ＋イースト両方）、Ayumu＝回避奪取2倍、OKZK＝《すいとう》2.5秒ごと・回避-25。</p>
+      <p class="small">エリクサーは最大10（開始5、1個/2.8秒回復。残り120秒で2倍速、延長は3倍速）。カードを選んで自陣をタップすると配置できます。ユニットは自動で敵陣へ進み、索敵範囲内の敵ユニットとタワーのうち近いほうを攻撃します（移動先もその対象に向かいます）。キングタワーを落とすと即勝利（3クラウン）。同じキャラを3回置くと、次にそのキャラが手札に来たとき紫炎のハイチャ札になり、置くと20秒間ハイチャ状態になります（攻撃頻度アップ＋配置時にスキルチャージ済み）。ミナガワのウルト《数学研究会》の死の宣言は、宣言から4秒後に対象ユニットを即死させます（タワーにかかった場合は即死せず、最大HPの20%ダメージを受けます。キングタワーも同じです。無敵中のユニットには効きません）。タワーも沈黙状態になり、沈黙中のタワーは攻撃できません。タカヒロのスキル《軍艦大和》は、対象がタワーの場合ダメージが+100されます（通常時・ハイチャ連鎖時とも。ユニットへのダメージは従来どおりです）。《軍艦大和》のダメージで敵ユニットまたはタワーを倒した場合、スキルはすぐに再チャージ完了状態になります（ハイチャ連鎖中に倒した場合も同様です）。</p>
+      <p class="small">ハイチャ中の特別効果：タカヒロ＝《軍艦大和》でタワーを含む一番近い敵へテレポートし沈黙4秒（タワーにも沈黙が付き、付与成功として連鎖は続く。連鎖先はタワーを含む一番近い沈黙でない敵。チャージ消費は連鎖全体で1回。タワーへはダメージ+100。倒すとスキルが即再チャージ）、コイク＝ハイチャ中は射程4倍（50→200）・スキル沈黙成功で半径20へ連鎖沈黙（1ターン・累積なし。スキル沈黙も連鎖沈黙もタワーに効く）、ドラゴンワン＝出現時半径50以内の敵全員（タワー含む）に120ダメージ、ハルキ＝回復範囲80・20/2秒・溢れた分はシールド、コシー＝出現時半径30以内の敵（タワー除く）を60ノックバック、ミナガワ＝死の宣言が対象の半径50（通常攻撃の射程と同じ）以内の敵全員（タワー含む）にかかる（タワーは最大HPの20%ダメージ）、CoTa＝ハイチャ中は移動速度・攻撃頻度+30%（範囲攻撃は通常の半径110・ダメージ上限は最大HP18%）、Ryo-kun＝HP2.5倍・肩代わり65%・範囲拡大・被ダメージ20%軽減、Fuji-san＝シュンモード固定15ダメージ、タカハシ＝配置時ステージ+2・範囲180・対象無制限、Higashisu＝%ダメージ+5ポイント＋突進速度2.5倍、K-Tha＝覚醒（カラオケ＋イースト両方）、Ayumu＝回避奪取2倍、OKZK＝《すいとう》2.5秒ごと・回避-25。</p>
     </div>
   </section>
 
@@ -1134,6 +1134,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月14日（最新）</p>
       <ul class="update-list">
+        <li><strong>キャッスルガーディング：タカヒロのスキル《軍艦大和》で倒すと即再チャージ</strong>：《軍艦大和》のダメージで敵ユニットまたはタワーを倒した場合、スキルがすぐに再チャージ完了状態になるようになりました。ハイチャ連鎖中に倒した場合も同様です。CPU戦・フレンドバトルでも同じ挙動です。</li>
+        <li><strong>キャッスルガーディング：CoTaのタワーへの通常攻撃ダメージを47%アップ</strong>：タワーへの通常攻撃ダメージが固定8/発から11.76/発になりました。ユニットへのダメージは従来どおりです。CPU戦・フレンドバトルでも同じ挙動です。</li>
+        <li><strong>キャッスルガーディング：タカヒロのスキル《軍艦大和》、タワーへのダメージ+100</strong>：スキルの対象がタワーの場合、ダメージが100増えるようになりました（通常時・ハイチャ連鎖時とも、連鎖でタワーに当たるたびに+100されます）。ユニットへのダメージは従来どおりです。CPU戦・フレンドバトルでも同じ挙動です。</li>
         <li><strong>キャッスルガーディング：タカヒロのハイチャ特別効果から攻撃速度+20%を削除</strong>：ハイチャ状態の間、タカヒロの攻撃頻度はハイチャ共通の2倍のみになりました（攻撃間隔＝通常間隔÷2。追加の+20%上乗せはなし）。連鎖テレポートの効果はそのままです。CPU戦・フレンドバトルでも同じ挙動です。</li>
         <li><strong>キャッスルガーディング：Higashisuの突進距離を2倍に変更</strong>：スキルで発動する突進（ダッシュ）の距離が100→200になりました（往復で400）。当たった敵を押し出す距離も200に合わせています。発動条件（敵が半径100以内）と往復にかかる時間（1秒。ハイチャ中は突進速度2.5倍で0.4秒）は従来どおりで、突進の速度が2倍になります。CPU戦・フレンドバトルでも同じ挙動です。</li>
         <li><strong>キャッスルガーディング：ミナガワの死の宣言、タワーへの即死を廃止</strong>：死の宣言がタワーにかかった場合は即死せず、宣言から4秒後に最大HPの20%ダメージを受けるようになりました（キングタワーも同じです）。ユニットへの即死と、ハイチャ時に死の宣言が対象の半径50以内の敵全員（タワー含む）にかかる特別効果はそのままです。CPU戦・フレンドバトルでも同じ効果です。</li>
@@ -5913,7 +5916,7 @@ function cgInterval(k){ return CG_INTERVAL[k]||1.15; }
 function cgRadius(k){ if(k==="ryo"||k==="ktha") return 20; if(k==="cota") return 18; return 16; }
 var CG_CROSS={koiku:1,haruki:1,ktha:1,okzk:1,ayumu:1};
 // ハイチャ札で登場したキャラの特別効果（ハイチャ中＝20秒間。ryoは既存効果のみ）
-var CG_HYPER_DESC={takahiro:"《軍艦大和》一番近い敵（タワー含む）へ沈黙4秒・成功でタワーを含む一番近い沈黙でない敵へ連鎖（タワーへの沈黙でも連鎖継続）",koiku:"ハイチャ中は射程4倍（50→200）・スキル沈黙成功で半径20へ連鎖沈黙（1ターン・累積なし・タワーにも効く）",dragon1:"出現時半径50以内の敵に120ダメージ",haruki:"回復範囲80・20/2秒・溢れはシールド",koshii:"出現時半径30以内の敵（タワー除く）を60ノックバック",minagawa:"死の宣言が対象の半径50（通常攻撃の射程と同じ）以内の敵全員（タワー含む）にかかる（タワーは最大HPの20%ダメージ）",cota:"ハイチャ中は移動速度・攻撃頻度+30%・範囲攻撃（半径110・上限18%）",ryo:"HP2.5倍・肩代わり65%・範囲拡大・被ダメージ20%軽減",fuji:"シュンモード固定15ダメージ",takahashi:"配置時ステージ+2・範囲180・対象無制限",higashisu:"%ダメージ+5ポイント",ktha:"覚醒（カラオケ＋イースト両方）",ayumu:"回避奪取2倍",okzk:"《すいとう》2.5秒ごと・回避-25"};
+var CG_HYPER_DESC={takahiro:"《軍艦大和》一番近い敵（タワー含む）へ沈黙4秒・成功でタワーを含む一番近い沈黙でない敵へ連鎖（タワーへの沈黙でも連鎖継続）・タワーへはダメージ+100・倒すとスキル即再チャージ",koiku:"ハイチャ中は射程4倍（50→200）・スキル沈黙成功で半径20へ連鎖沈黙（1ターン・累積なし・タワーにも効く）",dragon1:"出現時半径50以内の敵に120ダメージ",haruki:"回復範囲80・20/2秒・溢れはシールド",koshii:"出現時半径30以内の敵（タワー除く）を60ノックバック",minagawa:"死の宣言が対象の半径50（通常攻撃の射程と同じ）以内の敵全員（タワー含む）にかかる（タワーは最大HPの20%ダメージ）",cota:"ハイチャ中は移動速度・攻撃頻度+30%・範囲攻撃（半径110・上限18%）",ryo:"HP2.5倍・肩代わり65%・範囲拡大・被ダメージ20%軽減",fuji:"シュンモード固定15ダメージ",takahashi:"配置時ステージ+2・範囲180・対象無制限",higashisu:"%ダメージ+5ポイント",ktha:"覚醒（カラオケ＋イースト両方）",ayumu:"回避奪取2倍",okzk:"《すいとう》2.5秒ごと・回避-25"};
 var CG_COLORS={takahiro:"#2563eb",koiku:"#db2777",dragon1:"#dc2626",haruki:"#f59e0b",koshii:"#0891b2",minagawa:"#7c3aed",cota:"#0d9488",ryo:"#16a34a",fuji:"#ea580c",takahashi:"#4f46e5",higashisu:"#059669",ktha:"#be185d",ayumu:"#0284c7",okzk:"#9333ea"};
 var CG_DIFFS={
   yowai:{name:"よわい",react:2.5,decks:[["takahiro","ayumu","okzk","haruki","fuji","cota","ktha","dragon1"],["koiku","haruki","koshii","takahashi","okzk","fuji","ayumu","takahiro"]]},
@@ -6162,7 +6165,7 @@ function unitAttackDmg(u,tgtIsTower,tgtDfd,tgtHp,tgtMaxHp){
   var st=cgStats(u.key), mult=boostMult(u); u.nextAtkBoost=0;
   if(u.key==="fuji"&&!tgtIsTower&&hyperActive(u)&&G.t<u.invUntil) return 15; // ハイチャ特別：シュンモード中は固定15ダメージ（DFD無視）
   if(u.key==="cota"){
-    if(tgtIsTower) return 8; // タワーへは固定8/発
+    if(tgtIsTower) return 11.76; // タワーへは固定11.76/発（8の47%アップ）
     var cd=Math.max(3,(effDfdU(u)-tgtDfd)*0.51)*mult; // ダメージ＝max(3, (自DFD−相手DFD)×0.51)
     if(tgtMaxHp) cd=Math.min(cd,tgtMaxHp*0.18); // 1発上限は相手最大HPの18%（ハイチャ中も通常どおり）
     return cd;
@@ -6231,7 +6234,7 @@ function fireSkill(u){
       // 連鎖は続く。連鎖先はタワーも候補に入れた「一番近い沈黙でない敵」（チャージ消費は連鎖全体で1回）
       ne=nearestEnemy(u,1e9,false);
       if(!ne) break;
-      var dmg=st.skillDmg||30, hops=0, hitTower=false;
+      var dmg=st.skillDmg||30, hops=0, hitTower=false, killed=false;
       while(ne&&hops<32){
         var t=ne.o, dir=u.side==="P"?1:-1, ox=u.x, oy=u.y;
         u.x=t.x; u.y=t.y+dir*(t.r+u.r+2);
@@ -6239,10 +6242,14 @@ function fireSkill(u){
         hops++;
         var silencedOk=false;
         if(ne.type==="unit"){
+          var foeAliveBefore=foeOf(S).units.filter(function(e){return e.hp>0;});
           damageUnit(u,t,dmg*boostMult(u));
+          // スキルのダメージで倒れた敵がいれば即再チャージ（Ryo-kunの肩代わりで倒れた場合も含む）
+          if(foeAliveBefore.some(function(e){return e.hp<=0;})) killed=true;
           if(t.hp>0&&G.t>=t.invUntil){ t.silenceUntil=Math.max(t.silenceUntil,G.t+(tHyp?4:2)); silencedOk=true; }
           else if(!tHyp&&t.hp>0) t.silenceUntil=Math.max(t.silenceUntil,G.t+2); // 非ハイチャ時は従来どおり
-        } else { hitTower=true; damageTower(u,t,dmg*boostMult(u));
+        } else { hitTower=true; damageTower(u,t,dmg*boostMult(u)+100); // スキルの対象がタワーの場合はダメージ+100（通常時・ハイチャ連鎖時とも。ユニットへのダメージは従来どおり）
+          if(!t.alive) killed=true; // タワーを破壊した場合も即再チャージ
           if(t.alive){ t.silenceUntil=Math.max(t.silenceUntil||0,G.t+(tHyp?4:2)); silencedOk=true; } } // タワーにも沈黙が付く＝付与成功として連鎖が続く（破壊した場合は付かない）
         fxShot(u.x,u.y,t.x,t.y,u.side,false);
         if(!tHyp||!silencedOk||G.over||u.hp<=0) break;
@@ -6252,7 +6259,10 @@ function fireSkill(u){
         F.towers.forEach(function(tw){ if(!tw.alive||G.t<tw.silenceUntil) return; var d=edgeD(u.x,u.y,u.r,tw.x,tw.y,tw.r); if(d<bd){bd=d;best={type:"tower",o:tw};} });
         ne=best;
       }
-      cgLog(cgName(u.key)+"《軍艦大和》！ "+(hops>1?hops+"回連鎖テレポートして沈黙を与えた":(hitTower?"タワーへテレポートしてダメージ＋沈黙を与えた":"テレポートして沈黙を与えた")));
+      // 倒した場合はスキルをすぐに再チャージ完了状態にする（通常時・ハイチャ連鎖中とも。
+      // 次のユニット更新で自動発動する。CPU戦・フレンドバトル（ホスト権威）でも同じfireSkillを通る）
+      if(killed) u.charge=5;
+      cgLog(cgName(u.key)+"《軍艦大和》！ "+(hops>1?hops+"回連鎖テレポートして沈黙を与えた":(hitTower?"タワーへテレポートしてダメージ＋沈黙を与えた":"テレポートして沈黙を与えた"))+(killed&&!G.over?"（倒したのでスキルが即再チャージされた）":""));
       break; }
     case "koiku":{
       ne=nearestEnemy(u,640,false); // スキル沈黙はタワーにも効く（対象はタワーを含む一番近い敵）
@@ -6504,7 +6514,7 @@ function updateUnit(u,dt){
             dealt+=damageUnit(u,e,unitAttackDmg(u,false,effDfdU(e),e.hp,e.maxHp))||0;
           });
           hits.towers.forEach(function(tw){
-            if(u.key==="cota") dealt+=damageTower(u,tw,8)||0; // タワーへは固定8/発
+            if(u.key==="cota") dealt+=damageTower(u,tw,11.76)||0; // タワーへは固定11.76/発（8の47%アップ）
             else if(u.key==="takahashi") damageTower(u,tw,unitAttackDmg(u,true,effDfdT(tw),tw.hp)*0.4); // タワーへは40%ダメージ
             else damageTower(u,tw,unitAttackDmg(u,true,effDfdT(tw),tw.hp));
           });
