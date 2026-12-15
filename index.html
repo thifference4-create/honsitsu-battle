@@ -1013,9 +1013,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2>CPUの難易度を選ぶ</h2>
       <p class="small">CPUもエリクサーは同条件です（チートなし）。難易度ごとに固定デッキが2種あり、試合ごとに切り替わります。</p>
       <button class="sheet-option cg-diff-btn" data-cgdiff="yowai"><span class="sheet-option-title">よわい</span><span class="sheet-option-sub">反応1.8秒・防衛と背面展開を覚えた。まずはここから。</span></button>
-      <button class="sheet-option cg-diff-btn" data-cgdiff="futsuu"><span class="sheet-option-title">ふつう</span><span class="sheet-option-sub">反応1.1秒・カウンター配置とコンボ攻め。配置は少しずれる。</span></button>
-      <button class="sheet-option cg-diff-btn" data-cgdiff="tsuyoi"><span class="sheet-option-title">つよい</span><span class="sheet-option-sub">反応0.4秒・エリクサー読みとハイチャ温存、逆レーン処罰。</span></button>
-      <button class="sheet-option cg-diff-btn" data-cgdiff="oni"><span class="sheet-option-title">鬼</span><span class="sheet-option-sub">反応0.18秒・配置最適化＋札カウント＋水晶・回復・終盤まで読む最強CPU。</span></button>
+      <button class="sheet-option cg-diff-btn" data-cgdiff="futsuu"><span class="sheet-option-title">ふつう</span><span class="sheet-option-sub">反応1.1秒・カウンター配置とコンボ攻め。キャラ相性も少し読む。配置は少しずれる。</span></button>
+      <button class="sheet-option cg-diff-btn" data-cgdiff="tsuyoi"><span class="sheet-option-title">つよい</span><span class="sheet-option-sub">反応0.4秒・エリクサー読みとハイチャ温存、逆レーン処罰。相性表で不利札を温存し、カウンター札を取っておく。</span></button>
+      <button class="sheet-option cg-diff-btn" data-cgdiff="oni"><span class="sheet-option-title">鬼</span><span class="sheet-option-sub">反応0.18秒・配置最適化＋札カウント＋相性管理（温存・レーン振替）＋水晶・回復・終盤まで読む最強CPU。</span></button>
       <div class="controls">
         <button class="action sub" id="btn-cg-diff-back">デッキ編成へ戻る</button>
       </div>
@@ -1136,6 +1136,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月15日（最新）</p>
       <ul class="update-list">
+        <li><strong>キャッスルガーディング：CPUにキャラごとの相性管理を追加</strong>：CPUが14キャラ×14キャラの相性表を持つようになりました。相性は各キャラの特性から決めています（沈黙はスキル依存キャラに強い、%ダメージは高HP・高DFDに強い、死の領域は鈍足タンクに強く高速・無敵・沈黙に弱い、範囲攻撃は密集・低HPに強い、回復は削りに強い、など）。CPUは相手のユニットに対して相性のいいキャラを優先して出し、相性の悪い札しかないときは無理に出さずに次の札や別のタイミングを待ち、攻めでは相性の悪いレーンを避けて逆レーンへ回す判断もします。相手の「次がハイチャ札になるキャラ」や、既に出してきてデッキ入りが分かったキャラへのカウンター札は、サイクルや攻めで無駄遣いせず温存します。相性の読みの深さは難易度で変わり、よわいはほぼ読まず、ふつうは少し、つよい・鬼は温存とレーン振替まで行います（鬼が一番深く読みます）。フレンドバトルには影響しません。</li>
         <li><strong>キャッスルガーディング：CPUを大幅強化（全難易度）</strong>：エリクサーやステータスのチートなしで、判断だけを本気仕様にしました。配置位置の最適化（橋前・タワー射程内への釣り出し・中央プル・後衛配置・範囲攻撃を避ける間隔）、エリクサー管理（コンボを溜めてから出す／漏れ防止／防衛リザーブ）、カウンター相性の精度向上、タワー攻撃中の防衛優先、ハイチャ札の温存と使いどころ（出現効果を当てる・死の領域や連鎖沈黙を固まった敵へ）、相手のエリクサー推定と出した札の記録（次がハイチャ札になるキャラを警戒）、両レーンの同時圧力と逆レーン処罰を実装しました。死の領域・水晶復活（水晶を割りに行く／ハルキで自水晶の復活を早める）・タワー回復（回復が始まる前に小突いて止める）・試合10分の終盤（リード時は守り切り、ビハインド時は攻め切る、延長はサドンデス対応）にも対応します。反応速度もよわい2.5秒→1.8秒、ふつう1.5秒→1.1秒、つよい0.8秒→0.4秒、鬼0.4秒→0.18秒に上がり、デッキも難易度ごとに組み直しました（特に鬼は高速サイクルでハイチャ札を回すデッキと、リョウ＋ハルキの守備デッキ）。フレンドバトルには影響しません。</li>
         <li><strong>キャッスルガーディング：ミナガワのスキル《数学研究会》を「死の領域」に再定義</strong>：死の宣言を廃止し、速度200で一番近い敵（タワー含む）へ走って、距離が残り50のところで止まり、半径30の死の領域（緑色の沼）を3秒間展開するようになりました。展開中はシールド30を張り、移動速度は通常どおりで、通常攻撃はできません。領域の終了時に、領域内にいる敵ユニットは即死し、タワーは最大HPの20%ダメージを受けます。スキルは即死・ダメージを受けた敵・タワーの数×1だけチャージされます。ハイチャ中は速度500で残影を残して走り、領域は紫の火の海で展開時間が2秒になり、展開中は無敵（いかなるデバフ・攻撃も受け付けません）・移動速度2倍・チャージ率2倍になります（領域終了時のチャージも数×2）。無敵中の敵ユニットは即死しません。CPU戦・フレンドバトルでも同じ挙動です。</li>
         <li><strong>キャッスルガーディング：タカヒロのスキル《軍艦大和》、テレポート廃止で速度1000の走行に変更</strong>：一番近い敵（タワー含む）へ速度1000で残影を残して走り、当たったらダメージ＋沈黙を与えます。沈黙時間・タワーへのダメージ+100・倒したら即再チャージ・ハイチャ中の連鎖（沈黙成功で一番近い沈黙でない敵へ走って連鎖、チャージ消費は連鎖全体で1回）は従来どおりで、移動だけが走行になりました。CPU戦・フレンドバトルでも同じ挙動です。</li>
@@ -6790,7 +6791,9 @@ function updateTower(tw,dt){
    チートなし（エリクサー・ステータス・相手の手札は同条件）。強さは判断だけ：
    脅威評価（レーン別DPS・タワー到達・既存防衛との差分）、配置候補の採点
    （橋前／タワー射程内への釣り出し／中央プル／後衛・間隔・範囲攻撃回避）、
-   エリクサー管理（コンボ溜め・漏れ防止・防衛リザーブ）、カウンター相性、
+   エリクサー管理（コンボ溜め・漏れ防止・防衛リザーブ）、
+   キャラ相性管理（14×14相性表CG_MATCHUPで好相性を優先・不利札は温存／別レーン・別タイミングへ振替、
+   相手のハイチャ札や既知デッキへのカウンター札の温存）、
    ハイチャ札の温存と使いどころ、相手エリクサー推定＋出した札の記録
    （次がハイチャ札になるキャラの警戒）、両レーン圧力・逆レーン処罰、
    死の領域／水晶復活／タワー回復／終盤・延長への対応。
@@ -6832,6 +6835,69 @@ function unitDps(u){
   return d;
 }
 function splashThreatKey(k){ return k==="cota"||k==="takahashi"||k==="okzk"||k==="minagawa"||k==="dragon1"; }
+
+/* ----- キャラ相性表（14×14） -----
+   行＝出すキャラ、列＝相手キャラ。列の順序は CHAR_KEYS と同じ：
+   takahiro, koiku, dragon1, haruki, koshii, minagawa, cota, ryo, fuji, takahashi, higashisu, ktha, ayumu, okzk
+   A=+2（有利） B=+1 .=互角 b=-1 a=-2（不利）。対角は互角で、表は反対称（相手から見ると符号が逆になる）。
+   根拠は各キャラの特性から決めた：
+   ・沈黙（タカヒロ／コイク）はスキル依存（ミナガワの死の領域・Higashisuの突進・Fuji-sanの無敵・タカハシの成長）に強く、
+     解除＋シールド（コシー）・解除＋肩代わり（Ryo-kun）・高速で詰めるAyumuに弱い
+   ・%ダメージ（Higashisu）は高HP・高DFD（Ryo-kun／CoTa／K-Tha／コシー）に強く、低HP（Ayumu／コイク）と回復（ハルキ）に弱い
+   ・死の領域（ミナガワ）は鈍足タンク（Ryo-kun／CoTa／K-Tha）と回復役（ハルキ）に強く、
+     高速で逃げるAyumu・OKZK、無敵のFuji-san、沈黙に弱い
+   ・範囲攻撃（CoTa／タカハシ／OKZK）は密集と低HP・高回避（Ayumu）に強く、%ダメージと即死に弱い
+   ・回復（ハルキ）は削り（%ダメージ・CoTaのチップ・無敵中の固定ダメージ）に強く、瞬間火力（ドラゴンワン／Ayumu）と即死に弱い
+   ・高DFD（CoTa）は低DFD相手へのダメージ変換でRyo-kun等に強く、高DFD（Higashisu／コシー）には火力が出ない
+   この表を読むのはCPUの配置判断だけ。フレンドバトル（対人戦）には影響しない。 */
+var CG_MATCHUP={
+  takahiro: ".BBBbAbbBBB.b.",
+  koiku:    "b.BBbAbbBBA.ab",
+  dragon1:  "bb.BbBbbbBbBAB",
+  haruki:   "bbb..aB.BbB.bb",
+  koshii:   "BBB..b..Bba.BB",
+  minagawa: "aabAB.AAaBbAab",
+  cota:     "BBBb.a.AB.aBBB",
+  ryo:      "BBB..aa.Bba.BB",
+  fuji:     "bbBbbAbb..b.b.",
+  takahashi:"bbbBBb.B..bBb.",
+  higashisu:"baBbABAABB.Ab.",
+  ktha:     "..b..ab..ba.b.",
+  ayumu:    "BAaBbAbbBBBB.b",
+  okzk:     ".BbBbBbb....B."
+};
+function matchupVal(k,e){
+  var row=CG_MATCHUP[k]; if(!row||k===e) return 0;
+  var i=CHAR_KEYS.indexOf(e); if(i<0) return 0;
+  var c=row.charAt(i);
+  return c==="A"?2:(c==="B"?1:(c==="b"?-1:(c==="a"?-2:0)));
+}
+// 難易度で相性の読みの深さが変わる（よわいはほぼ読まない、鬼は一番深く読む）
+function matchupScale(){ var r=aiRank(); return r===0?0.25:(r===1?0.6:(r===2?1:1.3)); }
+// 敵ユニットの集まりに対する平均相性。強い敵・ハイチャ中の敵ほど重く見る。敵がいなければ0
+function laneMatchup(k,foes){
+  if(!foes||!foes.length) return 0;
+  var s=0,w=0;
+  foes.forEach(function(e){
+    var ew=0.6+Math.min(1.4,unitDps(e)/20)+(e.hyper&&hyperActive(e)?0.4:0);
+    s+=matchupVal(k,e.key)*ew; w+=ew;
+  });
+  return w?s/w:0;
+}
+// 温存価値（つよい・鬼のみ）：相手の「次がハイチャ札になるキャラ」や、既に出してきてデッキ入りが分かった
+// キャラへの好相性カードは、別の場面で無駄遣いせず取っておく。今その相手が攻めてきているなら使う場面なので割り引く
+function preserveValue(k){
+  if(aiRank()<2||!G.aiSeen) return 0;
+  var v=0;
+  CHAR_KEYS.forEach(function(e){
+    var m=matchupVal(k,e); if(m<1) return;
+    if(G.aiSeen.hyperPend[e]) v=Math.max(v,m*11);
+    else if(G.aiSeen.lastAt[e]!=null&&G.t-G.aiSeen.lastAt[e]<45) v=Math.max(v,m*5);
+  });
+  if(!v) return 0;
+  var onField=G.P.units.some(function(u){ return u.hp>0&&u.y<640&&matchupVal(k,u.key)>=1; });
+  return onField?v*0.25:v;
+}
 
 /* ----- 相手の観測：エリクサー推定＋出した札の記録（見えた情報だけ） ----- */
 function cpuEvaluate(dt){
@@ -6925,11 +6991,11 @@ function counterScore(k,hyper,laneInfo,ctx){
   foes.forEach(function(e){
     var w=0.5+Math.min(1.2,unitDps(e)/22); // 強い敵ほど相性を重く見る
     score+=cardDpsVs(k,e.key,hyper)*w;
-    if(k==="higashisu"&&(e.key==="ryo"||e.hp>=170)) score+=16*w;
-    if(k==="ayumu"&&(e.key==="ryo"||e.hp>=160)) score+=10*w;
-    if((k==="koiku"||k==="takahiro")&&(e.key==="minagawa"||e.key==="higashisu"||unitDps(e)>26)) score+=15*w; // 沈黙で止める価値
+    // キャラ相性表（14×14）：好相性の相手には優先して出し、不利な相手には出し渋る
+    score+=matchupVal(k,e.key)*7.5*matchupScale()*w;
+    if(k==="higashisu"&&e.hp>=170) score+=8*w; // 高HPへの%ダメージ（相性表に加えた実HP分の上乗せ）
+    if((k==="koiku"||k==="takahiro")&&unitDps(e)>26) score+=7*w; // 高火力を沈黙で止める価値
     if(k==="dragon1"&&e.hp<e.maxHp*0.35) score+=9*w; // 処刑ライン
-    if(k==="fuji"&&e.key==="minagawa") score+=8*w; // 無敵で死の領域を受けられる
   });
   var cluster=foes.filter(function(e){ return laneInfo&&dist2(e.x,e.y,laneInfo.cx,laneInfo.cy)<130; }).length;
   if(cluster>=2&&(k==="cota"||k==="takahashi"||k==="okzk"||k==="minagawa")) score+=13*(cluster-1);
@@ -7084,7 +7150,10 @@ function aiDecide(an){
       var nextKey=C.queue[0];
       var nextSc=counterScore(nextKey,(C.deployCount[nextKey]||0)>=3,worst,{defending:true});
       var curBest=pickBest(aff,function(h){ return counterScore(h.key,h.hyper,worst,{defending:true}); });
-      if(curBest&&nextSc>counterScore(curBest.key,curBest.hyper,worst,{defending:true})+22){
+      // 次の札のほうが強いカウンター、または今の手札が相性不利で次の札が好相性なら、安い札で回して引く
+      var nextIsCounter=curBest&&(nextSc>counterScore(curBest.key,curBest.hyper,worst,{defending:true})+22
+        ||(laneMatchup(curBest.key,worst.push)<=-1&&laneMatchup(nextKey,worst.push)>=0.5));
+      if(nextIsCounter){
         var cheap=aff.filter(function(h){return !h.hyper&&h.cost<=3;})[0];
         if(cheap) return makeMove(cheap,[[worst.lane?563:187,160]],"cycle",worst.lane);
       }
@@ -7093,8 +7162,15 @@ function aiDecide(an){
       var sc=counterScore(h.key,h.hyper,worst,{defending:true});
       if(!emergency&&h.cost>worst.threatHp/55+3) sc-=14; // 小さい脅威に高コストを切らない
       if(rank>=1&&h.hyper&&hyperFit(h.key,{defending:true})<14&&!emergency) sc-=(rank>=2?20:10); // ハイチャ温存
+      if(!emergency) sc-=preserveValue(h.key)*0.5; // 相手のハイチャ札等へのカウンターはこの防衛で使い切らない
       return sc;
     });
+    // 相性不利な札しかないときは無理に出さず、タワー＋既存防衛で受けて次の札・別のタイミングを待つ
+    // （緊急時、敵がタワーに張り付いているとき、エリクサーが漏れそうなときは出す）
+    if(pick&&rank>=1&&!emergency&&C.elixir<9.4&&worst.danger<defNeed+9
+       &&!(worst.front&&worst.front.y<360)
+       &&laneMatchup(pick.key,worst.push)<=-1
+       &&aff.every(function(h){ return laneMatchup(h.key,worst.push)<=-0.8; })) return null;
     if(pick) return makeMove(pick,defendAnchors(pick.key,pick.hyper,worst),"defend",worst.lane);
   }
   // ===== 2. 水晶・タワー仕上げ（新ルール対応。よわいは読まない） =====
@@ -7112,6 +7188,7 @@ function aiDecide(an){
         if(h.key==="dragon1"&&h.hyper) sc+=26;
         if(h.key==="cota") sc+=12;
         if(crystal&&h.cost<=3) sc+=10; // 水晶は安く速く割る
+        sc+=laneMatchup(h.key,li2.push.concat(li2.forming))*6*matchupScale(); // 守りに来る相手との相性
         return sc-h.cost*2;
       });
       if(rusher&&(crystal||finishHp<=170||rusher.key==="minagawa"||rusher.key==="takahiro"||an.estP<=3.5||endgame)){
@@ -7138,8 +7215,11 @@ function aiDecide(an){
   // ===== 3. 形成中の大プッシュへの先回り防衛 =====
   var formLane=an.lanes[0].formingHp>=an.lanes[1].formingHp?an.lanes[0]:an.lanes[1];
   if(rank>=1&&formLane.formingHp>=300&&formLane.danger<=defNeed&&C.elixir>=8&&!leading){
-    var preTank=aff.filter(function(h){return isFront(h.key)&&!h.hyper;})[0]||
-      aff.filter(function(h){return isFront(h.key);})[0];
+    // 先回り防衛は、形成中の相手に相性のいい前衛を選ぶ
+    var formInfo={push:formLane.forming,defs:formLane.defs,tower:formLane.tower,cx:formLane.cx,cy:formLane.cy};
+    var preCands=aff.filter(function(h){return isFront(h.key)&&!h.hyper;});
+    if(!preCands.length) preCands=aff.filter(function(h){return isFront(h.key);});
+    var preTank=pickBest(preCands,function(h){ return counterScore(h.key,h.hyper,formInfo,{defending:true})-preserveValue(h.key)*0.5; });
     if(preTank) return makeMove(preTank,[[formLane.lane?563:187,175],[375,215]],"defend",formLane.lane);
   }
   // ===== 4. カウンタープッシュ／後衛追加 =====
@@ -7148,15 +7228,21 @@ function aiDecide(an){
     if(mp.front&&mp.hp>=120&&mp.front.y>400){
       var needBack=!mp.backline||mp.units.length===1;
       if(needBack&&C.elixir>=reserve+3){
+        // 後衛は、そのレーンで迎え撃つ相手との相性で選ぶ
+        var supInfo={push:an.lanes[lane3].push.concat(an.lanes[lane3].forming),defs:mp.units,
+                     tower:an.lanes[lane3].tower,cx:an.lanes[lane3].cx,cy:an.lanes[lane3].cy};
         var back=pickBest(aff.filter(function(h){return isBackline(h.key)||h.key==="haruki"||h.key==="ktha";}),
-          function(h){ return counterScore(h.key,h.hyper,null,{attacking:true})+(h.key==="haruki"&&mp.hp<mp.units.length*110?14:0); });
+          function(h){ return counterScore(h.key,h.hyper,supInfo,{attacking:true})
+            +(h.key==="haruki"&&mp.hp<mp.units.length*110?14:0)-preserveValue(h.key)*0.6; });
         if(back&&!(back.hyper&&hyperFit(back.key,{attacking:true})<12&&C.elixir<9.2)){
           return makeMove(back,[[mp.front.x+(lane3?-38:38),mp.front.y-82],[mp.front.x,mp.front.y-115]],"support",lane3);
         }
       }
       // 既に強いプッシュには逆レーン圧力（両レーン同時圧力）
       if(rank>=2&&mp.hp>=300&&C.elixir>=8.5&&an.estP<=6&&!leading){
-        var split=pickBest(aff.filter(function(h){return h.cost<=4&&!h.hyper;}),function(h){return cardDpsVs(h.key,null,false);});
+        var splitFoes=an.lanes[1-lane3].push.concat(an.lanes[1-lane3].forming);
+        var split=pickBest(aff.filter(function(h){return h.cost<=4&&!h.hyper;}),
+          function(h){ return cardDpsVs(h.key,null,false)+laneMatchup(h.key,splitFoes)*8*matchupScale()-preserveValue(h.key)*0.6; });
         if(split) return makeMove(split,[[lane3?187:563,452]],"attack",1-lane3);
       }
     }
@@ -7172,6 +7258,20 @@ function aiDecide(an){
   if(crystalPresent(towerAt(P,"princess",0))) weakLane=0;
   if(crystalPresent(towerAt(P,"princess",1))) weakLane=1;
   var atkLane=punishLane!=null?punishLane:weakLane;
+  // 相性によるレーン振替：攻めるレーンの相手に手札が相性不利で、逆レーンのほうが相性がよければそちらへ回す
+  // （水晶が出ているレーンと終盤・処罰時は振り替えない）
+  if(rank>=1&&punishLane==null&&!endgame
+     &&!crystalPresent(towerAt(P,"princess",0))&&!crystalPresent(towerAt(P,"princess",1))){
+    var bestMatchInLane=function(l){
+      var foes=an.lanes[l].push.concat(an.lanes[l].forming);
+      if(!foes.length) return 0;
+      var best=-9;
+      aff.forEach(function(h){ best=Math.max(best,laneMatchup(h.key,foes)); });
+      return best;
+    };
+    var mAtk=bestMatchInLane(atkLane), mOther=bestMatchInLane(1-atkLane);
+    if(mAtk<=-0.6&&mOther>=mAtk+1) atkLane=1-atkLane;
+  }
   var plan=G.aiPlan;
   if(plan&&G.t<plan.until&&plan.lane!=null){
     var supCard=aff.filter(function(h){return h.key===plan.supportKey;})[0];
@@ -7188,10 +7288,13 @@ function aiDecide(an){
   if(C.elixir>=attackLine&&worst.danger<18){
     var tanks=aff.filter(function(h){return isFront(h.key);});
     var backs=aff.filter(function(h){return isBackline(h.key)||h.key==="haruki";});
+    var atkFoes=an.lanes[atkLane].push.concat(an.lanes[atkLane].forming);
     var tank=pickBest(tanks,function(h){
       var sc=cgStats(h.key).hp*0.16+cardDpsVs(h.key,null,h.hyper);
       if(h.key==="ryo") sc+=12; if(h.key==="minagawa") sc-=30;
       if(h.hyper) sc+=hyperFit(h.key,{attacking:true})*0.6;
+      sc+=laneMatchup(h.key,atkFoes)*9*matchupScale(); // 迎え撃つ相手に相性のいい前衛を出す
+      sc-=preserveValue(h.key)*0.7; // カウンター札は攻めで無駄遣いしない
       return sc;
     });
     if(tank){
@@ -7210,6 +7313,7 @@ function aiDecide(an){
       var sc=cardDpsVs(h.key,null,h.hyper)*1.4-h.cost*2;
       if(h.hyper) sc+=hyperFit(h.key,{attacking:true});
       if(h.key==="minagawa"&&!h.hyper) sc-=24; // 単騎ミナガワは温存
+      sc+=laneMatchup(h.key,atkFoes)*8*matchupScale()-preserveValue(h.key)*0.7;
       return sc;
     });
     if(fast&&(wantPunish||C.elixir>=9.2||(fast.hyper&&hyperFit(fast.key,{attacking:true})>=24))){
@@ -7239,11 +7343,18 @@ function aiDecide(an){
       else if(!h.hyper&&dc===1) sc+=7;
       if(h.hyper) sc+=hyperFit(h.key,{attacking:true})-16; // 価値が低ければ後回し
       if(h.key==="haruki"&&G.C.towers.some(function(t){return (t.alive&&t.hp<t.maxHp*0.85)||crystalPresent(t);})) sc+=16;
+      sc-=preserveValue(h.key); // 相手のハイチャ札等へのカウンターはサイクルで切らずに温存する
       return sc;
     });
     if(cyc){
       var cycLane=an.lanes[0].tower&&an.lanes[1].tower?
         (an.lanes[0].tower.hp<=an.lanes[1].tower.hp?0:1):weakLane;
+      // 相性の悪いレーンには回さず、相性のいいほうのレーンへ出す
+      if(rank>=1){
+        var mm0=laneMatchup(cyc.key,an.lanes[0].push.concat(an.lanes[0].forming));
+        var mm1=laneMatchup(cyc.key,an.lanes[1].push.concat(an.lanes[1].forming));
+        if(mm1>mm0+0.8) cycLane=1; else if(mm0>mm1+0.8) cycLane=0;
+      }
       var cycAnchors=isBackline(cyc.key)?[[cycLane?563:187,215]]:[[cycLane?563:187,175],[375,205]];
       if(cyc.hyper&&cyc.key==="takahashi") cycAnchors=[[cycLane?563:187,190]];
       if(cyc.hyper&&(cyc.key==="minagawa"||cyc.key==="dragon1")) cycAnchors=[[weakLane?563:187,448]];
@@ -7253,7 +7364,7 @@ function aiDecide(an){
   // 序盤：背面に形を作る（何もしないで溜めっぱなしにしない）
   if(G.t<16&&C.elixir>=7&&rank>=1){
     var opener=pickBest(aff.filter(function(h){return isFront(h.key)||h.key==="haruki";}),
-      function(h){ return cgStats(h.key).hp*0.12-h.cost*2; });
+      function(h){ return cgStats(h.key).hp*0.12-h.cost*2-preserveValue(h.key)*0.6; });
     if(opener) return makeMove(opener,[[weakLane?563:187,175]],"attack",weakLane);
   }
   if(rank===0&&C.elixir>=6.5&&Math.random()<0.55){ // よわいも以前よりは形を作るが、まだ緩い
@@ -8022,7 +8133,7 @@ $("btn-cg-join").onclick=cgJoinRoom;
 $("btn-cg-pvp-start").onclick=function(){ if(cgNet.isHost&&cgNet.guestDeck) startCastlePvpBattle(); };
 $("btn-cg-pvp-leave").onclick=function(){ cgCleanupNet(); $("cg-pvp-room").classList.add("hidden"); cgPvpStatus("退出しました。"); };
 $("btn-cg-pvp-back").onclick=function(){ cgShow("view-castle-deck"); };
-window.CG_TEST={ version:1, costs:CG_COST, loadDeck:cgLoadDeck,
+window.CG_TEST={ version:1, costs:CG_COST, loadDeck:cgLoadDeck, matchup:CG_MATCHUP, matchupVal:matchupVal,
   get state(){ return G; }, get guest(){ return cgGuest; },
   startCpu:startCastleBattle, startPvp:startCastlePvpBattle, deploy:deploy, drawCard:drawCard, step:step };
 })();
