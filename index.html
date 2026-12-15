@@ -1012,10 +1012,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="panel">
       <h2>CPUの難易度を選ぶ</h2>
       <p class="small">CPUもエリクサーは同条件です（チートなし）。難易度ごとに固定デッキが2種あり、試合ごとに切り替わります。</p>
-      <button class="sheet-option cg-diff-btn" data-cgdiff="yowai"><span class="sheet-option-title">よわい</span><span class="sheet-option-sub">反応2.5秒・ランダム配置。まずはここから。</span></button>
-      <button class="sheet-option cg-diff-btn" data-cgdiff="futsuu"><span class="sheet-option-title">ふつう</span><span class="sheet-option-sub">反応1.5秒・防衛するが配置が少しずれる。</span></button>
-      <button class="sheet-option cg-diff-btn" data-cgdiff="tsuyoi"><span class="sheet-option-title">つよい</span><span class="sheet-option-sub">反応0.8秒・役割に合わせた配置で守ってくる。</span></button>
-      <button class="sheet-option cg-diff-btn" data-cgdiff="oni"><span class="sheet-option-title">鬼</span><span class="sheet-option-sub">反応0.4秒・カウンター読みで攻めてくる最強CPU。</span></button>
+      <button class="sheet-option cg-diff-btn" data-cgdiff="yowai"><span class="sheet-option-title">よわい</span><span class="sheet-option-sub">反応1.8秒・防衛と背面展開を覚えた。まずはここから。</span></button>
+      <button class="sheet-option cg-diff-btn" data-cgdiff="futsuu"><span class="sheet-option-title">ふつう</span><span class="sheet-option-sub">反応1.1秒・カウンター配置とコンボ攻め。配置は少しずれる。</span></button>
+      <button class="sheet-option cg-diff-btn" data-cgdiff="tsuyoi"><span class="sheet-option-title">つよい</span><span class="sheet-option-sub">反応0.4秒・エリクサー読みとハイチャ温存、逆レーン処罰。</span></button>
+      <button class="sheet-option cg-diff-btn" data-cgdiff="oni"><span class="sheet-option-title">鬼</span><span class="sheet-option-sub">反応0.18秒・配置最適化＋札カウント＋水晶・回復・終盤まで読む最強CPU。</span></button>
       <div class="controls">
         <button class="action sub" id="btn-cg-diff-back">デッキ編成へ戻る</button>
       </div>
@@ -1136,6 +1136,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月15日（最新）</p>
       <ul class="update-list">
+        <li><strong>キャッスルガーディング：CPUを大幅強化（全難易度）</strong>：エリクサーやステータスのチートなしで、判断だけを本気仕様にしました。配置位置の最適化（橋前・タワー射程内への釣り出し・中央プル・後衛配置・範囲攻撃を避ける間隔）、エリクサー管理（コンボを溜めてから出す／漏れ防止／防衛リザーブ）、カウンター相性の精度向上、タワー攻撃中の防衛優先、ハイチャ札の温存と使いどころ（出現効果を当てる・死の領域や連鎖沈黙を固まった敵へ）、相手のエリクサー推定と出した札の記録（次がハイチャ札になるキャラを警戒）、両レーンの同時圧力と逆レーン処罰を実装しました。死の領域・水晶復活（水晶を割りに行く／ハルキで自水晶の復活を早める）・タワー回復（回復が始まる前に小突いて止める）・試合10分の終盤（リード時は守り切り、ビハインド時は攻め切る、延長はサドンデス対応）にも対応します。反応速度もよわい2.5秒→1.8秒、ふつう1.5秒→1.1秒、つよい0.8秒→0.4秒、鬼0.4秒→0.18秒に上がり、デッキも難易度ごとに組み直しました（特に鬼は高速サイクルでハイチャ札を回すデッキと、リョウ＋ハルキの守備デッキ）。フレンドバトルには影響しません。</li>
         <li><strong>キャッスルガーディング：ミナガワのスキル《数学研究会》を「死の領域」に再定義</strong>：死の宣言を廃止し、速度200で一番近い敵（タワー含む）へ走って、距離が残り50のところで止まり、半径30の死の領域（緑色の沼）を3秒間展開するようになりました。展開中はシールド30を張り、移動速度は通常どおりで、通常攻撃はできません。領域の終了時に、領域内にいる敵ユニットは即死し、タワーは最大HPの20%ダメージを受けます。スキルは即死・ダメージを受けた敵・タワーの数×1だけチャージされます。ハイチャ中は速度500で残影を残して走り、領域は紫の火の海で展開時間が2秒になり、展開中は無敵（いかなるデバフ・攻撃も受け付けません）・移動速度2倍・チャージ率2倍になります（領域終了時のチャージも数×2）。無敵中の敵ユニットは即死しません。CPU戦・フレンドバトルでも同じ挙動です。</li>
         <li><strong>キャッスルガーディング：タカヒロのスキル《軍艦大和》、テレポート廃止で速度1000の走行に変更</strong>：一番近い敵（タワー含む）へ速度1000で残影を残して走り、当たったらダメージ＋沈黙を与えます。沈黙時間・タワーへのダメージ+100・倒したら即再チャージ・ハイチャ中の連鎖（沈黙成功で一番近い沈黙でない敵へ走って連鎖、チャージ消費は連鎖全体で1回）は従来どおりで、移動だけが走行になりました。CPU戦・フレンドバトルでも同じ挙動です。</li>
         <li><strong>キャッスルガーディング：コイク／ドラゴンワン／CoTaのハイチャ効果を追加</strong>：コイクはハイチャ中、敵との距離が射程（200）より近い場合に通常速度で後ろに後退して距離を取るようになりました。ドラゴンワンはハイチャ中、半径50（射程）の炎の海を展開し、中にいる敵（タワー含む）に毎秒50の固定ダメージを与えます（ハイチャ終了で消えます。出現時の120ダメージは従来どおりです）。CoTaはハイチャ中、スキル発動時に半径70の敵（タワー含む）を1.5ターン（3秒）沈黙させるようになりました。CPU戦・フレンドバトルでも同じ挙動です。</li>
@@ -5928,10 +5929,10 @@ var CG_CROSS={koiku:1,haruki:1,ktha:1,okzk:1,ayumu:1};
 var CG_HYPER_DESC={takahiro:"《軍艦大和》一番近い敵（タワー含む）へ速度1000＋残影で走って沈黙4秒・成功でタワーを含む一番近い沈黙でない敵へ連鎖（タワーへの沈黙でも連鎖継続）・タワーへはダメージ+100・倒すとスキル即再チャージ",koiku:"ハイチャ中は射程4倍（50→200）・敵が射程より近いと通常速度で後退して距離を取る・スキル沈黙成功で半径20へ連鎖沈黙（1ターン・累積なし・タワーにも効く）",dragon1:"出現時半径50以内の敵に120ダメージ＋ハイチャ中は半径50の炎の海で中の敵（タワー含む）に毎秒50の固定ダメージ",haruki:"回復範囲80・20/2秒・溢れはシールド（射程100は通常時も）",koshii:"出現時半径30以内の敵（タワー除く）を速度40で2秒後退させ、移動速度を8秒かけて40%減少させる",minagawa:"《数学研究会》速度500＋残影で走り、紫の火の海（半径30・2秒）を展開。展開中は無敵・移動速度2倍・チャージ率2倍。終了時に領域内の敵は即死、タワーは最大HPの20%ダメージ",cota:"ハイチャ中は移動速度・攻撃頻度+30%・範囲攻撃（半径110・上限18%）＋スキル発動時に半径70の敵（タワー含む）を3秒沈黙",ryo:"HP2.5倍・肩代わり65%・範囲拡大・被ダメージ20%軽減＋スキルで失ったHPの60%回復・身替わり中の味方・タワーは5秒間DFD+80+20%",fuji:"シュンモード固定15ダメージ",takahashi:"出現時にステージ6《零レジェンド》・ハイチャ終了後も永続",higashisu:"%ダメージ+5ポイント",ktha:"覚醒（カラオケ＋イースト両方）",ayumu:"回避奪取2倍",okzk:"《すいとう》2.5秒ごと・回避-25"};
 var CG_COLORS={takahiro:"#2563eb",koiku:"#db2777",dragon1:"#dc2626",haruki:"#f59e0b",koshii:"#0891b2",minagawa:"#7c3aed",cota:"#0d9488",ryo:"#16a34a",fuji:"#ea580c",takahashi:"#4f46e5",higashisu:"#059669",ktha:"#be185d",ayumu:"#0284c7",okzk:"#9333ea"};
 var CG_DIFFS={
-  yowai:{name:"よわい",react:2.5,decks:[["takahiro","ayumu","okzk","haruki","fuji","cota","ktha","dragon1"],["koiku","haruki","koshii","takahashi","okzk","fuji","ayumu","takahiro"]]},
-  futsuu:{name:"ふつう",react:1.5,decks:[["ryo","koiku","haruki","koshii","takahashi","higashisu","ayumu","okzk"],["dragon1","minagawa","cota","ktha","fuji","takahiro","haruki","koshii"]]},
-  tsuyoi:{name:"つよい",react:0.8,decks:[["ryo","minagawa","higashisu","ktha","koiku","takahashi","cota","ayumu"],["dragon1","koiku","ryo","koshii","higashisu","fuji","takahashi","okzk"]]},
-  oni:{name:"鬼",react:0.4,decks:[["ryo","koiku","minagawa","higashisu","ktha","takahashi","dragon1","ayumu"],["ryo","dragon1","minagawa","ktha","higashisu","koiku","koshii","cota"]]}
+  yowai:{name:"よわい",react:1.8,decks:[["takahiro","ayumu","okzk","haruki","koshii","takahashi","fuji","dragon1"],["koiku","haruki","koshii","takahashi","okzk","ayumu","takahiro","cota"]]},
+  futsuu:{name:"ふつう",react:1.1,decks:[["ryo","koiku","haruki","koshii","takahashi","higashisu","ayumu","okzk"],["dragon1","minagawa","cota","ktha","takahiro","haruki","koshii","ayumu"]]},
+  tsuyoi:{name:"つよい",react:0.4,decks:[["takahiro","koiku","dragon1","haruki","minagawa","takahashi","ayumu","okzk"],["ryo","haruki","minagawa","koiku","takahashi","cota","takahiro","ayumu"]]},
+  oni:{name:"鬼",react:0.18,decks:[["takahiro","koiku","dragon1","haruki","minagawa","takahashi","koshii","ayumu"],["ryo","haruki","cota","koiku","takahashi","takahiro","minagawa","ayumu"]]}
 };
 function cgStats(k){ var p=(typeof params!=="undefined"&&params&&params.c&&params.c[k])?params.c[k]:defaultParams().c[k]; return p; }
 function cgName(k){ return (typeof CHAR_META!=="undefined"&&CHAR_META[k])?CHAR_META[k].displayName:k; }
@@ -6785,7 +6786,16 @@ function updateTower(tw,dt){
     fxShot(tw.x,tw.y,best.x,best.y,tw.side,false);
   }
 }
-/* ---------- CPU AI（強化版） ---------- */
+/* ---------- CPU AI（本気強化版） ----------
+   チートなし（エリクサー・ステータス・相手の手札は同条件）。強さは判断だけ：
+   脅威評価（レーン別DPS・タワー到達・既存防衛との差分）、配置候補の採点
+   （橋前／タワー射程内への釣り出し／中央プル／後衛・間隔・範囲攻撃回避）、
+   エリクサー管理（コンボ溜め・漏れ防止・防衛リザーブ）、カウンター相性、
+   ハイチャ札の温存と使いどころ、相手エリクサー推定＋出した札の記録
+   （次がハイチャ札になるキャラの警戒）、両レーン圧力・逆レーン処罰、
+   死の領域／水晶復活／タワー回復／終盤・延長への対応。
+   難易度で反応速度・配置誤差・読みの深さが変わる。 */
+function aiRank(){ return cgDiffKey==="yowai"?0:(cgDiffKey==="futsuu"?1:(cgDiffKey==="tsuyoi"?2:3)); }
 function cardRole(k){
   var st=cgStats(k);
   if(k==="haruki"||k==="koshii") return "support";
@@ -6793,126 +6803,484 @@ function cardRole(k){
   if(k==="minagawa"||k==="cota") return "special";
   return "dps";
 }
-function cardDpsVs(k,targetKey){
+function isBackline(k){ return k==="haruki"||k==="koiku"||k==="cota"||k==="takahashi"||k==="okzk"||k==="minagawa"; }
+function isFront(k){ return k==="ryo"||k==="koshii"||k==="fuji"||k==="dragon1"||k==="higashisu"||k==="ktha"||k==="takahiro"; }
+function cardDpsVs(k,targetKey,hyper){
   var st=cgStats(k), tst=targetKey?cgStats(targetKey):{dfd:100};
   var d;
-  if(k==="cota") d=Math.max(1,(st.dfd-tst.dfd)*0.51);
-  else if(k==="higashisu") d=30; // %ダメージの平均見積もり
+  if(k==="cota") d=Math.max(3,(st.dfd-tst.dfd)*0.51);
+  else if(k==="higashisu") d=Math.max(5,(targetKey?cgStats(targetKey).hp:130)*(hyper?0.20:0.15));
+  else if(k==="takahashi") d=cgBaseDmg(st.atk+(hyper?90:45),tst.dfd);
   else d=cgBaseDmg(st.atk,tst.dfd);
-  return d/cgInterval(k);
+  var iv=cgInterval(k);
+  if(hyper) iv=(k==="cota")?iv/2/1.3:(k==="takahiro"?iv/2:Math.min(iv,1.0));
+  var dps=d/iv;
+  if(k==="haruki") dps*=0.75; // 回復役の火力は割り引く
+  return dps;
 }
-function counterScore(k,threatKey,threatHp){
-  var st=cgStats(k);
-  var dps=cardDpsVs(k,threatKey);
-  var ttk=threatHp/Math.max(1,dps); // 倒すまでの時間
-  var survive=st.hp/Math.max(1,cardDpsVs(threatKey,k)*cgInterval(threatKey||"takahiro")); // 脅威に倒されるまでの概算
-  var score=100-Math.min(60,ttk*6)+Math.min(30,survive*2)-CG_COST[k]*2;
-  if(cardRole(k)==="tank") score+=10; // 防衛はタンクが受け止めやすい
-  if(threatKey==="ryo"&&(k==="ayumu"||k==="dragon1"||k==="higashisu")) score+=18; // 高HPには高火力・%ダメ
-  if(threatKey==="higashisu"&&(k==="koiku"||k==="minagawa")) score+=14; // 沈黙・死の領域で止める
-  if(threatKey==="ayumu"&&st.hp>=140) score+=12; // 高火力低耐久はタンクで受ける
+function towerDpsOf(k,hyper){
+  if(k==="cota") return 11.76/cgInterval(k)/(hyper?1.3:1);
+  if(k==="higashisu") return 45/cgInterval(k);
+  if(k==="minagawa") return 6; // 死の領域のタワー20%は別途評価
+  return cardDpsVs(k,null,hyper)*0.85;
+}
+function unitDps(u){
+  var d=cardDpsVs(u.key,null,hyperActive(u));
+  if(u.key==="takahashi") d=cardDpsVs(u.key,null,false)*(1+(u.stage||0)*0.16);
+  if(G.t<u.silenceUntil) d*=0.25;
+  if(u.minaZone) d=0;
+  return d;
+}
+function splashThreatKey(k){ return k==="cota"||k==="takahashi"||k==="okzk"||k==="minagawa"||k==="dragon1"; }
+
+/* ----- 相手の観測：エリクサー推定＋出した札の記録（見えた情報だけ） ----- */
+function cpuEvaluate(dt){
+  var P=G.P;
+  if(!G.aiSeen){ G.aiSeen={uids:{},counts:{},hyperPend:{},lastAt:{},spent:[]}; G.estP=5; }
+  G.estP=Math.min(10,(G.estP==null?5:G.estP)+elixirRate()*(dt||0.5));
+  P.units.forEach(function(u){
+    if(G.aiSeen.uids[u.uid]) return;
+    G.aiSeen.uids[u.uid]=1;
+    G.estP=Math.max(0,G.estP-CG_COST[u.key]);
+    G.aiSeen.lastAt[u.key]=G.t;
+    G.aiSeen.spent.push({t:G.t,cost:CG_COST[u.key],lane:laneOf(u.x),key:u.key});
+    if(u.hyper){ G.aiSeen.counts[u.key]=0; G.aiSeen.hyperPend[u.key]=false; }
+    else {
+      G.aiSeen.counts[u.key]=(G.aiSeen.counts[u.key]||0)+1;
+      if(G.aiSeen.counts[u.key]>=3) G.aiSeen.hyperPend[u.key]=true; // 次にその札が来たらハイチャ札
+    }
+  });
+  G.aiSeen.spent=G.aiSeen.spent.filter(function(s){ return G.t-s.t<14; });
+}
+function estPlayerElixir(){
+  var r=aiRank();
+  if(r===0) return 5;
+  var e=G.estP==null?5:G.estP;
+  if(r===1) e=Math.round(e); // ふつうは大雑把な読み
+  return e;
+}
+function playerHyperPendingDanger(){
+  if(aiRank()<2||!G.aiSeen) return null;
+  var keys=["minagawa","takahiro","dragon1","takahashi","ryo"];
+  for(var i=0;i<keys.length;i++) if(G.aiSeen.hyperPend[keys[i]]) return keys[i];
+  return null;
+}
+function playerRecentSpend(lane,secs){
+  if(!G.aiSeen) return 0;
+  var s=0; G.aiSeen.spent.forEach(function(x){ if(G.t-x.t<secs&&(lane==null||x.lane===lane)) s+=x.cost; });
+  return s;
+}
+
+/* ----- 盤面評価 ----- */
+function aiAnalyze(){
+  var C=G.C,P=G.P,lanes=[],myPush=[];
+  for(var lane=0;lane<2;lane++){
+    var tw=towerAt(C,"princess",lane), ptw=towerAt(P,"princess",lane);
+    var foes=P.units.filter(function(u){ return u.hp>0&&laneOf(u.x)===lane; });
+    var mine=C.units.filter(function(u){ return u.hp>0&&laneOf(u.x)===lane; });
+    var push=foes.filter(function(u){ return u.y<640; });       // 自陣へ迫る敵
+    var forming=foes.filter(function(u){ return u.y>=500&&u.y<860; }); // 相手陣で形を作る敵
+    var defs=mine.filter(function(u){ return u.y<560; });
+    var atk=mine.filter(function(u){ return u.y>=380; });       // 攻めに出ている味方
+    function sumHp(a){ return a.reduce(function(s,u){return s+u.hp+u.shield;},0); }
+    function sumDps(a){ return a.reduce(function(s,u){return s+unitDps(u);},0); }
+    var front=null; push.forEach(function(u){ if(!front||u.y<front.y) front=u; });
+    var myFront=null; atk.forEach(function(u){ if(!myFront||u.y>myFront.y) myFront=u; });
+    var cx=0,cy=0; push.forEach(function(u){cx+=u.x;cy+=u.y;});
+    if(push.length){ cx/=push.length; cy/=push.length; } else { cx=lane?563:187; cy=470; }
+    // 脅威：近いほど・タワーを殴っているほど重い。沈黙中・死の領域中は軽い
+    var threatDps=0, threatHp=0;
+    push.forEach(function(u){
+      var w=u.y<360?1:(u.y<500?0.85:0.5);
+      if(u.target&&u.target.type==="tower") w*=1.35;
+      if(u.hyper&&hyperActive(u)) w*=1.25;
+      if(u.key==="minagawa"&&u.charge>=4) w*=1.5;
+      threatDps+=unitDps(u)*w; threatHp+=(u.hp+u.shield)*w;
+    });
+    var towerDps=(tw&&tw.alive&&!(G.t<tw.silenceUntil))?tw.atk/tw.interval:0;
+    var king=towerAt(C,"king",0);
+    if(king&&king.active&&!(G.t<king.silenceUntil)) towerDps+=10; // 中央プルでキングも撃てる分
+    var defDps=sumDps(defs), defHp=sumHp(defs);
+    // 危険度：防衛＋タワーで受け切れるか。タワーが瀕死・水晶防衛は重く見る
+    var danger=threatDps-defDps*0.85-towerDps;
+    if(tw&&!tw.alive&&crystalPresent(tw)) danger+=14; // 水晶を割られると復活が90秒延びる
+    if(tw&&tw.alive&&tw.hp<350) danger*=1.5;
+    if(G.phase==="ot") danger*=1.6; // サドンデスはタワー1基で負け
+    lanes.push({lane:lane,tower:tw,foeTower:ptw,push:push,forming:forming,defs:defs,front:front,
+      cx:cx,cy:cy,threatDps:threatDps,threatHp:threatHp,defDps:defDps,defHp:defHp,
+      danger:danger,formingHp:sumHp(forming),formingDps:sumDps(forming)});
+    myPush.push({lane:lane,units:atk,front:myFront,hp:sumHp(atk),dps:sumDps(atk),
+      backline:atk.some(function(u){return isBackline(u.key)||u.key==="haruki";})});
+  }
+  return {lanes:lanes,myPush:myPush,
+    myCrowns:crowns(C,P),foeCrowns:crowns(P,C),
+    timeLeft:timeLeft(),estP:estPlayerElixir()};
+}
+
+/* ----- カウンター相性・ハイチャ価値 ----- */
+function counterScore(k,hyper,laneInfo,ctx){
+  var foes=laneInfo?laneInfo.push:[];
+  var score=0, st=cgStats(k);
+  if(!foes.length) score=cardDpsVs(k,null,hyper)*1.2+st.hp*0.12;
+  foes.forEach(function(e){
+    var w=0.5+Math.min(1.2,unitDps(e)/22); // 強い敵ほど相性を重く見る
+    score+=cardDpsVs(k,e.key,hyper)*w;
+    if(k==="higashisu"&&(e.key==="ryo"||e.hp>=170)) score+=16*w;
+    if(k==="ayumu"&&(e.key==="ryo"||e.hp>=160)) score+=10*w;
+    if((k==="koiku"||k==="takahiro")&&(e.key==="minagawa"||e.key==="higashisu"||unitDps(e)>26)) score+=15*w; // 沈黙で止める価値
+    if(k==="dragon1"&&e.hp<e.maxHp*0.35) score+=9*w; // 処刑ライン
+    if(k==="fuji"&&e.key==="minagawa") score+=8*w; // 無敵で死の領域を受けられる
+  });
+  var cluster=foes.filter(function(e){ return laneInfo&&dist2(e.x,e.y,laneInfo.cx,laneInfo.cy)<130; }).length;
+  if(cluster>=2&&(k==="cota"||k==="takahashi"||k==="okzk"||k==="minagawa")) score+=13*(cluster-1);
+  if(cluster>=2&&hyper&&(k==="dragon1"||k==="koshii"||k==="takahiro"||k==="minagawa")) score+=16*(cluster-1);
+  if(k==="haruki"){
+    var hurt=G.C.units.filter(function(u){return u.hp>0&&u.hp<u.maxHp*0.75;}).length;
+    var tw=laneInfo?laneInfo.tower:null;
+    score+=hurt*7+((tw&&tw.alive&&tw.hp<tw.maxHp*0.8)||(tw&&crystalPresent(tw))?14:0);
+  }
+  if(k==="koshii"&&laneInfo&&laneInfo.defs.length) score+=10;
+  if(k==="ryo"&&laneInfo&&laneInfo.tower&&(laneInfo.tower.alive||crystalPresent(laneInfo.tower))) score+=13; // 肩代わりでタワー・水晶を守る
+  if(k==="ktha"&&G.C.units.some(function(u){return u.key==="higashisu"&&u.hp>0;})) score+=12;
+  if(isFront(k)) score+=7; // 防衛は前衛が受け止める
+  if(isBackline(k)&&laneInfo&&!laneInfo.defs.length&&foes.length) score-=9; // 後衛単騎は前に出て溶ける
+  score+=st.hp*0.07-CG_COST[k]*2.2; // コスト効率
+  if(hyper) score+=hyperFit(k,ctx);
   return score;
 }
-function cpuEvaluate(){
-  // 0.5秒ごとの脅威評価＋相手エリクサー推定（出した札のコストを数える正攻法）
-  var C=G.C,P=G.P;
-  if(G.estP==null){ G.estP=5; G.seenUids={}; }
-  G.estP=Math.min(10,G.estP+elixirRate()*0.5);
-  P.units.forEach(function(u){ if(!G.seenUids[u.uid]){ G.seenUids[u.uid]=1; G.estP=Math.max(0,G.estP-CG_COST[u.key]); } });
-  var threat=[0,0], big=[null,null], bigHp=[0,0];
-  P.units.forEach(function(u){ if(u.hp<=0) return;
-    var lane=laneOf(u.x);
-    var w=cardDpsVs(u.key,null)*10+u.hp*0.25;
-    if(u.y<560) w*=1.6; else w*=0.7; // 自陣に迫るほど重い
-    threat[lane]+=w;
-    if(u.hp>bigHp[lane]){ bigHp[lane]=u.hp; big[lane]=u; }
+// ハイチャ札を「今切る」価値。低いときは温存する（緊急時・漏れ防止時は別）
+function hyperFit(k,ctx){
+  var foes=G.P.units.filter(function(u){return u.hp>0&&u.y<640;});
+  var cluster=0;
+  foes.forEach(function(e){ var n=0; foes.forEach(function(o){ if(dist2(e.x,e.y,o.x,o.y)<120)n++; }); if(n>cluster)cluster=n; });
+  var weakTower=Math.min(towerAt(G.P,"princess",0).hp,towerAt(G.P,"princess",1).hp);
+  switch(k){
+    case "takahashi": return 34; // ステージ6永続。早く出すほど強い
+    case "ryo": return ctx&&ctx.defending?30:20;
+    case "minagawa": return cluster>=2?36:(weakTower<=320||ctx&&ctx.rush?30:(foes.length?14:6));
+    case "takahiro": return foes.length>=2?32:(weakTower<=200||ctx&&ctx.rush?28:12);
+    case "dragon1": return cluster>=2?34:(ctx&&ctx.attacking?20:10);
+    case "koiku": return foes.length?26:12;
+    case "haruki": return (G.C.units.some(function(u){return u.hp>0&&u.hp<u.maxHp*0.7;})||G.C.towers.some(function(t){return (t.alive&&t.hp<t.maxHp*0.75)||crystalPresent(t);}))?28:13;
+    case "koshii": return cluster>=2?30:(foes.length?18:9);
+    case "cota": return cluster>=2?28:(ctx&&ctx.attacking?20:12);
+    default: return ctx&&(ctx.attacking||ctx.defending)?20:13;
+  }
+}
+
+/* ----- 配置候補の採点 ----- */
+function placeScore(k,hyper,x,y,intent,lane,an){
+  var C=G.C,P=G.P,score=0,laneX=lane?563:187;
+  // 味方との間隔：相手に範囲攻撃・死の領域があるときは固まらない
+  var splashFoe=P.units.some(function(u){return u.hp>0&&splashThreatKey(u.key);})||!!playerHyperPendingDanger();
+  C.units.forEach(function(a){
+    if(a.hp<=0) return;
+    var d=dist2(x,y,a.x,a.y);
+    if(splashFoe&&aiRank()>=2&&d<95) score-=(95-d)*0.55;
+    else if(d<42) score-=(42-d)*0.8; // 重なり回避
+    if((k==="haruki"||k==="koshii"||k==="ktha")&&d<110) score+=6; // オーラ・シールド範囲に味方
   });
-  var myDef=[0,0];
-  C.units.forEach(function(u){ if(u.hp>0) myDef[laneOf(u.x)]+=u.hp; });
-  G.threat={lanes:threat,big:big,bigHp:bigHp,myDef:myDef};
+  // 敵の死の領域・炎の海には置かない
+  P.units.forEach(function(e){
+    if(e.hp<=0) return;
+    if(e.minaZone&&dist2(x,y,e.x,e.y)<105) score-=90;
+    if(e.key==="dragon1"&&hyperActive(e)&&dist2(x,y,e.x,e.y)<95) score-=55;
+    if(e.key==="minagawa"&&e.charge>=4&&dist2(x,y,e.x,e.y)<70) score-=26; // 領域の餌にならない
+  });
+  var li=an?an.lanes[lane]:null;
+  if(intent==="defend"&&li){
+    var tw=li.tower;
+    if(tw&&dist2(x,y,tw.x,tw.y)<190) score+=12; // タワー射程内で戦わせる
+    if(Math.abs(x-375)<150) score+=7; // 中央プル
+    if(isBackline(k)&&li.front&&y>li.front.y-30) score-=22; // 後衛が敵より前に出ない
+    if(isFront(k)&&li.front&&y<li.front.y-170) score-=14; // 前衛が遠すぎると間に合わない
+    if(k==="haruki"&&tw&&dist2(x,y,tw.x,tw.y)<130) score+=12; // タワー・水晶回復
+    if(k==="ryo"&&Math.abs(x-375)<120) score+=10; // 両レーン肩代わり
+    if(hyper&&k==="dragon1") score+=Math.max(0,60-dist2(x,y,li.cx,li.cy))*0.9; // 出現120を当てる
+    if(hyper&&k==="koshii") score+=Math.max(0,70-dist2(x,y,li.cx,li.cy))*0.7-(y>li.cy?18:0); // 北側から押して後退させる
+  }
+  if(intent==="attack"||intent==="rush"){
+    var ptw=li?li.foeTower:null;
+    if(isBackline(k)) score+=4;
+    if(ptw&&ptw.alive&&edgeD(x,y,16,ptw.x,ptw.y,ptw.r)<ptw.range&&intent!=="rush") score-=30; // 敵タワー射程に単騎で置かない
+    if(k==="haruki"&&an&&an.myPush[lane].front) score+=8;
+  }
+  if(intent==="support"&&an&&an.myPush[lane].front){
+    var f=an.myPush[lane].front,d2=dist2(x,y,f.x,f.y);
+    score+=d2<150?12:-(d2-150)*0.12; // 前衛の後ろ・オーラ範囲
+    if(y>f.y+10) score-=26; // 前衛より前に出ない
+  }
+  score-=Math.abs(x-laneX)*0.012;
+  return score;
+}
+function bestPlacement(k,hyper,anchors,intent,lane,an){
+  var rank=aiRank(),err=rank===0?72:(rank===1?38:(rank===2?13:4));
+  var best=null,bestScore=-1e9;
+  anchors.forEach(function(a){
+    var cand=rank>=2?[[a[0],a[1]],[a[0]-42,a[1]+26],[a[0]+42,a[1]+26],[a[0]-42,a[1]-30],[a[0]+42,a[1]-30]]:[[a[0],a[1]]];
+    cand.forEach(function(p){
+      var x=clamp(p[0],36,714),y=clamp(p[1],32,492);
+      if(intent==="rush"){ // 敵プリンセス破壊後は拡張エリアまで置ける
+        var et=towerAt(G.P,"princess",lane);
+        y=clamp(p[1],32,(et&&!et.alive)?800:492);
+      }
+      if(!canDeployAt(G.C,x,y)) return;
+      var sc=placeScore(k,hyper,x,y,intent,lane,an)+Math.random()*err*0.35;
+      if(sc>bestScore){ bestScore=sc; best={x:x,y:y}; }
+    });
+  });
+  if(!best) best={x:lane?563:187,y:420};
+  best.x=clamp(best.x+(Math.random()*2-1)*err,30,720);
+  best.y=clamp(best.y+(Math.random()*2-1)*err*0.7,28,intent==="rush"?800:490);
+  if(!canDeployAt(G.C,best.x,best.y)){ best.x=lane?563:187; best.y=420; }
+  return best;
+}
+function defendAnchors(k,hyper,li){
+  var lane=li.lane,laneX=lane?563:187,tw=li.tower,front=li.front;
+  var anchors=[];
+  if(hyper&&(k==="dragon1"||k==="koshii")&&li.push.length){
+    anchors.push([li.cx,li.cy-(k==="koshii"?58:0)]); // 出現効果を当てる
+  }
+  if(k==="ryo") anchors.push([375,300],[laneX+(lane?-70:70),320]);
+  else if(isBackline(k)) anchors.push([laneX+(lane?-58:58),300],[375+(lane?70:-70),330],[laneX,205]);
+  else if(k==="haruki") anchors.push([laneX+(lane?-55:55),305],[tw?tw.x:laneX,(tw?tw.y:250)+55]);
+  else anchors.push([laneX+(lane?-72:72),345],[375+(lane?95:-95),350],
+    front?[front.x*0.55+laneX*0.45,Math.min(462,front.y+88)]:[laneX,400],[laneX,318]);
+  if(front&&front.y<330&&isFront(k)) anchors.push([front.x,Math.max(120,front.y-58)]); // タワーとの間に割って入る
+  return anchors;
+}
+
+/* ----- 1手の決定 ----- */
+function aiDecide(an){
+  var C=G.C,P=G.P,rank=aiRank();
+  var hand=C.hand.map(function(c,i){ return c?{i:i,key:c.key,hyper:!!c.hyper,cost:CG_COST[c.key]}:null; }).filter(Boolean);
+  var aff=hand.filter(function(h){ return h.cost<=C.elixir; });
+  if(!aff.length) return null;
+  var tLeft=an.timeLeft, ot=G.phase==="ot";
+  var leading=an.myCrowns>an.foeCrowns, behind=an.myCrowns<an.foeCrowns;
+  var late=!ot&&tLeft<=100, endgame=ot||tLeft<=45;
+  var worst=an.lanes[0].danger>=an.lanes[1].danger?an.lanes[0]:an.lanes[1];
+  var other=an.lanes[1-worst.lane];
+  var pendDanger=playerHyperPendingDanger();
+  // 防衛リザーブ：相手のハイチャ札警戒・リード終盤はエリクサーを残す
+  var reserve=0;
+  if(rank>=2&&pendDanger&&an.estP>=4) reserve=rank>=3?3:4;
+  if(leading&&late) reserve=Math.max(reserve,4);
+  function pickBest(list,scoreFn){
+    var best=null,bs=-1e9,noise=rank===0?42:(rank===1?18:(rank===2?5:1.5));
+    list.forEach(function(h){ var sc=scoreFn(h)+Math.random()*noise; if(sc>bs){bs=sc;best=h;} });
+    return best;
+  }
+  function makeMove(h,anchors,intent,lane,plan){
+    var p=bestPlacement(h.key,h.hyper,anchors,intent,lane,an);
+    return {handIdx:h.i,key:h.key,x:p.x,y:p.y,plan:plan||null};
+  }
+  // ===== 1. 緊急防衛（タワー・水晶が削られている／削られる） =====
+  var defNeed=rank===0?21:(rank===1?13:(rank===2?9:7.5));
+  if(worst.danger>defNeed&&worst.push.length){
+    var emergency=worst.danger>26||(worst.tower&&worst.tower.alive&&worst.tower.hp<320)||ot;
+    // 次の札が強いカウンターで、敵がまだ橋の南なら安い札で回して引く
+    if(rank>=2&&!emergency&&worst.front&&worst.front.y>520&&C.queue.length){
+      var nextKey=C.queue[0];
+      var nextSc=counterScore(nextKey,(C.deployCount[nextKey]||0)>=3,worst,{defending:true});
+      var curBest=pickBest(aff,function(h){ return counterScore(h.key,h.hyper,worst,{defending:true}); });
+      if(curBest&&nextSc>counterScore(curBest.key,curBest.hyper,worst,{defending:true})+22){
+        var cheap=aff.filter(function(h){return !h.hyper&&h.cost<=3;})[0];
+        if(cheap) return makeMove(cheap,[[worst.lane?563:187,160]],"cycle",worst.lane);
+      }
+    }
+    var pick=pickBest(aff,function(h){
+      var sc=counterScore(h.key,h.hyper,worst,{defending:true});
+      if(!emergency&&h.cost>worst.threatHp/55+3) sc-=14; // 小さい脅威に高コストを切らない
+      if(rank>=1&&h.hyper&&hyperFit(h.key,{defending:true})<14&&!emergency) sc-=(rank>=2?20:10); // ハイチャ温存
+      return sc;
+    });
+    if(pick) return makeMove(pick,defendAnchors(pick.key,pick.hyper,worst),"defend",worst.lane);
+  }
+  // ===== 2. 水晶・タワー仕上げ（新ルール対応。よわいは読まない） =====
+  for(var lane2=0;rank>=1&&lane2<2;lane2++){
+    var li2=an.lanes[lane2],et=li2.foeTower;
+    if(!et) continue;
+    var crystal=crystalPresent(et);
+    var finishHp=crystal?et.crystalHp:(et.alive?et.hp:1e9);
+    var rushWindow=crystal?(finishHp<=520||an.estP<=4.5):(et.alive&&finishHp<=300);
+    if(rushWindow&&worst.danger<24){
+      var rusher=pickBest(aff,function(h){
+        var sc=towerDpsOf(h.key,h.hyper)*2.2;
+        if(h.key==="minagawa") sc+=h.hyper?46:22; // 死の領域でタワー最大HP20%
+        if(h.key==="takahiro") sc+=h.hyper?34:24; // スキルでタワー+100
+        if(h.key==="dragon1"&&h.hyper) sc+=26;
+        if(h.key==="cota") sc+=12;
+        if(crystal&&h.cost<=3) sc+=10; // 水晶は安く速く割る
+        return sc-h.cost*2;
+      });
+      if(rusher&&(crystal||finishHp<=170||rusher.key==="minagawa"||rusher.key==="takahiro"||an.estP<=3.5||endgame)){
+        var expanded=!et.alive;
+        var anchors=expanded?[[lane2?563:187,610],[lane2?563:187,690]]:[[lane2?563:187,458],[lane2?563:187,430]];
+        return makeMove(rusher,anchors,"rush",lane2);
+      }
+    }
+    // 自分の水晶：ハルキで復活を早める／リョウで守る
+    var myTw=li2.tower;
+    if(myTw&&crystalPresent(myTw)&&myTw.crystalHp<760&&li2.danger<16){
+      var healer=aff.filter(function(h){return h.key==="haruki";})[0];
+      if(healer&&C.elixir>=healer.cost+2) return makeMove(healer,[[myTw.x+(lane2?-62:62),myTw.y-40],[myTw.x,myTw.y+70]],"defend",lane2);
+    }
+  }
+  // キング仕上げ
+  var eKing=towerAt(P,"king",0);
+  if(rank>=1&&eKing&&eKing.alive&&eKing.hp<=260&&worst.danger<22){
+    var kLane=towerAt(P,"princess",0).alive&&towerAt(P,"princess",1).alive?0:
+      (towerAt(P,"princess",0).alive?1:0);
+    var kRush=pickBest(aff,function(h){ return towerDpsOf(h.key,h.hyper)*2+(h.key==="minagawa"?40:0)+(h.key==="takahiro"?26:0)-h.cost*2; });
+    if(kRush) return makeMove(kRush,[[kLane?563:187,600],[kLane?563:187,458]],"rush",kLane);
+  }
+  // ===== 3. 形成中の大プッシュへの先回り防衛 =====
+  var formLane=an.lanes[0].formingHp>=an.lanes[1].formingHp?an.lanes[0]:an.lanes[1];
+  if(rank>=1&&formLane.formingHp>=300&&formLane.danger<=defNeed&&C.elixir>=8&&!leading){
+    var preTank=aff.filter(function(h){return isFront(h.key)&&!h.hyper;})[0]||
+      aff.filter(function(h){return isFront(h.key);})[0];
+    if(preTank) return makeMove(preTank,[[formLane.lane?563:187,175],[375,215]],"defend",formLane.lane);
+  }
+  // ===== 4. カウンタープッシュ／後衛追加 =====
+  for(var lane3=0;lane3<2;lane3++){
+    var mp=an.myPush[lane3];
+    if(mp.front&&mp.hp>=120&&mp.front.y>400){
+      var needBack=!mp.backline||mp.units.length===1;
+      if(needBack&&C.elixir>=reserve+3){
+        var back=pickBest(aff.filter(function(h){return isBackline(h.key)||h.key==="haruki"||h.key==="ktha";}),
+          function(h){ return counterScore(h.key,h.hyper,null,{attacking:true})+(h.key==="haruki"&&mp.hp<mp.units.length*110?14:0); });
+        if(back&&!(back.hyper&&hyperFit(back.key,{attacking:true})<12&&C.elixir<9.2)){
+          return makeMove(back,[[mp.front.x+(lane3?-38:38),mp.front.y-82],[mp.front.x,mp.front.y-115]],"support",lane3);
+        }
+      }
+      // 既に強いプッシュには逆レーン圧力（両レーン同時圧力）
+      if(rank>=2&&mp.hp>=300&&C.elixir>=8.5&&an.estP<=6&&!leading){
+        var split=pickBest(aff.filter(function(h){return h.cost<=4&&!h.hyper;}),function(h){return cardDpsVs(h.key,null,false);});
+        if(split) return makeMove(split,[[lane3?187:563,452]],"attack",1-lane3);
+      }
+    }
+  }
+  // ===== 5. 攻め：処罰（相手エリクサー低下・片レーン過剰投資）／コンボ構築 =====
+  var punishLane=null;
+  if(rank>=2){
+    var spend0=playerRecentSpend(0,8),spend1=playerRecentSpend(1,8);
+    if(spend0>=8&&an.lanes[0].danger<14) punishLane=1;
+    else if(spend1>=8&&an.lanes[1].danger<14) punishLane=0;
+  }
+  var weakLane=towerAt(P,"princess",0).hp<=towerAt(P,"princess",1).hp?0:1;
+  if(crystalPresent(towerAt(P,"princess",0))) weakLane=0;
+  if(crystalPresent(towerAt(P,"princess",1))) weakLane=1;
+  var atkLane=punishLane!=null?punishLane:weakLane;
+  var plan=G.aiPlan;
+  if(plan&&G.t<plan.until&&plan.lane!=null){
+    var supCard=aff.filter(function(h){return h.key===plan.supportKey;})[0];
+    var planFront=an.myPush[plan.lane].front;
+    if(supCard&&planFront) { G.aiPlan=null;
+      return makeMove(supCard,[[planFront.x+(plan.lane?-38:38),planFront.y-82]],"support",plan.lane); }
+    if(!supCard||!planFront&&G.t>plan.until-3) G.aiPlan=null;
+  }
+  var wantPunish=punishLane!=null||an.estP<=3.2;
+  var attackLine=wantPunish?4.6:(rank===0?7.4:(rank===1?8:(rank===2?7.6:7.2)));
+  if(behind&&late) attackLine=Math.min(attackLine,6);
+  if(endgame&&!leading) attackLine=Math.min(attackLine,5);
+  if(leading&&late) attackLine=9.6; // リード終盤は無理攻めしない
+  if(C.elixir>=attackLine&&worst.danger<18){
+    var tanks=aff.filter(function(h){return isFront(h.key);});
+    var backs=aff.filter(function(h){return isBackline(h.key)||h.key==="haruki";});
+    var tank=pickBest(tanks,function(h){
+      var sc=cgStats(h.key).hp*0.16+cardDpsVs(h.key,null,h.hyper);
+      if(h.key==="ryo") sc+=12; if(h.key==="minagawa") sc-=30;
+      if(h.hyper) sc+=hyperFit(h.key,{attacking:true})*0.6;
+      return sc;
+    });
+    if(tank){
+      var support=backs.filter(function(h){return h.key!==tank.key;})[0];
+      var comboCost=tank.cost+(support?support.cost:0);
+      // コンボが組めるなら溜めてから出す（漏れそうなときは先に出す）
+      if(rank>=3&&support&&C.elixir<comboCost-0.4&&C.elixir>=comboCost-0.9&&C.elixir<9.3&&!wantPunish&&!endgame) return null;
+      var bridge=wantPunish||endgame||(tank.key==="fuji"&&tank.hyper);
+      var anchorsA=bridge?[[atkLane?563:187,452],[atkLane?563:187,425]]
+                        :[[atkLane?563:187,168],[atkLane?563:187,205]]; // 背面から形を作る
+      var planNext=(support&&rank>=1)?{lane:atkLane,supportKey:support.key,until:G.t+9}:null;
+      return makeMove(tank,anchorsA,"attack",atkLane,planNext);
+    }
+    // タンクなし：安い速攻か、ハイチャ札の使いどころなら出す
+    var fast=pickBest(aff,function(h){
+      var sc=cardDpsVs(h.key,null,h.hyper)*1.4-h.cost*2;
+      if(h.hyper) sc+=hyperFit(h.key,{attacking:true});
+      if(h.key==="minagawa"&&!h.hyper) sc-=24; // 単騎ミナガワは温存
+      return sc;
+    });
+    if(fast&&(wantPunish||C.elixir>=9.2||(fast.hyper&&hyperFit(fast.key,{attacking:true})>=24))){
+      return makeMove(fast,[[atkLane?563:187,wantPunish?452:300]],"attack",atkLane);
+    }
+  }
+  // ===== 6. タワー回復を止める小突き（被弾20秒で回復・30秒でシールド） =====
+  if(rank>=2&&worst.danger<10&&an.estP>=3){
+    for(var lane4=0;lane4<2;lane4++){
+      var et4=an.lanes[lane4].foeTower;
+      if(et4&&et4.alive&&et4.hp<et4.maxHp-90){
+        var since=G.t-et4.lastDmgAt;
+        if(since>13&&since<21&&an.myPush[lane4].hp<60){
+          var poker=aff.filter(function(h){return h.cost<=3&&!h.hyper&&(h.key==="takahiro"||h.key==="ayumu"||h.key==="takahashi");})[0];
+          if(poker&&C.elixir>=poker.cost+reserve) return makeMove(poker,[[lane4?563:187,458]],"attack",lane4);
+        }
+      }
+    }
+  }
+  // ===== 7. 漏れ防止・サイクル・ハイチャ回し =====
+  var leakLine=rank===0?8.4:(rank===1?9.2:9.3);
+  if(C.elixir>=leakLine){
+    var cyc=pickBest(aff,function(h){
+      var sc=-h.cost*3+cardDpsVs(h.key,null,h.hyper);
+      var dc=C.deployCount[h.key]||0;
+      if(!h.hyper&&dc===2) sc+=17; // 次がハイチャ札になる
+      else if(!h.hyper&&dc===1) sc+=7;
+      if(h.hyper) sc+=hyperFit(h.key,{attacking:true})-16; // 価値が低ければ後回し
+      if(h.key==="haruki"&&G.C.towers.some(function(t){return (t.alive&&t.hp<t.maxHp*0.85)||crystalPresent(t);})) sc+=16;
+      return sc;
+    });
+    if(cyc){
+      var cycLane=an.lanes[0].tower&&an.lanes[1].tower?
+        (an.lanes[0].tower.hp<=an.lanes[1].tower.hp?0:1):weakLane;
+      var cycAnchors=isBackline(cyc.key)?[[cycLane?563:187,215]]:[[cycLane?563:187,175],[375,205]];
+      if(cyc.hyper&&cyc.key==="takahashi") cycAnchors=[[cycLane?563:187,190]];
+      if(cyc.hyper&&(cyc.key==="minagawa"||cyc.key==="dragon1")) cycAnchors=[[weakLane?563:187,448]];
+      return makeMove(cyc,cycAnchors,"cycle",cycLane);
+    }
+  }
+  // 序盤：背面に形を作る（何もしないで溜めっぱなしにしない）
+  if(G.t<16&&C.elixir>=7&&rank>=1){
+    var opener=pickBest(aff.filter(function(h){return isFront(h.key)||h.key==="haruki";}),
+      function(h){ return cgStats(h.key).hp*0.12-h.cost*2; });
+    if(opener) return makeMove(opener,[[weakLane?563:187,175]],"attack",weakLane);
+  }
+  if(rank===0&&C.elixir>=6.5&&Math.random()<0.55){ // よわいも以前よりは形を作るが、まだ緩い
+    var yPick=aff[Math.floor(Math.random()*aff.length)];
+    if(yPick) return makeMove(yPick,[[Math.random()<0.5?187:563,240+Math.random()*180]],"attack",Math.random()<0.5?0:1);
+  }
+  return null; // 溜めて待つ（無駄遣いしない）
 }
 function cpuThink(){
-  var C=G.C, P=G.P, th=G.threat||{lanes:[0,0],big:[null,null],bigHp:[0,0],myDef:[0,0]};
-  var lvl=cgDiffKey, err=lvl==="yowai"?70:(lvl==="futsuu"?40:(lvl==="tsuyoi"?15:5));
-  var saveLine=lvl==="yowai"?2:(lvl==="futsuu"?3:4); // 防衛用に残す目安
-  function affCards(){ var out=[]; C.hand.forEach(function(c,i){ if(c&&CG_COST[c.key]<=C.elixir) out.push(i); }); return out; }
-  function jitter(v){ return v+(Math.random()*2-1)*err; }
-  var worstLane=th.lanes[0]>=th.lanes[1]?0:1, worst=th.lanes[worstLane];
-  var needDef=worst>55&&th.myDef[worstLane]<th.bigHp[worstLane]*0.8;
-  // ---- 防衛（最優先） ----
-  if(needDef){
-    var aff=affCards(); if(!aff.length) return;
-    var threatU=th.big[worstLane];
-    var pick=aff[0], bestScore=-1e9;
-    aff.forEach(function(i){ var k=C.hand[i].key;
-      var sc=counterScore(k,threatU?threatU.key:null,th.bigHp[worstLane]||100);
-      if(lvl==="yowai") sc+=Math.random()*40; // よわいは相性判断が雑
-      if(sc>bestScore){ bestScore=sc; pick=i; }
-    });
-    var tw=towerAt(C,"princess",worstLane);
-    var px,py;
-    if(threatU&&(lvl==="tsuyoi"||lvl==="oni")){
-      // 敵の進路上・橋前で受ける：敵とタワーの中間で、敵寄りに迎撃
-      px=jitter(threatU.x*0.45+(tw?tw.x:375)*0.55);
-      py=jitter(Math.min(455,Math.max(90,threatU.y+110)));
-      if(cardRole(C.hand[pick].key)==="support"){ px=jitter(tw?tw.x:375); py=jitter((tw?tw.y:250)+70); }
-    } else {
-      px=jitter(tw?tw.x:375); py=jitter((tw?tw.y:250)+120);
-    }
-    deploy(C,pick,clamp(px,40,710),clamp(py,35,480));
-    G.lastDefT=G.t; G.defSurvived=false;
-    return;
-  }
-  // ---- 防衛成功直後のカウンター攻め ----
-  var survivors=C.units.filter(function(u){return u.hp>u.maxHp*0.5;});
-  if((lvl==="tsuyoi"||lvl==="oni")&&G.lastDefT&&G.t-G.lastDefT<6&&survivors.length&&worst<25){
-    var sup=affCards().filter(function(i){ var r=cardRole(C.hand[i].key); return r==="support"||r==="dps"; })[0];
-    if(sup!=null){
-      var front=survivors.slice().sort(function(a,b){return a.y-b.y;})[0]; // 最も進んだ味方の後ろへ
-      deploy(C,sup,clamp(jitter(front.x),40,710),clamp(front.y+70,35,480));
-      G.lastDefT=0; return;
+  var rank=aiRank();
+  var maxDeploy=rank===0?1:(rank===1?2:3);
+  for(var iter=0;iter<maxDeploy;iter++){
+    if(G.over) return;
+    var an=aiAnalyze();
+    var move=aiDecide(an);
+    if(!move) return;
+    var ok=deploy(G.C,move.handIdx,move.x,move.y);
+    if(!ok) return;
+    if(move.plan) G.aiPlan=move.plan;
+    G.lastDefT=G.t;
+    // 2枚目以降は緊急防衛・コンボ後衛・終盤だけ（出し過ぎ防止）
+    if(iter===0&&rank>=1){
+      var an2=aiAnalyze();
+      var worstD=Math.max(an2.lanes[0].danger,an2.lanes[1].danger);
+      if(worstD<=10&&!G.aiPlan&&G.phase!=="ot") return;
     }
   }
-  // ---- エリクサー管理：あふれそうなら背面にタンクを置いて攻めの形を作る ----
-  if(C.elixir>=9.4){
-    var aff2=affCards(); if(!aff2.length) return;
-    var tankIdx=aff2.filter(function(i){return cardRole(C.hand[i].key)==="tank";})[0];
-    var pickB=tankIdx!=null?tankIdx:aff2.slice().sort(function(a,b){return CG_COST[C.hand[a].key]-CG_COST[C.hand[b].key];})[0];
-    var laneB=Math.random()<0.5?0:1;
-    deploy(C,pickB,laneB?563:187,430); // 自陣奥からゆっくり進軍（CRの背面展開）
-    return;
-  }
-  // ---- 攻め：タンク＋後衛コンボ／相手エリクサー低下時 ----
-  var estP=(lvl==="tsuyoi"||lvl==="oni")?(G.estP==null?5:G.estP):5;
-  var wantAttack=C.elixir>=8||estP<=3.5&&C.elixir>=5;
-  if(wantAttack){
-    var aff3=affCards(); if(!aff3.length) return;
-    // 場に自分のタンクが進軍中なら、その後ろに後衛を足す
-    var myTank=C.units.filter(function(u){return cardRole(u.key)==="tank"&&u.hp>0;}).sort(function(a,b){return a.y-b.y;})[0];
-    if(myTank){
-      var back=aff3.filter(function(i){ var r=cardRole(C.hand[i].key); return r==="dps"||r==="support"; })[0];
-      if(back!=null){ deploy(C,back,clamp(jitter(myTank.x),40,710),clamp(myTank.y+75,35,480)); return; }
-    }
-    var tank=aff3.filter(function(i){return cardRole(C.hand[i].key)==="tank";})[0];
-    if(tank!=null){
-      var weakLane=towerAt(P,"princess",0)&&towerAt(P,"princess",1)
-        ? ((towerAt(P,"princess",0).hp<=towerAt(P,"princess",1).hp)?0:1) : 0;
-      var laneA=(lvl==="oni"&&estP<=3.5)?(th.lanes[0]<=th.lanes[1]?0:1):weakLane; // 相手が薄いレーンを突く
-      deploy(C,tank,laneA?563:187,estP<=3.5?455:400); // 相手が少ないときは橋前に置いて速攻
-      return;
-    }
-    if(C.elixir>=9){ var anyD=aff3[0]; deploy(C,anyD,Math.random()<0.5?187:563,420); return; }
-  }
-  // ---- よわい・ふつうの緩い攻め ----
-  if(lvl==="yowai"&&Math.random()<0.4){
-    var aff4=affCards(); if(aff4.length) deploy(C,aff4[Math.floor(Math.random()*aff4.length)],60+Math.random()*630,40+Math.random()*420);
-    return;
-  }
-  if(lvl==="futsuu"&&C.elixir>=8.5){
-    var aff5=affCards(); if(aff5.length){ var p5=aff5[Math.floor(Math.random()*aff5.length)]; deploy(C,p5,Math.random()<0.5?187:563,430); }
-    return;
-  }
-  // それ以外はエリクサーを溜めて待つ（無駄遣いしない）
 }
 
 /* ---------- シミュレーション1ステップ（20Hz固定） ---------- */
@@ -6968,10 +7336,11 @@ function step(dt){
   G.C.towers.forEach(function(t){ updateTower(t,dt); });
   // CPU AI：0.5秒ごとに脅威評価、反応間隔ごとに配置判断
   if(G.mode==="cpu"){
-    G.aiEvalT=(G.aiEvalT||0)+dt;
-    if(G.aiEvalT>=0.5){ G.aiEvalT=0; cpuEvaluate(); }
-    G.aiT+=dt;
     var diff=CG_DIFFS[cgDiffKey];
+    G.aiEvalT=(G.aiEvalT||0)+dt;
+    var evalInt=cgDiffKey==="oni"?0.1:(cgDiffKey==="tsuyoi"?0.2:0.5);
+    if(G.aiEvalT>=evalInt){ cpuEvaluate(G.aiEvalT); G.aiEvalT=0; }
+    G.aiT+=dt;
     if(G.aiT>=diff.react){ G.aiT=0; cpuThink(); }
   }
   // ホスト：100msごとにスナップショット送信
