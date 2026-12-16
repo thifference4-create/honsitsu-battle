@@ -1134,7 +1134,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月15日（最新）</p>
+      <p class="update-date">2026年12月16日（最新）</p>
+      <ul class="update-list">
+        <li><strong>キャッスルガーディング：タカヒロが連鎖の途中で動かなくなるバグを修正</strong>：ハイチャ連鎖で全員を沈黙させた後などに、対象までの残り距離が到着判定をほんのわずかに超えた状態で止まり、スキルが溜まっても発動できず動かなくなることがありました。残りわずかでも確実に対象へ届くようにし、沈黙でない対象がいない状態で発動した場合や連鎖の途中で対象がいなくなった場合も、通常の移動・攻撃に戻るようにしました。同じ止まり方をしていたミナガワの走行も合わせて修正しています。CPU戦・フレンドバトルでも同じ挙動です。</li>
+      </ul>
+      <p class="update-date">2026年12月15日</p>
       <ul class="update-list">
         <li><strong>キャッスルガーディング：CPUにキャラごとの相性管理を追加</strong>：CPUが14キャラ×14キャラの相性表を持つようになりました。相性は各キャラの特性から決めています（沈黙はスキル依存キャラに強い、%ダメージは高HP・高DFDに強い、死の領域は鈍足タンクに強く高速・無敵・沈黙に弱い、範囲攻撃は密集・低HPに強い、回復は削りに強い、など）。CPUは相手のユニットに対して相性のいいキャラを優先して出し、相性の悪い札しかないときは無理に出さずに次の札や別のタイミングを待ち、攻めでは相性の悪いレーンを避けて逆レーンへ回す判断もします。相手の「次がハイチャ札になるキャラ」や、既に出してきてデッキ入りが分かったキャラへのカウンター札は、サイクルや攻めで無駄遣いせず温存します。相性の読みの深さは難易度で変わり、よわいはほぼ読まず、ふつうは少し、つよい・鬼は温存とレーン振替まで行います（鬼が一番深く読みます）。フレンドバトルには影響しません。</li>
         <li><strong>キャッスルガーディング：CPUを大幅強化（全難易度）</strong>：エリクサーやステータスのチートなしで、判断だけを本気仕様にしました。配置位置の最適化（橋前・タワー射程内への釣り出し・中央プル・後衛配置・範囲攻撃を避ける間隔）、エリクサー管理（コンボを溜めてから出す／漏れ防止／防衛リザーブ）、カウンター相性の精度向上、タワー攻撃中の防衛優先、ハイチャ札の温存と使いどころ（出現効果を当てる・死の領域や連鎖沈黙を固まった敵へ）、相手のエリクサー推定と出した札の記録（次がハイチャ札になるキャラを警戒）、両レーンの同時圧力と逆レーン処罰を実装しました。死の領域・水晶復活（水晶を割りに行く／ハルキで自水晶の復活を早める）・タワー回復（回復が始まる前に小突いて止める）・試合10分の終盤（リード時は守り切り、ビハインド時は攻め切る、延長はサドンデス対応）にも対応します。反応速度もよわい2.5秒→1.8秒、ふつう1.5秒→1.1秒、つよい0.8秒→0.4秒、鬼0.4秒→0.18秒に上がり、デッキも難易度ごとに組み直しました（特に鬼は高速サイクルでハイチャ札を回すデッキと、リョウ＋ハルキの守備デッキ）。フレンドバトルには影響しません。</li>
@@ -6458,11 +6462,15 @@ function fireGadget(u){
 function finishTakaRun(u){
   var run=u.takaRun; u.takaRun=null;
   if(run.killed) u.charge=5; // 倒した場合はスキルをすぐに再チャージ完了状態にする（通常時・ハイチャ連鎖中とも）
-  cgLog(cgName(u.key)+"《軍艦大和》！ "+(run.hops>1?run.hops+"回連鎖して走り回り沈黙を与えた":(run.hitTower?"タワーへ走ってダメージ＋沈黙を与えた":"走って沈黙を与えた"))+(run.killed&&!G.over?"（倒したのでスキルが即再チャージされた）":""));
+  cgLog(cgName(u.key)+"《軍艦大和》！ "+(run.hops===0?"沈黙でない対象がいなかったため通常の移動・攻撃に戻った":(run.hops>1?run.hops+"回連鎖して走り回り沈黙を与えた":(run.hitTower?"タワーへ走ってダメージ＋沈黙を与えた":"走って沈黙を与えた")))+(run.killed&&!G.over?"（倒したのでスキルが即再チャージされた）":""));
 }
 function updateTakaRun(u,dt){
   // 速度1000で残影を残して対象へ走る。沈黙中はupdateUnit側で止まる（解けたら続きから走る）
   var st=cgStats(u.key), S=sideOfUnit(u), F=foeOf(S), run=u.takaRun, ne=null;
+  // 保険：対象に届かない状態が続いたら連鎖を打ち切って通常の移動・攻撃に戻す。
+  // 最長でもフィールド対角（約1250）を速度1000で走る1.25秒程度で1回当たるはずなので、3秒当たらなければ異常とみなす
+  run.stallT=(run.stallT||0)+dt;
+  if(run.stallT>3){ finishTakaRun(u); return; }
   if(run.phase==="first"){ ne=nearestEnemy(u,1e9,false); }
   else { // 連鎖先：タワー（水晶含む）も候補に入れた「一番近い沈黙でない敵」
     var best=null, bd=1e9;
@@ -6475,13 +6483,17 @@ function updateTakaRun(u,dt){
   if(ed>2){
     var dx=t.x-u.x, dy=t.y-u.y, dl=Math.sqrt(dx*dx+dy*dy)||1;
     var step=Math.min(1000*dt,ed-2), ox=u.x, oy=u.y;
+    // 残りがわずか（edが2をほんの少し超えた状態）だと移動量もわずかになり、浮動小数点の丸めで
+    // 到着判定（ed<=2）に永遠に入れず固まることがあった。全員沈黙させた後の再発動でも起きる。
+    // 残りわずかでも最低限進んで確実に届くようにする（CPU戦・フレンドバトルともホスト側の同じ更新を通る）
+    if(step<1) step=Math.min(1000*dt,ed);
     u.x=clamp(u.x+dx/dl*step,18,732); u.y=clamp(u.y+dy/dl*step,18,982);
     u.vx=0; u.vy=0;
     fxTeleport(ox,oy,u.x,u.y); // 走行の残影（ピンクの線）
     return;
   }
   // 到着：ダメージ＋沈黙（ハイチャ中は沈黙4秒、通常は2秒）
-  run.hops++;
+  run.hops++; run.stallT=0;
   var dmg=st.skillDmg||30, silencedOk=false;
   if(ne.type==="unit"){
     var foeAliveBefore=F.units.filter(function(e){return e.hp>0;});
@@ -6520,6 +6532,7 @@ function updateMinaRun(u,dt){
   var spd=u.minaRun.hyper?500:200;
   var dx=t.x-u.x, dy=t.y-u.y, dl=Math.sqrt(dx*dx+dy*dy)||1;
   var step=Math.min(spd*dt,ed-50), ox=u.x, oy=u.y;
+  if(step<1) step=Math.min(spd*dt,ed-49); // takahiroと同じく、残りわずかで固まらないよう最低限進んで確実に止まる位置へ届く
   u.x=clamp(u.x+dx/dl*step,18,732); u.y=clamp(u.y+dy/dl*step,18,982);
   u.vx=0; u.vy=0;
   if(u.minaRun.hyper) fxAfterimage(ox,oy,u.x,u.y); // ハイチャ走行の残影（紫の線）
