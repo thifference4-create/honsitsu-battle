@@ -1176,7 +1176,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <button type="button" data-kocontrol="touch" class="on">スマホ（スティック）</button>
         <button type="button" data-kocontrol="pc">PC（キーボード＋マウス）</button>
       </div>
-      <p class="small" id="ko-control-note">スマホ：左スティックで移動、右スティックを倒して離すと通常攻撃（タップだけなら一番近い敵にオートエイム）。ウルト・ハイチャー・ガジェットはボタンで発動します。</p>
+      <p class="small" id="ko-control-note">スマホ：左スティックで移動、右スティックを倒して離すとその方向へ通常攻撃、タップだけなら射程内の一番近い敵にオートエイムします。ウルトボタンはタップで一番近い敵にオートエイム、ドラッグして離すとその方向へエイムして発射します（koikuの沈黙弾などのエイム型ウルト対応。突進系はドラッグ量で距離調整）。ハイチャー・ガジェットはボタンで発動します。</p>
       <div class="controls">
         <button class="action" id="btn-ko-cpu" type="button" style="background:#e65100">CPU戦をはじめる</button>
         <button class="action sub" id="btn-ko-setup-back" type="button">トップへ戻る</button>
@@ -1211,7 +1211,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="panel">
       <h2>ルールメモ</h2>
       <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程×80%が中心線の長さ、射幅×20%が先端の幅の扇形判定です。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
-      <p class="small">ウルトゲージは5、ハイチャーゲージは20で、どちらも与えたダメージ量で溜まります（目安：ウルトは合計4000ダメージ、ハイチャーは合計10000ダメージで満タン）。ハイチャーは7秒持続します。ガジェットは使用回数制限なしのクールタイム制で、常時発動型（haruki）は行動不能状態でも発動できます。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの13%です（攻撃しても止まりません）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒100回復して2000まで戻ります）。エイムなしのタップ時は一番近い敵にオートエイムします。</p>
+      <p class="small">ウルトゲージは5、ハイチャーゲージは20で、どちらも与えたダメージ量で溜まります（目安：ウルトは合計4000ダメージ、ハイチャーは合計10000ダメージで満タン）。ハイチャーは7秒持続します。ガジェットは使用回数制限なしのクールタイム制で、常時発動型（haruki）は行動不能状態でも発動できます。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの13%です（攻撃しても止まりません）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒100回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン、PCのスペースとQ）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
       <p class="small">takahiroの《大和魂モード》は、ウルトの突進が終わったあと10秒間発動します（2連射でダメージを2回与えます）。</p>
     </div>
   </section>
@@ -1241,7 +1241,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <button class="ko-cbtn ult" id="ko-btn-ult" type="button">ウルト</button>
         </div>
         <div class="ko-stick right" id="ko-stick-aim"><span class="stick-lbl">通常攻撃</span><span class="knob" id="ko-knob-aim"></span></div>
-        <div class="ko-pc-hint hidden" id="ko-pc-hint">WASD：移動／マウス：エイム／クリック：通常攻撃（harukiは長押しで溜めて離して発射）<br>右クリック・Q：ウルト／E：ガジェット／R：ハイチャー</div>
+        <div class="ko-pc-hint hidden" id="ko-pc-hint">WASD：移動／マウス：エイム／クリック：通常攻撃（harukiは長押しで溜めて離して発射）／スペース：オートエイム通常攻撃<br>Q：オートエイムウルト／右クリック：マウス方向へウルト／E：ガジェット／R：ハイチャー</div>
         <div class="ko-result hidden" id="ko-result">
           <div class="ko-result-box">
             <div class="ko-result-title" id="ko-res-title">勝利！</div>
@@ -1315,6 +1315,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月16日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックアウト：オートエイムを実装</strong>：方向を指定しないタップで、射程内の一番近い見えている敵の方向へ自動で攻撃するようになりました。通常攻撃はスマホの右スティックのタップ／PCのスペース、ウルトはスマホのウルトボタン／PCのQがオートエイムです。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は狙いません。エイムスティックを倒して離す・ウルトボタンをドラッグして離す・マウスでクリック／右クリックするなど方向を指定した場合は、そちらが優先されます（koikuのウルトはエイム型で、ドラッグ／右クリックの方向へ沈黙弾を撃てます）。CPU戦・フレンドバトルでも同じ挙動です。</li>
         <li><strong>新モード「ノックアウト」を追加</strong>：ブロスタのノックアウト形式で、自分で1キャラを操作するトップダウンのリアルタイム対戦です。1対1・2対2・3対3（不足分はCPU）で、相手チーム全滅で1ラウンド獲得、2ラウンド先取（復活なし、1ラウンド3分、時間切れは生存人数→合計HP割合で判定）。キャラはtakahiro（アサシン）・haruki（サポート）・koiku（コントローラー）・dragon1（タンク）の4人で、開始前に自分のキャラと操作（スマホのスティック／PCのWASD＋マウス）を選べます。フレンドバトル（ルームコード、ホスト権威）もあり、ゲストも自分のキャラを操作します。マップは2500×1200で、賞金稼ぎ「言い訳厳禁」を参考に壁・草むら・水面を左右対称に配置しました（壁は移動と弾を遮り、水面はkoikuだけ渡れ、草むらの中は敵から見えません。攻撃すると一瞬見えます）。ダメージ＝自ATK−敵DFD×15%、移動速度＝SPD×20%/秒、射程×80%・射幅×20%の扇形判定、3弾リロード、ウルトゲージ5・ハイチャーゲージ20（与ダメージで溜まり、ハイチャーは7秒）、ガジェットはクールタイム制で回数制限なし、自然回復は被弾3秒後から毎秒最大HPの13%です。takahiroの《大和魂モード》はウルト突進後に10秒間発動します。CPU戦・フレンドバトルとも同じシミュレーションで動きます。</li>
         <li><strong>キャッスルガーディング：青い水晶の最大HPを200に変更</strong>：水晶の最大HPが1000から200になりました。出現時のHP5と毎秒回復1.5は従来どおりで、満タンまで約2分10秒かかります。沈黙中は回復が止まる点や、ハルキの回復効果を受ける点、満タンでタワーが半分のHPで復活する点も従来どおりです。CPU戦・フレンドバトルでも同じ挙動です。</li>
         <li><strong>キャッスルガーディング：青い水晶の回復量を10分の1に変更</strong>：水晶の毎秒回復が15から1.5になりました。最大HPは1000のままです（出現時はHP5/1000）。沈黙中は回復が止まる点や、ハルキの回復効果を受ける点、満タンでタワーが半分のHPで復活する点は従来どおりです。CPU戦・フレンドバトルでも同じ挙動です。</li>
@@ -8378,6 +8379,13 @@ var KO_CHARS={
     desc:"HPが減るほどATK上昇（最大4000）。通常攻撃はエイム型の半円範囲攻撃（即時判定）。ウルト：射程0〜1000をエイムで調整して突進し、半径350以内の敵に固定2500ダメージ＋SPD10%減少（4秒）。ガジェット（20秒）：残りHPに応じて半径500以内の敵のSPDを10〜70%減少（4秒）。"}
 };
 var KO_CHAR_KEYS=["takahiro","haruki","koiku","dragon1"];
+/* エイム型ウルトの射程・射幅（実効射程＝射程×80%）。harukiのウルトは半径2300の範囲回復で方向なし */
+var KO_ULT_AIM={
+  takahiro:{range:1500,width:2000},
+  koiku:{range:1200,width:1000},
+  dragon1:{range:1250,width:1000}
+};
+function koUltRange(key){ return KO_ULT_AIM[key]?KO_ULT_AIM[key].range*0.8:2300; }
 
 /* マップ：賞金稼ぎ「言い訳厳禁」を参考に左右対称（x=1250で対称） */
 function mirrorRect(r){ return {x:KO_CFG.mapW-r.x-r.w,y:r.y,w:r.w,h:r.h}; }
@@ -8421,7 +8429,7 @@ function koLosBlocked(x1,y1,x2,y2){
 var KO=null; // 対戦状態（CPU戦・ホスト）／ゲストはスナップショットを保持
 var koSel={size:3,char:"takahiro",control:"touch"};
 var koLocalInput=null, koGuestInput=null;
-function blankInput(){ return {mx:0,my:0,aim:null,aiming:false,aimDist:0,fire:false,ult:false,gadget:false,hyper:false}; }
+function blankInput(){ return {mx:0,my:0,aim:null,aiming:false,aimDist:0,fire:false,ult:false,gadget:false,hyper:false,autoFire:false,autoUlt:false,ultAiming:false}; }
 koLocalInput=blankInput(); koGuestInput=blankInput();
 var koLogLines=[];
 function koLog(m){ koLogLines.unshift(m); if(koLogLines.length>24) koLogLines.pop(); var el=$("ko-log"); if(el) el.textContent=koLogLines.join("\n"); }
@@ -8551,11 +8559,18 @@ function healUnit(u,amt){
 function cleanse(u){ u.silenceUntil=0; u.rootUntil=0; u.slowPct=0; u.slowUntil=0; }
 
 /* ---------- 行動 ---------- */
-function aimAngleFor(u,input){
-  if(input.aim!=null&&isFinite(input.aim)) return input.aim;
-  var near=nearestEnemy(u,true)||nearestEnemy(u,false);
-  if(near) return Math.atan2(near.u.y-u.y,near.u.x-u.x);
-  return u.facing;
+/* オートエイム：射程内（敵の縁が射程に触れるまで）で一番近い「見えている」敵を狙う。
+   草むらで見えていない敵は対象外。射程内にいなければ向いている方向へ撃つ。 */
+function autoAimTarget(u,maxDist){
+  var near=nearestEnemy(u,true);
+  if(!near||near.d>maxDist+near.u.r) return null;
+  return near;
+}
+function resolveAim(u,input,maxDist,auto){
+  if(!auto&&input.aim!=null&&isFinite(input.aim)) return {angle:input.aim,target:null,auto:false};
+  var near=autoAimTarget(u,maxDist);
+  if(near) return {angle:Math.atan2(near.u.y-u.y,near.u.x-u.x),target:near,auto:true};
+  return {angle:u.facing,target:null,auto:true};
 }
 function fanHalfAngle(s){ var L=s.range*0.8; return Math.atan2(s.width*0.2/2,Math.max(1,L)); }
 function meleeHit(u,angle,s){
@@ -8573,7 +8588,8 @@ function meleeHit(u,angle,s){
 function tryFire(u,input){
   if(!u.alive||u.dash||koSilenced(u)) return false;
   if(u.ammo<1||KO.t<u.nextShotAt) return false;
-  var s=koStats(u), angle=aimAngleFor(u,input);
+  var s=koStats(u);
+  var angle=resolveAim(u,input,s.range*0.8,!!input.autoFire||input.aim==null).angle;
   u.facing=angle; u.ammo-=1; u.lastShotAt=KO.t;
   u.nextShotAt=KO.t+1000/s.atkSpd; // 次の弾までの時間＝1/攻撃速度×1000秒
   u.revealedUntil=KO.t+KO_CFG.revealTime;
@@ -8628,9 +8644,13 @@ function tryUlt(u,input){
   if(u.ult<KO_CFG.ultMax) return false;
   var hyper=KO.t<u.hyperUntil;
   u.ult=0; u.revealedUntil=KO.t+KO_CFG.revealTime;
-  var angle=aimAngleFor(u,input); u.facing=angle;
+  // ウルトもタップ（方向未指定）なら射程内の一番近い見えている敵へオートエイム
+  var ultRange=koUltRange(u.key);
+  var resolved=resolveAim(u,input,ultRange,!!input.autoUlt||input.aim==null);
+  var angle=resolved.angle; u.facing=angle;
   if(u.key==="takahiro"){
-    var maxD=1500*0.8, d=input.aimDist>0?clamp(input.aimDist,0,maxD):maxD;
+    var maxD=1500*0.8;
+    var d=resolved.target?clamp(resolved.target.d,0,maxD):(resolved.auto?maxD:(input.aimDist>0?clamp(input.aimDist,0,maxD):maxD));
     var tx=clamp(u.x+Math.cos(angle)*d,50,KO_CFG.mapW-50), ty=clamp(u.y+Math.sin(angle)*d,50,KO_CFG.mapH-50);
     koLog(koName(u.key)+" のウルト突進！");
     startDash(u,tx,ty,hyper?30000:10000,"takahiro-ult",hyper);
@@ -8654,7 +8674,7 @@ function tryUlt(u,input){
     if(hyper){ // ハイチャウルト：発動時に半径500以内の敵を沈黙
       enemiesOf(u).forEach(function(e){ if(dist(u.x,u.y,e.x,e.y)<=500+e.r) e.silenceUntil=Math.max(e.silenceUntil,KO.t+2); });
     }
-    var dd=input.aimDist>0?clamp(input.aimDist,0,1000):(function(){ var n=nearestEnemy(u,true); return n?clamp(n.d,0,1000):600; })();
+    var dd=resolved.target?clamp(resolved.target.d,0,1000):(resolved.auto?600:(input.aimDist>0?clamp(input.aimDist,0,1000):600));
     var tx2=clamp(u.x+Math.cos(angle)*dd,50,KO_CFG.mapW-50), ty2=clamp(u.y+Math.sin(angle)*dd,50,KO_CFG.mapH-50);
     var speed=hyper?Math.max(1,dd/0.3):1500; // ハイチャ中は突進時間0.3秒
     koLog(koName(u.key)+" のウルト突進！");
@@ -8811,7 +8831,7 @@ function stepUnit(u,input,dt){
   if(input.gadget) tryGadget(u);
   if(input.ult) tryUlt(u,input);
   if(input.fire) tryFire(u,input);
-  if(input.aim!=null&&input.aiming) u.facing=input.aim;
+  if(input.aim!=null&&input.aiming&&!input.autoFire&&!input.autoUlt) u.facing=input.aim;
   // 移動
   if(u.dash){
     var dsh=u.dash, dx=dsh.tx-u.x, dy=dsh.ty-u.y, d=Math.sqrt(dx*dx+dy*dy), step=dsh.speed*dt;
@@ -8959,7 +8979,7 @@ function stepMatch(dt){
     }
   }
   // エッジ入力を消費
-  [koLocalInput,koGuestInput].forEach(function(inp){ inp.fire=false; inp.ult=false; inp.gadget=false; inp.hyper=false; });
+  [koLocalInput,koGuestInput].forEach(function(inp){ inp.fire=false; inp.ult=false; inp.gadget=false; inp.hyper=false; inp.autoFire=false; inp.autoUlt=false; });
   // 勝敗判定
   var a0=aliveCount(0), a1=aliveCount(1);
   if(a0===0&&a1===0) endRound(null,"両チーム全滅");
@@ -9074,11 +9094,12 @@ function drawKo(state,now){
     }
   });
   var me=koMyUnit(state);
-  // 自分のエイム表示（扇形）
-  if(me&&me.alive&&koLocalInput.aiming&&koLocalInput.aim!=null){
-    var ms=(state===KO)?koStats(me):KO_CHARS[me.key], L=ms.range*0.8, half=ms.melee?Math.PI/2:fanHalfAngle(ms);
+  // 自分のエイム表示（扇形）。ウルトをドラッグで狙っている間はウルトの射程・射幅で表示
+  if(me&&me.alive&&koLocalInput.aiming&&koLocalInput.aim!=null&&!(koLocalInput.ultAiming&&!KO_ULT_AIM[me.key])){
+    var ms=koLocalInput.ultAiming?KO_ULT_AIM[me.key]:((state===KO)?koStats(me):KO_CHARS[me.key]);
+    var L=ms.range*0.8, half=(!koLocalInput.ultAiming&&ms.melee)?Math.PI/2:fanHalfAngle(ms);
     ctx.save();
-    ctx.fillStyle=ms.melee?"rgba(255,213,79,.30)":"rgba(255,255,255,.26)";
+    ctx.fillStyle=koLocalInput.ultAiming?"rgba(255,179,0,.32)":(ms.melee?"rgba(255,213,79,.30)":"rgba(255,255,255,.26)");
     ctx.strokeStyle="rgba(255,255,255,.75)"; ctx.lineWidth=3;
     ctx.beginPath(); ctx.moveTo(me.x,me.y);
     ctx.arc(me.x,me.y,L,koLocalInput.aim-half,koLocalInput.aim+half); ctx.closePath();
@@ -9323,7 +9344,7 @@ function koPollPcInput(){
     koLocalInput.aim=Math.atan2(wy-me.y,wx-me.x);
     koLocalInput.aimDist=dist(wx,wy,me.x,me.y);
     koLocalInput.aiming=koMouse.down&&me.key==="haruki"?true:koLocalInput.aiming;
-    if(koMouse.down&&me.key!=="haruki") koLocalInput.fire=true;
+    if(koMouse.down){ koLocalInput.autoFire=false; if(me.key!=="haruki") koLocalInput.fire=true; } // マウス指定が優先
   }
 }
 function setupStick(elId,knobId,onMove,onEnd){
@@ -9359,18 +9380,71 @@ function koSetupInput(){
     koLocalInput.mx=Math.abs(v.x)<0.14?0:v.x;
     koLocalInput.my=Math.abs(v.y)<0.14?0:v.y;
   },function(){ koLocalInput.mx=0; koLocalInput.my=0; });
+  var koAimStickActive=false;
   setupStick("ko-stick-aim","ko-knob-aim",function(v){
-    if(v.mag>0.22){ koLocalInput.aiming=true; koLocalInput.aim=v.angle; koLocalInput.aimDist=v.mag*1200; }
+    if(v.mag>0.22){ koAimStickActive=true; koLocalInput.aiming=true; koLocalInput.aim=v.angle; koLocalInput.aimDist=v.mag*1200; }
   },function(v){
-    koLocalInput.aiming=false;
-    if(v.mag>0.32){ koLocalInput.aim=v.angle; koLocalInput.aimDist=v.mag*1200; }
-    else { koLocalInput.aim=null; koLocalInput.aimDist=0; } // タップのみ：オートエイム
+    koAimStickActive=false;
+    koLocalInput.aiming=koLocalInput.ultAiming;
+    if(v.mag>0.32){ koLocalInput.aim=v.angle; koLocalInput.aimDist=v.mag*1200; koLocalInput.autoFire=false; }
+    else { koLocalInput.aim=null; koLocalInput.aimDist=0; koLocalInput.autoFire=true; } // タップのみ：オートエイム
     koLocalInput.fire=true; koMarkEdge();
   });
   function btn(id,fn){
     $(id).addEventListener("pointerdown",function(ev){ ev.preventDefault(); fn(); koMarkEdge(); });
   }
-  btn("ko-btn-ult",function(){ koLocalInput.ult=true; });
+  /* ウルトボタン：タップでオートエイム、ドラッグして離すとその方向へエイムして発射
+     （koikuの沈黙弾・takahiro／dragon1の突進はエイム型。突進距離はドラッグ量で調整） */
+  (function(){
+    var ultBtn=$("ko-btn-ult"), ultPid=null, ultStart=null;
+    function ultVec(ev){
+      var dx=ev.clientX-ultStart.x, dy=ev.clientY-ultStart.y;
+      return {dx:dx,dy:dy,d:Math.sqrt(dx*dx+dy*dy),angle:Math.atan2(dy,dx)};
+    }
+    function myKey(){
+      var state=koGuest.active?koGuestRenderState():KO, me=state?koMyUnit(state):null;
+      return me?me.key:koSel.char;
+    }
+    function applyDrag(v){
+      koLocalInput.ultAiming=true; koLocalInput.aiming=true;
+      koLocalInput.aim=v.angle;
+      koLocalInput.aimDist=clamp(v.d/84,0,1)*koUltRange(myKey());
+      koLocalInput.autoUlt=false;
+      var m=Math.min(26,v.d), s=v.d>0?m/v.d:0;
+      ultBtn.style.transform="translate("+(v.dx*s)+"px,"+(v.dy*s)+"px)";
+    }
+    ultBtn.addEventListener("pointerdown",function(ev){
+      if(koSel.control!=="touch") return;
+      ev.preventDefault(); ultPid=ev.pointerId; ultStart={x:ev.clientX,y:ev.clientY};
+      try{ ultBtn.setPointerCapture(ultPid); }catch(e){}
+    });
+    ultBtn.addEventListener("pointermove",function(ev){
+      if(ultPid!==ev.pointerId||!ultStart) return;
+      ev.preventDefault();
+      var v=ultVec(ev);
+      if(v.d>18) applyDrag(v);
+    });
+    ultBtn.addEventListener("pointerup",function(ev){
+      if(ultPid!==ev.pointerId||!ultStart) return;
+      ev.preventDefault();
+      var v=ultVec(ev), dragged=v.d>18;
+      ultPid=null; ultStart=null;
+      ultBtn.style.transform="";
+      koLocalInput.ultAiming=false;
+      koLocalInput.aiming=koAimStickActive;
+      if(dragged){ applyDrag(v); koLocalInput.ultAiming=false; koLocalInput.aiming=koAimStickActive; ultBtn.style.transform=""; }
+      else if(koAimStickActive&&koLocalInput.aim!=null) koLocalInput.autoUlt=false; // 右スティックの方向指定が優先
+      else koLocalInput.autoUlt=true; // タップ：オートエイム
+      koLocalInput.ult=true; koMarkEdge();
+    });
+    ultBtn.addEventListener("pointercancel",function(ev){
+      if(ultPid!==ev.pointerId) return;
+      ultPid=null; ultStart=null;
+      ultBtn.style.transform="";
+      koLocalInput.ultAiming=false;
+      koLocalInput.aiming=koAimStickActive;
+    });
+  })();
   btn("ko-btn-gadget",function(){ koLocalInput.gadget=true; });
   btn("ko-btn-hyper",function(){ koLocalInput.hyper=true; });
   var cv=$("ko-canvas");
@@ -9381,9 +9455,10 @@ function koSetupInput(){
     ev.preventDefault();
     koMouse.x=ev.clientX; koMouse.y=ev.clientY; koMouse.inside=true;
     koPollPcInput();
-    if(ev.button===2){ koLocalInput.ult=true; koMarkEdge(); return; }
+    if(ev.button===2){ koLocalInput.autoUlt=false; koLocalInput.ult=true; koMarkEdge(); return; } // 右クリック：マウス方向へウルト
     if(ev.button!==0) return;
     koMouse.down=true;
+    koLocalInput.autoFire=false; // クリック：マウス方向へ通常攻撃
     var state=koGuest.active?koGuestRenderState():KO, me=state?koMyUnit(state):null;
     if(me&&me.key==="haruki"){ koLocalInput.aiming=true; }
     else { koLocalInput.fire=true; koMarkEdge(); }
@@ -9392,7 +9467,7 @@ function koSetupInput(){
     if(ev.button!==0||!koMouse.down) return;
     koMouse.down=false;
     if(koSel.control==="pc"&&koLocalInput.aiming){
-      koLocalInput.aiming=false; koLocalInput.fire=true; koMarkEdge();
+      koLocalInput.aiming=false; koLocalInput.autoFire=false; koLocalInput.fire=true; koMarkEdge();
     }
   });
   window.addEventListener("keydown",function(ev){
@@ -9400,7 +9475,8 @@ function koSetupInput(){
     koKeys[k]=true;
     if(koSel.control!=="pc") return;
     if($("view-ko-battle").classList.contains("hidden")) return;
-    if(k==="q"){ koLocalInput.ult=true; koMarkEdge(); }
+    if(k===" "){ koLocalInput.autoFire=true; koLocalInput.fire=true; koMarkEdge(); } // スペース：オートエイム通常攻撃
+    else if(k==="q"){ koLocalInput.autoUlt=true; koLocalInput.ult=true; koMarkEdge(); } // Q：オートエイムウルト
     else if(k==="e"){ koLocalInput.gadget=true; koMarkEdge(); }
     else if(k==="r"){ koLocalInput.hyper=true; koMarkEdge(); }
     if(["arrowup","arrowdown","arrowleft","arrowright"," "].indexOf(k)>=0) ev.preventDefault();
@@ -9475,6 +9551,8 @@ function koHostOnMsg(m){
     koGuestInput.aimDist=clamp(+inp.aimDist||0,0,2400);
     if(inp.fire) koGuestInput.fire=true;
     if(inp.ult) koGuestInput.ult=true;
+    if(inp.autoFire) koGuestInput.autoFire=true;
+    if(inp.autoUlt) koGuestInput.autoUlt=true;
     if(inp.gadget) koGuestInput.gadget=true;
     if(inp.hyper) koGuestInput.hyper=true;
     return;
@@ -9536,8 +9614,10 @@ function koSendGuestInput(){
   if(!koGuest.active) return;
   koSend({k:"ko-input",input:{mx:koLocalInput.mx,my:koLocalInput.my,aim:koLocalInput.aim,
     aiming:koLocalInput.aiming,aimDist:koLocalInput.aimDist,
-    fire:koLocalInput.fire,ult:koLocalInput.ult,gadget:koLocalInput.gadget,hyper:koLocalInput.hyper}});
+    fire:koLocalInput.fire,ult:koLocalInput.ult,gadget:koLocalInput.gadget,hyper:koLocalInput.hyper,
+    autoFire:koLocalInput.autoFire,autoUlt:koLocalInput.autoUlt}});
   koLocalInput.fire=false; koLocalInput.ult=false; koLocalInput.gadget=false; koLocalInput.hyper=false;
+  koLocalInput.autoFire=false; koLocalInput.autoUlt=false;
 }
 function koGuestRenderState(){
   var s=koGuest.cur; if(!s) return null;
@@ -9642,8 +9722,8 @@ function koInit(){
       koSel.control=b.getAttribute("data-kocontrol");
       document.querySelectorAll("[data-kocontrol]").forEach(function(x){ x.classList.toggle("on",x===b); });
       $("ko-control-note").textContent=koSel.control==="touch"
-        ?"スマホ：左スティックで移動、右スティックを倒して離すと通常攻撃（タップだけなら一番近い敵にオートエイム）。ウルト・ハイチャー・ガジェットはボタンで発動します。"
-        :"PC：WASDで移動、マウスでエイム、クリックで通常攻撃（harukiは長押しで溜めて離して発射）。右クリックかQでウルト、Eでガジェット、Rでハイチャーです。";
+        ?"スマホ：左スティックで移動、右スティックを倒して離すとその方向へ通常攻撃、タップだけなら射程内の一番近い敵にオートエイムします。ウルトボタンはタップで一番近い敵にオートエイム、ドラッグして離すとその方向へエイムして発射します（koikuの沈黙弾などのエイム型ウルト対応。突進系はドラッグ量で距離調整）。ハイチャー・ガジェットはボタンで発動します。"
+        :"PC：WASDで移動、マウスでエイム、クリックでその方向へ通常攻撃（harukiは長押しで溜めて離して発射）、スペースで射程内の一番近い敵にオートエイム通常攻撃。Qでオートエイムウルト、右クリックでマウス方向へウルト、Eでガジェット、Rでハイチャーです。";
     };
   });
   koRenderCharCards();
@@ -9681,7 +9761,7 @@ window.KO_TEST={version:1,cfg:KO_CFG,chars:KO_CHARS,walls:KO_WALLS,water:KO_WATE
   createMatch:createMatch, step:stepMatch,
   setInput:function(inp){ for(var k in inp) koLocalInput[k]=inp[k]; },
   pause:function(v){ koPaused=!!v; },
-  stats:koStats, visibleTo:koVisibleTo, blocked:koBlocked};
+  stats:koStats, visibleTo:koVisibleTo, blocked:koBlocked, autoAim:autoAimTarget, resolveAim:resolveAim};
 })();
 </script>
 
