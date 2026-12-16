@@ -551,6 +551,76 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .cg-diff-btn{display:block;width:100%;text-align:left;margin-bottom:10px}
   .cg-diff-btn .sheet-option-title{font-size:1.05rem}
 
+  /* ===== ノックアウトモード ===== */
+  .ko-hero{display:block;width:100%;padding:16px;font:inherit;color:#fff;background:linear-gradient(180deg,#ff8a3d,#e65100 60%,#bf360c);border:3px solid #ffd54f;border-radius:12px;cursor:pointer;text-align:center;box-shadow:0 4px 0 #8d6e00,0 6px 14px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+  .ko-hero:hover{border-color:#ffe082}
+  .ko-hero-title{display:block;font-weight:bold;font-size:1.2rem}
+  .ko-hero-desc{display:block;font-size:.82rem;opacity:.95;margin-top:2px;line-height:1.5}
+  .ko-seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+  .ko-seg button{flex:1 1 0;min-width:96px;padding:12px 8px;font:inherit;font-weight:bold;border:2.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+  .ko-seg button.on{border-color:#e65100;background:rgba(230,81,0,.12);color:#bf360c}
+  @media (prefers-color-scheme: dark){ .ko-seg button.on{color:#ffb74d} }
+  .ko-char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:10px}
+  .ko-char-card{border:2.5px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;text-align:left;padding:12px;cursor:pointer;width:100%}
+  .ko-char-card.on{border-color:#e65100;box-shadow:0 0 0 3px rgba(230,81,0,.35)}
+  .ko-char-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .ko-char-ava{width:46px;height:46px;flex:0 0 auto;border-radius:50%;color:#fff;font-weight:bold;font-size:1.25rem;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .ko-char-name{font-weight:bold;font-size:1.05rem;line-height:1.25}
+  .ko-char-role{font-size:.78rem;font-weight:bold;color:#e65100}
+  .ko-char-stats{font-size:.78rem;color:var(--muted);line-height:1.55}
+  .ko-char-desc{font-size:.82rem;line-height:1.55;margin-top:6px}
+  .ko-battle-panel{padding:8px}
+  .ko-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .ko-team-icons{display:inline-flex;align-items:center;gap:4px}
+  .ko-ticon{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:bold;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;border:2.5px solid #2f7de1;position:relative}
+  .ko-ticon.foe{border-color:#e83a30}
+  .ko-ticon.dead{filter:grayscale(1);opacity:.45}
+  .ko-ticon.me{box-shadow:0 0 0 2px #ffd54f}
+  .ko-score{display:inline-flex;align-items:center;gap:8px;font-weight:bold;background:#232946;color:#fff;border:2px solid #ffd54f;border-radius:999px;padding:4px 14px;font-variant-numeric:tabular-nums}
+  .ko-pips{display:inline-flex;gap:3px}
+  .ko-pips i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.28);display:block}
+  .ko-pips i.on{background:#ffd54f}
+  .ko-pips.foe i.on{background:#ff8a7a}
+  .ko-wrap{position:relative;width:100%;border-radius:12px;overflow:hidden;border:3px solid #4e342e;background:#5da244;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  #ko-canvas{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 210px);min-height:260px;touch-action:none;cursor:crosshair}
+  @media (orientation:portrait){ #ko-canvas{aspect-ratio:4/5;max-height:calc(100dvh - 230px)} }
+  .ko-banner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:6}
+  .ko-banner span{font-size:clamp(1.6rem,6vw,3rem);font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45),0 6px 22px rgba(0,0,0,.6);letter-spacing:.06em;text-align:center;padding:0 12px}
+  .ko-gauges{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:5;width:min(430px,58%);background:rgba(18,20,38,.62);border-radius:10px;padding:6px 10px 7px;color:#fff;pointer-events:none}
+  .ko-gauge-row{display:flex;align-items:center;gap:7px;font-size:.7rem;font-weight:bold;margin-top:3px}
+  .ko-gauge-row:first-child{margin-top:0}
+  .ko-gauge-row .lbl{min-width:3.4em;text-align:right;opacity:.92}
+  .ko-bar{flex:1;height:11px;background:rgba(255,255,255,.22);border-radius:6px;overflow:hidden;position:relative}
+  .ko-bar i{display:block;height:100%;border-radius:6px;transition:width .12s linear}
+  .ko-bar.hp i{background:linear-gradient(90deg,#35d42e,#7ee85a)}
+  .ko-bar.shieldbar{height:6px;margin-top:2px}
+  .ko-bar.shieldbar i{background:#4dd0e1}
+  .ko-bar.ult i{background:linear-gradient(90deg,#ffb300,#ffd54f)}
+  .ko-bar.hyper i{background:linear-gradient(90deg,#9333ea,#e879f9)}
+  .ko-bar.ready{box-shadow:0 0 0 2px rgba(255,213,79,.9),0 0 12px rgba(255,213,79,.8)}
+  .ko-ammo{display:inline-flex;gap:3px}
+  .ko-ammo i{width:16px;height:9px;border-radius:3px;background:rgba(255,255,255,.25);display:block}
+  .ko-ammo i.on{background:#ffd54f}
+  .ko-stick{position:absolute;bottom:18px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.45);z-index:7;touch-action:none}
+  .ko-stick.left{left:16px}
+  .ko-stick.right{right:16px;background:rgba(255,138,61,.16);border-color:rgba(255,183,77,.6)}
+  .ko-stick .knob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.42);border:2px solid rgba(255,255,255,.65);transform:translate(-50%,-50%);pointer-events:none}
+  .ko-stick .stick-lbl{position:absolute;left:0;right:0;top:-22px;text-align:center;color:#fff;font-size:.72rem;font-weight:bold;text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none}
+  .ko-btns{position:absolute;right:152px;bottom:16px;z-index:7;display:flex;flex-direction:column;gap:10px;align-items:center}
+  .ko-cbtn{width:64px;height:64px;border-radius:50%;border:2.5px solid rgba(255,255,255,.65);color:#fff;font:inherit;font-weight:bold;font-size:.78rem;cursor:pointer;touch-action:none;position:relative;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  .ko-cbtn.ult{background:rgba(255,179,0,.55)}
+  .ko-cbtn.gadget{background:rgba(22,194,74,.5)}
+  .ko-cbtn.hyper{background:rgba(147,51,234,.55)}
+  .ko-cbtn.ready{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 16px rgba(255,213,79,.9)}
+  .ko-cbtn.cd{filter:grayscale(.7);opacity:.55}
+  .ko-cbtn .cdnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+  @media (max-width:640px){ .ko-stick{width:104px;height:104px;bottom:12px} .ko-stick.left{left:10px} .ko-stick.right{right:10px} .ko-btns{right:126px;bottom:10px;gap:8px} .ko-cbtn{width:54px;height:54px;font-size:.66rem;line-height:1.15;padding:2px} .ko-gauges{width:min(330px,72%);bottom:auto;top:8px} .ko-topbar{flex-wrap:nowrap;gap:5px} .ko-ticon{width:25px;height:25px;font-size:.72rem;border-width:2px} .ko-score{padding:3px 9px;gap:5px;font-size:.9rem} #btn-ko-quit{padding:5px 9px;min-height:2rem} }
+  @media (orientation:portrait) and (max-width:640px){ .ko-btns{right:12px;bottom:136px} }
+  .ko-pc-hint{position:absolute;left:10px;bottom:8px;z-index:5;background:rgba(18,20,38,.62);color:#fff;border-radius:8px;padding:5px 10px;font-size:.74rem;font-weight:bold;pointer-events:none;line-height:1.6}
+  .ko-result{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:rgba(10,12,28,.55);padding:14px}
+  .ko-result-box{background:var(--panel);color:var(--ink);border:3px solid #ffd54f;border-radius:14px;padding:18px 20px;text-align:center;max-width:420px;width:100%;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+  .ko-result-title{font-size:1.9rem;font-weight:900;margin-bottom:4px}
+  .ko-log{margin-top:8px}
 </style>
 </head>
 <body>
@@ -628,6 +698,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <button class="castle-hero" id="btn-castle-home" type="button">
         <span class="castle-hero-title">キャッスルガーディング</span>
         <span class="castle-hero-desc">クラッシュ・ロワイヤル風のリアルタイムレーン対戦（CPU戦＋ルームコード対人戦）。8体のデッキでタワーを守り、敵のキングタワーを落とそう。試合10分＋延長120秒</span>
+      </button>
+    </div>
+    <div class="panel">
+      <button class="ko-hero" id="btn-ko-home" type="button">
+        <span class="ko-hero-title">ノックアウト</span>
+        <span class="ko-hero-desc">ブロスタ風のトップダウン・リアルタイム対戦（1対1／2対2／3対3、CPU戦＋ルームコード対人戦）。自分で1キャラを操作して相手チームを全滅させよう。2ラウンド先取・1ラウンド3分</span>
       </button>
     </div>
 <div class="panel">
@@ -1080,6 +1156,109 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
   </section>
 
+  <!-- ===== ノックアウト：設定（人数・キャラ・操作） ===== -->
+  <section id="view-ko-setup" class="hidden">
+    <div class="panel">
+      <h2>ノックアウト</h2>
+      <p class="small">ブロスタ風のトップダウン・リアルタイム対戦です。自分で1キャラを操作して、相手チームを全滅させたら1ラウンド獲得。2ラウンド先取で勝利です（復活なし、1ラウンド3分）。マップは賞金稼ぎ「言い訳厳禁」を参考にした左右対称マップ（2500×1200）で、壁は移動と弾を遮り、草むらの中は敵から見えません。水面はkoikuだけ渡れます。画面は横持ちがおすすめです。</p>
+      <h3 style="margin-top:12px">人数</h3>
+      <div class="ko-seg" id="ko-size-seg">
+        <button type="button" data-kosize="1">1対1</button>
+        <button type="button" data-kosize="2">2対2</button>
+        <button type="button" data-kosize="3" class="on">3対3</button>
+      </div>
+      <p class="small">味方・敵の不足分はCPUが操作します。フレンドバトルでは、ホストとゲストがそれぞれ自分のキャラを操作し、残りはCPUです。</p>
+      <h3 style="margin-top:12px">自分のキャラ</h3>
+      <div class="ko-char-grid" id="ko-char-grid"></div>
+      <p class="small" style="margin-top:6px">味方CPUと敵はランダムに決まります（重複あり）。</p>
+      <h3 style="margin-top:12px">操作</h3>
+      <div class="ko-seg" id="ko-control-seg">
+        <button type="button" data-kocontrol="touch" class="on">スマホ（スティック）</button>
+        <button type="button" data-kocontrol="pc">PC（キーボード＋マウス）</button>
+      </div>
+      <p class="small" id="ko-control-note">スマホ：左スティックで移動、右スティックを倒して離すと通常攻撃（タップだけなら一番近い敵にオートエイム）。ウルト・ハイチャー・ガジェットはボタンで発動します。</p>
+      <div class="controls">
+        <button class="action" id="btn-ko-cpu" type="button" style="background:#e65100">CPU戦をはじめる</button>
+        <button class="action sub" id="btn-ko-setup-back" type="button">トップへ戻る</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>フレンドバトル（ルームコード）</h2>
+      <p class="small">ホストが対戦を進行します（ホスト権威）。上の人数・キャラ・操作の選択がそのまま使われます。人数はホストの選択が採用されます。</p>
+      <div class="field">
+        <label class="flabel" for="ko-host-code">ルームコード（任意：自分で決められます）</label>
+        <input type="text" id="ko-host-code" class="code-input" maxlength="16" placeholder="空欄ならランダムなコードになります" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      </div>
+      <div class="menu">
+        <button class="action" id="btn-ko-create" type="button" style="background:#6d28d9">ルームを作る（ホスト）</button>
+      </div>
+      <div style="height:14px"></div>
+      <label class="flabel" for="ko-join-code">ルームコードで参加（ゲスト）</label>
+      <div class="joinrow">
+        <input type="text" id="ko-join-code" class="code-input" maxlength="16" placeholder="ルームコード（4〜16文字）" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button class="action" id="btn-ko-join" type="button" style="background:#6d28d9">ルームに参加</button>
+      </div>
+      <p class="small" id="ko-pvp-status" style="margin-top:10px"></p>
+      <div id="ko-pvp-room" class="hidden">
+        <div class="codebox"><span class="small">ルームコード</span><span class="code" id="ko-room-code">------</span><span class="badge" id="ko-conn-badge">接続待ち</span></div>
+        <div id="ko-pvp-info" style="margin-top:10px"></div>
+        <div class="controls">
+          <button class="action hidden" id="btn-ko-pvp-start" type="button" disabled>対戦開始（ホスト）</button>
+          <button class="action sub" id="btn-ko-pvp-leave" type="button">退出する</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>ルールメモ</h2>
+      <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程×80%が中心線の長さ、射幅×20%が先端の幅の扇形判定です。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
+      <p class="small">ウルトゲージは5、ハイチャーゲージは20で、どちらも与えたダメージ量で溜まります（目安：ウルトは合計4000ダメージ、ハイチャーは合計10000ダメージで満タン）。ハイチャーは7秒持続します。ガジェットは使用回数制限なしのクールタイム制で、常時発動型（haruki）は行動不能状態でも発動できます。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの13%です（攻撃しても止まりません）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒100回復して2000まで戻ります）。エイムなしのタップ時は一番近い敵にオートエイムします。</p>
+      <p class="small">takahiroの《大和魂モード》は、ウルトの突進が終わったあと10秒間発動します（2連射でダメージを2回与えます）。</p>
+    </div>
+  </section>
+
+  <!-- ===== ノックアウト：対戦 ===== -->
+  <section id="view-ko-battle" class="hidden">
+    <div class="panel ko-battle-panel">
+      <div class="ko-topbar">
+        <span class="ko-team-icons" id="ko-ally-icons"></span>
+        <span class="ko-score"><span class="ko-pips" id="ko-pips-me"></span><span id="ko-timer">3:00</span><span class="ko-pips foe" id="ko-pips-foe"></span></span>
+        <span class="ko-team-icons" id="ko-foe-icons"></span>
+        <button class="ghost" id="btn-ko-quit" type="button">退出</button>
+      </div>
+      <div class="ko-wrap" id="ko-wrap">
+        <canvas id="ko-canvas" width="1280" height="720"></canvas>
+        <div class="ko-banner hidden" id="ko-banner"><span id="ko-banner-text"></span></div>
+        <div class="ko-gauges" id="ko-gauges">
+          <div class="ko-gauge-row"><span class="lbl">HP</span><span class="ko-bar hp"><i id="ko-hp-fill" style="width:100%"></i></span><span id="ko-hp-num"></span></div>
+          <div class="ko-gauge-row" id="ko-shield-row"><span class="lbl">シールド</span><span class="ko-bar shieldbar"><i id="ko-shield-fill" style="width:0%"></i></span><span id="ko-shield-num"></span></div>
+          <div class="ko-gauge-row"><span class="lbl">弾</span><span class="ko-ammo" id="ko-ammo"><i></i><i></i><i></i></span><span class="lbl">ウルト</span><span class="ko-bar ult" id="ko-ult-bar"><i id="ko-ult-fill" style="width:0%"></i></span></div>
+          <div class="ko-gauge-row"><span class="lbl">ハイチャー</span><span class="ko-bar hyper" id="ko-hyper-bar"><i id="ko-hyper-fill" style="width:0%"></i></span><span id="ko-gadget-num"></span></div>
+        </div>
+        <div class="ko-stick left" id="ko-stick-move"><span class="stick-lbl">移動</span><span class="knob" id="ko-knob-move"></span></div>
+        <div class="ko-btns" id="ko-btns">
+          <button class="ko-cbtn hyper" id="ko-btn-hyper" type="button">ハイチャー</button>
+          <button class="ko-cbtn gadget" id="ko-btn-gadget" type="button">ガジェット</button>
+          <button class="ko-cbtn ult" id="ko-btn-ult" type="button">ウルト</button>
+        </div>
+        <div class="ko-stick right" id="ko-stick-aim"><span class="stick-lbl">通常攻撃</span><span class="knob" id="ko-knob-aim"></span></div>
+        <div class="ko-pc-hint hidden" id="ko-pc-hint">WASD：移動／マウス：エイム／クリック：通常攻撃（harukiは長押しで溜めて離して発射）<br>右クリック・Q：ウルト／E：ガジェット／R：ハイチャー</div>
+        <div class="ko-result hidden" id="ko-result">
+          <div class="ko-result-box">
+            <div class="ko-result-title" id="ko-res-title">勝利！</div>
+            <p id="ko-res-detail" style="margin:4px 0"></p>
+            <div class="controls" style="justify-content:center">
+              <button class="action" id="btn-ko-rematch" type="button" style="background:#e65100">もう一度戦う</button>
+              <button class="action sub" id="btn-ko-res-setup" type="button">設定へ戻る</button>
+              <button class="action sub" id="btn-ko-res-home" type="button">トップへ戻る</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="small" id="ko-hint" style="margin-top:6px"></p>
+      <div class="cg-log ko-log" id="ko-log"></div>
+    </div>
+  </section>
+
 <!-- ===== キャラ詳細モーダル ===== -->
   <div id="settings-overlay" class="hidden"></div>
   <aside id="settings-drawer" aria-label="設定">
@@ -1136,6 +1315,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月16日（最新）</p>
       <ul class="update-list">
+        <li><strong>新モード「ノックアウト」を追加</strong>：ブロスタのノックアウト形式で、自分で1キャラを操作するトップダウンのリアルタイム対戦です。1対1・2対2・3対3（不足分はCPU）で、相手チーム全滅で1ラウンド獲得、2ラウンド先取（復活なし、1ラウンド3分、時間切れは生存人数→合計HP割合で判定）。キャラはtakahiro（アサシン）・haruki（サポート）・koiku（コントローラー）・dragon1（タンク）の4人で、開始前に自分のキャラと操作（スマホのスティック／PCのWASD＋マウス）を選べます。フレンドバトル（ルームコード、ホスト権威）もあり、ゲストも自分のキャラを操作します。マップは2500×1200で、賞金稼ぎ「言い訳厳禁」を参考に壁・草むら・水面を左右対称に配置しました（壁は移動と弾を遮り、水面はkoikuだけ渡れ、草むらの中は敵から見えません。攻撃すると一瞬見えます）。ダメージ＝自ATK−敵DFD×15%、移動速度＝SPD×20%/秒、射程×80%・射幅×20%の扇形判定、3弾リロード、ウルトゲージ5・ハイチャーゲージ20（与ダメージで溜まり、ハイチャーは7秒）、ガジェットはクールタイム制で回数制限なし、自然回復は被弾3秒後から毎秒最大HPの13%です。takahiroの《大和魂モード》はウルト突進後に10秒間発動します。CPU戦・フレンドバトルとも同じシミュレーションで動きます。</li>
         <li><strong>キャッスルガーディング：青い水晶の最大HPを200に変更</strong>：水晶の最大HPが1000から200になりました。出現時のHP5と毎秒回復1.5は従来どおりで、満タンまで約2分10秒かかります。沈黙中は回復が止まる点や、ハルキの回復効果を受ける点、満タンでタワーが半分のHPで復活する点も従来どおりです。CPU戦・フレンドバトルでも同じ挙動です。</li>
         <li><strong>キャッスルガーディング：青い水晶の回復量を10分の1に変更</strong>：水晶の毎秒回復が15から1.5になりました。最大HPは1000のままです（出現時はHP5/1000）。沈黙中は回復が止まる点や、ハルキの回復効果を受ける点、満タンでタワーが半分のHPで復活する点は従来どおりです。CPU戦・フレンドバトルでも同じ挙動です。</li>
         <li><strong>キャッスルガーディング：タカヒロが連鎖の途中で動かなくなるバグを修正</strong>：ハイチャ連鎖で全員を沈黙させた後などに、対象までの残り距離が到着判定をほんのわずかに超えた状態で止まり、スキルが溜まっても発動できず動かなくなることがありました。残りわずかでも確実に対象へ届くようにし、沈黙でない対象がいない状態で発動した場合や連鎖の途中で対象がいなくなった場合も、通常の移動・攻撃に戻るようにしました。同じ止まり方をしていたミナガワの走行も合わせて修正しています。CPU戦・フレンドバトルでも同じ挙動です。</li>
@@ -2541,7 +2721,7 @@ function cpuFreeActions(c, allies, enemies, log){
 <script>
 // ================= 画面共通 =================
 var $=function(id){ return document.getElementById(id); };
-var VIEWS=["view-login","view-home","view-balance","view-cpu-select","view-lobby","view-battle","view-tower-room","view-tower-party"];
+var VIEWS=["view-login","view-home","view-balance","view-cpu-select","view-lobby","view-battle","view-tower-room","view-tower-party","view-ko-setup","view-ko-battle"];
 function show(id){ VIEWS.forEach(function(v){ $(v).classList.toggle("hidden", v!==id); }); window.scrollTo(0,0); if(id==="view-home" && typeof refreshTowerHomeBtn==="function") refreshTowerHomeBtn(); }
 function fmtNum(x){ return String(Math.round(x*100)/100); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -5925,7 +6105,7 @@ function refreshTowerHomeBtn(){
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id);};
-var CG_VIEWS=["view-login","view-home","view-balance","view-cpu-select","view-lobby","view-battle","view-tower-room","view-tower-party","view-castle-deck","view-castle-diff","view-castle-battle","view-castle-pvp"];
+var CG_VIEWS=["view-login","view-home","view-balance","view-cpu-select","view-lobby","view-battle","view-tower-room","view-tower-party","view-castle-deck","view-castle-diff","view-castle-battle","view-castle-pvp","view-ko-setup","view-ko-battle"];
 function cgShow(id){ CG_VIEWS.forEach(function(v){ var el=$(v); if(el) el.classList.toggle("hidden", v!==id); }); window.scrollTo(0,0); }
 var CG_COST={takahiro:3,koiku:4,dragon1:4,haruki:5,koshii:3,minagawa:5,cota:5,ryo:5,fuji:5,takahashi:3,higashisu:5,ktha:4,ayumu:3,okzk:4};
 var CG_INTERVAL={takahashi:1.4,cota:1.3,dragon1:1.25,ayumu:0.95};
@@ -8151,6 +8331,1357 @@ $("btn-cg-pvp-back").onclick=function(){ cgShow("view-castle-deck"); };
 window.CG_TEST={ version:1, costs:CG_COST, loadDeck:cgLoadDeck, matchup:CG_MATCHUP, matchupVal:matchupVal,
   get state(){ return G; }, get guest(){ return cgGuest; },
   startCpu:startCastleBattle, startPvp:startCastlePvpBattle, deploy:deploy, drawCard:drawCard, step:step };
+})();
+</script>
+
+<script>
+/* ================= ノックアウトモード（ブロスタ風トップダウン対戦） =================
+   CPU戦・フレンドバトル（ホスト権威）とも同じシミュレーション stepMatch() で動く。
+   ゲストは入力を送り、ホストのスナップショットを描画する。 */
+(function(){
+"use strict";
+var $=function(id){ return document.getElementById(id); };
+var KO_VIEWS=["view-login","view-home","view-balance","view-cpu-select","view-lobby","view-battle","view-tower-room","view-tower-party","view-castle-deck","view-castle-diff","view-castle-battle","view-castle-pvp","view-ko-setup","view-ko-battle"];
+function koShow(id){ KO_VIEWS.forEach(function(v){ var el=$(v); if(el) el.classList.toggle("hidden", v!==id); }); window.scrollTo(0,0); }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function dist(ax,ay,bx,by){ var dx=ax-bx, dy=ay-by; return Math.sqrt(dx*dx+dy*dy); }
+function angDiff(a,b){ var d=a-b; while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2; return d; }
+function koName(k){ return (typeof CHAR_META!=="undefined"&&CHAR_META[k])?CHAR_META[k].displayName:k; }
+function koColor(k){ return (typeof CHAR_COLOR!=="undefined"&&CHAR_COLOR[k])?CHAR_COLOR[k]:"#5b6ee1"; }
+function koEsc(t){ if(typeof esc==="function") return esc(t); return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+/* 調整しやすい定数 */
+var KO_CFG={
+  mapW:2500, mapH:1200,
+  roundTime:180, roundsToWin:2, countTime:2, roundEndTime:2.6,
+  ultMax:5, hyperMax:20,
+  ultDmgForFull:4000,    // ウルト：合計このダメージで満タン（ゲージ5）
+  hyperDmgForFull:10000, // ハイチャー：合計このダメージで満タン（ゲージ20）
+  hyperDur:7,
+  ammoMax:3, reloadBase:1.25,
+  shieldDecay:100,       // シールド減衰/秒
+  regenDelay:3, regenPct:0.13, // 被弾3秒後から毎秒最大HPの13%回復
+  revealTime:1.2,        // 攻撃したあと草むらでも見える時間
+  bushRevealDist:260,    // 草むらの中の敵が見える近さ
+  unitR:42,
+  yamatoDur:10,          // takahiro大和魂モードの持続（ウルト突進後）
+  harukiChargeTime:1.2   // harukiがエイムでATK最大になるまでの時間
+};
+var KO_CHARS={
+  takahiro:{role:"アサシン",hp:7500,atk:1600,spd:700,dfd:1000,range:1500,width:1000,reload:1.25,atkSpd:650,bullet:1000,gadgetCd:15,
+    desc:"ウルトでエイム先へ突進し、突進先の敵に固定2000・周囲に固定1000ダメージ（壁は貫通不可）。突進後は10秒間《大和魂モード》になり、半円範囲攻撃の2連射になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
+  haruki:{role:"サポート",hp:4000,atk:1100,atkMax:2000,spd:2200,dfd:1100,range:1700,width:1100,reload:1.25,atkSpd:1150,bullet:1900,gadgetCd:14,
+    desc:"エイム中ATKが1100から最大2000まで上昇し、離すと発射。開始時シールド2000（毎秒100回復）。ウルト：半径2300以内の味方を2000回復（リロード1消費）。ガジェット（14秒・常時発動型）：後ろへ450ジャンプしHPとシールドを全回復、デバフ解除。"},
+  koiku:{role:"コントローラー",hp:5000,atk:2000,spd:1200,dfd:1000,range:1100,width:1500,reload:1.30,atkSpd:1500,bullet:1100,gadgetCd:10,pierce:true,waterWalk:true,
+    desc:"通常攻撃は壁貫通で、水面を渡れる。ウルト：エイム方向の敵を4秒間、攻撃・スキル・ガジェットできなくする。ガジェット（10秒）：ハイチャーゲージ+4、SPDと弾速が4秒間15%上昇。"},
+  dragon1:{role:"タンク",hp:9000,atk:2500,atkMax:4000,spd:1200,dfd:2000,range:1500,width:1500,reload:1,atkSpd:1000,bullet:Infinity,gadgetCd:20,melee:true,
+    desc:"HPが減るほどATK上昇（最大4000）。通常攻撃はエイム型の半円範囲攻撃（即時判定）。ウルト：射程0〜1000をエイムで調整して突進し、半径350以内の敵に固定2500ダメージ＋SPD10%減少（4秒）。ガジェット（20秒）：残りHPに応じて半径500以内の敵のSPDを10〜70%減少（4秒）。"}
+};
+var KO_CHAR_KEYS=["takahiro","haruki","koiku","dragon1"];
+
+/* マップ：賞金稼ぎ「言い訳厳禁」を参考に左右対称（x=1250で対称） */
+function mirrorRect(r){ return {x:KO_CFG.mapW-r.x-r.w,y:r.y,w:r.w,h:r.h}; }
+function symmetric(list){ var out=[]; list.forEach(function(r){ out.push(r); var m=mirrorRect(r); if(Math.abs(m.x-r.x)>0.5) out.push(m); }); return out; }
+var KO_WALLS=symmetric([
+  {x:1180,y:150,w:140,h:290},   // 中央の壁（上下。中央に隙間）
+  {x:620,y:140,w:90,h:300},
+  {x:620,y:760,w:90,h:300},
+  {x:900,y:465,w:200,h:70},
+  {x:900,y:665,w:200,h:70}
+]);
+var KO_WATER=symmetric([
+  {x:820,y:110,w:260,h:170},
+  {x:820,y:920,w:260,h:170}
+]);
+var KO_BUSHES=symmetric([
+  {x:1050,y:470,w:400,h:260},   // 中央の草むら
+  {x:480,y:170,w:220,h:200},
+  {x:480,y:830,w:220,h:200},
+  {x:950,y:55,w:600,h:105},
+  {x:950,y:1040,w:600,h:105}
+]);
+function inRect(x,y,r,pad){ pad=pad||0; return x>=r.x-pad&&x<=r.x+r.w+pad&&y>=r.y-pad&&y<=r.y+r.h+pad; }
+function inAny(x,y,list,pad){ for(var i=0;i<list.length;i++) if(inRect(x,y,list[i],pad)) return true; return false; }
+function koInBush(x,y){ return inAny(x,y,KO_BUSHES,0); }
+function koBlocked(x,y,u){
+  var r=KO_CFG.unitR*0.72;
+  if(x<r||x>KO_CFG.mapW-r||y<r||y>KO_CFG.mapH-r) return true;
+  var wallPierce=u&&(u.key==="takahiro"&&u.yamatoUntil>KO.t&&u.hyperUntil>KO.t);
+  if(!wallPierce&&inAny(x,y,KO_WALLS,r)) return true;
+  if(!(u&&KO_CHARS[u.key].waterWalk)&&inAny(x,y,KO_WATER,r)) return true;
+  return false;
+}
+function koLosBlocked(x1,y1,x2,y2){
+  var d=dist(x1,y1,x2,y2), steps=Math.max(1,Math.floor(d/36));
+  for(var i=1;i<steps;i++){ var t=i/steps; if(inAny(x1+(x2-x1)*t,y1+(y2-y1)*t,KO_WALLS,4)) return true; }
+  return false;
+}
+
+/* ---------- 状態 ---------- */
+var KO=null; // 対戦状態（CPU戦・ホスト）／ゲストはスナップショットを保持
+var koSel={size:3,char:"takahiro",control:"touch"};
+var koLocalInput=null, koGuestInput=null;
+function blankInput(){ return {mx:0,my:0,aim:null,aiming:false,aimDist:0,fire:false,ult:false,gadget:false,hyper:false}; }
+koLocalInput=blankInput(); koGuestInput=blankInput();
+var koLogLines=[];
+function koLog(m){ koLogLines.unshift(m); if(koLogLines.length>24) koLogLines.pop(); var el=$("ko-log"); if(el) el.textContent=koLogLines.join("\n"); }
+
+function spawnPos(team,slot,size){
+  var ys=size===1?[600]:(size===2?[420,780]:[330,600,870]);
+  return {x:team===0?300:KO_CFG.mapW-300, y:ys[slot]};
+}
+function makeUnit(id,team,slot,key,control,name){
+  var c=KO_CHARS[key];
+  return {id:id,team:team,slot:slot,key:key,control:control,name:name||koName(key),
+    x:0,y:0,r:KO_CFG.unitR,hp:c.hp,maxHp:c.hp,shield:0,harukiShield:key==="haruki"?2000:0,
+    alive:true,facing:team===0?0:Math.PI,ammo:KO_CFG.ammoMax,nextShotAt:0,lastShotAt:-99,reloadAcc:0,
+    ult:0,hyperGauge:0,hyperUntil:0,gadgetReadyAt:0,
+    silenceUntil:0,rootUntil:0,slowPct:0,slowUntil:0,spdBuffPct:0,spdBuffUntil:0,bulletBuffPct:0,bulletBuffUntil:0,
+    gadgetShieldBuff:false,yamatoUntil:0,lastHurtAt:-99,revealedUntil:0,aimStart:-1,wasAiming:false,
+    dash:null,dots:[],cpu:null};
+}
+function resetUnitForRound(u,size){
+  var c=KO_CHARS[u.key], p=spawnPos(u.team,u.slot,size);
+  u.x=p.x; u.y=p.y; u.hp=c.hp; u.maxHp=c.hp; u.alive=true;
+  u.shield=0; u.harukiShield=u.key==="haruki"?2000:0;
+  u.facing=u.team===0?0:Math.PI;
+  u.ammo=KO_CFG.ammoMax; u.nextShotAt=0; u.lastShotAt=-99; u.reloadAcc=0;
+  u.hyperUntil=0; u.gadgetReadyAt=0;
+  u.silenceUntil=0; u.rootUntil=0; u.slowPct=0; u.slowUntil=0;
+  u.spdBuffPct=0; u.spdBuffUntil=0; u.bulletBuffPct=0; u.bulletBuffUntil=0;
+  u.gadgetShieldBuff=false; u.yamatoUntil=0; u.lastHurtAt=-99; u.revealedUntil=0;
+  u.aimStart=-1; u.wasAiming=false; u.dash=null; u.dots=[];
+  // ウルト・ハイチャーゲージはラウンドをまたいで持ち越す
+}
+function createMatch(cfg){
+  // cfg: {size, mode:"cpu"|"host", picks:[[keys],[keys]], controls:[[..],[..]], names:[[..],[..]]}
+  var units=[], id=1;
+  for(var team=0;team<2;team++) for(var slot=0;slot<cfg.size;slot++){
+    units.push(makeUnit(id++,team,slot,cfg.picks[team][slot],cfg.controls[team][slot],cfg.names?cfg.names[team][slot]:null));
+  }
+  KO={mode:cfg.mode,size:cfg.size,myTeam:cfg.myTeam||0,myId:cfg.myId||1,
+    t:0,phase:"count",phaseT:KO_CFG.countTime,round:1,score:[0,0],timer:KO_CFG.roundTime,
+    units:units,projectiles:[],floats:[],pendingHits:[],over:false,winner:null,reason:"",banner:"",uidC:1};
+  units.forEach(function(u){ resetUnitForRound(u,cfg.size); });
+  koLogLines=[]; koLog("ノックアウト開始！ "+cfg.size+"対"+cfg.size+"・2ラウンド先取");
+  return KO;
+}
+function unitById(id){ if(!KO) return null; for(var i=0;i<KO.units.length;i++) if(KO.units[i].id===id) return KO.units[i]; return null; }
+function enemiesOf(u){ return KO.units.filter(function(e){ return e.team!==u.team&&e.alive; }); }
+function alliesOf(u){ return KO.units.filter(function(e){ return e.team===u.team&&e.alive; }); }
+function koVisibleTo(enemy,team){
+  if(!enemy.alive) return false;
+  if(!koInBush(enemy.x,enemy.y)) return true;
+  if(KO.t<enemy.revealedUntil) return true;
+  for(var i=0;i<KO.units.length;i++){ var a=KO.units[i];
+    if(a.team===team&&a.alive&&dist(a.x,a.y,enemy.x,enemy.y)<=KO_CFG.bushRevealDist) return true; }
+  return false;
+}
+function nearestEnemy(u,visibleOnly){
+  var best=null,bd=1e18;
+  enemiesOf(u).forEach(function(e){
+    if(visibleOnly&&!koVisibleTo(e,u.team)) return;
+    var d=dist(u.x,u.y,e.x,e.y); if(d<bd){ bd=d; best=e; }
+  });
+  return best?{u:best,d:bd}:null;
+}
+
+/* ---------- 実効ステータス ---------- */
+function koStats(u){
+  var c=KO_CHARS[u.key], hyper=KO.t<u.hyperUntil;
+  var s={atk:c.atk,spd:c.spd,dfd:c.dfd,range:c.range,width:c.width,reload:c.reload,atkSpd:c.atkSpd,
+    bullet:c.bullet,pierce:!!c.pierce,melee:!!c.melee,hyper:hyper,yamato:false};
+  if(u.key==="dragon1") s.atk=c.atk+(c.atkMax-c.atk)*(1-clamp(u.hp/u.maxHp,0,1));
+  if(u.key==="takahiro"&&KO.t<u.yamatoUntil){
+    s.yamato=true; s.melee=true; s.bullet=Infinity;
+    if(hyper){ s.atk=3000; s.spd=2500; s.dfd=1200; s.range=2500; s.width=2500; s.reload=0.75; s.atkSpd=2200; s.pierce=true; }
+    else { s.atk=2500; s.spd=2000; s.dfd=1200; s.range=1000; s.width=1000; s.reload=0.75; s.atkSpd=1200; }
+  }
+  if(hyper&&u.key==="takahiro"&&!s.yamato){ s.atkSpd+=150; s.bullet+=1000; }
+  if(hyper&&u.key==="dragon1"){ s.range*=3; s.atkSpd*=1.5; }
+  if(KO.t<u.bulletBuffUntil&&isFinite(s.bullet)) s.bullet*=1+u.bulletBuffPct/100;
+  return s;
+}
+function koMoveSpeed(u){
+  var s=koStats(u), pct=0;
+  if(KO.t<u.spdBuffUntil) pct+=u.spdBuffPct;
+  if(u.gadgetShieldBuff&&u.shield>0) pct+=10;
+  if(KO.t<u.slowUntil) pct-=u.slowPct;
+  return Math.max(0,s.spd*0.2*(1+pct/100));
+}
+function koSilenced(u){ return KO.t<u.silenceUntil||KO.t<u.rootUntil; }
+function koRooted(u){ return KO.t<u.rootUntil; }
+
+/* ---------- ダメージ・回復 ---------- */
+function addFloat(x,y,text,color){ KO.floats.push({x:x,y:y,text:text,color:color,born:KO.t,until:KO.t+0.9}); if(KO.floats.length>24) KO.floats.shift(); }
+function chargeGauges(src,dmg){
+  if(!src||dmg<=0) return;
+  src.ult=clamp(src.ult+dmg/KO_CFG.ultDmgForFull*KO_CFG.ultMax,0,KO_CFG.ultMax);
+  src.hyperGauge=clamp(src.hyperGauge+dmg/KO_CFG.hyperDmgForFull*KO_CFG.hyperMax,0,KO_CFG.hyperMax);
+}
+function applyDamage(src,target,raw,opts){
+  opts=opts||{};
+  if(!target.alive||raw<=0) return 0;
+  var dmg=opts.fixed?raw:Math.max(1,raw-koStats(target).dfd*0.15);
+  var dealt=dmg;
+  if(target.harukiShield>0){ var a=Math.min(target.harukiShield,dmg); target.harukiShield-=a; dmg-=a; }
+  if(dmg>0&&target.shield>0){ var b=Math.min(target.shield,dmg); target.shield-=b; dmg-=b; }
+  if(dmg>0) target.hp-=dmg;
+  target.lastHurtAt=KO.t;
+  if(src&&src.team!==target.team){
+    chargeGauges(src,dealt);
+    if(src.key==="haruki"&&KO.t<src.hyperUntil) healUnit(src,dealt*0.3);
+    if(opts.koikuHyperDot) target.dots.push({srcId:src.id,until:KO.t+4,dps:250}); // 4秒かけて固定1000（累積可）
+  }
+  addFloat(target.x,target.y-58,String(Math.round(dealt)),target.team===KO.myTeam?"#ff5252":"#ffffff");
+  if(target.hp<=0&&target.alive){
+    target.hp=0; target.alive=false; target.dash=null;
+    koLog(koName(target.key)+" が倒れた！");
+    addFloat(target.x,target.y-90,"KO!","#ffd54f");
+  }
+  return dealt;
+}
+function healUnit(u,amt){
+  if(!u.alive||amt<=0) return 0;
+  var before=u.hp; u.hp=Math.min(u.maxHp,u.hp+amt);
+  var healed=u.hp-before;
+  if(healed>1) addFloat(u.x,u.y-58,"+"+Math.round(healed),"#69f0ae");
+  return healed;
+}
+function cleanse(u){ u.silenceUntil=0; u.rootUntil=0; u.slowPct=0; u.slowUntil=0; }
+
+/* ---------- 行動 ---------- */
+function aimAngleFor(u,input){
+  if(input.aim!=null&&isFinite(input.aim)) return input.aim;
+  var near=nearestEnemy(u,true)||nearestEnemy(u,false);
+  if(near) return Math.atan2(near.u.y-u.y,near.u.x-u.x);
+  return u.facing;
+}
+function fanHalfAngle(s){ var L=s.range*0.8; return Math.atan2(s.width*0.2/2,Math.max(1,L)); }
+function meleeHit(u,angle,s){
+  var R=s.range*0.8, hit=0;
+  enemiesOf(u).forEach(function(e){
+    var d=dist(u.x,u.y,e.x,e.y);
+    if(d>R+e.r) return;
+    var a=Math.atan2(e.y-u.y,e.x-u.x);
+    if(Math.abs(angDiff(a,angle))>Math.PI/2+Math.asin(clamp(e.r/Math.max(1,d),0,1))) return;
+    if(!s.pierce&&koLosBlocked(u.x,u.y,e.x,e.y)) return;
+    applyDamage(u,e,s.atk,{}); hit++;
+  });
+  return hit;
+}
+function tryFire(u,input){
+  if(!u.alive||u.dash||koSilenced(u)) return false;
+  if(u.ammo<1||KO.t<u.nextShotAt) return false;
+  var s=koStats(u), angle=aimAngleFor(u,input);
+  u.facing=angle; u.ammo-=1; u.lastShotAt=KO.t;
+  u.nextShotAt=KO.t+1000/s.atkSpd; // 次の弾までの時間＝1/攻撃速度×1000秒
+  u.revealedUntil=KO.t+KO_CFG.revealTime;
+  if(s.melee){
+    meleeHit(u,angle,s);
+    if(s.yamato) KO.pendingHits.push({at:KO.t+0.18,unitId:u.id,angle:angle}); // 大和魂モード：2連射
+    return true;
+  }
+  var atk=s.atk;
+  if(u.key==="haruki"){
+    if(s.hyper) atk=KO_CHARS.haruki.atkMax;
+    else {
+      var held=u.aimStart>=0?clamp((KO.t-u.aimStart)/KO_CFG.harukiChargeTime,0,1):0;
+      atk=KO_CHARS.haruki.atk+(KO_CHARS.haruki.atkMax-KO_CHARS.haruki.atk)*held;
+    }
+  }
+  KO.projectiles.push({id:KO.uidC++,x:u.x+Math.cos(angle)*(u.r+8),y:u.y+Math.sin(angle)*(u.r+8),
+    vx:Math.cos(angle)*s.bullet,vy:Math.sin(angle)*s.bullet,team:u.team,ownerId:u.id,atk:atk,
+    rangeLeft:s.range*0.8,travelled:0,pierce:s.pierce,kind:"normal",
+    hitR0:24,hitRGrow:(s.width*0.1)/Math.max(1,s.range*0.8),hitIds:{},
+    koikuHyperDot:(u.key==="koiku"&&s.hyper)});
+  return true;
+}
+function startDash(u,tx,ty,speed,kind,wallPierce){
+  var d=dist(u.x,u.y,tx,ty);
+  u.dash={tx:tx,ty:ty,speed:Math.max(1,speed),kind:kind,wallPierce:!!wallPierce};
+  if(d<4){ var k=kind; u.dash=null; dashArrive(u,k); }
+}
+function dashArrive(u,kind){
+  if(kind==="takahiro-ult"){
+    var near=null,bd=1e18;
+    enemiesOf(u).forEach(function(e){ var d=dist(u.x,u.y,e.x,e.y); if(d<bd){bd=d;near=e;} });
+    enemiesOf(u).forEach(function(e){
+      var d=dist(u.x,u.y,e.x,e.y);
+      if(near&&e===near&&bd<=300) applyDamage(u,e,2000,{fixed:true});
+      else if(d<=460) applyDamage(u,e,1000,{fixed:true});
+    });
+    u.yamatoUntil=KO.t+KO_CFG.yamatoDur;
+    koLog(koName(u.key)+" が《大和魂モード》に入った！");
+    addFloat(u.x,u.y-92,"大和魂モード","#ffd54f");
+  } else if(kind==="dragon-ult"){
+    enemiesOf(u).forEach(function(e){
+      if(dist(u.x,u.y,e.x,e.y)<=350+e.r){
+        applyDamage(u,e,2500,{fixed:true});
+        if(e.alive){ e.slowPct=Math.max(e.slowPct,10); e.slowUntil=KO.t+4; }
+      }
+    });
+  }
+}
+function tryUlt(u,input){
+  if(!u.alive||u.dash||koSilenced(u)) return false;
+  if(u.ult<KO_CFG.ultMax) return false;
+  var hyper=KO.t<u.hyperUntil;
+  u.ult=0; u.revealedUntil=KO.t+KO_CFG.revealTime;
+  var angle=aimAngleFor(u,input); u.facing=angle;
+  if(u.key==="takahiro"){
+    var maxD=1500*0.8, d=input.aimDist>0?clamp(input.aimDist,0,maxD):maxD;
+    var tx=clamp(u.x+Math.cos(angle)*d,50,KO_CFG.mapW-50), ty=clamp(u.y+Math.sin(angle)*d,50,KO_CFG.mapH-50);
+    koLog(koName(u.key)+" のウルト突進！");
+    startDash(u,tx,ty,hyper?30000:10000,"takahiro-ult",hyper);
+  } else if(u.key==="haruki"){
+    u.ammo=Math.max(0,u.ammo-1); // リロードを1消費（リロード中でも使える）
+    alliesOf(u).forEach(function(a){
+      if(dist(u.x,u.y,a.x,a.y)>2300) return;
+      var lost=a.maxHp-a.hp, amt=2000+(hyper?lost*0.3:0);
+      var healed=healUnit(a,amt);
+      if(hyper&&amt>healed) a.shield+=amt-healed; // 超過分は通常のシールド（貫通しない）
+    });
+    koLog(koName(u.key)+" のウルト回復！");
+    addFloat(u.x,u.y-92,"回復","#69f0ae");
+  } else if(u.key==="koiku"){
+    KO.projectiles.push({id:KO.uidC++,x:u.x+Math.cos(angle)*(u.r+8),y:u.y+Math.sin(angle)*(u.r+8),
+      vx:Math.cos(angle)*1000,vy:Math.sin(angle)*1000,team:u.team,ownerId:u.id,atk:0,
+      rangeLeft:1200*0.8,travelled:0,pierce:true,kind:"koiku-ult",hyper:hyper,
+      hitR0:24,hitRGrow:(1000*0.1)/(1200*0.8),hitIds:{}});
+    koLog(koName(u.key)+" のウルト沈黙！");
+  } else if(u.key==="dragon1"){
+    if(hyper){ // ハイチャウルト：発動時に半径500以内の敵を沈黙
+      enemiesOf(u).forEach(function(e){ if(dist(u.x,u.y,e.x,e.y)<=500+e.r) e.silenceUntil=Math.max(e.silenceUntil,KO.t+2); });
+    }
+    var dd=input.aimDist>0?clamp(input.aimDist,0,1000):(function(){ var n=nearestEnemy(u,true); return n?clamp(n.d,0,1000):600; })();
+    var tx2=clamp(u.x+Math.cos(angle)*dd,50,KO_CFG.mapW-50), ty2=clamp(u.y+Math.sin(angle)*dd,50,KO_CFG.mapH-50);
+    var speed=hyper?Math.max(1,dd/0.3):1500; // ハイチャ中は突進時間0.3秒
+    koLog(koName(u.key)+" のウルト突進！");
+    startDash(u,tx2,ty2,speed,"dragon-ult",false);
+  }
+  return true;
+}
+function tryGadget(u){
+  if(!u.alive||u.dash) return false;
+  if(KO.t<u.gadgetReadyAt) return false;
+  var always=u.key==="haruki"; // 常時発動型は行動不能状態でも発動できる
+  if(!always&&koSilenced(u)) return false;
+  u.gadgetReadyAt=KO.t+KO_CHARS[u.key].gadgetCd;
+  u.revealedUntil=KO.t+KO_CFG.revealTime;
+  if(u.key==="takahiro"){
+    u.shield+=1200; cleanse(u);
+    u.gadgetShieldBuff=true;
+    u.spdBuffPct=Math.max(u.spdBuffPct,10); u.spdBuffUntil=Math.max(u.spdBuffUntil,KO.t+5);
+    addFloat(u.x,u.y-92,"シールド1200","#4dd0e1");
+  } else if(u.key==="haruki"){
+    var back=u.facing+Math.PI, placed=false;
+    for(var d=450;d>=60;d-=30){
+      var nx=u.x+Math.cos(back)*d, ny=u.y+Math.sin(back)*d;
+      if(!koBlocked(nx,ny,u)){ u.x=nx; u.y=ny; placed=true; break; }
+    }
+    if(!placed){ /* 壁際ではその場で回復のみ */ }
+    u.hp=u.maxHp; u.harukiShield=2000; cleanse(u);
+    addFloat(u.x,u.y-92,"全回復ジャンプ","#69f0ae");
+  } else if(u.key==="koiku"){
+    u.hyperGauge=clamp(u.hyperGauge+4,0,KO_CFG.hyperMax);
+    u.spdBuffPct=Math.max(u.spdBuffPct,15); u.spdBuffUntil=KO.t+4;
+    u.bulletBuffPct=15; u.bulletBuffUntil=KO.t+4;
+    addFloat(u.x,u.y-92,"チャージ+4","#e879f9");
+  } else if(u.key==="dragon1"){
+    var pct=10+60*(1-clamp(u.hp/u.maxHp,0,1));
+    enemiesOf(u).forEach(function(e){
+      if(dist(u.x,u.y,e.x,e.y)<=500+e.r){ e.slowPct=Math.max(e.slowPct,pct); e.slowUntil=KO.t+4; }
+    });
+    addFloat(u.x,u.y-92,"鈍足"+Math.round(pct)+"%","#90caf9");
+  }
+  koLog(koName(u.key)+" のガジェット！");
+  return true;
+}
+function tryHyper(u){
+  if(!u.alive||u.dash) return false;
+  if(u.hyperGauge<KO_CFG.hyperMax||KO.t<u.hyperUntil) return false;
+  u.hyperGauge=0; u.hyperUntil=KO.t+KO_CFG.hyperDur;
+  u.revealedUntil=KO.t+KO_CFG.revealTime;
+  koLog(koName(u.key)+" がハイチャー！");
+  addFloat(u.x,u.y-92,"ハイチャー！","#e879f9");
+  return true;
+}
+
+/* ---------- CPU ---------- */
+function cpuThink(u,dt){
+  if(!u.cpu) u.cpu={thinkT:0,tx:u.x,ty:u.y,strafeDir:Math.random()<0.5?-1:1,strafeT:0,chargeStart:-1,pending:{}};
+  var c=u.cpu; c.thinkT-=dt; c.strafeT-=dt;
+  if(c.strafeT<=0){ c.strafeT=0.9+Math.random()*1.1; if(Math.random()<0.6) c.strafeDir*=-1; }
+  if(c.thinkT>0) return;
+  c.thinkT=0.16;
+  var s=koStats(u), near=nearestEnemy(u,true);
+  var desired=s.melee?170:clamp(s.range*0.8*0.72,320,860);
+  var retreat=u.hp/u.maxHp<0.34;
+  if(near&&!retreat){
+    var e=near.u, d=near.d;
+    var ux=(u.x-e.x)/Math.max(1,d), uy=(u.y-e.y)/Math.max(1,d);
+    var want=desired;
+    var gx=e.x+ux*want, gy=e.y+uy*want;
+    // 味方と固まりすぎない
+    alliesOf(u).forEach(function(a){ if(a!==u&&dist(u.x,u.y,a.x,a.y)<210){ gx+=(u.x-a.x)*0.7; gy+=(u.y-a.y)*0.7; } });
+    c.tx=gx+(-uy)*c.strafeDir*190; c.ty=gy+ux*c.strafeDir*190;
+  } else if(retreat){
+    var sp=spawnPos(u.team,u.slot,KO.size); c.tx=sp.x; c.ty=sp.y;
+  } else {
+    // 見える敵がいない：中央へ寄りつつレーンを分ける
+    c.tx=1250+(u.team===0?-160:160); c.ty=330+u.slot*270;
+  }
+  c.tx=clamp(c.tx,90,KO_CFG.mapW-90); c.ty=clamp(c.ty,90,KO_CFG.mapH-90);
+  // ウルト・ハイチャー・ガジェットの判断
+  var p=c.pending;
+  if(u.hyperGauge>=KO_CFG.hyperMax&&near&&near.d<1350) p.hyper=true;
+  if(u.ult>=KO_CFG.ultMax){
+    if(u.key==="takahiro"&&near&&near.d<1050) p.ult=true;
+    else if(u.key==="haruki"&&alliesOf(u).some(function(a){ return a.hp/a.maxHp<0.62&&dist(u.x,u.y,a.x,a.y)<=2300; })) p.ult=true;
+    else if(u.key==="koiku"&&near&&near.d<880&&!koLosBlocked(u.x,u.y,near.u.x,near.u.y)) p.ult=true;
+    else if(u.key==="dragon1"&&near&&near.d<820) p.ult=true;
+  }
+  if(KO.t>=u.gadgetReadyAt){
+    if(u.key==="takahiro"&&(u.hp/u.maxHp<0.55||koSilenced(u))) p.gadget=true;
+    else if(u.key==="haruki"&&u.hp/u.maxHp<0.42) p.gadget=true;
+    else if(u.key==="koiku"&&(u.hyperGauge>=12||(near&&near.d<520))) p.gadget=true;
+    else if(u.key==="dragon1"&&near&&near.d<480) p.gadget=true;
+  }
+}
+function cpuInput(u,dt){
+  cpuThink(u,dt);
+  var c=u.cpu, input=blankInput();
+  var dx=c.tx-u.x, dy=c.ty-u.y, d=Math.sqrt(dx*dx+dy*dy);
+  if(d>26&&!koRooted(u)){
+    var mx=dx/d, my=dy/d;
+    // 壁・水面を避ける：前方を試して駄目なら横へずらす
+    var probe=120;
+    if(koBlocked(u.x+mx*probe,u.y+my*probe,u)){
+      var side=c.strafeDir;
+      var rx=-my*side, ry=mx*side;
+      if(koBlocked(u.x+rx*probe,u.y+ry*probe,u)){ rx=-rx; ry=-ry; }
+      mx=mx*0.35+rx*0.85; my=my*0.35+ry*0.85;
+      var ml=Math.sqrt(mx*mx+my*my)||1; mx/=ml; my/=ml;
+    }
+    input.mx=mx; input.my=my;
+  }
+  // 詰まり回避：動きたいのに進めていない場合は横へ回り込む
+  if(c.lastX==null){ c.lastX=u.x; c.lastY=u.y; c.stuckT=0; }
+  if(dist(u.x,u.y,c.lastX,c.lastY)<6&&(input.mx||input.my)) c.stuckT+=dt; else c.stuckT=0;
+  c.lastX=u.x; c.lastY=u.y;
+  if(c.stuckT>0.7){ c.unstickUntil=KO.t+0.85; c.stuckT=0; c.strafeDir*=-1; }
+  if(c.unstickUntil&&KO.t<c.unstickUntil){
+    var px=-input.my*c.strafeDir, py=input.mx*c.strafeDir;
+    if(px||py){ input.mx=px; input.my=py; }
+  }
+  var near=nearestEnemy(u,true), s=koStats(u);
+  if(near){
+    var e=near.u;
+    // 少し先読み＋誤差
+    var lead=clamp(near.d/Math.max(300,isFinite(s.bullet)?s.bullet:3000),0,0.5)*0.55;
+    var px=e.x, py=e.y;
+    input.aim=Math.atan2(py-u.y,px-u.x)+(Math.random()-0.5)*0.055;
+    input.aimDist=near.d;
+    var inRange=near.d<=s.range*0.8+(s.melee?e.r:60);
+    var los=s.pierce||!koLosBlocked(u.x,u.y,e.x,e.y);
+    if(inRange&&los&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)){
+      if(u.key==="haruki"&&KO.t>=u.hyperUntil){
+        if(c.chargeStart<0) c.chargeStart=KO.t;
+        input.aiming=true;
+        if(KO.t-c.chargeStart>=0.75){ input.fire=true; input.aiming=false; c.chargeStart=-1; }
+      } else input.fire=true;
+    } else if(u.key==="haruki"){ c.chargeStart=-1; }
+  }
+  if(c.pending.hyper){ input.hyper=true; c.pending.hyper=false; }
+  if(c.pending.ult){ input.ult=true; if(near) input.aimDist=clamp(near.d,0,1200); c.pending.ult=false; }
+  if(c.pending.gadget){ input.gadget=true; c.pending.gadget=false; }
+  return input;
+}
+
+/* ---------- シミュレーション本体 ---------- */
+function stepUnit(u,input,dt){
+  if(!u.alive) return;
+  // エイム開始時刻（harukiの溜め）
+  if(input.aiming&&!u.wasAiming) u.aimStart=KO.t;
+  if(!input.aiming&&!input.fire) u.aimStart=-1;
+  u.wasAiming=!!input.aiming;
+  // 特殊を優先（リロード中でもウルト・ガジェット・ハイチャーは使える）
+  if(input.hyper) tryHyper(u);
+  if(input.gadget) tryGadget(u);
+  if(input.ult) tryUlt(u,input);
+  if(input.fire) tryFire(u,input);
+  if(input.aim!=null&&input.aiming) u.facing=input.aim;
+  // 移動
+  if(u.dash){
+    var dsh=u.dash, dx=dsh.tx-u.x, dy=dsh.ty-u.y, d=Math.sqrt(dx*dx+dy*dy), step=dsh.speed*dt;
+    if(d<=Math.max(step,2)){ u.x=dsh.tx; u.y=dsh.ty; u.dash=null; dashArrive(u,dsh.kind); }
+    else {
+      var nx=u.x+dx/d*step, ny=u.y+dy/d*step;
+      var wallHit=!dsh.wallPierce&&inAny(nx,ny,KO_WALLS,KO_CFG.unitR*0.5);
+      if(wallHit){ u.dash=null; dashArrive(u,dsh.kind); }
+      else { u.x=clamp(nx,40,KO_CFG.mapW-40); u.y=clamp(ny,40,KO_CFG.mapH-40); u.facing=Math.atan2(dy,dx); }
+    }
+  } else if(!koRooted(u)){
+    var mx=input.mx||0, my=input.my||0, ml=Math.sqrt(mx*mx+my*my);
+    if(ml>0.05){
+      if(ml>1){ mx/=ml; my/=ml; ml=1; }
+      var sp=koMoveSpeed(u)*ml;
+      var nx2=u.x+mx*sp*dt, ny2=u.y+my*sp*dt;
+      if(!koBlocked(nx2,u.y,u)) u.x=nx2;
+      if(!koBlocked(u.x,ny2,u)) u.y=ny2;
+      if(input.aim==null||!input.aiming) u.facing=Math.atan2(my,mx);
+    }
+  }
+  // リロード：攻撃していない時（次の弾までの時間を過ぎたら）1.25秒÷リロード率ごとに1弾
+  if(u.ammo<KO_CFG.ammoMax&&KO.t>=u.nextShotAt){
+    u.reloadAcc+=dt;
+    var interval=KO_CFG.reloadBase/koStats(u).reload;
+    while(u.reloadAcc>=interval&&u.ammo<KO_CFG.ammoMax){ u.reloadAcc-=interval; u.ammo+=1; }
+    if(u.ammo>=KO_CFG.ammoMax) u.reloadAcc=0;
+  }
+  // シールド減衰／harukiシールド回復
+  if(u.shield>0){ u.shield=Math.max(0,u.shield-KO_CFG.shieldDecay*dt); if(u.shield<=0) u.gadgetShieldBuff=false; }
+  if(u.key==="haruki"&&u.harukiShield<2000) u.harukiShield=Math.min(2000,u.harukiShield+100*dt);
+  // 自然回復
+  if(u.hp<u.maxHp&&KO.t-u.lastHurtAt>=KO_CFG.regenDelay) u.hp=Math.min(u.maxHp,u.hp+u.maxHp*KO_CFG.regenPct*dt);
+  // 継続ダメージ（koikuハイチャー）
+  if(u.dots.length){
+    var keep=[];
+    u.dots.forEach(function(dot){
+      if(KO.t<dot.until){ applyDamage(unitById(dot.srcId),u,dot.dps*dt,{fixed:true}); keep.push(dot); }
+    });
+    u.dots=keep;
+  }
+}
+function stepProjectiles(dt){
+  var keep=[];
+  KO.projectiles.forEach(function(p){
+    var speed=Math.sqrt(p.vx*p.vx+p.vy*p.vy), remain=speed*dt, dead=false;
+    while(remain>0&&!dead){
+      var step=Math.min(remain,34);
+      p.x+=p.vx/speed*step; p.y+=p.vy/speed*step; p.travelled+=step; p.rangeLeft-=step; remain-=step;
+      if(p.x<0||p.x>KO_CFG.mapW||p.y<0||p.y>KO_CFG.mapH){ dead=true; break; }
+      if(!p.pierce&&inAny(p.x,p.y,KO_WALLS,6)){ dead=true; break; }
+      var owner=unitById(p.ownerId);
+      var hitR=p.hitR0+p.hitRGrow*p.travelled;
+      for(var i=0;i<KO.units.length;i++){
+        var e=KO.units[i];
+        if(!e.alive||e.team===p.team||p.hitIds[e.id]) continue;
+        if(dist(p.x,p.y,e.x,e.y)<=hitR+e.r*0.82){
+          p.hitIds[e.id]=1;
+          if(p.kind==="koiku-ult"){
+            e.silenceUntil=Math.max(e.silenceUntil,KO.t+4);
+            if(p.hyper) e.rootUntil=Math.max(e.rootUntil,KO.t+4);
+            addFloat(e.x,e.y-92,p.hyper?"沈黙＋拘束":"沈黙","#ce93d8");
+            koLog(koName(e.key)+" が沈黙した！");
+          } else {
+            applyDamage(owner,e,p.atk,{koikuHyperDot:p.koikuHyperDot});
+          }
+          if(!p.pierce){ dead=true; break; }
+        }
+      }
+      if(p.rangeLeft<=0) dead=true;
+    }
+    if(!dead) keep.push(p);
+  });
+  KO.projectiles=keep;
+}
+function aliveCount(team){ return KO.units.filter(function(u){ return u.team===team&&u.alive; }).length; }
+function teamHpRatio(team){
+  var a=0,b=0; KO.units.forEach(function(u){ if(u.team===team){ a+=Math.max(0,u.hp); b+=u.maxHp; } });
+  return b?a/b:0;
+}
+function endRound(winner,reason){
+  if(winner!=null) KO.score[winner]+=1;
+  KO.phase="roundEnd"; KO.phaseT=KO_CFG.roundEndTime; KO.roundWinner=winner;
+  KO.banner=winner==null?"引き分け":(winner===KO.myTeam?"ラウンド勝利！":"ラウンド敗北");
+  koLog("ラウンド"+KO.round+"終了："+(winner==null?"引き分け":(winner===0?"左チーム":"右チーム")+"の勝ち")+"（"+reason+"） スコア "+KO.score[0]+"-"+KO.score[1]);
+  KO.projectiles=[]; KO.pendingHits=[];
+}
+function nextRoundOrEnd(){
+  if(KO.score[0]>=KO_CFG.roundsToWin||KO.score[1]>=KO_CFG.roundsToWin){
+    KO.phase="over"; KO.over=true;
+    KO.winner=KO.score[0]>KO.score[1]?0:1;
+    KO.reason="スコア "+KO.score[0]+" ― "+KO.score[1];
+    KO.banner=KO.winner===KO.myTeam?"勝利！":"敗北…";
+    koLog("試合終了："+KO.reason);
+    return;
+  }
+  KO.round+=1; KO.timer=KO_CFG.roundTime;
+  KO.units.forEach(function(u){ resetUnitForRound(u,KO.size); });
+  KO.projectiles=[]; KO.floats=[]; KO.pendingHits=[];
+  KO.phase="count"; KO.phaseT=KO_CFG.countTime;
+  koLog("ラウンド"+KO.round+"開始");
+}
+function stepMatch(dt){
+  if(!KO||KO.over) return;
+  KO.t+=dt;
+  KO.floats=KO.floats.filter(function(f){ return KO.t<f.until; });
+  if(KO.phase==="count"){
+    KO.phaseT-=dt;
+    KO.banner="ラウンド "+KO.round;
+    if(KO.phaseT<=0){ KO.phase="fight"; KO.banner=""; }
+    return;
+  }
+  if(KO.phase==="roundEnd"){
+    KO.phaseT-=dt;
+    if(KO.phaseT<=0) nextRoundOrEnd();
+    return;
+  }
+  if(KO.phase!=="fight") return;
+  KO.timer-=dt;
+  // 入力収集（CPU／ローカル／ゲストは同じ入力形式）
+  KO.units.forEach(function(u){
+    if(!u.alive) return;
+    var input;
+    if(u.control==="cpu") input=cpuInput(u,dt);
+    else if(u.control==="human-guest") input=koGuestInput;
+    else input=koLocalInput;
+    stepUnit(u,input,dt);
+  });
+  // 2連射の2発目
+  var pend=[];
+  KO.pendingHits.forEach(function(ph){
+    if(KO.t>=ph.at){ var u=unitById(ph.unitId); if(u&&u.alive) meleeHit(u,ph.angle,koStats(u)); }
+    else pend.push(ph);
+  });
+  KO.pendingHits=pend;
+  stepProjectiles(dt);
+  // ユニット同士の押し合い
+  for(var i=0;i<KO.units.length;i++) for(var j=i+1;j<KO.units.length;j++){
+    var a=KO.units[i], b=KO.units[j];
+    if(!a.alive||!b.alive||a.dash||b.dash) continue;
+    var dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy), min=a.r+b.r-8;
+    if(d>0.01&&d<min){ var push=(min-d)/2, ux=dx/d, uy=dy/d;
+      if(!koBlocked(a.x-ux*push,a.y-uy*push,a)){ a.x-=ux*push; a.y-=uy*push; }
+      if(!koBlocked(b.x+ux*push,b.y+uy*push,b)){ b.x+=ux*push; b.y+=uy*push; }
+    }
+  }
+  // エッジ入力を消費
+  [koLocalInput,koGuestInput].forEach(function(inp){ inp.fire=false; inp.ult=false; inp.gadget=false; inp.hyper=false; });
+  // 勝敗判定
+  var a0=aliveCount(0), a1=aliveCount(1);
+  if(a0===0&&a1===0) endRound(null,"両チーム全滅");
+  else if(a1===0) endRound(0,"相手チーム全滅");
+  else if(a0===0) endRound(1,"相手チーム全滅");
+  else if(KO.timer<=0){
+    if(a0!==a1) endRound(a0>a1?0:1,"時間切れ・生存人数");
+    else {
+      var r0=teamHpRatio(0), r1=teamHpRatio(1);
+      if(Math.abs(r0-r1)<0.0001) endRound(null,"時間切れ・HP割合も同点");
+      else endRound(r0>r1?0:1,"時間切れ・合計HP割合");
+    }
+  }
+}
+
+/* ---------- 描画 ---------- */
+var koCam={x:1250,y:600,scale:0.5,viewW:1500,viewH:844};
+function koMyUnit(state){
+  if(!state) return null;
+  for(var i=0;i<state.units.length;i++) if(state.units[i].id===state.myId) return state.units[i];
+  return null;
+}
+function koSpectatePos(state){
+  var me=koMyUnit(state);
+  if(me&&me.alive) return me;
+  for(var i=0;i<state.units.length;i++){ var u=state.units[i]; if(u.team===state.myTeam&&u.alive) return u; }
+  return me||{x:1250,y:600};
+}
+function koVisibleDraw(state,enemy,now){
+  if(enemy.team===state.myTeam) return enemy.alive;
+  if(!enemy.alive) return false;
+  if(!koInBush(enemy.x,enemy.y)) return true;
+  if(now<(enemy.revealedUntil||0)) return true;
+  for(var i=0;i<state.units.length;i++){ var a=state.units[i];
+    if(a.team===state.myTeam&&a.alive&&dist(a.x,a.y,enemy.x,enemy.y)<=KO_CFG.bushRevealDist) return true; }
+  return false;
+}
+function drawKo(state,now){
+  var cv=$("ko-canvas"); if(!cv||!state) return;
+  var rect=cv.getBoundingClientRect();
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  var W=Math.max(320,Math.round(rect.width*dpr)), H=Math.max(200,Math.round(rect.height*dpr));
+  if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; }
+  var ctx=cv.getContext("2d");
+  var aspect=W/H;
+  var viewW=aspect>=1.45?1580:(aspect>=1.05?1280:980);
+  var viewH=viewW/aspect;
+  var focus=koSpectatePos(state);
+  var camX=clamp(focus.x,viewW/2-160,KO_CFG.mapW-viewW/2+160);
+  var camY=clamp(focus.y,viewH/2-120,KO_CFG.mapH-viewH/2+120);
+  if(viewW>=KO_CFG.mapW+320) camX=KO_CFG.mapW/2;
+  if(viewH>=KO_CFG.mapH+240) camY=KO_CFG.mapH/2;
+  var scale=W/viewW;
+  koCam={x:camX,y:camY,scale:scale/dpr,viewW:viewW,viewH:viewH,rectW:rect.width,rectH:rect.height};
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle="#3e6b2f"; ctx.fillRect(0,0,W,H);
+  ctx.setTransform(scale,0,0,scale,W/2-camX*scale,H/2-camY*scale);
+  function rr(x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  // 芝生（市松）
+  var TILE=125;
+  for(var gy=0;gy*TILE<KO_CFG.mapH;gy++) for(var gx=0;gx*TILE<KO_CFG.mapW;gx++){
+    ctx.fillStyle=((gx+gy)%2===0)?"#7cc24a":"#6db33f";
+    ctx.fillRect(gx*TILE,gy*TILE,TILE+1,TILE+1);
+  }
+  ctx.strokeStyle="rgba(255,255,255,.5)"; ctx.lineWidth=5; ctx.setLineDash([26,20]);
+  ctx.beginPath(); ctx.moveTo(1250,0); ctx.lineTo(1250,KO_CFG.mapH); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle="#4e342e"; ctx.lineWidth=14; ctx.strokeRect(0,0,KO_CFG.mapW,KO_CFG.mapH);
+  // 水面
+  KO_WATER.forEach(function(r){
+    var g=ctx.createLinearGradient(r.x,r.y,r.x,r.y+r.h);
+    g.addColorStop(0,"#29b6f6"); g.addColorStop(1,"#0277bd");
+    ctx.fillStyle=g; rr(r.x,r.y,r.w,r.h,26); ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.75)"; ctx.lineWidth=4; rr(r.x+5,r.y+5,r.w-10,r.h-10,22); ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=5; ctx.lineCap="round"; ctx.beginPath();
+    for(var i=0;i<3;i++){ var wy=r.y+34+i*(r.h-60)/2; ctx.moveTo(r.x+34,wy); ctx.lineTo(r.x+104,wy); ctx.moveTo(r.x+r.w-120,wy+12); ctx.lineTo(r.x+r.w-40,wy+12); }
+    ctx.stroke(); ctx.lineCap="butt";
+  });
+  // 草むら
+  KO_BUSHES.forEach(function(r){
+    ctx.fillStyle="#2e7d32"; rr(r.x,r.y,r.w,r.h,30); ctx.fill();
+    ctx.fillStyle="#388e3c";
+    var seed=Math.floor(r.x*7+r.y*13);
+    for(var i=0;i<Math.floor(r.w*r.h/5200);i++){
+      seed=(seed*1103515245+12345)%2147483648;
+      var bx=r.x+18+(seed%1000)/1000*(r.w-36);
+      seed=(seed*1103515245+12345)%2147483648;
+      var by=r.y+16+(seed%1000)/1000*(r.h-32);
+      ctx.beginPath(); ctx.arc(bx,by,17,0,7); ctx.fill();
+    }
+    ctx.strokeStyle="rgba(27,94,32,.8)"; ctx.lineWidth=4; rr(r.x,r.y,r.w,r.h,30); ctx.stroke();
+  });
+  // 壁
+  KO_WALLS.forEach(function(r){
+    ctx.fillStyle="rgba(0,0,0,.25)"; rr(r.x+7,r.y+10,r.w,r.h,12); ctx.fill();
+    var g2=ctx.createLinearGradient(r.x,r.y,r.x,r.y+r.h);
+    g2.addColorStop(0,"#b0a89c"); g2.addColorStop(1,"#7d7466");
+    ctx.fillStyle=g2; rr(r.x,r.y,r.w,r.h,12); ctx.fill();
+    ctx.strokeStyle="#574f43"; ctx.lineWidth=5; rr(r.x,r.y,r.w,r.h,12); ctx.stroke();
+    ctx.strokeStyle="rgba(87,79,67,.55)"; ctx.lineWidth=3; ctx.beginPath();
+    var rows=Math.max(1,Math.floor(r.h/52));
+    for(var i=1;i<rows;i++){ ctx.moveTo(r.x+6,r.y+r.h*i/rows); ctx.lineTo(r.x+r.w-6,r.y+r.h*i/rows); }
+    var cols=Math.max(1,Math.floor(r.w/64));
+    for(var j=1;j<cols;j++){ ctx.moveTo(r.x+r.w*j/cols,r.y+6); ctx.lineTo(r.x+r.w*j/cols,r.y+r.h-6); }
+    ctx.stroke();
+  });
+  // スポーン地点
+  [0,1].forEach(function(team){
+    for(var slot=0;slot<state.size;slot++){
+      var p=spawnPos(team,slot,state.size);
+      ctx.strokeStyle=team===state.myTeam?"rgba(47,125,225,.65)":"rgba(232,58,48,.65)";
+      ctx.lineWidth=5; ctx.beginPath(); ctx.arc(p.x,p.y,58,0,7); ctx.stroke();
+    }
+  });
+  var me=koMyUnit(state);
+  // 自分のエイム表示（扇形）
+  if(me&&me.alive&&koLocalInput.aiming&&koLocalInput.aim!=null){
+    var ms=(state===KO)?koStats(me):KO_CHARS[me.key], L=ms.range*0.8, half=ms.melee?Math.PI/2:fanHalfAngle(ms);
+    ctx.save();
+    ctx.fillStyle=ms.melee?"rgba(255,213,79,.30)":"rgba(255,255,255,.26)";
+    ctx.strokeStyle="rgba(255,255,255,.75)"; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(me.x,me.y);
+    ctx.arc(me.x,me.y,L,koLocalInput.aim-half,koLocalInput.aim+half); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  // ユニット
+  state.units.forEach(function(u){
+    if(!koVisibleDraw(state,u,now)) return;
+    var own=u.team===state.myTeam;
+    var inBush=koInBush(u.x,u.y);
+    ctx.save();
+    if(own&&inBush) ctx.globalAlpha=0.72;
+    if(now<(u.hyperUntil||0)){
+      var fl=Math.sin(now*16+u.id*2.4);
+      ctx.globalAlpha*=0.55+0.16*fl; ctx.fillStyle="#9333ea";
+      ctx.beginPath(); ctx.arc(u.x,u.y,u.r+24+4*fl,0,7); ctx.fill();
+      ctx.globalAlpha=own&&inBush?0.72:1; ctx.fillStyle="#d8b4fe";
+      for(var tg=0;tg<3;tg++){ var tx=u.x+(tg-1)*u.r*0.55, th=u.r*(0.8+0.28*Math.sin(now*18+u.id+tg*2.1));
+        ctx.beginPath(); ctx.moveTo(tx-11,u.y-u.r-2); ctx.lineTo(tx,u.y-u.r-2-th); ctx.lineTo(tx+11,u.y-u.r-2); ctx.closePath(); ctx.fill(); }
+    }
+    ctx.fillStyle="rgba(0,0,0,.28)";
+    ctx.beginPath(); ctx.ellipse(u.x,u.y+u.r*0.82,u.r*0.95,u.r*0.34,0,0,7); ctx.fill();
+    ctx.fillStyle=own?"#2f7de1":"#e83a30";
+    ctx.beginPath(); ctx.arc(u.x,u.y,u.r+7,0,7); ctx.fill();
+    ctx.fillStyle=koColor(u.key);
+    ctx.beginPath(); ctx.arc(u.x,u.y,u.r,0,7); ctx.fill();
+    ctx.lineWidth=4; ctx.strokeStyle="rgba(0,0,0,.45)";
+    ctx.beginPath(); ctx.arc(u.x,u.y,u.r,0,7); ctx.stroke();
+    if((u.shield||0)+(u.harukiShield||0)>0){
+      ctx.lineWidth=5; ctx.strokeStyle="rgba(77,208,225,.9)";
+      ctx.beginPath(); ctx.arc(u.x,u.y,u.r+13,0,7); ctx.stroke();
+    }
+    // 向き
+    ctx.strokeStyle="#fff"; ctx.lineWidth=7; ctx.lineCap="round"; ctx.beginPath();
+    ctx.moveTo(u.x+Math.cos(u.facing)*u.r*0.45,u.y+Math.sin(u.facing)*u.r*0.45);
+    ctx.lineTo(u.x+Math.cos(u.facing)*(u.r+15),u.y+Math.sin(u.facing)*(u.r+15));
+    ctx.stroke(); ctx.lineCap="butt";
+    ctx.fillStyle="#fff"; ctx.font="bold 40px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.shadowColor="rgba(0,0,0,.55)"; ctx.shadowBlur=5;
+    ctx.fillText(koName(u.key).charAt(0),u.x,u.y+2);
+    ctx.shadowBlur=0; ctx.textBaseline="alphabetic";
+    // 名前
+    ctx.font="bold 27px sans-serif";
+    ctx.lineWidth=6; ctx.strokeStyle="rgba(0,0,0,.6)";
+    var label=(u.id===state.myId?"あなた・":"")+koName(u.key);
+    ctx.strokeText(label,u.x,u.y-u.r-44);
+    ctx.fillStyle="#fff"; ctx.fillText(label,u.x,u.y-u.r-44);
+    // HPバー
+    var w=118,pct=clamp(u.hp/u.maxHp,0,1),barY=u.y-u.r-38;
+    ctx.fillStyle="#14161c"; rr(u.x-w/2-3,barY-3,w+6,20,8); ctx.fill();
+    ctx.fillStyle="#3a3f47"; rr(u.x-w/2,barY,w,14,6); ctx.fill();
+    if(pct>0){ ctx.fillStyle=own?"#35d42e":"#ff2d2d"; rr(u.x-w/2,barY,w*pct,14,6); ctx.fill(); }
+    var shieldTotal=(u.shield||0)+(u.harukiShield||0);
+    if(shieldTotal>0){
+      ctx.fillStyle="#4dd0e1";
+      rr(u.x-w/2,barY-11,w*clamp(shieldTotal/2200,0,1),7,4); ctx.fill();
+    }
+    ctx.font="bold 24px sans-serif"; ctx.lineWidth=5; ctx.strokeStyle="rgba(0,0,0,.65)";
+    ctx.strokeText(String(Math.ceil(u.hp)),u.x,barY-14);
+    ctx.fillStyle="#fff"; ctx.fillText(String(Math.ceil(u.hp)),u.x,barY-14);
+    // 状態表示
+    var tags=[];
+    if(now<(u.rootUntil||0)) tags.push("拘束");
+    else if(now<(u.silenceUntil||0)) tags.push("沈黙");
+    if(now<(u.yamatoUntil||0)) tags.push("大和魂");
+    if(own&&inBush) tags.push("草むら");
+    if(tags.length){
+      ctx.font="bold 25px sans-serif"; ctx.lineWidth=6; ctx.strokeStyle="rgba(255,255,255,.92)";
+      var tt=tags.join("・");
+      ctx.strokeText(tt,u.x,u.y+u.r+38);
+      ctx.fillStyle="#4a148c"; ctx.fillText(tt,u.x,u.y+u.r+38);
+    }
+    ctx.restore();
+  });
+  // 弾
+  (state.projectiles||[]).forEach(function(p){
+    var own=p.team===state.myTeam;
+    ctx.fillStyle=p.kind==="koiku-ult"?"rgba(206,147,216,.45)":(own?"rgba(80,170,255,.4)":"rgba(255,90,80,.4)");
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.kind==="koiku-ult"?30:22,0,7); ctx.fill();
+    ctx.fillStyle=p.kind==="koiku-ult"?"#ce93d8":(own?"#64b5f6":"#ff8a80");
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.kind==="koiku-ult"?17:13,0,7); ctx.fill();
+    ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(p.x-4,p.y-4,5,0,7); ctx.fill();
+  });
+  // 浮遊テキスト
+  (state.floats||[]).forEach(function(f){
+    var age=now-f.born; if(age<0||age>0.9) return;
+    ctx.save(); ctx.globalAlpha=1-age/0.9;
+    ctx.font="bold 38px sans-serif"; ctx.textAlign="center";
+    ctx.lineWidth=7; ctx.strokeStyle="rgba(0,0,0,.65)";
+    ctx.strokeText(f.text,f.x,f.y-age*64);
+    ctx.fillStyle=f.color; ctx.fillText(f.text,f.x,f.y-age*64);
+    ctx.restore();
+  });
+  ctx.setTransform(1,0,0,1,0,0);
+}
+
+/* ---------- HUD ---------- */
+function fmtClock(sec){ sec=Math.max(0,Math.ceil(sec)); return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2); }
+function koUpdateHud(state,now){
+  if(!state) return;
+  var me=koMyUnit(state);
+  function icons(team,elId){
+    var el=$(elId); if(!el) return;
+    var html="";
+    state.units.filter(function(u){return u.team===team;}).forEach(function(u){
+      html+='<span class="ko-ticon'+(team!==state.myTeam?" foe":"")+(u.alive?"":" dead")+(u.id===state.myId?" me":"")+'" style="background:'+koColor(u.key)+'" title="'+koEsc(koName(u.key))+'">'+koEsc(koName(u.key).charAt(0))+'</span>';
+    });
+    if(el.innerHTML!==html) el.innerHTML=html;
+  }
+  icons(state.myTeam,"ko-ally-icons");
+  icons(1-state.myTeam,"ko-foe-icons");
+  function pips(score,elId){
+    var el=$(elId); if(!el) return;
+    var html=""; for(var i=0;i<KO_CFG.roundsToWin;i++) html+='<i class="'+(i<score?"on":"")+'"></i>';
+    if(el.innerHTML!==html) el.innerHTML=html;
+  }
+  pips(state.score[state.myTeam],"ko-pips-me");
+  pips(state.score[1-state.myTeam],"ko-pips-foe");
+  $("ko-timer").textContent=state.phase==="count"?("ラウンド"+state.round):fmtClock(state.timer);
+  var banner=$("ko-banner");
+  if(state.banner&&!state.over){ banner.classList.remove("hidden"); $("ko-banner-text").textContent=state.banner; }
+  else banner.classList.add("hidden");
+  if(me){
+    $("ko-hp-fill").style.width=(clamp(me.hp/me.maxHp,0,1)*100)+"%";
+    $("ko-hp-num").textContent=Math.ceil(me.hp)+"/"+me.maxHp;
+    var sh=(me.shield||0)+(me.harukiShield||0);
+    $("ko-shield-fill").style.width=(clamp(sh/2200,0,1)*100)+"%";
+    $("ko-shield-num").textContent=sh>0?String(Math.ceil(sh)):"";
+    var ammoEl=$("ko-ammo");
+    for(var i=0;i<ammoEl.children.length;i++) ammoEl.children[i].className=i<me.ammo?"on":"";
+    $("ko-ult-fill").style.width=(clamp(me.ult/KO_CFG.ultMax,0,1)*100)+"%";
+    $("ko-ult-bar").className="ko-bar ult"+(me.ult>=KO_CFG.ultMax?" ready":"");
+    $("ko-hyper-fill").style.width=(clamp(me.hyperGauge/KO_CFG.hyperMax,0,1)*100)+"%";
+    $("ko-hyper-bar").className="ko-bar hyper"+(me.hyperGauge>=KO_CFG.hyperMax?" ready":"");
+    var gcd=Math.max(0,(me.gadgetReadyAt||0)-now);
+    $("ko-gadget-num").textContent=gcd>0?("ガジェット "+Math.ceil(gcd)+"秒"):"ガジェットOK";
+    var bu=$("ko-btn-ult"), bg=$("ko-btn-gadget"), bh=$("ko-btn-hyper");
+    if(bu) bu.className="ko-cbtn ult"+(me.ult>=KO_CFG.ultMax?" ready":" cd");
+    if(bg){ bg.className="ko-cbtn gadget"+(gcd<=0?" ready":" cd"); bg.innerHTML=gcd>0?("ガジェット<span class='cdnum'>"+Math.ceil(gcd)+"</span>"):"ガジェット"; }
+    if(bh) bh.className="ko-cbtn hyper"+(me.hyperGauge>=KO_CFG.hyperMax?" ready":" cd");
+    var hint=$("ko-hint");
+    if(hint){
+      hint.textContent=!me.alive?"倒れました。味方を観戦中です（次のラウンドで復活します）。":
+        (now<(me.rootUntil||0)?"拘束中：動けません。":
+        (now<(me.silenceUntil||0)?"沈黙中：攻撃・ウルト・ガジェットが使えません（移動はできます）。":
+        (now<(me.hyperUntil||0)?"ハイチャー中！ 残り"+Math.ceil(me.hyperUntil-now)+"秒":
+        (me.ult>=KO_CFG.ultMax?"ウルトが使えます！":"相手チーム全滅でラウンド勝利。草むらに隠れて奇襲しよう。"))));
+    }
+  }
+  if(state.over){
+    $("ko-res-title").textContent=state.winner===state.myTeam?"勝利！":"敗北…";
+    $("ko-res-detail").textContent=(state.reason||"")+"（"+state.score[state.myTeam]+" ― "+state.score[1-state.myTeam]+"）";
+    $("ko-result").classList.remove("hidden");
+  }
+}
+
+/* ---------- 開始・ループ ---------- */
+function randomChar(){ return KO_CHAR_KEYS[Math.floor(Math.random()*KO_CHAR_KEYS.length)]; }
+function buildPicks(size,hostChar,guestChar){
+  var picks=[[],[]], controls=[[],[]], names=[[],[]];
+  for(var team=0;team<2;team++) for(var slot=0;slot<size;slot++){
+    if(team===0&&slot===0){ picks[team].push(hostChar); controls[team].push("human-local"); names[team].push(typeof myName==="function"?myName("あなた"):"あなた"); }
+    else if(team===1&&slot===0&&guestChar){ picks[team].push(guestChar); controls[team].push("human-guest"); names[team].push(koNet.guestName||"ゲスト"); }
+    else { picks[team].push(randomChar()); controls[team].push("cpu"); names[team].push("CPU"); }
+  }
+  return {picks:picks,controls:controls,names:names};
+}
+var koRaf=0, koLastTs=0, koAcc=0, koSnapAcc=0, koInputAcc=0, koPaused=false;
+function koApplyControlUi(){
+  var touch=koSel.control==="touch";
+  $("ko-stick-move").classList.toggle("hidden",!touch);
+  $("ko-stick-aim").classList.toggle("hidden",!touch);
+  $("ko-btns").classList.toggle("hidden",!touch);
+  $("ko-pc-hint").classList.toggle("hidden",touch);
+}
+function koEnterBattle(){
+  koLocalInput=blankInput(); koGuestInput=blankInput();
+  $("ko-result").classList.add("hidden");
+  koApplyControlUi();
+  koShow("view-ko-battle");
+  koStartLoop();
+}
+function startCpuMatch(){
+  koCleanupNet();
+  var built=buildPicks(koSel.size,koSel.char,null);
+  createMatch({size:koSel.size,mode:"cpu",myTeam:0,myId:1,picks:built.picks,controls:built.controls,names:built.names});
+  koEnterBattle();
+}
+function koStartLoop(){
+  if(koRaf) cancelAnimationFrame(koRaf);
+  koLastTs=0; koAcc=0;
+  koRaf=requestAnimationFrame(koFrame);
+}
+function koStopLoop(){ if(koRaf) cancelAnimationFrame(koRaf); koRaf=0; }
+function koFrame(ts){
+  koRaf=requestAnimationFrame(koFrame);
+  if(!koLastTs) koLastTs=ts;
+  var dt=Math.min(0.1,(ts-koLastTs)/1000); koLastTs=ts;
+  koPollPcInput();
+  if(koGuest.active){
+    koInputAcc+=dt;
+    if(koInputAcc>=0.05){ koInputAcc=0; koSendGuestInput(); }
+    var st=koGuestRenderState();
+    if(st){ drawKo(st,st.now); koUpdateHud(st,st.now); }
+    return;
+  }
+  if(!KO) return;
+  if(!koPaused){
+    koAcc+=dt;
+    var guard=0;
+    while(koAcc>=1/60&&guard<6){ stepMatch(1/60); koAcc-=1/60; guard++; }
+    if(guard>=6) koAcc=0;
+  }
+  drawKo(KO,KO.t);
+  koUpdateHud(KO,KO.t);
+  if(KO.mode==="host"){
+    koSnapAcc+=dt;
+    if(koSnapAcc>=0.066){ koSnapAcc=0; koHostSendSnap(); }
+  }
+}
+
+/* ---------- 入力（スマホ／PC） ---------- */
+var koKeys={}, koMouse={x:0,y:0,down:false,inside:false};
+function koMarkEdge(){
+  if(koGuest.active) koSendGuestInput();
+}
+function koPollPcInput(){
+  if(koSel.control!=="pc") return;
+  var mx=0,my=0;
+  if(koKeys["a"]||koKeys["arrowleft"]) mx-=1;
+  if(koKeys["d"]||koKeys["arrowright"]) mx+=1;
+  if(koKeys["w"]||koKeys["arrowup"]) my-=1;
+  if(koKeys["s"]||koKeys["arrowdown"]) my+=1;
+  koLocalInput.mx=mx; koLocalInput.my=my;
+  var state=koGuest.active?koGuestRenderState():KO;
+  var me=state?koMyUnit(state):null;
+  if(me&&koMouse.inside){
+    var cv=$("ko-canvas"), rect=cv.getBoundingClientRect();
+    var wx=koCam.x+(koMouse.x-rect.left-rect.width/2)/Math.max(0.01,koCam.scale);
+    var wy=koCam.y+(koMouse.y-rect.top-rect.height/2)/Math.max(0.01,koCam.scale);
+    koLocalInput.aim=Math.atan2(wy-me.y,wx-me.x);
+    koLocalInput.aimDist=dist(wx,wy,me.x,me.y);
+    koLocalInput.aiming=koMouse.down&&me.key==="haruki"?true:koLocalInput.aiming;
+    if(koMouse.down&&me.key!=="haruki") koLocalInput.fire=true;
+  }
+}
+function setupStick(elId,knobId,onMove,onEnd){
+  var el=$(elId), knob=$(knobId), pid=null;
+  function vec(ev){
+    var r=el.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+    var dx=ev.clientX-cx, dy=ev.clientY-cy, max=r.width/2-8, d=Math.sqrt(dx*dx+dy*dy);
+    if(d>max){ dx*=max/d; dy*=max/d; d=max; }
+    knob.style.transform="translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px))";
+    return {x:dx/max,y:dy/max,mag:clamp(d/max,0,1),angle:Math.atan2(dy,dx)};
+  }
+  el.addEventListener("pointerdown",function(ev){
+    if(koSel.control!=="touch") return;
+    ev.preventDefault(); pid=ev.pointerId;
+    try{ el.setPointerCapture(pid); }catch(e){}
+    onMove(vec(ev));
+  });
+  el.addEventListener("pointermove",function(ev){
+    if(pid!==ev.pointerId) return;
+    ev.preventDefault(); onMove(vec(ev));
+  });
+  function end(ev){
+    if(pid!==ev.pointerId) return;
+    var v=vec(ev); pid=null;
+    knob.style.transform="translate(-50%,-50%)";
+    onEnd(v);
+  }
+  el.addEventListener("pointerup",end);
+  el.addEventListener("pointercancel",end);
+}
+function koSetupInput(){
+  setupStick("ko-stick-move","ko-knob-move",function(v){
+    koLocalInput.mx=Math.abs(v.x)<0.14?0:v.x;
+    koLocalInput.my=Math.abs(v.y)<0.14?0:v.y;
+  },function(){ koLocalInput.mx=0; koLocalInput.my=0; });
+  setupStick("ko-stick-aim","ko-knob-aim",function(v){
+    if(v.mag>0.22){ koLocalInput.aiming=true; koLocalInput.aim=v.angle; koLocalInput.aimDist=v.mag*1200; }
+  },function(v){
+    koLocalInput.aiming=false;
+    if(v.mag>0.32){ koLocalInput.aim=v.angle; koLocalInput.aimDist=v.mag*1200; }
+    else { koLocalInput.aim=null; koLocalInput.aimDist=0; } // タップのみ：オートエイム
+    koLocalInput.fire=true; koMarkEdge();
+  });
+  function btn(id,fn){
+    $(id).addEventListener("pointerdown",function(ev){ ev.preventDefault(); fn(); koMarkEdge(); });
+  }
+  btn("ko-btn-ult",function(){ koLocalInput.ult=true; });
+  btn("ko-btn-gadget",function(){ koLocalInput.gadget=true; });
+  btn("ko-btn-hyper",function(){ koLocalInput.hyper=true; });
+  var cv=$("ko-canvas");
+  cv.addEventListener("contextmenu",function(ev){ ev.preventDefault(); });
+  cv.addEventListener("pointermove",function(ev){ koMouse.x=ev.clientX; koMouse.y=ev.clientY; koMouse.inside=true; });
+  cv.addEventListener("pointerdown",function(ev){
+    if(koSel.control!=="pc") return;
+    ev.preventDefault();
+    koMouse.x=ev.clientX; koMouse.y=ev.clientY; koMouse.inside=true;
+    koPollPcInput();
+    if(ev.button===2){ koLocalInput.ult=true; koMarkEdge(); return; }
+    if(ev.button!==0) return;
+    koMouse.down=true;
+    var state=koGuest.active?koGuestRenderState():KO, me=state?koMyUnit(state):null;
+    if(me&&me.key==="haruki"){ koLocalInput.aiming=true; }
+    else { koLocalInput.fire=true; koMarkEdge(); }
+  });
+  window.addEventListener("pointerup",function(ev){
+    if(ev.button!==0||!koMouse.down) return;
+    koMouse.down=false;
+    if(koSel.control==="pc"&&koLocalInput.aiming){
+      koLocalInput.aiming=false; koLocalInput.fire=true; koMarkEdge();
+    }
+  });
+  window.addEventListener("keydown",function(ev){
+    var k=(ev.key||"").toLowerCase();
+    koKeys[k]=true;
+    if(koSel.control!=="pc") return;
+    if($("view-ko-battle").classList.contains("hidden")) return;
+    if(k==="q"){ koLocalInput.ult=true; koMarkEdge(); }
+    else if(k==="e"){ koLocalInput.gadget=true; koMarkEdge(); }
+    else if(k==="r"){ koLocalInput.hyper=true; koMarkEdge(); }
+    if(["arrowup","arrowdown","arrowleft","arrowright"," "].indexOf(k)>=0) ev.preventDefault();
+  });
+  window.addEventListener("keyup",function(ev){ koKeys[(ev.key||"").toLowerCase()]=false; });
+}
+
+/* ---------- フレンドバトル（ホスト権威） ---------- */
+var koNet={peer:null,conn:null,isHost:false,code:"",connected:false,guestChar:null,guestName:"",hostChar:null,hostName:"",size:3};
+var koGuest={active:false,cur:null,recvAt:0,disp:{}};
+function koSend(obj){ if(koNet.conn&&koNet.connected){ try{ koNet.conn.send({type:"ko",msg:obj}); }catch(e){} } }
+function koPvpStatus(t){ var el=$("ko-pvp-status"); if(el) el.textContent=t; }
+function koRenderPvpInfo(){
+  var el=$("ko-pvp-info"); if(!el) return;
+  el.innerHTML="<p style='margin:4px 0'><strong>ホスト（"+koEsc(koNet.hostName||"ホスト")+"）</strong>："+koEsc(koNet.hostChar?koName(koNet.hostChar):"―")+"</p>"
+    +"<p style='margin:4px 0'><strong>ゲスト（"+koEsc(koNet.guestName||"ゲスト")+"）</strong>："+(koNet.guestChar?koEsc(koName(koNet.guestChar)):"未接続")+"</p>"
+    +"<p style='margin:4px 0' class='small'>"+koNet.size+"対"+koNet.size+"（不足分はCPU）</p>";
+}
+function koCleanupNet(){
+  try{ if(koNet.conn) koNet.conn.close(); }catch(e){}
+  try{ if(koNet.peer) koNet.peer.destroy(); }catch(e){}
+  koNet.conn=null; koNet.peer=null; koNet.connected=false; koNet.guestChar=null;
+  koGuest.active=false; koGuest.cur=null; koGuest.disp={};
+}
+function koGenCode(){ var ch="abcdefghjkmnpqrstuvwxyz23456789",s=""; for(var i=0;i<6;i++) s+=ch[Math.floor(Math.random()*ch.length)]; return s; }
+function koValidCode(code){ return code.length>=4&&code.length<=16&&/^[a-z0-9_-]+$/.test(code); }
+function koSetupConn(conn,isHostSide){
+  conn.on("open",function(){
+    koNet.connected=true;
+    var b=$("ko-conn-badge"); if(b){ b.textContent="接続中"; b.className="badge ok"; }
+    if(isHostSide) koPvpStatus("ゲストが接続しました。相手のキャラ選択を待っています…");
+    else { koSendHello(); koPvpStatus("接続しました。ホストの応答を待っています…"); }
+  });
+  conn.on("data",function(data){
+    if(!data||data.type!=="ko") return;
+    if(isHostSide) koHostOnMsg(data.msg||{}); else koGuestOnMsg(data.msg||{});
+  });
+  function onDisc(){
+    if(!koNet.connected&&!koGuest.active&&!(KO&&KO.mode==="host")) return;
+    koNet.connected=false;
+    var b=$("ko-conn-badge"); if(b){ b.textContent="切断"; b.className="badge ng"; }
+    if(isHostSide){
+      koPvpStatus("相手が切断しました。再接続を待つか、退出してください。");
+      var st=$("btn-ko-pvp-start"); if(st) st.disabled=true;
+    } else {
+      koPvpStatus("ホストとの接続が切れました。");
+      if(koGuest.active&&koGuest.cur&&!koGuest.cur.over){
+        koGuest.cur.over=true; koGuest.cur.winner=1; koGuest.cur.reason="ホストが切断しました";
+      }
+    }
+  }
+  conn.on("close",onDisc); conn.on("error",onDisc);
+}
+function koSendHello(){
+  koSend({k:"ko-hello",name:typeof myName==="function"?myName("ゲスト"):"ゲスト",char:koSel.char,control:koSel.control});
+}
+function koHostOnMsg(m){
+  if(m.k==="ko-hello"){
+    koNet.guestChar=KO_CHARS[m.char]?m.char:"takahiro";
+    koNet.guestName=m.name||"ゲスト";
+    koSend({k:"ko-lobby",hostName:koNet.hostName,hostChar:koNet.hostChar,size:koNet.size});
+    koRenderPvpInfo();
+    koPvpStatus("ゲスト「"+koNet.guestName+"」が参加しました。対戦開始を押してください。");
+    var st=$("btn-ko-pvp-start"); if(st){ st.classList.remove("hidden"); st.disabled=false; }
+    return;
+  }
+  if(m.k==="ko-input"){
+    var inp=m.input||{};
+    koGuestInput.mx=clamp(+inp.mx||0,-1,1); koGuestInput.my=clamp(+inp.my||0,-1,1);
+    koGuestInput.aim=(inp.aim==null?null:+inp.aim);
+    koGuestInput.aiming=!!inp.aiming;
+    koGuestInput.aimDist=clamp(+inp.aimDist||0,0,2400);
+    if(inp.fire) koGuestInput.fire=true;
+    if(inp.ult) koGuestInput.ult=true;
+    if(inp.gadget) koGuestInput.gadget=true;
+    if(inp.hyper) koGuestInput.hyper=true;
+    return;
+  }
+  if(m.k==="ko-rematch"){ if(KO&&KO.over&&koNet.guestChar) startHostMatch(); return; }
+  if(m.k==="ko-quit"){ koPvpStatus("相手が退出しました。"); var st2=$("btn-ko-pvp-start"); if(st2) st2.disabled=true; return; }
+}
+function koGuestOnMsg(m){
+  if(m.k==="ko-lobby"){
+    koNet.hostName=m.hostName||"ホスト"; koNet.hostChar=m.hostChar; koNet.size=m.size||3;
+    koNet.guestChar=koSel.char; koNet.guestName=typeof myName==="function"?myName("ゲスト"):"ゲスト";
+    koRenderPvpInfo();
+    koPvpStatus("接続完了。ホストが対戦を開始するのを待っています…（キャラ変更はそのまま反映されます）");
+    return;
+  }
+  if(m.k==="ko-start"){
+    KO=null;
+    koGuest.active=true; koGuest.cur=null; koGuest.disp={};
+    koGuest.myId=m.myId; koGuest.size=m.size;
+    koEnterBattle();
+    return;
+  }
+  if(m.k==="ko-snap"){
+    koGuest.cur=m; koGuest.recvAt=performance.now();
+    var lg=$("ko-log"); if(lg&&m.log) lg.textContent=m.log.join("\n");
+    return;
+  }
+  if(m.k==="ko-hostquit"){
+    if(koGuest.active&&koGuest.cur&&!koGuest.cur.over){
+      koGuest.cur.over=true; koGuest.cur.winner=1; koGuest.cur.reason="ホストが退出しました";
+    }
+    return;
+  }
+}
+function startHostMatch(){
+  var built=buildPicks(koNet.size,koNet.hostChar||koSel.char,koNet.guestChar);
+  createMatch({size:koNet.size,mode:"host",myTeam:0,myId:1,picks:built.picks,controls:built.controls,names:built.names});
+  koSend({k:"ko-start",size:koNet.size,myId:koNet.size+1});
+  koEnterBattle();
+  koHostSendSnap();
+}
+function koUnitSnap(u){
+  return {id:u.id,team:u.team,slot:u.slot,key:u.key,name:u.name,x:Math.round(u.x),y:Math.round(u.y),r:u.r,
+    hp:Math.round(u.hp),maxHp:u.maxHp,shield:Math.round(u.shield),harukiShield:Math.round(u.harukiShield),
+    alive:u.alive,facing:Math.round(u.facing*1000)/1000,ammo:u.ammo,
+    ult:Math.round(u.ult*100)/100,hyperGauge:Math.round(u.hyperGauge*100)/100,
+    hyperUntil:u.hyperUntil,gadgetReadyAt:u.gadgetReadyAt,silenceUntil:u.silenceUntil,rootUntil:u.rootUntil,
+    yamatoUntil:u.yamatoUntil,revealedUntil:u.revealedUntil};
+}
+function koHostSendSnap(){
+  if(!KO||KO.mode!=="host") return;
+  koSend({k:"ko-snap",t:KO.t,phase:KO.phase,round:KO.round,score:KO.score.slice(),timer:KO.timer,
+    banner:KO.banner,over:KO.over,winner:KO.winner,reason:KO.reason,size:KO.size,
+    units:KO.units.map(koUnitSnap),
+    projectiles:KO.projectiles.map(function(p){ return {x:Math.round(p.x),y:Math.round(p.y),team:p.team,kind:p.kind}; }),
+    floats:KO.floats.slice(-14),log:koLogLines.slice(0,8)});
+}
+function koSendGuestInput(){
+  if(!koGuest.active) return;
+  koSend({k:"ko-input",input:{mx:koLocalInput.mx,my:koLocalInput.my,aim:koLocalInput.aim,
+    aiming:koLocalInput.aiming,aimDist:koLocalInput.aimDist,
+    fire:koLocalInput.fire,ult:koLocalInput.ult,gadget:koLocalInput.gadget,hyper:koLocalInput.hyper}});
+  koLocalInput.fire=false; koLocalInput.ult=false; koLocalInput.gadget=false; koLocalInput.hyper=false;
+}
+function koGuestRenderState(){
+  var s=koGuest.cur; if(!s) return null;
+  var now=s.t+(performance.now()-koGuest.recvAt)/1000;
+  var seen={};
+  s.units.forEach(function(u){
+    seen[u.id]=1;
+    var d=koGuest.disp[u.id];
+    if(!d) koGuest.disp[u.id]={x:u.x,y:u.y};
+    else { d.x+=(u.x-d.x)*0.42; d.y+=(u.y-d.y)*0.42; }
+  });
+  Object.keys(koGuest.disp).forEach(function(id){ if(!seen[id]) delete koGuest.disp[id]; });
+  return {mode:"guest",size:s.size,myTeam:1,myId:koGuest.myId,phase:s.phase,round:s.round,
+    score:s.score,timer:s.timer,banner:s.banner,over:s.over,winner:s.winner,reason:s.reason,now:now,
+    units:s.units.map(function(u){
+      var c={}; for(var k in u) c[k]=u[k];
+      var d=koGuest.disp[u.id]; if(d){ c.x=d.x; c.y=d.y; }
+      return c;
+    }),
+    projectiles:s.projectiles||[],floats:s.floats||[]};
+}
+function koCreateRoom(){
+  if(typeof Peer==="undefined"){ koPvpStatus("通信ライブラリ（PeerJS）を読み込めませんでした。ページを再読み込みしてください。"); return; }
+  koCleanupNet();
+  var inp=$("ko-host-code"), code=(inp?inp.value.trim().toLowerCase():"")||koGenCode();
+  if(!koValidCode(code)){ koPvpStatus("ルームコードは4〜16文字の半角英数字（-と_も可）で入力してください。"); return; }
+  koNet.isHost=true; koNet.code=code; koNet.size=koSel.size;
+  koNet.hostChar=koSel.char; koNet.guestChar=null;
+  koNet.hostName=typeof myName==="function"?myName("ホスト"):"ホスト";
+  $("ko-room-code").textContent=code;
+  $("ko-pvp-room").classList.remove("hidden");
+  var st=$("btn-ko-pvp-start"); st.classList.remove("hidden"); st.disabled=true;
+  koRenderPvpInfo();
+  koPvpStatus("ルームを作成しました。このコードを相手に伝えてください。");
+  koNet.peer=new Peer("tegaki-knockout-"+code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  koNet.peer.on("connection",function(conn){
+    if(koNet.conn){ try{conn.close();}catch(e){} return; }
+    koNet.conn=conn; koSetupConn(conn,true);
+  });
+  koNet.peer.on("error",function(err){ koPvpStatus("接続エラー（"+err.type+"）。コードが使用中の場合は別のコードにしてください。"); });
+}
+function koJoinRoom(){
+  if(typeof Peer==="undefined"){ koPvpStatus("通信ライブラリ（PeerJS）を読み込めませんでした。ページを再読み込みしてください。"); return; }
+  var code=$("ko-join-code").value.trim().toLowerCase();
+  if(!koValidCode(code)){ koPvpStatus("ルームコードは4〜16文字の半角英数字で入力してください。"); return; }
+  koCleanupNet();
+  koNet.isHost=false; koNet.code=code;
+  $("ko-room-code").textContent=code;
+  $("ko-pvp-room").classList.remove("hidden");
+  $("btn-ko-pvp-start").classList.add("hidden");
+  koPvpStatus("ホストに接続しています…");
+  koNet.peer=new Peer(undefined, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  koNet.peer.on("open",function(){
+    var conn=koNet.peer.connect("tegaki-knockout-"+code,{reliable:true});
+    koNet.conn=conn; koSetupConn(conn,false);
+    setTimeout(function(){ if(!koNet.connected) koPvpStatus("接続できませんでした。コードとホストの待機状態を確認してください。"); },15000);
+  });
+  koNet.peer.on("error",function(err){ koPvpStatus(err.type==="peer-unavailable"?"そのコードのルームが見つかりませんでした。":"接続エラー（"+err.type+"）"); });
+}
+function koLeaveBattle(toSetup){
+  if(koGuest.active) koSend({k:"ko-quit"});
+  else if(KO&&KO.mode==="host") koSend({k:"ko-hostquit"});
+  koCleanupNet();
+  koStopLoop();
+  KO=null;
+  koShow(toSetup?"view-ko-setup":"view-home");
+}
+
+/* ---------- 設定画面・配線 ---------- */
+function koRenderCharCards(){
+  var grid=$("ko-char-grid"); if(!grid) return;
+  grid.innerHTML="";
+  KO_CHAR_KEYS.forEach(function(k){
+    var c=KO_CHARS[k];
+    var b=document.createElement("button");
+    b.type="button"; b.className="ko-char-card"+(koSel.char===k?" on":"");
+    var atk=c.atkMax?c.atk+"〜"+c.atkMax:c.atk;
+    b.innerHTML='<span class="ko-char-head"><span class="ko-char-ava" style="background:'+koColor(k)+'">'+koEsc(koName(k).charAt(0))+'</span>'
+      +'<span><span class="ko-char-name">'+koEsc(koName(k))+'</span><br><span class="ko-char-role">'+c.role+'</span></span></span>'
+      +'<span class="ko-char-stats">HP'+c.hp+'／ATK'+atk+'／SPD'+c.spd+'／DFD'+c.dfd+'<br>射程'+c.range+'／射幅'+c.width+'／リロード率'+c.reload+'／攻撃速度'+c.atkSpd+'／弾速'+(isFinite(c.bullet)?c.bullet:"∞")+'</span>'
+      +'<span class="ko-char-desc" style="display:block">'+c.desc+'</span>';
+    b.onclick=function(){
+      koSel.char=k; koRenderCharCards();
+      if(koNet.isHost){ koNet.hostChar=k; koRenderPvpInfo(); }
+      else if(koNet.connected) koSendHello();
+    };
+    grid.appendChild(b);
+  });
+}
+function koInit(){
+  var homeBtn=$("btn-ko-home");
+  if(homeBtn) homeBtn.onclick=function(){ koRenderCharCards(); koShow("view-ko-setup"); };
+  document.querySelectorAll("[data-kosize]").forEach(function(b){
+    b.onclick=function(){
+      koSel.size=+b.getAttribute("data-kosize");
+      document.querySelectorAll("[data-kosize]").forEach(function(x){ x.classList.toggle("on",x===b); });
+      if(koNet.isHost){ koNet.size=koSel.size; koRenderPvpInfo(); }
+    };
+  });
+  document.querySelectorAll("[data-kocontrol]").forEach(function(b){
+    b.onclick=function(){
+      koSel.control=b.getAttribute("data-kocontrol");
+      document.querySelectorAll("[data-kocontrol]").forEach(function(x){ x.classList.toggle("on",x===b); });
+      $("ko-control-note").textContent=koSel.control==="touch"
+        ?"スマホ：左スティックで移動、右スティックを倒して離すと通常攻撃（タップだけなら一番近い敵にオートエイム）。ウルト・ハイチャー・ガジェットはボタンで発動します。"
+        :"PC：WASDで移動、マウスでエイム、クリックで通常攻撃（harukiは長押しで溜めて離して発射）。右クリックかQでウルト、Eでガジェット、Rでハイチャーです。";
+    };
+  });
+  koRenderCharCards();
+  $("btn-ko-cpu").onclick=startCpuMatch;
+  $("btn-ko-setup-back").onclick=function(){ koCleanupNet(); koShow("view-home"); };
+  $("btn-ko-create").onclick=koCreateRoom;
+  $("btn-ko-join").onclick=koJoinRoom;
+  $("btn-ko-pvp-start").onclick=function(){ if(koNet.isHost&&koNet.guestChar) startHostMatch(); };
+  $("btn-ko-pvp-leave").onclick=function(){
+    koCleanupNet(); $("ko-pvp-room").classList.add("hidden"); koPvpStatus("退出しました。");
+  };
+  $("btn-ko-quit").onclick=function(){ koLeaveBattle(true); };
+  $("btn-ko-rematch").onclick=function(){
+    if(koGuest.active){ koSend({k:"ko-rematch"}); $("ko-result").classList.add("hidden"); return; }
+    if(KO&&KO.mode==="host"){ if(koNet.guestChar) startHostMatch(); return; }
+    startCpuMatch();
+  };
+  $("btn-ko-res-setup").onclick=function(){ koLeaveBattle(true); };
+  $("btn-ko-res-home").onclick=function(){ koLeaveBattle(false); };
+  koSetupInput();
+}
+koInit();
+
+/* テスト用フック */
+window.KO_TEST={version:1,cfg:KO_CFG,chars:KO_CHARS,walls:KO_WALLS,water:KO_WATER,bushes:KO_BUSHES,
+  get state(){ return KO; }, get guest(){ return koGuest; }, get sel(){ return koSel; },
+  startCpu:function(opts){
+    opts=opts||{};
+    if(opts.size) koSel.size=opts.size;
+    if(opts.char) koSel.char=opts.char;
+    if(opts.control) koSel.control=opts.control;
+    startCpuMatch();
+    return KO;
+  },
+  createMatch:createMatch, step:stepMatch,
+  setInput:function(inp){ for(var k in inp) koLocalInput[k]=inp[k]; },
+  pause:function(v){ koPaused=!!v; },
+  stats:koStats, visibleTo:koVisibleTo, blocked:koBlocked};
 })();
 </script>
 
