@@ -1212,7 +1212,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
     <div class="panel">
       <h2>ルールメモ</h2>
-      <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程判定は長方形で、縦＝射程×80%、横＝射幅×5%です（エイム表示も長方形で、全キャラ共通）。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
+      <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程判定は長方形で、縦＝射程×80%、横＝射幅×5%です（エイム表示も長方形）。ただし円形状攻撃（dragon1の半円攻撃）は扇形で、半径＝射程×15%、円周角＝射程×10%です。dragon1は射程1500なので半径225・円周角150度で、ハイチャー中は射程3倍で半径675・円周角180度（半円）になります。エイム表示も扇形で、攻撃時は範囲を横に払うエフェクトが出ます。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
       <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiro・haruki・dragon1が1、koikuがウルト1.1／ハイチャ1.4、koshiiが1.25、ayumuがウルト1.5／ハイチャ2.5。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。ハイチャーは7秒持続します。ガジェットは使用回数制限なしのクールタイム制で、常時発動型（haruki）は行動不能状態でも発動できます。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの13%です（攻撃しても止まりません）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒100回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン、PCのスペースとQ）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
       <p class="small">takahiroの《大和魂モード》は、ウルトの突進が終わったあと10秒間発動します（2連射でダメージを2回与えます）。</p>
       <p class="small">新キャラのチャージはキャラごとに違います。takahashiは1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージが+1されます（ウルトはステージ上昇＋半径200以内のエイム位置へテレポート）。koshiiはチャージ率1.25で、弾は壁で反射して射程+250・与ダメージ+10%（累積可）になります。ayumuはチャージ率がウルト1.5・ハイチャ2.5です。K-Thaは与ダメージではチャージせず、ウルトは5秒・ハイチャーは20秒で時間経過により満タンになります（通常攻撃は敵を貫通し、味方に当たるとモードに応じた効果。ウルトでカラオケ⇔集中を切り替え、現在のモードは画面に表示されます）。「常時発動型」（harukiのガジェット、koshiiのウルト、K-Thaのガジェット）は沈黙・拘束などの行動不能状態でも発動できます。</p>
@@ -1318,6 +1318,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月17日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックアウト：dragon1は半円攻撃に</strong>：dragon1の通常攻撃が長方形判定から半円（扇形）攻撃になりました。円形状攻撃の計算は半径＝射程×15%、円周角＝射程×10%で、dragon1は射程1500なので半径225・円周角150度です。ハイチャー中は射程3倍で半径675・円周角180度（半円）になります。エイム表示も扇形になり、攻撃時は扇形の範囲を左端から右端へ横に払うスイープエフェクトが出ます（フレンドバトルのゲスト側にも表示されます）。オートエイムとCPUの発射判断も半径225に合わせて、届かない距離では撃たなくなりました。他キャラの長方形判定は従来どおりです。</li>
         <li><strong>ノックアウト：PC版のボタン配置を変更</strong>：移動はWASD、Eがガジェット、Rがスキル（ウルト）、Fがハイチャーになりました。キャラは常にマウスポインターの方向へエイムし（エイム表示も常に出ます）、RキーまたはEキーを押している間はスキル／ガジェットをマウスポインターの方向または場所へエイムして、キーを離すと発動します（突進系スキルはマウス位置までの距離、takahashiはマウス位置へのテレポート、harukiのガジェットはマウスと反対側へのジャンプ先が表示されます）。クリックの通常攻撃、スペース／Qのオートエイム、右クリックのウルトは従来どおり使えます。スマホ操作と他モードは変わりません。</li>
         <li><strong>ノックアウト：円形範囲攻撃にスイープエフェクトを追加</strong>：近接範囲攻撃（dragon1・takahiro《大和魂モード》）や半径系のウルト・ガジェット（koshiiの吹き飛ばし、ayumuの味方SPDアップ、dragon1の突進先・鈍足、harukiの回復、K-Thaのモード切替、takahashiのテレポート先、地雷の爆発など）で、攻撃範囲を横に払うような扇形の残光と広がるリングのエフェクトが出るようになりました。フレンドバトルのゲスト側にも表示されます。</li>
         <li><strong>ノックアウト：koikuの壁貫通ダメージ半減</strong>：koikuの通常攻撃が壁を貫通した場合、与ダメージが半減するようになりました（壁を通らずに当たった場合は従来どおりです）。</li>
@@ -8392,8 +8393,8 @@ var KO_CHARS={
     desc:"エイム中ATKが1100から最大2000まで上昇し、離すと発射。開始時シールド2000（毎秒100回復）。ウルト：半径2300以内の味方を2000回復（リロード1消費）。ガジェット（14秒・常時発動型）：後ろへ450ジャンプしHPとシールドを全回復、デバフ解除。"},
   koiku:{role:"コントローラー",hp:5000,atk:2000,spd:1200,dfd:1000,range:1100,width:1500,reload:1.30,atkSpd:1500,bullet:1100,gadgetCd:10,pierce:true,waterWalk:true,charge:1.1,chargeHyper:1.4,chargeLabel:"ウルト1.1／ハイチャ1.4",
     desc:"通常攻撃は壁貫通（壁を貫通した場合は与ダメージ半減）で、水面を渡れる。ウルト：エイム方向の敵を4秒間、攻撃・スキル・ガジェットできなくする。ガジェット（10秒）：ハイチャーゲージ+4、SPDと弾速が4秒間15%上昇。"},
-  dragon1:{role:"タンク",hp:9000,atk:2500,atkMax:4000,spd:1200,dfd:2000,range:1500,width:1500,reload:1,atkSpd:1000,bullet:Infinity,gadgetCd:20,melee:true,charge:1,chargeLabel:"1",
-    desc:"HPが減るほどATK上昇（最大4000）。通常攻撃はエイム型の長方形範囲攻撃（即時判定）。ウルト：射程0〜1000をエイムで調整して突進し、半径350以内の敵に固定2500ダメージ＋SPD10%減少（4秒）。ガジェット（20秒）：残りHPに応じて半径500以内の敵のSPDを10〜70%減少（4秒）。"},
+  dragon1:{role:"タンク",hp:9000,atk:2500,atkMax:4000,spd:1200,dfd:2000,range:1500,width:1500,reload:1,atkSpd:1000,bullet:Infinity,gadgetCd:20,melee:true,circle:true,charge:1,chargeLabel:"1",
+    desc:"HPが減るほどATK上昇（最大4000）。通常攻撃は半円攻撃（円形状攻撃：半径＝射程×15%＝225、円周角＝射程×10%＝150度。即時判定で、攻撃範囲を横に払うエフェクトが出る）。ハイチャー中は射程3倍で半径675・円周角180度（半円）になる。ウルト：射程0〜1000をエイムで調整して突進し、半径350以内の敵に固定2500ダメージ＋SPD10%減少（4秒）。ガジェット（20秒）：残りHPに応じて半径500以内の敵のSPDを10〜70%減少（4秒）。"},
   takahashi:{role:"アタッカー",hp:7500,atk:2000,atkMax:3100,spd:1150,spdMax:1300,dfd:1700,range:900,rangeMax:1200,width:1300,reload:1.25,atkSpd:1000,bullet:800,gadgetCd:15,waterWalk:true,charge:2.5,chargeLabel:"命中で両ゲージ+2.5／毎秒+1",
     desc:"水面を渡れる。1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージ+1。ウルト（エイム型・半径200以内）：ステージが1つ上がり、エイム位置へ残影を残してテレポート。ステージ1〜6で1段ごとにATK+220・SPD+30・射程+60。ハイチャー中は通常攻撃の射幅2倍＋命中で相手SPD-40%（2秒）、ウルトでステージ+3。ガジェット（15秒）：HP1500回復。"},
   koshii:{role:"スナイパー",hp:7200,atk:2300,spd:1050,dfd:1300,range:1150,width:1200,reload:1,atkSpd:1050,bullet:1000,gadgetCd:9,charge:1.25,chargeLabel:"1.25",
@@ -8534,7 +8535,7 @@ function nearestEnemy(u,visibleOnly){
 function koStats(u){
   var c=KO_CHARS[u.key], hyper=KO.t<u.hyperUntil;
   var s={atk:c.atk,spd:c.spd,dfd:c.dfd,range:c.range,width:c.width,reload:c.reload,atkSpd:c.atkSpd,
-    bullet:c.bullet,wallPierce:!!c.pierce,enemyPierce:!!(c.pierce||c.enemyPierce),melee:!!c.melee,hyper:hyper,yamato:false};
+    bullet:c.bullet,wallPierce:!!c.pierce,enemyPierce:!!(c.pierce||c.enemyPierce),melee:!!c.melee,circle:!!c.circle,hyper:hyper,yamato:false};
   if(u.key==="dragon1") s.atk=c.atk+(c.atkMax-c.atk)*(1-clamp(u.hp/u.maxHp,0,1));
   if(u.key==="takahashi"){
     var st=clamp(u.stage||1,1,6)-1; // ステージ1〜6：ATK+220・SPD+30・射程+60／段
@@ -8584,8 +8585,8 @@ function applySpdBuff(u,pct,dur){
   else u.spdBuffUntil=Math.max(u.spdBuffUntil,KO.t+dur);
 }
 /* 円形範囲攻撃の演出：攻撃範囲を横に払うスイープエフェクト */
-function addSweep(x,y,r,color,angle,dur){
-  KO.effects.push({x:x,y:y,r:r,color:color,angle:angle||0,born:KO.t,until:KO.t+(dur||0.42)});
+function addSweep(x,y,r,color,angle,dur,arc){
+  KO.effects.push({x:x,y:y,r:r,color:color,angle:angle||0,arc:arc||0,born:KO.t,until:KO.t+(dur||0.42)});
   if(KO.effects.length>24) KO.effects.shift();
 }
 function addGhost(u,life){
@@ -8658,10 +8659,38 @@ function resolveAim(u,input,maxDist,auto){
   if(near) return {angle:Math.atan2(near.u.y-u.y,near.u.x-u.x),target:near,auto:true};
   return {angle:u.facing,target:null,auto:true};
 }
-/* 射程判定は長方形：縦＝射程×80%、横＝射幅×5%（全キャラ共通） */
+/* 射程判定は長方形：縦＝射程×80%、横＝射幅×5%（通常攻撃・ウルトのエイム判定）。
+   ただし円形状攻撃（dragon1の半円攻撃）は扇形：半径＝射程×15%、円周角＝射程×10%（度）。
+   dragon1は射程1500なので半径225・円周角150度。ハイチャー中は射程3倍で半径675になり、
+   円周角は半円の180度で止まる。 */
 function rectHalfWidth(s){ return s.width*0.05/2; }
+function circleAttack(s){
+  return {r:s.range*0.15, arc:Math.min(Math.PI, s.range*0.10*Math.PI/180)};
+}
+/* 攻撃が実際に届く距離（オートエイム・CPUの発射判断用） */
+function koReach(s){ return s.circle?circleAttack(s).r:s.range*0.8; }
+function angleDiff(a,b){
+  var d=(a-b)%(Math.PI*2);
+  if(d>Math.PI) d-=Math.PI*2;
+  if(d<-Math.PI) d+=Math.PI*2;
+  return Math.abs(d);
+}
 function meleeHit(u,angle,s){
-  var L=s.range*0.8, halfW=rectHalfWidth(s), hit=0;
+  var hit=0;
+  if(s.circle){
+    // 半円（扇形）攻撃：攻撃範囲を横に払うスイープエフェクトを扇形そのままに出す
+    var ca=circleAttack(s);
+    addSweep(u.x,u.y,ca.r,u.team===KO.myTeam?"#ffd54f":"#ff8a80",angle,0.34,ca.arc);
+    enemiesOf(u).forEach(function(e){
+      var d=dist(u.x,u.y,e.x,e.y);
+      if(d>ca.r+e.r*0.82) return;
+      if(d>e.r*0.5&&angleDiff(Math.atan2(e.y-u.y,e.x-u.x),angle)>ca.arc/2) return;
+      if(!s.wallPierce&&koLosBlocked(u.x,u.y,e.x,e.y)) return;
+      applyDamage(u,e,s.atk,{}); hit++;
+    });
+    return hit;
+  }
+  var L=s.range*0.8, halfW=rectHalfWidth(s);
   addSweep(u.x,u.y,Math.min(L,1000),u.team===KO.myTeam?"#ffd54f":"#ff8a80",angle,0.3);
   var fx=Math.cos(angle), fy=Math.sin(angle);
   enemiesOf(u).forEach(function(e){
@@ -8677,7 +8706,7 @@ function tryFire(u,input){
   if(!u.alive||u.dash||koSilenced(u)) return false;
   if(u.ammo<1||KO.t<u.nextShotAt) return false;
   var s=koStats(u);
-  var angle=resolveAim(u,input,s.range*0.8,!!input.autoFire||input.aim==null).angle;
+  var angle=resolveAim(u,input,koReach(s),!!input.autoFire||input.aim==null).angle;
   u.facing=angle; u.ammo-=1; u.lastShotAt=KO.t;
   u.nextShotAt=KO.t+1000/s.atkSpd; // 次の弾までの時間＝1/攻撃速度×1000秒
   u.revealedUntil=KO.t+KO_CFG.revealTime;
@@ -9011,7 +9040,7 @@ function cpuInput(u,dt){
     var px=e.x, py=e.y;
     input.aim=Math.atan2(py-u.y,px-u.x)+(Math.random()-0.5)*0.055;
     input.aimDist=near.d;
-    var inRange=near.d<=s.range*0.8+(s.melee?e.r:60);
+    var inRange=near.d<=koReach(s)+(s.melee?e.r:60);
     var los=s.wallPierce||!koLosBlocked(u.x,u.y,e.x,e.y);
     if(inRange&&los&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)){
       if(u.key==="haruki"&&KO.t>=u.hyperUntil){
@@ -9414,6 +9443,32 @@ function drawKo(state,now){
     if(pr<0||pr>1) return;
     ctx.save();
     var rr2=fx.r*(0.3+0.7*pr);
+    if(fx.arc){
+      // 円形状（半円）攻撃：攻撃範囲の扇形そのものを、左端から右端へ横に払う
+      var a0=(fx.angle||0)-fx.arc/2, a1=(fx.angle||0)+fx.arc/2;
+      // 扇形全体の薄い残光（範囲が分かるように）
+      ctx.globalAlpha=0.20*(1-pr);
+      ctx.fillStyle=fx.color;
+      ctx.beginPath(); ctx.moveTo(fx.x,fx.y);
+      ctx.arc(fx.x,fx.y,fx.r,a0,a1); ctx.closePath(); ctx.fill();
+      // 広がる扇形の縁
+      ctx.globalAlpha=0.55*(1-pr);
+      ctx.strokeStyle=fx.color; ctx.lineWidth=10*(1-pr)+3;
+      ctx.beginPath(); ctx.arc(fx.x,fx.y,rr2,a0,a1); ctx.stroke();
+      // 横に払う残光（扇形の左端から右端まで掃く）
+      var wedge2=Math.min(fx.arc*0.45,0.9);
+      var sweepC2=a0+wedge2/2+(fx.arc-wedge2)*pr;
+      ctx.globalAlpha=0.42*(1-pr*0.7);
+      ctx.fillStyle=fx.color;
+      ctx.beginPath(); ctx.moveTo(fx.x,fx.y);
+      ctx.arc(fx.x,fx.y,fx.r,sweepC2-wedge2/2,sweepC2+wedge2/2); ctx.closePath(); ctx.fill();
+      // 払いの先端の光る弧
+      ctx.globalAlpha=0.9*(1-pr);
+      ctx.strokeStyle="#ffffff"; ctx.lineWidth=6;
+      ctx.beginPath(); ctx.arc(fx.x,fx.y,fx.r*0.96,sweepC2-wedge2/2,sweepC2+wedge2/2); ctx.stroke();
+      ctx.restore();
+      return;
+    }
     // 広がるリング
     ctx.globalAlpha=0.55*(1-pr);
     ctx.strokeStyle=fx.color; ctx.lineWidth=10*(1-pr)+3;
@@ -9431,7 +9486,7 @@ function drawKo(state,now){
     ctx.beginPath(); ctx.arc(fx.x,fx.y,fx.r*0.96,sweepC-wedge/2,sweepC+wedge/2); ctx.stroke();
     ctx.restore();
   });
-  // 自分のエイム表示（長方形：縦＝射程×80%、横＝射幅×5%）。
+  // 自分のエイム表示（長方形：縦＝射程×80%、横＝射幅×5%。円形状攻撃＝dragon1の半円は扇形）。
   // PC版は常にマウスポインターの方向へエイム表示（pcAim、薄め）。
   // R長押し（スマホはウルトボタンドラッグ）中はスキル（ウルト）の射程・射幅とマウス位置マーカー、
   // E長押し中はガジェットの効果範囲・マウス方向を表示する。
@@ -9496,7 +9551,7 @@ function drawKo(state,now){
       var ms=aimIn.ultAiming?KO_ULT_AIM[me.key]:((state===KO)?koStats(me):KO_CHARS[me.key]);
       // ゲスト側は実効ステータスが取れないため、ハイチャー中の射幅・射程変化を補正する
       if(state!==KO&&!aimIn.ultAiming&&now<(me.hyperUntil||0)){
-        ms={range:ms.range,width:ms.width,melee:ms.melee};
+        ms={range:ms.range,width:ms.width,melee:ms.melee,circle:ms.circle};
         if(me.key==="takahashi") ms.width*=2;
         if(me.key==="koshii") ms.range*=2;
         if(me.key==="dragon1") ms.range*=3;
@@ -9506,7 +9561,14 @@ function drawKo(state,now){
       ctx.translate(me.x,me.y); ctx.rotate(aimIn.aim);
       ctx.fillStyle=aimIn.ultAiming?"rgba(255,179,0,.32)":(soft?"rgba(255,255,255,.13)":(ms.melee?"rgba(255,213,79,.30)":"rgba(255,255,255,.26)"));
       ctx.strokeStyle=soft?"rgba(255,255,255,.42)":"rgba(255,255,255,.75)"; ctx.lineWidth=3;
-      ctx.beginPath(); ctx.rect(0,-halfW,L,halfW*2); ctx.fill(); ctx.stroke();
+      if(ms.circle&&!aimIn.ultAiming){
+        // 円形状（半円）攻撃のエイム表示は扇形：半径＝射程×15%、円周角＝射程×10%
+        var ca2=circleAttack(ms);
+        ctx.beginPath(); ctx.moveTo(0,0);
+        ctx.arc(0,0,ca2.r,-ca2.arc/2,ca2.arc/2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.rect(0,-halfW,L,halfW*2); ctx.fill(); ctx.stroke();
+      }
       if(aimIn.ultAiming){
         // マウスポインターの場所マーカー（突進系はここまでの距離、沈黙弾は狙い位置）
         var md=clamp(aimIn.aimDist||L,0,L);
@@ -10236,7 +10298,8 @@ window.KO_TEST={version:1,cfg:KO_CFG,chars:KO_CHARS,walls:KO_WALLS,water:KO_WATE
   setInput:function(inp){ for(var k in inp) koLocalInput[k]=inp[k]; },
   pause:function(v){ koPaused=!!v; },
   stats:koStats, visibleTo:koVisibleTo, blocked:koBlocked, autoAim:autoAimTarget, resolveAim:resolveAim,
-  fire:tryFire, ult:tryUlt, gadget:tryGadget, hyper:tryHyper, damage:applyDamage, rectHalfWidth:rectHalfWidth};
+  fire:tryFire, ult:tryUlt, gadget:tryGadget, hyper:tryHyper, damage:applyDamage, rectHalfWidth:rectHalfWidth,
+  circleAttack:circleAttack, reach:koReach, meleeHit:meleeHit};
 })();
 </script>
 
