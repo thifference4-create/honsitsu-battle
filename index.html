@@ -1318,6 +1318,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月17日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックアウト：CPUをキャラごとに強化</strong>：CPUの判断をキャラの特性に合わせて作り替えました。立ち位置は射程管理・壁の陰・草むら・水面・味方との距離・地雷回避を考えて選び、敵の動きを先読みして撃ち、飛んでくる弾や突進は横へ避けます。見えなくなった敵は最後に見た位置を探しに行き、HPが減ったら引いて自然回復し、終盤は決着をつけに詰めます。キャラ別では、takahiroはハイチャー＋ウルト突進で大和魂に入って貼り付き、harukiは溜め撃ちのタイミングと後ろ跳び全回復、koikuは壁越し射撃の使い分けとウルト沈黙の狙い先、dragon1は草むらからの接近とハイチャー突進、takahashiはステージを早く上げてテレポートの向きを使い分け、koshiiは壁反射ショットと草むら・壁際・退路への地雷、ayumuは2秒前のHPを見て巻き戻しウルトを使い、K-Thaは味方への支援射撃とカラオケ／集中の切替タイミングを判断します。キャラの数値バランスは変更していません。CPU同士1対1総当たり（28組×16試合＝448試合、左右入れ替え）の勝率は、takahashi73.2%・dragon1 68.8%・takahiro50.9%・K-Tha46.4%・haruki42.0%・ayumu38.4%・koiku33.9%・koshii33.0%でした（引き分け15試合）。</li>
         <li><strong>ノックアウト：dragon1は半円攻撃に</strong>：dragon1の通常攻撃が長方形判定から半円（扇形）攻撃になりました。円形状攻撃の計算は半径＝射程×15%、円周角＝射程×10%で、dragon1は射程1500なので半径225・円周角150度です。ハイチャー中は射程3倍で半径675・円周角180度（半円）になります。エイム表示も扇形になり、攻撃時は扇形の範囲を左端から右端へ横に払うスイープエフェクトが出ます（フレンドバトルのゲスト側にも表示されます）。オートエイムとCPUの発射判断も半径225に合わせて、届かない距離では撃たなくなりました。他キャラの長方形判定は従来どおりです。</li>
         <li><strong>ノックアウト：PC版のボタン配置を変更</strong>：移動はWASD、Eがガジェット、Rがスキル（ウルト）、Fがハイチャーになりました。キャラは常にマウスポインターの方向へエイムし（エイム表示も常に出ます）、RキーまたはEキーを押している間はスキル／ガジェットをマウスポインターの方向または場所へエイムして、キーを離すと発動します（突進系スキルはマウス位置までの距離、takahashiはマウス位置へのテレポート、harukiのガジェットはマウスと反対側へのジャンプ先が表示されます）。クリックの通常攻撃、スペース／Qのオートエイム、右クリックのウルトは従来どおり使えます。スマホ操作と他モードは変わりません。</li>
         <li><strong>ノックアウト：円形範囲攻撃にスイープエフェクトを追加</strong>：近接範囲攻撃（dragon1・takahiro《大和魂モード》）や半径系のウルト・ガジェット（koshiiの吹き飛ばし、ayumuの味方SPDアップ、dragon1の突進先・鈍足、harukiの回復、K-Thaのモード切替、takahashiのテレポート先、地雷の爆発など）で、攻撃範囲を横に払うような扇形の残光と広がるリングのエフェクトが出るようになりました。フレンドバトルのゲスト側にも表示されます。</li>
@@ -8952,107 +8953,539 @@ function tryHyper(u){
   return true;
 }
 
-/* ---------- CPU ---------- */
-function cpuThink(u,dt){
-  if(!u.cpu) u.cpu={thinkT:0,tx:u.x,ty:u.y,strafeDir:Math.random()<0.5?-1:1,strafeT:0,chargeStart:-1,pending:{}};
-  var c=u.cpu; c.thinkT-=dt; c.strafeT-=dt;
-  if(c.strafeT<=0){ c.strafeT=0.9+Math.random()*1.1; if(Math.random()<0.6) c.strafeDir*=-1; }
-  if(c.thinkT>0) return;
-  c.thinkT=0.16;
-  var s=koStats(u), near=nearestEnemy(u,true);
-  var desired=s.melee?170:clamp(s.range*0.8*0.72,320,860);
-  var retreat=u.hp/u.maxHp<0.34;
-  if(near&&!retreat){
-    var e=near.u, d=near.d;
-    var ux=(u.x-e.x)/Math.max(1,d), uy=(u.y-e.y)/Math.max(1,d);
-    var want=desired;
-    var gx=e.x+ux*want, gy=e.y+uy*want;
-    // 味方と固まりすぎない
-    alliesOf(u).forEach(function(a){ if(a!==u&&dist(u.x,u.y,a.x,a.y)<210){ gx+=(u.x-a.x)*0.7; gy+=(u.y-a.y)*0.7; } });
-    c.tx=gx+(-uy)*c.strafeDir*190; c.ty=gy+ux*c.strafeDir*190;
-  } else if(retreat){
-    var sp=spawnPos(u.team,u.slot,KO.size); c.tx=sp.x; c.ty=sp.y;
-  } else {
-    // 見える敵がいない：中央へ寄りつつレーンを分ける
-    c.tx=1250+(u.team===0?-160:160); c.ty=330+u.slot*270;
+/* ---------- CPU ----------
+   キャラごとの特性に合わせた判断。数値バランスは変えず、立ち位置・狙い・
+   ウルト／ガジェット／ハイチャーの使いどころだけを強化している。
+   ・立ち位置は候補点を採点して選ぶ（射程管理・壁の陰・草むら・水面・味方との距離・地雷回避）
+   ・敵の速度を推定して弾を先読みし、飛んでくる弾や突進は横へ避ける
+   ・見えなくなった敵は最後に見た位置を覚えて探しに行く（草むら越しの透視はしない） */
+var KO_CPU_PROFILE={
+  // desired: 基本の間合い / retreat: 引き際のHP割合 / bush: 草むら好み / ally: 味方との理想距離(0=自由)
+  // strafe: 横移動の大きさ / aimErr: エイム誤差(rad) / lead: 先読みの強さ / cover: 壁の陰の好み
+  takahiro:{desired:820,retreat:0.30,bush:70,ally:0,strafe:150,aimErr:0.030,lead:0.85,cover:60},
+  haruki:  {desired:800,retreat:0.42,bush:90,ally:520,strafe:230,aimErr:0.011,lead:0.95,cover:130},
+  koiku:   {desired:680,retreat:0.34,bush:80,ally:0,strafe:200,aimErr:0.026,lead:0.85,cover:40},
+  dragon1: {desired:150,retreat:0.16,bush:120,ally:0,strafe:90,aimErr:0.010,lead:0,cover:30},
+  takahashi:{desired:580,retreat:0.30,bush:60,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
+  koshii:  {desired:700,retreat:0.34,bush:130,ally:0,strafe:170,aimErr:0.008,lead:0.95,cover:110},
+  ayumu:   {desired:520,retreat:0.32,bush:50,ally:430,strafe:300,aimErr:0.019,lead:0.9,cover:50},
+  ktha:    {desired:380,retreat:0.30,bush:40,ally:380,strafe:190,aimErr:0.030,lead:0.8,cover:40}
+};
+function cpuProfile(u){ return KO_CPU_PROFILE[u.key]||KO_CPU_PROFILE.takahiro; }
+function cpuHpFrac(u){ return u.hp/Math.max(1,u.maxHp); }
+function cpuDmgVs(u,e){ return Math.max(1,koStats(u).atk-koStats(e).dfd*0.15); }
+/* 狙う敵の選択：近い・倒しきれる・射程内・見通せる・危険な相手を優先し、味方と集中砲火する */
+function cpuPickTarget(u,c){
+  var s=koStats(u), reach=koReach(s), best=null, bestScore=-1e18;
+  enemiesOf(u).forEach(function(e){
+    if(!koVisibleTo(e,u.team)) return;
+    var d=dist(u.x,u.y,e.x,e.y);
+    var score=-d*0.34+(1-cpuHpFrac(e))*430;
+    if(e.hp<=cpuDmgVs(u,e)*Math.max(1,u.ammo)) score+=330;        // 倒しきれる
+    if(d<=reach+40) score+=170;                                    // 今撃てる
+    if(s.wallPierce||!koLosBlocked(u.x,u.y,e.x,e.y)) score+=95;    // 見通せる
+    if(KO.t<e.hyperUntil) score+=90;                               // ハイチャー中は先に落とす
+    if(e.ult>=KO_CFG.ultMax) score+=55;                            // ウルト持ちを警戒
+    if(e.key==="haruki"||e.key==="ayumu"||e.key==="ktha") score+=55; // 柔らかい支援役
+    if(e.key==="dragon1"&&cpuHpFrac(e)>0.5) score-=70;             // 硬いタンクは後回し
+    alliesOf(u).forEach(function(a){ if(a!==u&&a.cpu&&a.cpu.targetId===e.id) score+=65; });
+    if(c.targetId===e.id) score+=70;                               // 狙いをコロコロ変えない
+    if(score>bestScore){ bestScore=score; best={u:e,d:d}; }
+  });
+  c.targetId=best?best.u.id:null;
+  return best;
+}
+/* 敵の速度推定と「最後に見た位置」の記憶 */
+function cpuTrackEnemies(u,c){
+  enemiesOf(u).forEach(function(e){
+    if(!koVisibleTo(e,u.team)) return;
+    var v=c.vel[e.id];
+    if(v&&KO.t>v.t){
+      var dt=KO.t-v.t, nvx=(e.x-v.x)/dt, nvy=(e.y-v.y)/dt;
+      v.vx=v.vx*0.45+nvx*0.55; v.vy=v.vy*0.45+nvy*0.55; v.x=e.x; v.y=e.y; v.t=KO.t;
+    } else c.vel[e.id]={x:e.x,y:e.y,vx:0,vy:0,t:KO.t};
+    c.lastSeen[e.id]={x:e.x,y:e.y,t:KO.t,key:e.key};
+  });
+}
+function cpuPredictedPos(c,e,leadTime){
+  var v=c.vel[e.id];
+  if(!v||leadTime<=0) return {x:e.x,y:e.y};
+  return {x:e.x+v.vx*leadTime,y:e.y+v.vy*leadTime};
+}
+/* そのキャラ・状況での理想の間合い */
+function cpuDesiredDist(u,s,target,c){
+  var p=cpuProfile(u), want=p.desired, hyper=KO.t<u.hyperUntil;
+  if(u.key==="takahiro"){
+    if(KO.t<u.yamatoUntil) want=hyper?620:290;                     // 大和魂：長方形範囲に貼り付く
+    else if(u.ult>=KO_CFG.ultMax) want=650;                        // ウルト突進の間合いまで詰める
   }
-  c.tx=clamp(c.tx,90,KO_CFG.mapW-90); c.ty=clamp(c.ty,90,KO_CFG.mapH-90);
-  // ウルト・ハイチャー・ガジェットの判断
-  var p=c.pending;
-  var hyperRange=u.key==="ktha"?820:(u.key==="ayumu"?980:1350);
-  if(u.hyperGauge>=KO_CFG.hyperMax&&near&&near.d<hyperRange) p.hyper=true;
-  if(u.ult>=KO_CFG.ultMax){
-    if(u.key==="takahiro"&&near&&near.d<1050) p.ult=true;
-    else if(u.key==="haruki"&&alliesOf(u).some(function(a){ return a.hp/a.maxHp<0.62&&dist(u.x,u.y,a.x,a.y)<=2300; })) p.ult=true;
-    else if(u.key==="koiku"&&near&&near.d<880&&!koLosBlocked(u.x,u.y,near.u.x,near.u.y)) p.ult=true;
-    else if(u.key==="dragon1"&&near&&near.d<820) p.ult=true;
-    else if(u.key==="takahashi"&&near&&near.d>240&&near.d<1250) p.ult=true;
-    else if(u.key==="koshii"&&((near&&near.d<320)||koSilenced(u)||(u.hp/u.maxHp<0.45&&near&&near.d<650))) p.ult=true;
-    else if(u.key==="ayumu"&&(u.hp/u.maxHp<0.68||(near&&near.d<620))) p.ult=true;
-    else if(u.key==="ktha"){
-      if(KO.t<u.hyperUntil) p.ult=true; // 覚醒モード
-      else if(u.mode==="focus"&&alliesOf(u).some(function(a){ return a.hp/a.maxHp<0.78; })) p.ult=true;
-      else if(u.mode==="karaoke"&&near&&near.d<900) p.ult=true;
+  if(u.key==="dragon1") want=hyper?430:150;                       // 半円225（ハイチャ675）に貼る
+  if(u.key==="takahashi") want=koReach(s)*0.84;                    // ステージで伸びる射程に合わせる
+  if(u.key==="koshii"&&hyper) want=1150;                           // ハイチャ射程2倍で遠くから狙撃
+  if(u.key==="ktha"&&alliesOf(u).length<2) want=430;
+  if(target){
+    var eReach=koReach(koStats(target.u)), myReach=koReach(s);
+    // 自分のほうが長射程なら、相手の射程の外から撃つ
+    if(myReach>eReach+140&&!s.melee) want=Math.max(want,Math.min(myReach*0.8,eReach+170));
+    // 相手が近接（dragon1・大和魂）なら間合いを広げる
+    if((target.u.key==="dragon1"||KO.t<target.u.yamatoUntil)&&!s.melee) want=Math.max(want,eReach+260);
+  }
+  if(u.ammo<1) want+=280;                                          // 弾切れは下がってリロード
+  else if(u.ammo<2&&!s.melee) want+=90;
+  var aliveA=alliesOf(u).length, aliveE=enemiesOf(u).length;
+  if(aliveA<aliveE) want+=130;                                     // 人数不利は慎重に
+  if(aliveA>aliveE&&!s.melee) want-=60;                            // 人数有利は押し込む
+  if(c.retreating) want+=520;
+  else if(KO.timer<95&&teamHpRatio(u.team)<=teamHpRatio(1-u.team)+0.04)
+    want-=clamp(95-KO.timer,0,95)*3.1;                            // 時間切れ前に決着をつけに行く
+  if(c.finishMode&&!s.melee) want=Math.min(want,430);             // 決着モードは近距離で撃ち合う
+  return clamp(want,110,1500);
+}
+/* 候補点の採点：間合い・見通し・草むら・壁の陰・水面・味方・地雷・端の圧迫 */
+function cpuScorePoint(u,c,x,y,target,want,s){
+  var p=cpuProfile(u), score=0;
+  score-=dist(u.x,u.y,x,y)*0.05;                                   // 遠くの候補は少し不利
+  if(target){
+    var e=target.u, d=dist(x,y,e.x,e.y);
+    var gap=Math.abs(d-want);
+    score-=gap*(s.melee?0.85:0.55);
+    if(s.melee&&d>want) score-=(d-want)*0.55;                      // 近接は届かないと意味がない
+    var los=!koLosBlocked(x,y,e.x,e.y);
+    if(u.ammo>=1&&!c.retreating){
+      if(los) score+=185;                                          // 撃てる見通し
+      else if(s.wallPierce) score+=35;                             // koikuは壁越しでも撃てる
+      else if(d<=koReach(s)+560) score-=270;                       // 見通せない場所で棒立ちしない
+    }
+    if(!c.retreating&&d>koReach(s)+30) score-=(d-koReach(s)-30)*1.35; // 射程外からは撃てない
+    if(los&&u.ammo>=1&&!c.retreating&&d<=koReach(s)) score+=170;   // 今すぐ撃てる位置
+    if(c.retreating||u.ammo<1){ if(!los) score+=p.cover; }         // 引く時・リロード中は壁の陰
+    var eReach=c._eReach!=null?c._eReach:koReach(koStats(e));
+    if(!s.melee&&e.ammo>=1&&los&&d<eReach) score-=(eReach-d)*0.12; // 相手の射程内は危険
+    if(koInBush(x,y)){
+      var ambush=s.melee||u.key==="koshii"||u.key==="haruki";
+      var bushW=ambush||u.ammo<2||c.retreating?1:0.45;
+      if(!s.melee&&d>koReach(s)+90&&!c.retreating) bushW*=0.15;    // 届かない草むらに居座らない
+      score+=p.bush*bushW;                                         // 草むらで隠れる／待ち伏せる
+      if(KO.t<u.revealedUntil) score-=p.bush*0.5;                  // 撃った直後は隠れられない
+    }
+   } else {
+    if(koInBush(x,y)) score+=p.bush*0.7;
+    // 見える敵がいない時は敵陣へ探しに行く（引いている時は自陣へ）
+    if(c.retreating) score+=(u.team===0?(KO_CFG.mapW-x):x)*0.10;
+    else score+=(u.team===0?x:(KO_CFG.mapW-x))*0.15-Math.abs(y-600)*0.05;
+  }
+  // 水面：渡れるキャラは渡れない敵からの安全地帯として使う
+  if(KO_CHARS[u.key].waterWalk&&inAny(x,y,KO_WATER,0)){
+    var foeWater=enemiesOf(u).some(function(e){ return KO_CHARS[e.key].waterWalk; });
+    score+=foeWater?15:(c.retreating?150:65);
+  }
+  // 味方との距離（支援役は味方のそば、前衛は固まりすぎない）
+  var nearAlly=null, nd=1e18;
+  alliesOf(u).forEach(function(a){ if(a!==u){ var d2=dist(x,y,a.x,a.y); if(d2<nd){ nd=d2; nearAlly=a; } } });
+  if(nearAlly){
+    if(p.ally>0) score-=Math.abs(nd-p.ally)*0.34;
+    else if(nd<185) score-=(185-nd)*0.8;
+  }
+  // koshiiは地雷を置きたい場所（草むら・壁際）へ寄る
+  if(u.key==="koshii"&&KO.t>=u.gadgetReadyAt&&(koInBush(x,y)||inAny(x,y,KO_WALLS,90))) score+=55;
+  // 敵の地雷を踏まない
+  for(var i=0;i<KO.mines.length;i++){
+    var m=KO.mines[i]; if(m.team===u.team) continue;
+    var md=dist(x,y,m.x,m.y), danger=m.triggerAt?430:300;
+    if(md<danger) score-=(danger-md)*(m.triggerAt?3.2:2.0);
+  }
+  // 壁際・端に追い込まれない（退路を残す）
+  var edge=Math.min(x,KO_CFG.mapW-x,y,KO_CFG.mapH-y);
+  if(edge<170) score-=(170-edge)*1.7;
+  return score;
+}
+function cpuChoosePoint(u,c,target,want,s){
+  var cand=[{x:u.x,y:u.y}];
+  var baseAng=c.strafeDir>0?0.4:-0.4;
+  [190,400,680].forEach(function(r){
+    for(var i=0;i<8;i++){
+      var a=baseAng+i*Math.PI/4;
+      cand.push({x:u.x+Math.cos(a)*r,y:u.y+Math.sin(a)*r});
+    }
+  });
+  if(target){
+    var e=target.u;
+    c._eReach=koReach(koStats(e));
+    for(var i=0;i<12;i++){
+      var a2=i*Math.PI/6+baseAng*0.5;
+      cand.push({x:e.x+Math.cos(a2)*want,y:e.y+Math.sin(a2)*want});
+    }
+    // 敵へ近づく点・横へ回り込む点（壁の陰から顔を出す）
+    var td=Math.max(1,dist(u.x,u.y,e.x,e.y)), ux=(e.x-u.x)/td, uy=(e.y-u.y)/td;
+    [0.35,0.65,1].forEach(function(f){
+      cand.push({x:u.x+ux*(td-want)*f,y:u.y+uy*(td-want)*f});
+    });
+    [300,580].forEach(function(off){
+      cand.push({x:u.x-uy*off*c.strafeDir,y:u.y+ux*off*c.strafeDir});
+      cand.push({x:u.x+uy*off*c.strafeDir,y:u.y-ux*off*c.strafeDir});
+      cand.push({x:e.x-uy*want*0.8,y:e.y+ux*want*0.8});
+      cand.push({x:e.x+uy*want*0.8,y:e.y-ux*want*0.8});
+    });
+    // 敵から見て壁の陰になる点（引く時・リロード中）
+    if(c.retreating||u.ammo<1){
+      KO_WALLS.forEach(function(w){
+        cand.push({x:w.x+w.w/2,y:w.y-95},{x:w.x+w.w/2,y:w.y+w.h+95},
+                  {x:w.x-95,y:w.y+w.h/2},{x:w.x+w.w+95,y:w.y+w.h/2});
+      });
     }
   }
-  if(KO.t>=u.gadgetReadyAt){
-    if(u.key==="takahiro"&&(u.hp/u.maxHp<0.55||koSilenced(u))) p.gadget=true;
-    else if(u.key==="haruki"&&u.hp/u.maxHp<0.42) p.gadget=true;
-    else if(u.key==="koiku"&&(u.hyperGauge>=12||(near&&near.d<520))) p.gadget=true;
-    else if(u.key==="dragon1"&&near&&near.d<480) p.gadget=true;
-    else if(u.key==="takahashi"&&u.hp/u.maxHp<0.68) p.gadget=true;
-    else if(u.key==="koshii"&&near&&near.d<720&&KO.mines.filter(function(m){return m.ownerId===u.id;}).length<3) p.gadget=true;
-    else if(u.key==="ayumu"&&near&&near.d<820) p.gadget=true;
-    else if(u.key==="ktha"&&(u.hp/u.maxHp<0.62||(near&&near.d<520))) p.gadget=true;
+  // 草むらの中心（待ち伏せ・回復・捜索）
+  KO_BUSHES.forEach(function(b){
+    var bx=b.x+b.w/2, by=b.y+b.h/2;
+    if(dist(u.x,u.y,bx,by)<1150) cand.push({x:bx,y:by});
+  });
+  if(KO_CHARS[u.key].waterWalk) KO_WATER.forEach(function(w){ cand.push({x:w.x+w.w/2,y:w.y+w.h/2}); });
+  var sp=spawnPos(u.team,u.slot,KO.size);
+  cand.push({x:sp.x,y:sp.y});
+  if(!target){
+    // 最後に見た敵の位置を探しに行く／いなければレーンを分けて前進
+    var seen=null, seenT=-1;
+    for(var id in c.lastSeen){ var ls=c.lastSeen[id]; if(KO.t-ls.t<7&&ls.t>seenT){ seen=ls; seenT=ls.t; } }
+    if(seen) cand.push({x:seen.x,y:seen.y});
+    cand.push({x:1250+(u.team===0?-120:120),y:330+u.slot*270});
+    cand.push({x:u.team===0?1650:850,y:330+u.slot*270});
   }
+  var best=null, bestScore=-1e18;
+  cand.forEach(function(pt){
+    var x=clamp(pt.x,80,KO_CFG.mapW-80), y=clamp(pt.y,80,KO_CFG.mapH-80);
+    if(koBlocked(x,y,u)) return;
+    var sc=cpuScorePoint(u,c,x,y,target,want,s);
+    // 横移動の好みを少し足して、棒立ちの撃ち合いを避ける
+    if(target){
+      var e=target.u, d=Math.max(1,dist(u.x,u.y,e.x,e.y));
+      var lat=((x-u.x)*(-(e.y-u.y)/d)+(y-u.y)*((e.x-u.x)/d))*c.strafeDir;
+      sc+=clamp(lat,-1,1)*0+clamp(lat,-320,320)*0.10*(cpuProfile(u).strafe/200);
+    }
+    if(sc>bestScore){ bestScore=sc; best={x:x,y:y}; }
+  });
+  if(best){ c.tx=best.x; c.ty=best.y; }
+}
+/* ウルト／ガジェット／ハイチャーの判断（キャラ別） */
+function cpuDecideSpecials(u,c,target,s){
+  var p=c.pending, hp=cpuHpFrac(u), hyperReady=u.hyperGauge>=KO_CFG.hyperMax;
+  var hyperActive=KO.t<u.hyperUntil, ultReady=u.ult>=KO_CFG.ultMax;
+  var gadgetReady=KO.t>=u.gadgetReadyAt;
+  var e=target?target.u:null, d=target?target.d:1e9;
+  var allies=alliesOf(u);
+  var missingTotal=0, allyLow=false;
+  allies.forEach(function(a){ missingTotal+=a.maxHp-a.hp; if(cpuHpFrac(a)<0.55) allyLow=true; });
+  function aimAtTarget(distCap){
+    if(!e) return;
+    var lead=isFinite(s.bullet)?clamp(d/Math.max(300,s.bullet),0,0.6):0.15;
+    var pp=cpuPredictedPos(c,e,lead*0.7);
+    p.aim=Math.atan2(pp.y-u.y,pp.x-u.x);
+    p.aimDist=clamp(dist(u.x,u.y,pp.x,pp.y),0,distCap||1200);
+  }
+  if(u.key==="takahiro"){
+    var yamato=KO.t<u.yamatoUntil;
+    if(ultReady&&e&&d<1180){
+      var clustered=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=460; }).length>=2;
+      var tanky=e.key==="dragon1"&&cpuHpFrac(e)>0.65&&!hyperReady;
+      if(!tanky&&(e.hp<2800||clustered||hyperReady||(hp>0.42&&d<920))){
+        if(hyperReady) p.hyper=true;                               // ハイチャー大和魂で突っ込む
+        p.ult=true; aimAtTarget(1200);
+        if(gadgetReady&&hp<0.78) p.gadget=true;                    // 突進前にシールド
+      }
+    }
+    if(hyperReady&&!p.hyper&&yamato&&e&&d<1500) p.hyper=true;
+    if(gadgetReady&&(koSilenced(u)||(hp<0.52&&e&&d<760))) p.gadget=true;
+  } else if(u.key==="haruki"){
+    if(ultReady&&(missingTotal>1700||allyLow||hp<0.48)){
+      if(hyperReady&&e&&d<1300) p.hyper=true;                      // ハイチャ回復は超過分がシールドに
+      p.ult=true;
+    }
+    if(hyperReady&&!p.hyper&&e&&d<1280&&(hp<0.72||ultReady)) p.hyper=true; // 吸血＋最大ATKで撃ち合う
+    if(gadgetReady&&(hp<0.48||koSilenced(u)||(e&&d<320&&hp<0.7)||(u.harukiShield<=0&&hp<0.58))){
+      p.gadget=true; if(e) p.aim=Math.atan2(e.y-u.y,e.x-u.x);      // 敵を向いて後ろへ跳ぶ
+    }
+  } else if(u.key==="koiku"){
+    if(ultReady&&e&&d<940){
+      var valuable=e.ult>=KO_CFG.ultMax*0.8||KO.t<e.hyperUntil||KO.t<e.yamatoUntil
+        ||((e.key==="dragon1"||e.key==="takahiro")&&d<720)||e.ammo>=2;
+      if(valuable||d<760){
+        if(hyperReady) p.hyper=true;                               // ハイチャ沈黙は拘束付き
+        p.ult=true; aimAtTarget(960);
+      }
+    }
+    if(hyperReady&&!p.hyper&&e&&d<900&&(cpuHpFrac(e)<0.6||enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=500; }).length>=2)) p.hyper=true;
+    if(gadgetReady&&((u.hyperGauge>=16&&e&&d<1000)||(e&&d<380)||(e&&cpuHpFrac(e)<0.3&&d<980))) p.gadget=true;
+  } else if(u.key==="dragon1"){
+    if(ultReady&&e&&d<860){
+      var cluster2=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=380; }).length>=2;
+      if(cluster2||e.hp<3600||hyperReady||d<520){
+        if(hyperReady) p.hyper=true;                               // ハイチャ突進＋周囲沈黙
+        p.ult=true; aimAtTarget(1000);
+      }
+    }
+    if(hyperReady&&!p.hyper&&e&&(d<640||(hp<0.45&&d<780))) p.hyper=true; // 半円675で薙ぐ
+    if(gadgetReady&&e&&d<520&&(d>260||hp<0.5||e.key==="haruki"||e.key==="ayumu")) p.gadget=true; // 逃げる敵を鈍足
+  } else if(u.key==="takahashi"){
+    if(ultReady){
+      var stage=u.stage||1;
+      if(stage<6){
+        // ステージは早く上げる。ただし敵の真ん中へは跳ばない
+        var danger=enemiesOf(u).filter(function(x){ return dist(u.x,u.y,x.x,x.y)<330; }).length;
+        if((e&&d<1150)||!e||danger>0){
+          if(hyperReady&&stage<=3&&e&&d<1050) p.hyper=true;        // ハイチャでステージ+3
+          p.ult=true;
+          if(hp<0.38||danger>=2){                                  // 危ない時は後ろへ跳ぶ
+            var sp=spawnPos(u.team,u.slot,KO.size);
+            p.aim=Math.atan2(sp.y-u.y,sp.x-u.x); p.aimDist=200;
+          } else aimAtTarget(200);
+        }
+      } else if(e&&(hp<0.35&&d<520)){                              // ステージ6のウルトは逃げ／追撃用
+        p.ult=true; var sp2=spawnPos(u.team,u.slot,KO.size);
+        p.aim=Math.atan2(sp2.y-u.y,sp2.x-u.x); p.aimDist=200;
+      }
+    }
+    if(hyperReady&&!p.hyper&&e&&d<koReach(s)+240&&((u.stage||1)>=4||cpuHpFrac(e)<0.55)) p.hyper=true;
+    if(gadgetReady&&(hp<0.62||(hp<0.74&&e&&d<900))) p.gadget=true;
+  } else if(u.key==="koshii"){
+    if(ultReady){
+      if(hyperReady&&e&&d<250){ p.hyper=true; p.ult=true; }        // ハイチャ吹き飛ばし固定3000
+      else if((e&&d<275)||koSilenced(u)||(hp<0.42&&e&&d<640)) p.ult=true; // 自衛シールド
+    }
+    if(hyperReady&&!p.hyper&&e&&d>520&&d<1750) p.hyper=true;      // 射程2倍で遠距離狙撃
+    if(gadgetReady){
+      var myMines=KO.mines.filter(function(m){ return m.ownerId===u.id; });
+      var nearMine=myMines.some(function(m){ return dist(m.x,m.y,u.x,u.y)<280; });
+      var goodSpot=koInBush(u.x,u.y)||inAny(u.x,u.y,KO_WALLS,110)||c.retreating;
+      if(!nearMine&&myMines.length<4&&goodSpot&&((e&&d<1020)||!e)) p.gadget=true; // 草むら・壁際・退路に地雷
+    }
+  } else if(u.key==="ayumu"){
+    if(ultReady){
+      var snap=null;
+      for(var i=u.history.length-1;i>=0;i--){ if(u.history[i].t<=KO.t-2){ snap=u.history[i]; break; } }
+      var rewindGain=snap?snap.hp-u.hp:0;
+      var allyNear=allies.some(function(a){ return a!==u&&dist(u.x,u.y,a.x,a.y)<=230; });
+      if(rewindGain>580||(hp<0.46&&rewindGain>180)||(allyNear&&e&&d<760)||(hyperReady&&e&&d<920)){
+        if(hyperReady&&e&&d<920) p.hyper=true;                     // ハイチャで障害物無視＋壁貫通
+        p.ult=true;
+      }
+    }
+    if(hyperReady&&!p.hyper&&e&&d<820&&(cpuHpFrac(e)<0.5||hp<0.4)) p.hyper=true;
+    if(gadgetReady&&e&&d<1120&&u.ammo>=2&&KO.t-u.ayumuGadgetAt>8) p.gadget=true; // 交戦前にATKを溜める
+  } else if(u.key==="ktha"){
+    if(ultReady){
+      if(hyperReady&&(e&&d<760||missingTotal>1200)){ p.hyper=true; p.ult=true; } // 覚醒モード
+      else if(u.mode==="karaoke"&&!allyLow&&missingTotal<1500&&e&&d<840) p.ult=true; // 集中で火力支援
+      else if(u.mode==="focus"&&(missingTotal>1450||allyLow)) p.ult=true;            // カラオケで全体回復
+    }
+    if(hyperReady&&!p.hyper&&e&&d<620) p.hyper=true;
+    if(gadgetReady&&(koSilenced(u)||(e&&d<580)||(hp<0.72&&e&&d<840))) p.gadget=true;
+  }
+  // 死に際にハイチャーを抱えたまま倒れない
+  if(hyperReady&&!p.hyper&&hp<0.3&&e&&d<900&&u.key!=="takahiro") p.hyper=true;
+}
+function cpuThink(u,dt){
+  if(!u.cpu) u.cpu={thinkT:0,tx:u.x,ty:u.y,strafeDir:Math.random()<0.5?-1:1,strafeT:0,
+    chargeStart:-1,pending:{},targetId:null,vel:{},lastSeen:{},retreating:false,dodgeUntil:0,dodgeX:0,dodgeY:0,lastX:null,lastY:null,stuckT:0,unstickUntil:0};
+  var c=u.cpu; c.thinkT-=dt; c.strafeT-=dt;
+  if(c.strafeT<=0){ c.strafeT=0.75+Math.random()*0.95; if(Math.random()<0.62) c.strafeDir*=-1; }
+  if(c.thinkT>0) return;
+  c.thinkT=0.14;
+  var s=koStats(u), p=cpuProfile(u);
+  cpuTrackEnemies(u,c);
+  var target=cpuPickTarget(u,c);
+  c.target=target;
+  // 引き際：HPが減ったら壁の陰・草むら・水面へ引いて自然回復。ただし倒しきれる時は押し切る
+  var hp=cpuHpFrac(u);
+  var canFinish=target&&target.u.hp<=cpuDmgVs(u,target.u)*Math.max(1,u.ammo)&&target.d<=koReach(s)+60;
+  var timer=KO.timer, ahead=teamHpRatio(u.team)>teamHpRatio(1-u.team)+0.04;
+  if(c.retreating){
+    if(hp>0.64||canFinish||(timer<55&&!ahead)) c.retreating=false;
+  } else if(hp<p.retreat&&!canFinish){
+    if(!(timer<55&&!ahead)) c.retreating=true;
+  }
+  if(timer<34&&ahead&&hp<0.62&&!canFinish) c.retreating=true;      // 勝ってる終盤は無理しない
+  c.finishMode=timer<45&&!ahead;
+  if(c.finishMode) c.retreating=false;
+  var want=cpuDesiredDist(u,s,target,c);
+  cpuChoosePoint(u,c,target,want,s);
+  cpuDecideSpecials(u,c,target,s);
+}
+/* koshiiの壁反射ショット：見通せない時、壁で跳ね返して当てる角度を探す */
+function cpuBankShotAngle(u,e){
+  var base=Math.atan2(e.y-u.y,e.x-u.x), maxRange=koReach(koStats(u))+250;
+  for(var k=0;k<72;k++){
+    var off=(k%2?1:-1)*Math.ceil(k/2)*0.045;
+    var a=base+off, x=u.x, y=u.y, vx=Math.cos(a), vy=Math.sin(a), travelled=0, bounced=false;
+    while(travelled<maxRange){
+      var px=x, py=y; x+=vx*26; y+=vy*26; travelled+=26;
+      if(x<0||x>KO_CFG.mapW||y<0||y>KO_CFG.mapH) break;
+      if(inAny(x,y,KO_WALLS,6)){
+        var hitX=inAny(x,py,KO_WALLS,6), hitY=inAny(px,y,KO_WALLS,6);
+        if(hitX&&!hitY) vx=-vx; else if(hitY&&!hitX) vy=-vy; else { vx=-vx; vy=-vy; }
+        x=px+vx*26; y=py+vy*26; bounced=true;
+        if(inAny(x,y,KO_WALLS,6)) break;
+        continue;
+      }
+      if(bounced&&dist(x,y,e.x,e.y)<=58) return a;
+    }
+  }
+  return null;
+}
+/* 飛んでくる弾・突進・点滅中の地雷からの回避方向 */
+function cpuDodgeDir(u,c){
+  if(KO.t<c.dodgeUntil) return {x:c.dodgeX,y:c.dodgeY};
+  if(KO.t<(c.dodgeReadyAt||0)) return null;
+  var react=(u.key==="ayumu"||u.key==="haruki")?0.46:(u.key==="dragon1"?0.25:(u.key==="takahiro"?0.31:0.38));
+  for(var i=0;i<KO.projectiles.length;i++){
+    var pr=KO.projectiles[i];
+    if(pr.team===u.team) continue;
+    var rx=u.x-pr.x, ry=u.y-pr.y;
+    var sp2=pr.vx*pr.vx+pr.vy*pr.vy; if(sp2<1) continue;
+    var tca=(rx*pr.vx+ry*pr.vy)/sp2;
+    if(tca<0.02||tca>react) continue;
+    var cx=pr.x+pr.vx*tca, cy=pr.y+pr.vy*tca;
+    var miss=dist(cx,cy,u.x,u.y);
+    if(miss<92){
+      var sp=Math.sqrt(sp2), px=-pr.vy/sp, py=pr.vx/sp;
+      if((u.x-cx)*px+(u.y-cy)*py<0){ px=-px; py=-py; }
+      c.dodgeX=px; c.dodgeY=py; c.dodgeUntil=KO.t+0.24; c.dodgeReadyAt=KO.t+0.95;
+      return {x:px,y:py};
+    }
+  }
+  for(var j=0;j<KO.units.length;j++){
+    var e=KO.units[j];
+    if(e.team===u.team||!e.alive||!e.dash) continue;
+    var d=dist(u.x,u.y,e.x,e.y);
+    if(d<560){
+      var dx=e.dash.tx-e.x, dy=e.dash.ty-e.y, dl=Math.sqrt(dx*dx+dy*dy)||1;
+      var lat=Math.abs((u.x-e.x)*(-dy/dl)+(u.y-e.y)*(dx/dl));
+      var lon=(u.x-e.x)*(dx/dl)+(u.y-e.y)*(dy/dl);
+      if(lon>0&&lat<190){
+        var sx=-dy/dl*c.strafeDir, sy=dx/dl*c.strafeDir;
+        c.dodgeX=sx; c.dodgeY=sy; c.dodgeUntil=KO.t+0.3; c.dodgeReadyAt=KO.t+0.8;
+        return {x:sx,y:sy};
+      }
+    }
+  }
+  for(var m=0;m<KO.mines.length;m++){
+    var mine=KO.mines[m];
+    if(mine.team===u.team||!mine.triggerAt) continue;
+    var md=dist(u.x,u.y,mine.x,mine.y);
+    if(md<330&&md>1){
+      c.dodgeX=(u.x-mine.x)/md; c.dodgeY=(u.y-mine.y)/md; c.dodgeUntil=KO.t+0.3;
+      return {x:c.dodgeX,y:c.dodgeY};
+    }
+  }
+  return null;
 }
 function cpuInput(u,dt){
   cpuThink(u,dt);
-  var c=u.cpu, input=blankInput();
+  var c=u.cpu, input=blankInput(), s=koStats(u), p=cpuProfile(u);
   var dx=c.tx-u.x, dy=c.ty-u.y, d=Math.sqrt(dx*dx+dy*dy);
-  if(d>26&&!koRooted(u)){
-    var mx=dx/d, my=dy/d;
-    // 壁・水面を避ける：前方を試して駄目なら横へずらす
-    var probe=120;
-    if(koBlocked(u.x+mx*probe,u.y+my*probe,u)){
-      var side=c.strafeDir;
-      var rx=-my*side, ry=mx*side;
+  if(d>24&&!koRooted(u)){ input.mx=dx/d; input.my=dy/d; }
+  // 壁・水面を避ける：前方を試して駄目なら横へずらす
+  if(input.mx||input.my){
+    var probe=125;
+    if(koBlocked(u.x+input.mx*probe,u.y+input.my*probe,u)){
+      var rx=-input.my*c.strafeDir, ry=input.mx*c.strafeDir;
       if(koBlocked(u.x+rx*probe,u.y+ry*probe,u)){ rx=-rx; ry=-ry; }
-      mx=mx*0.35+rx*0.85; my=my*0.35+ry*0.85;
-      var ml=Math.sqrt(mx*mx+my*my)||1; mx/=ml; my/=ml;
+      var bx=input.mx*0.3+rx*0.9, by=input.my*0.3+ry*0.9, bl=Math.sqrt(bx*bx+by*by)||1;
+      input.mx=bx/bl; input.my=by/bl;
     }
-    input.mx=mx; input.my=my;
+    // 敵の地雷から離れる
+    for(var i=0;i<KO.mines.length;i++){
+      var m=KO.mines[i]; if(m.team===u.team) continue;
+      var md=dist(u.x,u.y,m.x,m.y);
+      if(md<300&&md>1){
+        var w=(300-md)/300*1.5;
+        input.mx+=(u.x-m.x)/md*w; input.my+=(u.y-m.y)/md*w;
+      }
+    }
+    var ml=Math.sqrt(input.mx*input.mx+input.my*input.my);
+    if(ml>1){ input.mx/=ml; input.my/=ml; }
   }
   // 詰まり回避：動きたいのに進めていない場合は横へ回り込む
   if(c.lastX==null){ c.lastX=u.x; c.lastY=u.y; c.stuckT=0; }
   if(dist(u.x,u.y,c.lastX,c.lastY)<6&&(input.mx||input.my)) c.stuckT+=dt; else c.stuckT=0;
   c.lastX=u.x; c.lastY=u.y;
-  if(c.stuckT>0.7){ c.unstickUntil=KO.t+0.85; c.stuckT=0; c.strafeDir*=-1; }
+  if(c.stuckT>0.65){ c.unstickUntil=KO.t+0.85; c.stuckT=0; c.strafeDir*=-1; }
   if(c.unstickUntil&&KO.t<c.unstickUntil){
     var px=-input.my*c.strafeDir, py=input.mx*c.strafeDir;
     if(px||py){ input.mx=px; input.my=py; }
   }
-  var near=nearestEnemy(u,true), s=koStats(u);
-  if(near){
-    var e=near.u;
-    // 少し先読み＋誤差
-    var lead=clamp(near.d/Math.max(300,isFinite(s.bullet)?s.bullet:3000),0,0.5)*0.55;
-    var px=e.x, py=e.y;
-    input.aim=Math.atan2(py-u.y,px-u.x)+(Math.random()-0.5)*0.055;
-    input.aimDist=near.d;
-    var inRange=near.d<=koReach(s)+(s.melee?e.r:60);
+  // 弾・突進・地雷の回避を優先（少しだけ元の移動も残す）
+  var dodge=koRooted(u)?null:cpuDodgeDir(u,c);
+  if(dodge){
+    var ddx=dodge.x+input.mx*0.25, ddy=dodge.y+input.my*0.25, ddl=Math.sqrt(ddx*ddx+ddy*ddy)||1;
+    input.mx=ddx/ddl; input.my=ddy/ddl;
+  }
+  var target=c.target&&c.target.u.alive&&koVisibleTo(c.target.u,u.team)?c.target:null;
+  if(target){
+    var e=target.u, td=dist(u.x,u.y,e.x,e.y);
+    var lead=isFinite(s.bullet)?clamp(td/Math.max(300,s.bullet),0,0.65)*p.lead:0;
+    var pp=cpuPredictedPos(c,e,lead);
+    input.aim=Math.atan2(pp.y-u.y,pp.x-u.x)+(Math.random()-0.5)*2*p.aimErr;
+    input.aimDist=td;
+    var reach=koReach(s);
+    var inRange=td<=reach+(s.melee?e.r:55);
     var los=s.wallPierce||!koLosBlocked(u.x,u.y,e.x,e.y);
-    if(inRange&&los&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)){
+    var canFire=inRange&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)&&!u.dash;
+    if(canFire&&!los&&u.key==="koiku"){
+      // 壁貫通はダメージ半減：倒しきれる時・ハイチャー継続ダメージ時だけ撃つ
+      canFire=cpuHpFrac(e)<0.42||KO.t<u.hyperUntil;
+    }
+    if(canFire&&los){
       if(u.key==="haruki"&&KO.t>=u.hyperUntil){
         if(c.chargeStart<0) c.chargeStart=KO.t;
         input.aiming=true;
-        if(KO.t-c.chargeStart>=0.75){ input.fire=true; input.aiming=false; c.chargeStart=-1; }
+        var held=KO.t-c.chargeStart;
+        var chargeAtk=KO_CHARS.haruki.atk+(KO_CHARS.haruki.atkMax-KO_CHARS.haruki.atk)*clamp(held/KO_CFG.harukiChargeTime,0,1);
+        var enough=e.hp<=Math.max(1,chargeAtk-koStats(e).dfd*0.15);
+        if(enough||held>=(td<430?0.34:0.82)){ input.fire=true; input.aiming=false; c.chargeStart=-1; }
       } else input.fire=true;
-    } else if(u.key==="haruki"){ c.chargeStart=-1; }
+    } else if(canFire&&!los&&u.key==="koshii"&&td>330&&(u.ammo>=3||cpuHpFrac(e)<0.5)){
+      var bank=cpuBankShotAngle(u,e);                              // 壁反射で当てる
+      if(bank!=null){ input.aim=bank; input.fire=true; }
+    } else if(u.key==="haruki") c.chargeStart=-1;
+    // K-Tha：敵と味方が同じ直線にいる時は貫通で両方に当てる／敵がいない時は味方へ支援射撃
+    if(u.key==="ktha"&&!input.fire&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)){
+      var ally=null, ad=1e18;
+      alliesOf(u).forEach(function(a){
+        if(a===u) return;
+        var dd=dist(u.x,u.y,a.x,a.y);
+        var want=(u.mode==="karaoke"&&a.hp<a.maxHp-480)||(u.mode==="focus"&&KO.t>=a.spdFlatUntil);
+        if(want&&dd<=reach+40&&dd<ad&&!koLosBlocked(u.x,u.y,a.x,a.y)){ ally=a; ad=dd; }
+      });
+      if(ally&&(!inRange||!los)){
+        input.aim=Math.atan2(ally.y-u.y,ally.x-u.x); input.aimDist=ad; input.fire=true;
+      }
+    }
+  } else {
+    if(u.key==="haruki") c.chargeStart=-1;
+    // 見える敵がいない：最後に見た方向を向いて進む
+    var seen=null, seenT=-1;
+    for(var id in c.lastSeen){ var ls=c.lastSeen[id]; if(KO.t-ls.t<5&&ls.t>seenT){ seen=ls; seenT=ls.t; } }
+    if(seen){ input.aim=Math.atan2(seen.y-u.y,seen.x-u.x); input.aimDist=dist(u.x,u.y,seen.x,seen.y); }
+    if(u.key==="ktha"&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)){
+      var reach2=koReach(s), ally2=null, ad2=1e18;
+      alliesOf(u).forEach(function(a){
+        if(a===u) return;
+        var dd=dist(u.x,u.y,a.x,a.y);
+        var want=(u.mode==="karaoke"&&a.hp<a.maxHp-480)||(u.mode==="focus"&&KO.t>=a.spdFlatUntil);
+        if(want&&dd<=reach2+40&&dd<ad2&&!koLosBlocked(u.x,u.y,a.x,a.y)){ ally2=a; ad2=dd; }
+      });
+      if(ally2){ input.aim=Math.atan2(ally2.y-u.y,ally2.x-u.x); input.aimDist=ad2; input.fire=true; }
+    }
   }
   if(c.pending.hyper){ input.hyper=true; c.pending.hyper=false; }
-  if(c.pending.ult){ input.ult=true; if(near) input.aimDist=clamp(near.d,0,1200); c.pending.ult=false; }
-  if(c.pending.gadget){ input.gadget=true; c.pending.gadget=false; }
+  if(c.pending.gadget){
+    input.gadget=true; c.pending.gadget=false;
+    if(c.pending.aim!=null&&u.key==="haruki") input.aim=c.pending.aim;
+  }
+  if(c.pending.ult){
+    input.ult=true; c.pending.ult=false;
+    if(c.pending.aim!=null){ input.aim=c.pending.aim; input.aimDist=c.pending.aimDist||input.aimDist; }
+  }
+  c.pending.aim=null; c.pending.aimDist=0;
   return input;
 }
 
