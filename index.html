@@ -1212,9 +1212,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
     <div class="panel">
       <h2>ルールメモ</h2>
-      <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程判定は長方形で、縦＝射程×80%、横＝射幅×5%です（エイム表示も長方形）。ただし円形状攻撃（dragon1の半円攻撃）は扇形で、半径＝射程×15%、円周角＝射程×10%です。dragon1は射程1500なので半径225・円周角150度で、ハイチャー中は射程3倍で半径675・円周角180度（半円）になります。エイム表示も扇形で、攻撃時は範囲を横に払うエフェクトが出ます。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
+      <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程判定は長方形で、縦＝射程×80%、横＝射幅×5%です（エイム表示も長方形）。ただし円形状攻撃（dragon1の通常攻撃と、takahiro《大和魂モード》の通常攻撃）は扇形で、半径＝射程×15%、円周角＝射程×10%（上限180度）です。dragon1は射程1500なので半径225・円周角150度で、ハイチャー中は射程3倍で半径675・円周角180度（半円）になります。takahiroの大和魂は射程1000なので半径150・円周角100度で、ハイチャー中の大和魂は射程2500で半径375・円周角180度（半円）になります。エイム表示も扇形で、攻撃時は範囲を横に払うエフェクトが出ます。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
       <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiro・haruki・dragon1が1、koikuがウルト1.1／ハイチャ1.4、koshiiが1.25、ayumuがウルト1.5／ハイチャ2.5。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。ハイチャーは7秒持続します。ガジェットは使用回数制限なしのクールタイム制で、常時発動型（haruki）は行動不能状態でも発動できます。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの13%です（攻撃しても止まりません）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒100回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン、PCのスペースとQ）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
-      <p class="small">takahiroの《大和魂モード》は、ウルトの突進が終わったあと10秒間発動します（2連射でダメージを2回与えます）。</p>
+      <p class="small">takahiroの《大和魂モード》は、ウルトの突進が終わったあと10秒間発動します。通常攻撃は半円攻撃（半径150・円周角100度、ハイチャー中は半径375・円周角180度）の2連射で、ダメージを2回与えます。</p>
       <p class="small">新キャラのチャージはキャラごとに違います。takahashiは1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージが+1されます（ウルトはステージ上昇＋半径200以内のエイム位置へテレポート）。koshiiはチャージ率1.25で、弾は壁で反射して射程+250・与ダメージ+10%（累積可）になります。ayumuはチャージ率がウルト1.5・ハイチャ2.5です。K-Thaは与ダメージではチャージせず、ウルトは5秒・ハイチャーは20秒で時間経過により満タンになります（通常攻撃は敵を貫通し、味方に当たるとモードに応じた効果。ウルトでカラオケ⇔集中を切り替え、現在のモードは画面に表示されます）。「常時発動型」（harukiのガジェット、koshiiのウルト、K-Thaのガジェット）は沈黙・拘束などの行動不能状態でも発動できます。</p>
     </div>
   </section>
@@ -1318,6 +1318,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月17日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックアウト：takahiro《大和魂モード》も半円攻撃に正常化</strong>：大和魂モードの通常攻撃が、長方形判定（通常：縦800・横50、ハイチャー：縦2000・横125）から、dragon1と同じ円形状攻撃の半円（扇形）判定になりました。計算は半径＝射程×15%、円周角＝射程×10%（上限180度）で、通常の大和魂は射程1000なので半径150・円周角100度、ハイチャー中の大和魂は射程2500なので半径375・円周角180度（半円）です。2連射は従来どおりで、エイム表示も扇形になり、攻撃時は扇形の範囲を左端から右端へ横に払うスイープエフェクトが出ます（フレンドバトルのゲスト側でも大和魂の扇形エイムが表示されます）。オートエイムとCPUの発射・間合い判断も半径150（ハイチャー375）に合わせて、届かない距離では撃たず、貼り付く間合いになりました。相手側CPUも大和魂の届く距離に合わせて間合いを広げます。</li>
         <li><strong>ノックアウト：CPUをキャラごとに強化</strong>：CPUの判断をキャラの特性に合わせて作り替えました。立ち位置は射程管理・壁の陰・草むら・水面・味方との距離・地雷回避を考えて選び、敵の動きを先読みして撃ち、飛んでくる弾や突進は横へ避けます。見えなくなった敵は最後に見た位置を探しに行き、HPが減ったら引いて自然回復し、終盤は決着をつけに詰めます。キャラ別では、takahiroはハイチャー＋ウルト突進で大和魂に入って貼り付き、harukiは溜め撃ちのタイミングと後ろ跳び全回復、koikuは壁越し射撃の使い分けとウルト沈黙の狙い先、dragon1は草むらからの接近とハイチャー突進、takahashiはステージを早く上げてテレポートの向きを使い分け、koshiiは壁反射ショットと草むら・壁際・退路への地雷、ayumuは2秒前のHPを見て巻き戻しウルトを使い、K-Thaは味方への支援射撃とカラオケ／集中の切替タイミングを判断します。キャラの数値バランスは変更していません。CPU同士1対1総当たり（28組×16試合＝448試合、左右入れ替え）の勝率は、takahashi73.2%・dragon1 68.8%・takahiro50.9%・K-Tha46.4%・haruki42.0%・ayumu38.4%・koiku33.9%・koshii33.0%でした（引き分け15試合）。</li>
         <li><strong>ノックアウト：dragon1は半円攻撃に</strong>：dragon1の通常攻撃が長方形判定から半円（扇形）攻撃になりました。円形状攻撃の計算は半径＝射程×15%、円周角＝射程×10%で、dragon1は射程1500なので半径225・円周角150度です。ハイチャー中は射程3倍で半径675・円周角180度（半円）になります。エイム表示も扇形になり、攻撃時は扇形の範囲を左端から右端へ横に払うスイープエフェクトが出ます（フレンドバトルのゲスト側にも表示されます）。オートエイムとCPUの発射判断も半径225に合わせて、届かない距離では撃たなくなりました。他キャラの長方形判定は従来どおりです。</li>
         <li><strong>ノックアウト：PC版のボタン配置を変更</strong>：移動はWASD、Eがガジェット、Rがスキル（ウルト）、Fがハイチャーになりました。キャラは常にマウスポインターの方向へエイムし（エイム表示も常に出ます）、RキーまたはEキーを押している間はスキル／ガジェットをマウスポインターの方向または場所へエイムして、キーを離すと発動します（突進系スキルはマウス位置までの距離、takahashiはマウス位置へのテレポート、harukiのガジェットはマウスと反対側へのジャンプ先が表示されます）。クリックの通常攻撃、スペース／Qのオートエイム、右クリックのウルトは従来どおり使えます。スマホ操作と他モードは変わりません。</li>
@@ -8389,7 +8390,7 @@ var KO_CFG={
 };
 var KO_CHARS={
   takahiro:{role:"アサシン",hp:7500,atk:1600,spd:700,dfd:1000,range:1500,width:1000,reload:1.25,atkSpd:650,bullet:1000,gadgetCd:15,charge:1,chargeLabel:"1",
-    desc:"ウルトでエイム先へ突進し、突進先の敵に固定2000・周囲に固定1000ダメージ（壁は貫通不可）。突進後は10秒間《大和魂モード》になり、長方形範囲攻撃の2連射になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
+    desc:"ウルトでエイム先へ突進し、突進先の敵に固定2000・周囲に固定1000ダメージ（壁は貫通不可）。突進後は10秒間《大和魂モード》になり、通常攻撃が半円攻撃（円形状攻撃：射程1000で半径＝射程×15%＝150、円周角＝射程×10%＝100度。即時判定で、攻撃範囲を横に払うエフェクトが出る）の2連射になる。ハイチャー中の大和魂は射程2500で半径375・円周角180度（半円）になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
   haruki:{role:"サポート",hp:4000,atk:1100,atkMax:2000,spd:2200,dfd:1100,range:1700,width:1100,reload:1.25,atkSpd:1150,bullet:1900,gadgetCd:14,charge:1,chargeLabel:"1",
     desc:"エイム中ATKが1100から最大2000まで上昇し、離すと発射。開始時シールド2000（毎秒100回復）。ウルト：半径2300以内の味方を2000回復（リロード1消費）。ガジェット（14秒・常時発動型）：後ろへ450ジャンプしHPとシールドを全回復、デバフ解除。"},
   koiku:{role:"コントローラー",hp:5000,atk:2000,spd:1200,dfd:1000,range:1100,width:1500,reload:1.30,atkSpd:1500,bullet:1100,gadgetCd:10,pierce:true,waterWalk:true,charge:1.1,chargeHyper:1.4,chargeLabel:"ウルト1.1／ハイチャ1.4",
@@ -8558,7 +8559,9 @@ function koStats(u){
     if(a.team===u.team&&a.alive&&a.key==="ktha"&&(a.mode==="focus"||KO.t<a.awakenUntil)){ s.atk*=1.10; break; } }
   if(KO.t<u.atkBuffUntil) s.atk*=1+u.atkBuffPct/100;
   if(u.key==="takahiro"&&KO.t<u.yamatoUntil){
-    s.yamato=true; s.melee=true; s.bullet=Infinity;
+    // 《大和魂モード》の通常攻撃は半円（円形状）攻撃：半径＝射程×15%、円周角＝射程×10%（上限180度）
+    // 通常は射程1000で半径150・100度、ハイチャー中は射程2500で半径375・180度
+    s.yamato=true; s.melee=true; s.circle=true; s.bullet=Infinity;
     if(hyper){ s.atk=3000; s.spd=2500; s.dfd=1200; s.range=2500; s.width=2500; s.reload=0.75; s.atkSpd=2200; s.wallPierce=true; }
     else { s.atk=2500; s.spd=2000; s.dfd=1200; s.range=1000; s.width=1000; s.reload=0.75; s.atkSpd=1200; }
   }
@@ -8661,9 +8664,10 @@ function resolveAim(u,input,maxDist,auto){
   return {angle:u.facing,target:null,auto:true};
 }
 /* 射程判定は長方形：縦＝射程×80%、横＝射幅×5%（通常攻撃・ウルトのエイム判定）。
-   ただし円形状攻撃（dragon1の半円攻撃）は扇形：半径＝射程×15%、円周角＝射程×10%（度）。
-   dragon1は射程1500なので半径225・円周角150度。ハイチャー中は射程3倍で半径675になり、
-   円周角は半円の180度で止まる。 */
+   ただし円形状攻撃（dragon1の通常攻撃、takahiro《大和魂モード》の通常攻撃）は扇形：
+   半径＝射程×15%、円周角＝射程×10%（度、上限180度）。
+   dragon1は射程1500なので半径225・円周角150度。ハイチャー中は射程3倍で半径675・180度。
+   takahiroの大和魂は射程1000で半径150・100度、ハイチャー大和魂は射程2500で半径375・180度。 */
 function rectHalfWidth(s){ return s.width*0.05/2; }
 function circleAttack(s){
   return {r:s.range*0.15, arc:Math.min(Math.PI, s.range*0.10*Math.PI/180)};
@@ -9016,7 +9020,7 @@ function cpuPredictedPos(c,e,leadTime){
 function cpuDesiredDist(u,s,target,c){
   var p=cpuProfile(u), want=p.desired, hyper=KO.t<u.hyperUntil;
   if(u.key==="takahiro"){
-    if(KO.t<u.yamatoUntil) want=hyper?620:290;                     // 大和魂：長方形範囲に貼り付く
+    if(KO.t<u.yamatoUntil) want=hyper?260:120;                     // 大和魂：半円150（ハイチャ375）に貼り付く
     else if(u.ult>=KO_CFG.ultMax) want=650;                        // ウルト突進の間合いまで詰める
   }
   if(u.key==="dragon1") want=hyper?430:150;                       // 半円225（ハイチャ675）に貼る
@@ -9192,7 +9196,7 @@ function cpuDecideSpecials(u,c,target,s){
         if(gadgetReady&&hp<0.78) p.gadget=true;                    // 突進前にシールド
       }
     }
-    if(hyperReady&&!p.hyper&&yamato&&e&&d<1500) p.hyper=true;
+    if(hyperReady&&!p.hyper&&yamato&&e&&d<850) p.hyper=true;      // ハイチャ大和魂：半円375で薙ぐ間合い
     if(gadgetReady&&(koSilenced(u)||(hp<0.52&&e&&d<760))) p.gadget=true;
   } else if(u.key==="haruki"){
     if(ultReady&&(missingTotal>1700||allyLow||hp<0.48)){
@@ -9919,7 +9923,7 @@ function drawKo(state,now){
     ctx.beginPath(); ctx.arc(fx.x,fx.y,fx.r*0.96,sweepC-wedge/2,sweepC+wedge/2); ctx.stroke();
     ctx.restore();
   });
-  // 自分のエイム表示（長方形：縦＝射程×80%、横＝射幅×5%。円形状攻撃＝dragon1の半円は扇形）。
+  // 自分のエイム表示（長方形：縦＝射程×80%、横＝射幅×5%。円形状攻撃＝dragon1と大和魂takahiroの半円は扇形）。
   // PC版は常にマウスポインターの方向へエイム表示（pcAim、薄め）。
   // R長押し（スマホはウルトボタンドラッグ）中はスキル（ウルト）の射程・射幅とマウス位置マーカー、
   // E長押し中はガジェットの効果範囲・マウス方向を表示する。
@@ -9982,12 +9986,19 @@ function drawKo(state,now){
       ctx.closePath(); ctx.fill();
     } else {
       var ms=aimIn.ultAiming?KO_ULT_AIM[me.key]:((state===KO)?koStats(me):KO_CHARS[me.key]);
-      // ゲスト側は実効ステータスが取れないため、ハイチャー中の射幅・射程変化を補正する
-      if(state!==KO&&!aimIn.ultAiming&&now<(me.hyperUntil||0)){
+      // ゲスト側は実効ステータスが取れないため、ハイチャー中の射幅・射程変化と
+      // takahiro《大和魂モード》の半円攻撃（射程1000／ハイチャ2500）を補正する
+      if(state!==KO&&!aimIn.ultAiming&&(now<(me.hyperUntil||0)||(me.key==="takahiro"&&now<(me.yamatoUntil||0)))){
         ms={range:ms.range,width:ms.width,melee:ms.melee,circle:ms.circle};
-        if(me.key==="takahashi") ms.width*=2;
-        if(me.key==="koshii") ms.range*=2;
-        if(me.key==="dragon1") ms.range*=3;
+        if(now<(me.hyperUntil||0)){
+          if(me.key==="takahashi") ms.width*=2;
+          if(me.key==="koshii") ms.range*=2;
+          if(me.key==="dragon1") ms.range*=3;
+        }
+        if(me.key==="takahiro"&&now<(me.yamatoUntil||0)){
+          ms.melee=true; ms.circle=true;
+          ms.range=now<(me.hyperUntil||0)?2500:1000; ms.width=ms.range;
+        }
       }
       var L=ms.range*0.8, halfW=rectHalfWidth(ms);
       var soft=aimIn.pcAim&&!aimIn.aiming&&!aimIn.ultAiming; // 常時エイム表示は薄め
