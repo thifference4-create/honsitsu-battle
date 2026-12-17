@@ -1244,7 +1244,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <button class="ko-cbtn ult" id="ko-btn-ult" type="button">ウルト</button>
         </div>
         <div class="ko-stick right" id="ko-stick-aim"><span class="stick-lbl">通常攻撃</span><span class="knob" id="ko-knob-aim"></span></div>
-        <div class="ko-pc-hint hidden" id="ko-pc-hint">WASD：移動／マウス：エイム／クリック：通常攻撃（harukiは長押しで溜めて離して発射）／スペース：オートエイム通常攻撃<br>Q：オートエイムウルト／右クリック：マウス方向へウルト（takahashiはマウス位置へテレポート）／E：ガジェット／R：ハイチャー<br>K-Thaはウルトでカラオケ⇔集中を切替（現在のモードはゲージ横とキャラの上に表示）</div>
+        <div class="ko-pc-hint hidden" id="ko-pc-hint">WASD：移動／常にマウスポインターの方向へエイム／クリック：通常攻撃（harukiは長押しで溜めて離して発射）／スペース：オートエイム通常攻撃<br>E長押し：ガジェットをマウス方向・場所へエイム（離すと発動）／R長押し：スキル（ウルト）をマウス方向・場所へエイム（離すと発動）／F：ハイチャー<br>Q：オートエイムウルト／右クリック：マウス方向へウルト（takahashiはマウス位置へテレポート）／K-Thaはウルトでカラオケ⇔集中を切替</div>
         <div class="ko-result hidden" id="ko-result">
           <div class="ko-result-box">
             <div class="ko-result-title" id="ko-res-title">勝利！</div>
@@ -1318,6 +1318,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月17日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックアウト：PC版のボタン配置を変更</strong>：移動はWASD、Eがガジェット、Rがスキル（ウルト）、Fがハイチャーになりました。キャラは常にマウスポインターの方向へエイムし（エイム表示も常に出ます）、RキーまたはEキーを押している間はスキル／ガジェットをマウスポインターの方向または場所へエイムして、キーを離すと発動します（突進系スキルはマウス位置までの距離、takahashiはマウス位置へのテレポート、harukiのガジェットはマウスと反対側へのジャンプ先が表示されます）。クリックの通常攻撃、スペース／Qのオートエイム、右クリックのウルトは従来どおり使えます。スマホ操作と他モードは変わりません。</li>
         <li><strong>ノックアウト：円形範囲攻撃にスイープエフェクトを追加</strong>：近接範囲攻撃（dragon1・takahiro《大和魂モード》）や半径系のウルト・ガジェット（koshiiの吹き飛ばし、ayumuの味方SPDアップ、dragon1の突進先・鈍足、harukiの回復、K-Thaのモード切替、takahashiのテレポート先、地雷の爆発など）で、攻撃範囲を横に払うような扇形の残光と広がるリングのエフェクトが出るようになりました。フレンドバトルのゲスト側にも表示されます。</li>
         <li><strong>ノックアウト：koikuの壁貫通ダメージ半減</strong>：koikuの通常攻撃が壁を貫通した場合、与ダメージが半減するようになりました（壁を通らずに当たった場合は従来どおりです）。</li>
         <li><strong>ノックアウト：チャージ計算を変更（全キャラ）</strong>：ウルトゲージ（5）とハイチャーゲージ（20）の増加が「与ダメージ÷（自分のATK×0.8）×チャージ率」になりました。つまり自分のATK×80%のダメージを与えると、チャージ率の分だけゲージが溜まります。チャージ率はtakahiro・haruki・dragon1が1、koikuがウルト1.1／ハイチャ1.4、koshiiが1.25、ayumuがウルト1.5／ハイチャ2.5です。takahashi（1発命中で両ゲージ+2.5＋毎秒+1）とK-Tha（時間制）は個別指定が優先されます。既存4キャラを含め全キャラに適用されます。</li>
@@ -8459,7 +8460,7 @@ function koLosBlocked(x1,y1,x2,y2){
 var KO=null; // 対戦状態（CPU戦・ホスト）／ゲストはスナップショットを保持
 var koSel={size:3,char:"takahiro",control:"touch"};
 var koLocalInput=null, koGuestInput=null;
-function blankInput(){ return {mx:0,my:0,aim:null,aiming:false,aimDist:0,fire:false,ult:false,gadget:false,hyper:false,autoFire:false,autoUlt:false,ultAiming:false}; }
+function blankInput(){ return {mx:0,my:0,aim:null,aiming:false,aimDist:0,fire:false,ult:false,gadget:false,hyper:false,autoFire:false,autoUlt:false,ultAiming:false,gadgetAiming:false,pcAim:false}; }
 koLocalInput=blankInput(); koGuestInput=blankInput();
 var koLogLines=[];
 function koLog(m){ koLogLines.unshift(m); if(koLogLines.length>24) koLogLines.pop(); var el=$("ko-log"); if(el) el.textContent=koLogLines.join("\n"); }
@@ -8861,11 +8862,13 @@ function tryUlt(u,input){
   }
   return true;
 }
-function tryGadget(u){
+function tryGadget(u,input){
   if(!u.alive||u.dash) return false;
   if(KO.t<u.gadgetReadyAt) return false;
   var always=u.key==="haruki"||u.key==="ktha"; // 常時発動型は行動不能状態でも発動できる
   if(!always&&koSilenced(u)) return false;
+  // PC版：E長押しでマウス方向へエイムして離して発動（harukiはマウスと反対側へジャンプ）
+  if(input&&input.aim!=null&&isFinite(input.aim)&&(input.gadgetAiming||input.pcAim)) u.facing=input.aim;
   u.gadgetReadyAt=KO.t+KO_CHARS[u.key].gadgetCd;
   u.revealedUntil=KO.t+KO_CFG.revealTime;
   if(u.key==="takahiro"){
@@ -9033,10 +9036,11 @@ function stepUnit(u,input,dt){
   u.wasAiming=!!input.aiming;
   // 特殊を優先（リロード中でもウルト・ガジェット・ハイチャーは使える）
   if(input.hyper) tryHyper(u);
-  if(input.gadget) tryGadget(u);
+  if(input.gadget) tryGadget(u,input);
   if(input.ult) tryUlt(u,input);
   if(input.fire) tryFire(u,input);
-  if(input.aim!=null&&input.aiming&&!input.autoFire&&!input.autoUlt) u.facing=input.aim;
+  // PC版は常にマウスポインターの方向へエイム（pcAim）。R／E長押し中もその方向・場所を狙う
+  if(input.aim!=null&&(input.aiming||input.ultAiming||input.gadgetAiming||input.pcAim)&&!input.autoFire&&!input.autoUlt) u.facing=input.aim;
   // 移動
   if(u.dash){
     var dsh=u.dash, dx=dsh.tx-u.x, dy=dsh.ty-u.y, d=Math.sqrt(dx*dx+dy*dy), step=dsh.speed*dt;
@@ -9055,7 +9059,7 @@ function stepUnit(u,input,dt){
       var nx2=u.x+mx*sp*dt, ny2=u.y+my*sp*dt;
       if(!koBlocked(nx2,u.y,u)) u.x=nx2;
       if(!koBlocked(u.x,ny2,u)) u.y=ny2;
-      if(input.aim==null||!input.aiming) u.facing=Math.atan2(my,mx);
+      if(input.aim==null||!(input.aiming||input.ultAiming||input.gadgetAiming||input.pcAim)) u.facing=Math.atan2(my,mx);
     }
   }
   // リロード：攻撃していない時（次の弾までの時間を過ぎたら）1.25秒÷リロード率ごとに1弾
@@ -9427,33 +9431,90 @@ function drawKo(state,now){
     ctx.beginPath(); ctx.arc(fx.x,fx.y,fx.r*0.96,sweepC-wedge/2,sweepC+wedge/2); ctx.stroke();
     ctx.restore();
   });
-  // 自分のエイム表示（長方形：縦＝射程×80%、横＝射幅×5%）。ウルトをドラッグで狙っている間はウルトの射程・射幅で表示
-  if(me&&me.alive&&koLocalInput.aiming&&koLocalInput.aim!=null&&!(koLocalInput.ultAiming&&!KO_ULT_AIM[me.key])){
+  // 自分のエイム表示（長方形：縦＝射程×80%、横＝射幅×5%）。
+  // PC版は常にマウスポインターの方向へエイム表示（pcAim、薄め）。
+  // R長押し（スマホはウルトボタンドラッグ）中はスキル（ウルト）の射程・射幅とマウス位置マーカー、
+  // E長押し中はガジェットの効果範囲・マウス方向を表示する。
+  var aimIn=koLocalInput;
+  if(me&&me.alive&&aimIn.aim!=null&&(aimIn.aiming||aimIn.ultAiming||aimIn.gadgetAiming||aimIn.pcAim)){
     ctx.save();
-    if(koLocalInput.ultAiming&&me.key==="takahashi"){
-      // テレポート範囲は半径200の円＋着地点マーカー
-      ctx.fillStyle="rgba(255,179,0,.20)"; ctx.strokeStyle="rgba(255,255,255,.8)"; ctx.lineWidth=3;
-      ctx.beginPath(); ctx.arc(me.x,me.y,200,0,7); ctx.fill(); ctx.stroke();
-      var td=clamp(koLocalInput.aimDist||200,0,200);
-      var txp=me.x+Math.cos(koLocalInput.aim)*td, typ=me.y+Math.sin(koLocalInput.aim)*td;
-      ctx.strokeStyle="#ffd54f"; ctx.lineWidth=5;
-      ctx.beginPath(); ctx.arc(txp,typ,34,0,7); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(txp-20,typ); ctx.lineTo(txp+20,typ);
-      ctx.moveTo(txp,typ-20); ctx.lineTo(txp,typ+20); ctx.stroke();
+    var ax=Math.cos(aimIn.aim), ay=Math.sin(aimIn.aim);
+    var aimMarker=function(px,py,color){
+      ctx.strokeStyle=color; ctx.lineWidth=5;
+      ctx.beginPath(); ctx.arc(px,py,34,0,7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px-20,py); ctx.lineTo(px+20,py);
+      ctx.moveTo(px,py-20); ctx.lineTo(px,py+20); ctx.stroke();
+    };
+    var selfRing=function(r,stroke,fill){
+      ctx.fillStyle=fill; ctx.strokeStyle=stroke; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.arc(me.x,me.y,r,0,7); ctx.fill(); ctx.stroke();
+    };
+    if(aimIn.ultAiming&&me.key==="takahashi"){
+      // テレポート範囲は半径200の円＋マウス位置の着地点マーカー
+      selfRing(200,"rgba(255,255,255,.8)","rgba(255,179,0,.20)");
+      var td=clamp(aimIn.aimDist||200,0,200);
+      aimMarker(me.x+ax*td,me.y+ay*td,"#ffd54f");
+    } else if(aimIn.ultAiming&&!KO_ULT_AIM[me.key]){
+      // 方向なしスキル：効果半径とマウスポインターの方向・場所を表示
+      if(me.key==="koshii"||me.key==="ayumu") selfRing(200,"rgba(255,213,79,.85)","rgba(255,179,0,.16)");
+      else selfRing(me.r+40,"rgba(255,213,79,.85)","rgba(255,179,0,.16)");
+      var ud=clamp(aimIn.aimDist||0,0,900);
+      aimMarker(me.x+ax*ud,me.y+ay*ud,"#ffd54f");
+    } else if(aimIn.gadgetAiming&&!aimIn.ultAiming){
+      // ガジェット：効果範囲とマウスポインターの方向を表示
+      if(me.key==="haruki"){
+        // マウスと反対側へのジャンプ先（発動時と同じ探索）
+        var back=aimIn.aim+Math.PI, lx=me.x, ly=me.y;
+        for(var gd=450;gd>=60;gd-=30){
+          var gnx=me.x+Math.cos(back)*gd, gny=me.y+Math.sin(back)*gd;
+          if(!koBlocked(gnx,gny,me)){ lx=gnx; ly=gny; break; }
+        }
+        ctx.strokeStyle="rgba(105,240,174,.75)"; ctx.lineWidth=4; ctx.setLineDash([16,12]);
+        ctx.beginPath(); ctx.moveTo(me.x,me.y); ctx.lineTo(lx,ly); ctx.stroke(); ctx.setLineDash([]);
+        aimMarker(lx,ly,"#69f0ae");
+      } else if(me.key==="dragon1"){
+        selfRing(500,"rgba(105,240,174,.8)","rgba(22,194,74,.13)"); // 鈍足の半径500
+      } else if(me.key==="koshii"){
+        selfRing(200,"rgba(105,240,174,.55)","rgba(22,194,74,.10)"); // 地雷の爆発半径200
+        selfRing(50,"rgba(105,240,174,.9)","rgba(22,194,74,.18)"); // 地雷の起爆半径50
+      } else {
+        selfRing(me.r+40,"rgba(105,240,174,.85)","rgba(22,194,74,.14)");
+      }
+      // マウスポインター方向への矢印（向き＝エイム方向）
+      ctx.strokeStyle="rgba(105,240,174,.9)"; ctx.lineWidth=7; ctx.lineCap="round";
+      ctx.beginPath();
+      ctx.moveTo(me.x+ax*(me.r+16),me.y+ay*(me.r+16));
+      ctx.lineTo(me.x+ax*(me.r+118),me.y+ay*(me.r+118));
+      ctx.stroke();
+      ctx.fillStyle="rgba(105,240,174,.9)";
+      ctx.beginPath();
+      ctx.moveTo(me.x+ax*(me.r+152),me.y+ay*(me.r+152));
+      ctx.lineTo(me.x+ax*(me.r+104)-ay*24,me.y+ay*(me.r+104)+ax*24);
+      ctx.lineTo(me.x+ax*(me.r+104)+ay*24,me.y+ay*(me.r+104)-ax*24);
+      ctx.closePath(); ctx.fill();
     } else {
-      var ms=koLocalInput.ultAiming?KO_ULT_AIM[me.key]:((state===KO)?koStats(me):KO_CHARS[me.key]);
+      var ms=aimIn.ultAiming?KO_ULT_AIM[me.key]:((state===KO)?koStats(me):KO_CHARS[me.key]);
       // ゲスト側は実効ステータスが取れないため、ハイチャー中の射幅・射程変化を補正する
-      if(state!==KO&&!koLocalInput.ultAiming&&now<(me.hyperUntil||0)){
+      if(state!==KO&&!aimIn.ultAiming&&now<(me.hyperUntil||0)){
         ms={range:ms.range,width:ms.width,melee:ms.melee};
         if(me.key==="takahashi") ms.width*=2;
         if(me.key==="koshii") ms.range*=2;
         if(me.key==="dragon1") ms.range*=3;
       }
       var L=ms.range*0.8, halfW=rectHalfWidth(ms);
-      ctx.translate(me.x,me.y); ctx.rotate(koLocalInput.aim);
-      ctx.fillStyle=koLocalInput.ultAiming?"rgba(255,179,0,.32)":(ms.melee?"rgba(255,213,79,.30)":"rgba(255,255,255,.26)");
-      ctx.strokeStyle="rgba(255,255,255,.75)"; ctx.lineWidth=3;
+      var soft=aimIn.pcAim&&!aimIn.aiming&&!aimIn.ultAiming; // 常時エイム表示は薄め
+      ctx.translate(me.x,me.y); ctx.rotate(aimIn.aim);
+      ctx.fillStyle=aimIn.ultAiming?"rgba(255,179,0,.32)":(soft?"rgba(255,255,255,.13)":(ms.melee?"rgba(255,213,79,.30)":"rgba(255,255,255,.26)"));
+      ctx.strokeStyle=soft?"rgba(255,255,255,.42)":"rgba(255,255,255,.75)"; ctx.lineWidth=3;
       ctx.beginPath(); ctx.rect(0,-halfW,L,halfW*2); ctx.fill(); ctx.stroke();
+      if(aimIn.ultAiming){
+        // マウスポインターの場所マーカー（突進系はここまでの距離、沈黙弾は狙い位置）
+        var md=clamp(aimIn.aimDist||L,0,L);
+        ctx.strokeStyle="#ffd54f"; ctx.lineWidth=5;
+        ctx.beginPath(); ctx.arc(md,0,34,0,7); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(md-20,0); ctx.lineTo(md+20,0);
+        ctx.moveTo(md,-20); ctx.lineTo(md,20); ctx.stroke();
+      }
     }
     ctx.restore();
   }
@@ -9712,10 +9773,14 @@ function koPollPcInput(){
     var cv=$("ko-canvas"), rect=cv.getBoundingClientRect();
     var wx=koCam.x+(koMouse.x-rect.left-rect.width/2)/Math.max(0.01,koCam.scale);
     var wy=koCam.y+(koMouse.y-rect.top-rect.height/2)/Math.max(0.01,koCam.scale);
+    // 常にマウスポインターの方向・場所へエイム（R／E長押し中はスキル／ガジェットのエイムになる）
     koLocalInput.aim=Math.atan2(wy-me.y,wx-me.x);
     koLocalInput.aimDist=dist(wx,wy,me.x,me.y);
+    koLocalInput.pcAim=true;
     koLocalInput.aiming=koMouse.down&&me.key==="haruki"?true:koLocalInput.aiming;
     if(koMouse.down){ koLocalInput.autoFire=false; if(me.key!=="haruki") koLocalInput.fire=true; } // マウス指定が優先
+  } else {
+    koLocalInput.pcAim=false;
   }
 }
 function setupStick(elId,knobId,onMove,onEnd){
@@ -9821,6 +9886,7 @@ function koSetupInput(){
   var cv=$("ko-canvas");
   cv.addEventListener("contextmenu",function(ev){ ev.preventDefault(); });
   cv.addEventListener("pointermove",function(ev){ koMouse.x=ev.clientX; koMouse.y=ev.clientY; koMouse.inside=true; });
+  cv.addEventListener("pointerleave",function(){ koMouse.inside=false; koLocalInput.pcAim=false; });
   cv.addEventListener("pointerdown",function(ev){
     if(koSel.control!=="pc") return;
     ev.preventDefault();
@@ -9841,6 +9907,9 @@ function koSetupInput(){
       koLocalInput.aiming=false; koLocalInput.autoFire=false; koLocalInput.fire=true; koMarkEdge();
     }
   });
+  /* PC版ボタン配置：移動=WASD、E=ガジェット、R=スキル（ウルト）、F=ハイチャー。
+     常にマウスポインターの方向へエイムし、E／Rを押している間はガジェット／スキルを
+     マウスポインターの方向または場所へエイムして、キーを離すと発動する。 */
   window.addEventListener("keydown",function(ev){
     var k=(ev.key||"").toLowerCase();
     koKeys[k]=true;
@@ -9848,11 +9917,36 @@ function koSetupInput(){
     if($("view-ko-battle").classList.contains("hidden")) return;
     if(k===" "){ koLocalInput.autoFire=true; koLocalInput.fire=true; koMarkEdge(); } // スペース：オートエイム通常攻撃
     else if(k==="q"){ koLocalInput.autoUlt=true; koLocalInput.ult=true; koMarkEdge(); } // Q：オートエイムウルト
-    else if(k==="e"){ koLocalInput.gadget=true; koMarkEdge(); }
-    else if(k==="r"){ koLocalInput.hyper=true; koMarkEdge(); }
+    else if(k==="e"){ if(!ev.repeat){ koPollPcInput(); koLocalInput.gadgetAiming=true; koMarkEdge(); } } // E長押し：ガジェットをマウス方向・場所へエイム
+    else if(k==="r"){ if(!ev.repeat){ koPollPcInput(); koLocalInput.ultAiming=true; koMarkEdge(); } } // R長押し：スキル（ウルト）をマウス方向・場所へエイム
+    else if(k==="f"){ if(!ev.repeat){ koLocalInput.hyper=true; koMarkEdge(); } } // F：ハイチャー
     if(["arrowup","arrowdown","arrowleft","arrowright"," "].indexOf(k)>=0) ev.preventDefault();
   });
-  window.addEventListener("keyup",function(ev){ koKeys[(ev.key||"").toLowerCase()]=false; });
+  window.addEventListener("keyup",function(ev){
+    var k=(ev.key||"").toLowerCase();
+    koKeys[k]=false;
+    if(koSel.control!=="pc") return;
+    if($("view-ko-battle").classList.contains("hidden")){
+      koLocalInput.ultAiming=false; koLocalInput.gadgetAiming=false;
+      return;
+    }
+    if(k==="e"&&koLocalInput.gadgetAiming){
+      koPollPcInput(); // 離した瞬間のマウス方向・場所で確定
+      koLocalInput.gadgetAiming=false;
+      koLocalInput.gadget=true; koMarkEdge();
+    } else if(k==="r"&&koLocalInput.ultAiming){
+      koPollPcInput(); // 離した瞬間のマウス方向・場所で確定
+      koLocalInput.ultAiming=false;
+      koLocalInput.autoUlt=false; // マウス指定が優先（オートエイムしない）
+      koLocalInput.ult=true; koMarkEdge();
+    }
+  });
+  window.addEventListener("blur",function(){
+    koKeys={}; koMouse.down=false;
+    if(koSel.control==="pc"){
+      koLocalInput.ultAiming=false; koLocalInput.gadgetAiming=false; koLocalInput.aiming=false;
+    }
+  });
 }
 
 /* ---------- フレンドバトル（ホスト権威） ---------- */
@@ -9919,6 +10013,9 @@ function koHostOnMsg(m){
     koGuestInput.mx=clamp(+inp.mx||0,-1,1); koGuestInput.my=clamp(+inp.my||0,-1,1);
     koGuestInput.aim=(inp.aim==null?null:+inp.aim);
     koGuestInput.aiming=!!inp.aiming;
+    koGuestInput.ultAiming=!!inp.ultAiming;
+    koGuestInput.gadgetAiming=!!inp.gadgetAiming;
+    koGuestInput.pcAim=!!inp.pcAim;
     koGuestInput.aimDist=clamp(+inp.aimDist||0,0,2400);
     if(inp.fire) koGuestInput.fire=true;
     if(inp.ult) koGuestInput.ult=true;
@@ -9987,7 +10084,8 @@ function koHostSendSnap(){
 function koSendGuestInput(){
   if(!koGuest.active) return;
   koSend({k:"ko-input",input:{mx:koLocalInput.mx,my:koLocalInput.my,aim:koLocalInput.aim,
-    aiming:koLocalInput.aiming,aimDist:koLocalInput.aimDist,
+    aiming:koLocalInput.aiming,ultAiming:koLocalInput.ultAiming,gadgetAiming:koLocalInput.gadgetAiming,
+    pcAim:koLocalInput.pcAim,aimDist:koLocalInput.aimDist,
     fire:koLocalInput.fire,ult:koLocalInput.ult,gadget:koLocalInput.gadget,hyper:koLocalInput.hyper,
     autoFire:koLocalInput.autoFire,autoUlt:koLocalInput.autoUlt}});
   koLocalInput.fire=false; koLocalInput.ult=false; koLocalInput.gadget=false; koLocalInput.hyper=false;
@@ -10099,7 +10197,7 @@ function koInit(){
       document.querySelectorAll("[data-kocontrol]").forEach(function(x){ x.classList.toggle("on",x===b); });
       $("ko-control-note").textContent=koSel.control==="touch"
         ?"スマホ：左スティックで移動、右スティックを倒して離すとその方向へ通常攻撃、タップだけなら射程内の一番近い敵にオートエイムします。ウルトボタンはタップで一番近い敵にオートエイム、ドラッグして離すとその方向へエイムして発射します（koikuの沈黙弾などのエイム型ウルト対応。突進系はドラッグ量で距離調整）。ハイチャー・ガジェットはボタンで発動します。"
-        :"PC：WASDで移動、マウスでエイム、クリックでその方向へ通常攻撃（harukiは長押しで溜めて離して発射）、スペースで射程内の一番近い敵にオートエイム通常攻撃。Qでオートエイムウルト、右クリックでマウス方向へウルト、Eでガジェット、Rでハイチャーです。";
+        :"PC：WASDで移動し、常にマウスポインターの方向へエイムします。クリックでその方向へ通常攻撃（harukiは長押しで溜めて離して発射）、スペースで射程内の一番近い敵にオートエイム通常攻撃。Eキーを押している間はガジェットをマウスポインターの方向または場所へエイムし、離すと発動します。Rキーを押している間はスキル（ウルト）をマウスポインターの方向または場所へエイムし、離すと発動します（突進系はマウス位置までの距離、takahashiはマウス位置へテレポート）。Fキーでハイチャーです。Qのオートエイムウルトと右クリックのウルトも使えます。";
     };
   });
   koRenderCharCards();
