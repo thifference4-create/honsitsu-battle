@@ -1318,6 +1318,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月18日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックアウト：ayumuの残影は草むらの中では敵から見えなくなりました</strong>：ayumuが移動時に残す残影が、草むらの中では敵チームから見えなくなりました（本体が草むらで隠れている間は残影も描画されません。攻撃直後や敵が近くにいて本体が見えている時は残影も見えます。自分と味方には従来どおり見えます）。CPU戦・フレンドバトル（ホスト／ゲストとも）で同じ挙動です。</li>
         <li><strong>ノックアウト：harukiのシールド回復を強化</strong>：harukiの専用シールド（最大2000）の回復速度が毎秒100から毎秒400になりました（0から満タンまで5秒です。最大2000はそのままです）。</li>
         <li><strong>ノックアウト：takahiroの弾速を2倍に強化</strong>：takahiroの通常攻撃の弾速が1000→2000になりました。ハイチャー中の弾速+1000はそのままで、ハイチャー中は弾速3000です（《大和魂モード》の半円攻撃は即時判定のままです）。キャラ選択画面のステータス表示も弾速2000になります。</li>
         <li><strong>ノックアウト：koikuの壁貫通ダメージを強化</strong>：koikuの通常攻撃が壁を貫通した後のダメージが、50%から70%になりました（壁を通らずに当たった場合は従来どおり100%です）。</li>
@@ -8417,7 +8418,7 @@ var KO_CHARS={
   koshii:{role:"スナイパー",hp:7200,atk:2300,spd:1050,dfd:1300,range:1150,width:1200,reload:1,atkSpd:1050,bullet:1000,gadgetCd:9,charge:1.25,chargeLabel:"1.25",
     desc:"弾が壁に当たると反射し、射程+250・与ダメージ+10%（累積可）。ウルト（固定型・常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程2倍、ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。"},
   ayumu:{role:"サポート",hp:6200,atk:1300,spd:2150,dfd:1000,range:900,width:1100,reload:1.3,atkSpd:1300,bullet:1250,gadgetCd:15,waterWalk:true,charge:1.5,chargeHyper:2.5,chargeLabel:"ウルト1.5／ハイチャ2.5",
-    desc:"水面を渡れる。移動時に残影を残し、ダメージを与えると1.5秒間SPD+450。ウルト（非エイム型）：自分と半径200以内の味方のSPD+20%（4秒）、自身はさらにSPD+400。その後、自身は2秒前の位置・HP・リロードに戻る。ハイチャー中は通常攻撃で相手SPD-20%（2秒）、ウルトで6秒間あらゆる障害物を無視して移動でき、通常攻撃が壁を貫通する。ガジェット（15秒）：4秒かけてATK+30%まで上昇（合計8秒持続）。"},
+    desc:"水面を渡れる。移動時に残影を残し（草むらの中では敵から見えない）、ダメージを与えると1.5秒間SPD+450。ウルト（非エイム型）：自分と半径200以内の味方のSPD+20%（4秒）、自身はさらにSPD+400。その後、自身は2秒前の位置・HP・リロードに戻る。ハイチャー中は通常攻撃で相手SPD-20%（2秒）、ウルトで6秒間あらゆる障害物を無視して移動でき、通常攻撃が壁を貫通する。ガジェット（15秒）：4秒かけてATK+30%まで上昇（合計8秒持続）。"},
   ktha:{role:"サポート",hp:8200,atk:1800,spd:1200,dfd:1600,range:600,width:1600,reload:1,atkSpd:2200,bullet:1000,gadgetCd:15,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒）",
     desc:"通常攻撃は敵を貫通する。味方に当たるとカラオケモードではHP500回復、集中モードではSPD+500（2秒）。チャージは時間制でウルト5秒・ハイチャ20秒で満タン。ウルトでカラオケ⇔集中を切替え、カラオケ切替時は味方全員800回復、集中切替時は味方全員ATK+10%（4秒）。カラオケ中は自分のダメージ+5%、集中中は味方全員のダメージ+10%。ハイチャー中は通常攻撃ダメージ+10%、ウルトで6秒間《覚醒モード》（両モード同時）。ガジェット（15秒・常時発動型）：シールド30。"},
   cota:{role:"コントローラー",hp:6500,atk:1600,spd:1300,dfd:1500,range:620,width:3000,reload:1,reloadLabel:"1（円盤が戻るまで撃てない）",atkSpd:9999,atkSpdLabel:"∞",bullet:1000,bulletLabel:"特殊（距離で変化）",gadgetCd:10,waterWalk:true,disc:true,ammoMax:1,charge:1.25,chargeLabel:"1.25",
@@ -8630,7 +8631,7 @@ function addSweep(x,y,r,color,angle,dur,arc){
   if(KO.effects.length>24) KO.effects.shift();
 }
 function addGhost(u,life){
-  KO.ghosts.push({x:u.x,y:u.y,key:u.key,team:u.team,butterfly:!!u.butterfly,born:KO.t,until:KO.t+(life||0.4)});
+  KO.ghosts.push({x:u.x,y:u.y,key:u.key,team:u.team,ownerId:u.id,butterfly:!!u.butterfly,born:KO.t,until:KO.t+(life||0.4)});
   if(KO.ghosts.length>60) KO.ghosts.shift();
 }
 function koSilenced(u){ return KO.t<u.silenceUntil||KO.t<u.rootUntil; }
@@ -10973,6 +10974,18 @@ function drawKo(state,now){
   (state.ghosts||[]).forEach(function(g){
     var age=now-g.born, life=Math.max(0.01,g.until-g.born);
     if(age<0||age>life) return;
+    // ayumuの残影は草むらの中では敵から見えない（本体が隠れている間は描画しない。自分・味方には見える）
+    if(g.key==="ayumu"&&g.team!==state.myTeam&&koInBush(g.x,g.y)){
+      var owner=null;
+      for(var oi=0;oi<state.units.length;oi++) if(state.units[oi].id===g.ownerId){ owner=state.units[oi]; break; }
+      if(owner){ if(!koVisibleDraw(state,owner,now)) return; }
+      else {
+        var nearViewer=false;
+        for(var ni=0;ni<state.units.length;ni++){ var viewer=state.units[ni];
+          if(viewer.team===state.myTeam&&viewer.alive&&dist(viewer.x,viewer.y,g.x,g.y)<=KO_CFG.bushRevealDist){ nearViewer=true; break; } }
+        if(!nearViewer) return;
+      }
+    }
     ctx.save(); ctx.globalAlpha=0.42*(1-age/life);
     ctx.fillStyle=koColor(g.key);
     if(g.butterfly){ // cotaの蝶の残影（本来の40%サイズ）
