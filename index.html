@@ -1179,6 +1179,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <button type="button" data-kocontrol="pc">PC（キーボード＋マウス）</button>
       </div>
       <p class="small" id="ko-control-note">スマホ：左スティックで移動、右スティックを倒して離すとその方向へ通常攻撃、タップだけなら射程内の一番近い敵にオートエイムします。ウルトボタンはタップで一番近い敵にオートエイム、ドラッグして離すとその方向へエイムして発射します（koikuの沈黙弾などのエイム型ウルト対応。突進系はドラッグ量で距離調整）。ハイチャー・ガジェットはボタンで発動します。</p>
+      <h3 style="margin-top:12px">秘密コード</h3>
+      <div class="field">
+        <label class="flabel" for="ko-secret-code">秘密コード（任意）</label>
+        <input type="text" id="ko-secret-code" class="code-input" maxlength="32" placeholder="秘密コードを入力" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      </div>
+      <p class="small" id="ko-secret-note">正しい秘密コードを入力して対戦を始めると、自分のキャラがCPU操作になり、観戦できます（カメラは自分のキャラを追従し、操作UIは無効になります）。空欄・コードが違う場合は通常どおり自分で操作します。CPU戦・フレンドバトル（ホスト／ゲストとも）で使えます。</p>
       <div class="controls">
         <button class="action" id="btn-ko-cpu" type="button" style="background:#e65100">CPU戦をはじめる</button>
         <button class="action sub" id="btn-ko-setup-back" type="button">トップへ戻る</button>
@@ -1186,7 +1192,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
     <div class="panel">
       <h2>フレンドバトル（ルームコード）</h2>
-      <p class="small">ホストが対戦を進行します（ホスト権威）。上の人数・キャラ・操作の選択がそのまま使われます。人数はホストの選択が採用されます。</p>
+      <p class="small">ホストが対戦を進行します（ホスト権威）。上の人数・キャラ・操作・秘密コードの選択がそのまま使われます。人数はホストの選択が採用されます。</p>
       <div class="field">
         <label class="flabel" for="ko-host-code">ルームコード（任意：自分で決められます）</label>
         <input type="text" id="ko-host-code" class="code-input" maxlength="16" placeholder="空欄ならランダムなコードになります" autocomplete="off" autocapitalize="off" spellcheck="false" />
@@ -1318,6 +1324,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月18日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックアウト：秘密コードを追加</strong>：対戦開始前の設定画面に秘密コードの入力枠を追加しました。正しいコードを入力して対戦を始めると、自分のキャラがCPU操作になり、カメラが自分のキャラを追従する観戦モードになります（操作UIは無効化されます）。空欄・コードが違う場合は通常どおり自分で操作します。CPU戦・フレンドバトル（ホスト／ゲストとも）で使えます。</li>
         <li><strong>ノックアウト：ayumuの残影は草むらの中では敵から見えなくなりました</strong>：ayumuが移動時に残す残影が、草むらの中では敵チームから見えなくなりました（本体が草むらで隠れている間は残影も描画されません。攻撃直後や敵が近くにいて本体が見えている時は残影も見えます。自分と味方には従来どおり見えます）。CPU戦・フレンドバトル（ホスト／ゲストとも）で同じ挙動です。</li>
         <li><strong>ノックアウト：harukiのシールド回復を強化</strong>：harukiの専用シールド（最大2000）の回復速度が毎秒100から毎秒400になりました（0から満タンまで5秒です。最大2000はそのままです）。</li>
         <li><strong>ノックアウト：takahiroの弾速を2倍に強化</strong>：takahiroの通常攻撃の弾速が1000→2000になりました。ハイチャー中の弾速+1000はそのままで、ハイチャー中は弾速3000です（《大和魂モード》の半円攻撃は即時判定のままです）。キャラ選択画面のステータス表示も弾速2000になります。</li>
@@ -8486,6 +8493,17 @@ function koLosBlocked(x1,y1,x2,y2){
 /* ---------- 状態 ---------- */
 var KO=null; // 対戦状態（CPU戦・ホスト）／ゲストはスナップショットを保持
 var koSel={size:3,char:"takahiro",control:"touch"};
+var koSecretCpu=false; // 秘密コードが合っている間、自分のキャラはCPU操作（観戦）
+function koSecretCodeMatches(){
+  var el=$("ko-secret-code");
+  return !!el&&el.value.trim().toLowerCase()==="thifference";
+}
+function koUpdateSecretNote(){
+  var el=$("ko-secret-note"); if(!el) return;
+  el.textContent=koSecretCodeMatches()
+    ?"秘密コードを確認しました。このまま対戦を始めると、自分のキャラがCPU操作になり、観戦できます（カメラは自分のキャラを追従し、操作UIは無効になります）。"
+    :"正しい秘密コードを入力して対戦を始めると、自分のキャラがCPU操作になり、観戦できます（カメラは自分のキャラを追従し、操作UIは無効になります）。空欄・コードが違う場合は通常どおり自分で操作します。CPU戦・フレンドバトル（ホスト／ゲストとも）で使えます。";
+}
 var koLocalInput=null, koGuestInput=null;
 function blankInput(){ return {mx:0,my:0,aim:null,aiming:false,aimDist:0,fire:false,ult:false,gadget:false,hyper:false,autoFire:false,autoUlt:false,ultAiming:false,gadgetAiming:false,pcAim:false}; }
 koLocalInput=blankInput(); koGuestInput=blankInput();
@@ -11100,7 +11118,7 @@ function drawKo(state,now){
   // R長押し（スマホはウルトボタンドラッグ）中はスキル（ウルト）の射程・射幅とマウス位置マーカー、
   // E長押し中はガジェットの効果範囲・マウス方向を表示する。
   var aimIn=koLocalInput;
-  if(me&&me.alive&&aimIn.aim!=null&&(aimIn.aiming||aimIn.ultAiming||aimIn.gadgetAiming||aimIn.pcAim)){
+  if(me&&me.alive&&!koSecretCpu&&aimIn.aim!=null&&(aimIn.aiming||aimIn.ultAiming||aimIn.gadgetAiming||aimIn.pcAim)){
     ctx.save();
     var ax=Math.cos(aimIn.aim), ay=Math.sin(aimIn.aim);
     var aimMarker=function(px,py,color){
@@ -11435,11 +11453,12 @@ function koUpdateHud(state,now){
     if(bh) bh.className="ko-cbtn hyper"+(me.hyperGauge>=KO_CFG.hyperMax?" ready":" cd");
     var hint=$("ko-hint");
     if(hint){
-      hint.textContent=!me.alive?"倒れました。味方を観戦中です（次のラウンドで復活します）。":
+      hint.textContent=koSecretCpu?(me.alive?"秘密コード：自分のキャラはCPUが操作しています（観戦中）。カメラは自分のキャラを追従します。":"秘密コード：自分のキャラは倒れました。味方を観戦中です（次のラウンドで復活します）。"):
+        (!me.alive?"倒れました。味方を観戦中です（次のラウンドで復活します）。":
         (now<(me.rootUntil||0)?"拘束中：動けません。":
         (now<(me.silenceUntil||0)?"沈黙中：攻撃・ウルト・ガジェットが使えません（移動はできます）。":
         (now<(me.hyperUntil||0)?"ハイチャー中！ 残り"+Math.ceil(me.hyperUntil-now)+"秒":
-        (me.ult>=KO_CFG.ultMax?"ウルトが使えます！":"相手チーム全滅でラウンド勝利。草むらに隠れて奇襲しよう。"))));
+        (me.ult>=KO_CFG.ultMax?"ウルトが使えます！":"相手チーム全滅でラウンド勝利。草むらに隠れて奇襲しよう。")))));
     }
   }
   if(state.over){
@@ -11451,22 +11470,22 @@ function koUpdateHud(state,now){
 
 /* ---------- 開始・ループ ---------- */
 function randomChar(){ return KO_CHAR_KEYS[Math.floor(Math.random()*KO_CHAR_KEYS.length)]; }
-function buildPicks(size,hostChar,guestChar){
+function buildPicks(size,hostChar,guestChar,hostCpu,guestCpu){
   var picks=[[],[]], controls=[[],[]], names=[[],[]];
   for(var team=0;team<2;team++) for(var slot=0;slot<size;slot++){
-    if(team===0&&slot===0){ picks[team].push(hostChar); controls[team].push("human-local"); names[team].push(typeof myName==="function"?myName("あなた"):"あなた"); }
-    else if(team===1&&slot===0&&guestChar){ picks[team].push(guestChar); controls[team].push("human-guest"); names[team].push(koNet.guestName||"ゲスト"); }
+    if(team===0&&slot===0){ picks[team].push(hostChar); controls[team].push(hostCpu?"cpu":"human-local"); names[team].push(typeof myName==="function"?myName("あなた"):"あなた"); }
+    else if(team===1&&slot===0&&guestChar){ picks[team].push(guestChar); controls[team].push(guestCpu?"cpu":"human-guest"); names[team].push(koNet.guestName||"ゲスト"); }
     else { picks[team].push(randomChar()); controls[team].push("cpu"); names[team].push("CPU"); }
   }
   return {picks:picks,controls:controls,names:names};
 }
 var koRaf=0, koLastTs=0, koAcc=0, koSnapAcc=0, koInputAcc=0, koPaused=false;
 function koApplyControlUi(){
-  var touch=koSel.control==="touch";
+  var touch=koSel.control==="touch"&&!koSecretCpu;
   $("ko-stick-move").classList.toggle("hidden",!touch);
   $("ko-stick-aim").classList.toggle("hidden",!touch);
   $("ko-btns").classList.toggle("hidden",!touch);
-  $("ko-pc-hint").classList.toggle("hidden",touch);
+  $("ko-pc-hint").classList.toggle("hidden",koSel.control!=="pc"||koSecretCpu);
 }
 function koEnterBattle(){
   koLocalInput=blankInput(); koGuestInput=blankInput();
@@ -11477,7 +11496,8 @@ function koEnterBattle(){
 }
 function startCpuMatch(){
   koCleanupNet();
-  var built=buildPicks(koSel.size,koSel.char,null);
+  koSecretCpu=koSecretCodeMatches();
+  var built=buildPicks(koSel.size,koSel.char,null,koSecretCpu,false);
   createMatch({size:koSel.size,mode:"cpu",myTeam:0,myId:1,picks:built.picks,controls:built.controls,names:built.names});
   koEnterBattle();
 }
@@ -11520,6 +11540,7 @@ function koMarkEdge(){
   if(koGuest.active) koSendGuestInput();
 }
 function koPollPcInput(){
+  if(koSecretCpu){ koLocalInput.mx=0; koLocalInput.my=0; koLocalInput.pcAim=false; koLocalInput.aiming=false; koLocalInput.ultAiming=false; koLocalInput.gadgetAiming=false; return; }
   if(koSel.control!=="pc") return;
   var mx=0,my=0;
   if(koKeys["a"]||koKeys["arrowleft"]) mx-=1;
@@ -11553,7 +11574,7 @@ function setupStick(elId,knobId,onMove,onEnd){
     return {x:dx/max,y:dy/max,mag:clamp(d/max,0,1),angle:Math.atan2(dy,dx)};
   }
   el.addEventListener("pointerdown",function(ev){
-    if(koSel.control!=="touch") return;
+    if(koSecretCpu||koSel.control!=="touch") return;
     ev.preventDefault(); pid=ev.pointerId;
     try{ el.setPointerCapture(pid); }catch(e){}
     onMove(vec(ev));
@@ -11587,7 +11608,7 @@ function koSetupInput(){
     koLocalInput.fire=true; koMarkEdge();
   });
   function btn(id,fn){
-    $(id).addEventListener("pointerdown",function(ev){ ev.preventDefault(); fn(); koMarkEdge(); });
+    $(id).addEventListener("pointerdown",function(ev){ ev.preventDefault(); if(koSecretCpu) return; fn(); koMarkEdge(); });
   }
   /* ウルトボタン：タップでオートエイム、ドラッグして離すとその方向へエイムして発射
      （koikuの沈黙弾・takahiro／dragon1の突進はエイム型。突進距離はドラッグ量で調整） */
@@ -11610,7 +11631,7 @@ function koSetupInput(){
       ultBtn.style.transform="translate("+(v.dx*s)+"px,"+(v.dy*s)+"px)";
     }
     ultBtn.addEventListener("pointerdown",function(ev){
-      if(koSel.control!=="touch") return;
+      if(koSecretCpu||koSel.control!=="touch") return;
       ev.preventDefault(); ultPid=ev.pointerId; ultStart={x:ev.clientX,y:ev.clientY};
       try{ ultBtn.setPointerCapture(ultPid); }catch(e){}
     });
@@ -11648,7 +11669,7 @@ function koSetupInput(){
   cv.addEventListener("pointermove",function(ev){ koMouse.x=ev.clientX; koMouse.y=ev.clientY; koMouse.inside=true; });
   cv.addEventListener("pointerleave",function(){ koMouse.inside=false; koLocalInput.pcAim=false; });
   cv.addEventListener("pointerdown",function(ev){
-    if(koSel.control!=="pc") return;
+    if(koSecretCpu||koSel.control!=="pc") return;
     ev.preventDefault();
     koMouse.x=ev.clientX; koMouse.y=ev.clientY; koMouse.inside=true;
     koPollPcInput();
@@ -11673,7 +11694,7 @@ function koSetupInput(){
   window.addEventListener("keydown",function(ev){
     var k=(ev.key||"").toLowerCase();
     koKeys[k]=true;
-    if(koSel.control!=="pc") return;
+    if(koSecretCpu||koSel.control!=="pc") return;
     if($("view-ko-battle").classList.contains("hidden")) return;
     if(k===" "){ koLocalInput.autoFire=true; koLocalInput.fire=true; koMarkEdge(); } // スペース：オートエイム通常攻撃
     else if(k==="q"){ koLocalInput.autoUlt=true; koLocalInput.ult=true; koMarkEdge(); } // Q：オートエイムウルト
@@ -11685,7 +11706,7 @@ function koSetupInput(){
   window.addEventListener("keyup",function(ev){
     var k=(ev.key||"").toLowerCase();
     koKeys[k]=false;
-    if(koSel.control!=="pc") return;
+    if(koSecretCpu||koSel.control!=="pc") return;
     if($("view-ko-battle").classList.contains("hidden")){
       koLocalInput.ultAiming=false; koLocalInput.gadgetAiming=false;
       return;
@@ -11710,7 +11731,7 @@ function koSetupInput(){
 }
 
 /* ---------- フレンドバトル（ホスト権威） ---------- */
-var koNet={peer:null,conn:null,isHost:false,code:"",connected:false,guestChar:null,guestName:"",hostChar:null,hostName:"",size:3};
+var koNet={peer:null,conn:null,isHost:false,code:"",connected:false,guestChar:null,guestName:"",hostChar:null,hostName:"",size:3,guestSecretCpu:false};
 var koGuest={active:false,cur:null,recvAt:0,disp:{}};
 function koSend(obj){ if(koNet.conn&&koNet.connected){ try{ koNet.conn.send({type:"ko",msg:obj}); }catch(e){} } }
 function koPvpStatus(t){ var el=$("ko-pvp-status"); if(el) el.textContent=t; }
@@ -11723,7 +11744,7 @@ function koRenderPvpInfo(){
 function koCleanupNet(){
   try{ if(koNet.conn) koNet.conn.close(); }catch(e){}
   try{ if(koNet.peer) koNet.peer.destroy(); }catch(e){}
-  koNet.conn=null; koNet.peer=null; koNet.connected=false; koNet.guestChar=null;
+  koNet.conn=null; koNet.peer=null; koNet.connected=false; koNet.guestChar=null; koNet.guestSecretCpu=false;
   koGuest.active=false; koGuest.cur=null; koGuest.disp={};
 }
 function koGenCode(){ var ch="abcdefghjkmnpqrstuvwxyz23456789",s=""; for(var i=0;i<6;i++) s+=ch[Math.floor(Math.random()*ch.length)]; return s; }
@@ -11756,12 +11777,13 @@ function koSetupConn(conn,isHostSide){
   conn.on("close",onDisc); conn.on("error",onDisc);
 }
 function koSendHello(){
-  koSend({k:"ko-hello",name:typeof myName==="function"?myName("ゲスト"):"ゲスト",char:koSel.char,control:koSel.control});
+  koSend({k:"ko-hello",name:typeof myName==="function"?myName("ゲスト"):"ゲスト",char:koSel.char,control:koSel.control,secretCpu:koSecretCodeMatches()});
 }
 function koHostOnMsg(m){
   if(m.k==="ko-hello"){
     koNet.guestChar=KO_CHARS[m.char]?m.char:"takahiro";
     koNet.guestName=m.name||"ゲスト";
+    koNet.guestSecretCpu=!!m.secretCpu;
     koSend({k:"ko-lobby",hostName:koNet.hostName,hostChar:koNet.hostChar,size:koNet.size});
     koRenderPvpInfo();
     koPvpStatus("ゲスト「"+koNet.guestName+"」が参加しました。対戦開始を押してください。");
@@ -11798,6 +11820,7 @@ function koGuestOnMsg(m){
   }
   if(m.k==="ko-start"){
     KO=null;
+    koSecretCpu=!!m.secretCpu;
     koGuest.active=true; koGuest.cur=null; koGuest.disp={};
     koGuest.myId=m.myId; koGuest.size=m.size;
     koEnterBattle();
@@ -11816,9 +11839,10 @@ function koGuestOnMsg(m){
   }
 }
 function startHostMatch(){
-  var built=buildPicks(koNet.size,koNet.hostChar||koSel.char,koNet.guestChar);
+  koSecretCpu=koSecretCodeMatches();
+  var built=buildPicks(koNet.size,koNet.hostChar||koSel.char,koNet.guestChar,koSecretCpu,koNet.guestSecretCpu);
   createMatch({size:koNet.size,mode:"host",myTeam:0,myId:1,picks:built.picks,controls:built.controls,names:built.names});
-  koSend({k:"ko-start",size:koNet.size,myId:koNet.size+1});
+  koSend({k:"ko-start",size:koNet.size,myId:koNet.size+1,secretCpu:koNet.guestSecretCpu});
   koEnterBattle();
   koHostSendSnap();
 }
@@ -11845,7 +11869,7 @@ function koHostSendSnap(){
     floats:KO.floats.slice(-14),log:koLogLines.slice(0,8)});
 }
 function koSendGuestInput(){
-  if(!koGuest.active) return;
+  if(!koGuest.active||koSecretCpu) return;
   koSend({k:"ko-input",input:{mx:koLocalInput.mx,my:koLocalInput.my,aim:koLocalInput.aim,
     aiming:koLocalInput.aiming,ultAiming:koLocalInput.ultAiming,gadgetAiming:koLocalInput.gadgetAiming,
     pcAim:koLocalInput.pcAim,aimDist:koLocalInput.aimDist,
@@ -11918,6 +11942,7 @@ function koLeaveBattle(toSetup){
   koCleanupNet();
   koStopLoop();
   KO=null;
+  koSecretCpu=false;
   koShow(toSetup?"view-ko-setup":"view-home");
 }
 
@@ -11964,6 +11989,12 @@ function koInit(){
     };
   });
   koRenderCharCards();
+  var secretEl=$("ko-secret-code");
+  if(secretEl) secretEl.addEventListener("input",function(){
+    koUpdateSecretNote();
+    if(koNet.connected&&!koNet.isHost) koSendHello(); // ゲストの秘密コード状態をホストへ同期
+  });
+  koUpdateSecretNote();
   $("btn-ko-cpu").onclick=startCpuMatch;
   $("btn-ko-setup-back").onclick=function(){ koCleanupNet(); koShow("view-home"); };
   $("btn-ko-create").onclick=koCreateRoom;
@@ -11986,7 +12017,7 @@ koInit();
 
 /* テスト用フック */
 window.KO_TEST={version:1,cfg:KO_CFG,chars:KO_CHARS,walls:KO_WALLS,water:KO_WATER,bushes:KO_BUSHES,
-  get state(){ return KO; }, get guest(){ return koGuest; }, get sel(){ return koSel; },
+  get state(){ return KO; }, get guest(){ return koGuest; }, get sel(){ return koSel; }, get secretCpu(){ return koSecretCpu; },
   startCpu:function(opts){
     opts=opts||{};
     if(opts.size) koSel.size=opts.size;
