@@ -1218,9 +1218,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="panel">
       <h2>ルールメモ</h2>
       <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程判定は長方形で、縦＝射程×80%、横＝射幅×5%です（エイム表示も長方形）。ただし円形状攻撃（dragon1の通常攻撃と、takahiro《大和魂モード》の通常攻撃）は扇形で、半径＝射程×15%、円周角＝射程×10%（上限180度）です。dragon1は射程1800なので半径270・円周角180度（上限）で、ハイチャー中は射程3倍（5400）で半径810・円周角180度（半円）になります。takahiroの大和魂は射程1500なので半径225・円周角150度で、ハイチャー中の大和魂は射程3000で半径450・円周角180度（半円）になります。エイム表示も扇形で、攻撃時は範囲を横に払うエフェクトが出ます。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
-      <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiro・haruki・dragon1が1、koikuがウルト1.1／ハイチャ1.4、koshiiが1.25、ayumuがウルト1.5／ハイチャ2.5。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。ハイチャーは7秒持続します。ガジェットは使用回数制限なしのクールタイム制で、常時発動型（haruki）は行動不能状態でも発動できます。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの13%です（攻撃しても止まりません）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒400回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン、PCのスペースとQ）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
+      <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiroが1.7、haruki・dragon1が1、koikuがウルト1.1／ハイチャ1.4、koshiiが1.25、ayumuがウルト1.5／ハイチャ2.5。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。ハイチャーは7秒持続します。ガジェットは使用回数制限なしのクールタイム制で、常時発動型（haruki）は行動不能状態でも発動できます。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの13%です（攻撃しても止まりません）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒400回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン、PCのスペースとQ）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
       <p class="small">takahiroの《大和魂モード》は、ウルトの突進が終わったあと10秒間発動します。通常攻撃は半円攻撃（半径225・円周角150度、ハイチャー中は半径450・円周角180度）の2連射で、ダメージを2回与えます。</p>
-      <p class="small">新キャラのチャージはキャラごとに違います。takahashiは1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージが+1されます（ウルトはステージ上昇＋半径200以内のエイム位置へテレポート）。koshiiはチャージ率1.25で、弾は壁で反射して射程+250・与ダメージ+10%（累積可）になります。ayumuはチャージ率がウルト1.5・ハイチャ2.5です。K-Thaは与ダメージではチャージせず、ウルトは5秒・ハイチャーは20秒で時間経過により満タンになります（通常攻撃は敵を貫通し、味方に当たるとモードに応じた効果。ウルトでカラオケ⇔集中を切り替え、現在のモードは画面に表示されます）。「常時発動型」（harukiのガジェット、koshiiのウルト、K-Thaのガジェット）は沈黙・拘束などの行動不能状態でも発動できます。</p>
+      <p class="small">新キャラのチャージはキャラごとに違います。takahashiは1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージが+1されます（ウルトはステージ上昇＋半径200以内のエイム位置へテレポート）。koshiiは射程1380（実効1104、ハイチャー中は射程2760・実効2208）・チャージ率1.25で、弾は壁で反射して射程+250・与ダメージ+10%（累積可）になります。koshiiのCPUは鏡像法で1〜3回反射の角度を計算し、敵の移動先読み・反射ごとの射程延長とダメージ上昇・倒しきれるかどうかまで採点して、壁の向こうや角の敵を反射で狙います。ayumuはチャージ率がウルト1.5・ハイチャ2.5です。K-Thaは与ダメージではチャージせず、ウルトは5秒・ハイチャーは20秒で時間経過により満タンになります（通常攻撃は敵を貫通し、味方に当たるとモードに応じた効果。ウルトでカラオケ⇔集中を切り替え、現在のモードは画面に表示されます）。「常時発動型」（harukiのガジェット、koshiiのウルト、K-Thaのガジェット）は沈黙・拘束などの行動不能状態でも発動できます。</p>
     </div>
   </section>
 
@@ -1320,7 +1320,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月18日（最新）</p>
+      <p class="update-date">2026年12月19日（最新）</p>
+      <ul class="update-list">
+        <li><strong>ノックアウト：koshiiの射程を1.2倍に強化＋反射計算CPUを大幅強化</strong>：koshiiの射程が1150→1380になりました（実効射程は射程×80%で920→1104、ハイチャー中の射程2倍は2760・実効2208です。キャラ選択画面のステータス表示も射程1380になります）。あわせてkoshiiのCPUが、壁で弾を反射させて攻撃する角度をめっちゃ計算するようになりました。壁の面を鏡に見立てる鏡像法で1回・2回・3回反射の全ての面の並びを解き、候補の軌道を実際の弾の動き（反射で射程+250・与ダメージ+10%累積）でシミュレーションして検証し、鏡像法で解けない配置は角度の総当たり＋局所探索でも探します。敵の速度から到達時刻の位置を先読みし（到達時刻が変われば解き直します）、反射回数によるダメージ上昇・倒しきれるかどうか・角度が少しずれても当たる頑丈さ・弾の飛行時間を採点して一番いい角度を選びます。壁の向こうや角に隠れた敵、直接は射程外でも反射の射程延長で届く敵を狙えるほか、見通せる場面でも2回以上の反射でダメージ+21%以上を狙ったり、反射なら倒しきれる時に反射を選んだりします。立ち位置も、反射角度を作れる壁際や反射で届く間合いを評価して選び、狙う敵の選択でも壁の向こうの敵や反射で倒しきれる敵を優先します。発射直前にも現在位置と敵の移動で角度を解き直します。</li>
+        <li><strong>ノックアウト：takahiroのチャージ率を強化</strong>：takahiroのチャージ率が1から1.7になりました（ウルトゲージ・ハイチャーゲージの両方に適用されます。ゲージ増加＝与ダメージ÷（自分のATK×0.8）×1.7です）。キャラ選択画面のステータス表示とキャラ説明もチャージ率1.7になります。他モードのtakahiroは変わりません。</li>
+      </ul>
+      <p class="update-date">2026年12月18日</p>
       <ul class="update-list">
         <li><strong>ノックアウト：PC版の対戦画面下の操作説明を削除</strong>：PC操作で対戦中、画面下に出ていた操作説明（WASD・E・R・Fなどのチュートリアル表示）がHP・ウルト・ハイチャーなどのゲージに重なって見えにくかったため、表示を消しました。ゲージ類がそのまま見えるようになります。操作説明は対戦開始前の設定画面で確認できます。スマホ操作は従来どおりです。</li>
         <li><strong>ノックアウト：dragon1の射程を1.2倍に強化</strong>：dragon1の射程が1500→1800になりました。半円攻撃は半径＝射程×15%＝270、円周角は180度（上限）です。ハイチャー中の射程3倍はそのままで、射程5400・半径810・円周角180度（半円）になります。キャラ選択画面のステータス表示も射程1800になります。</li>
@@ -8413,8 +8418,8 @@ var KO_CFG={
   harukiChargeTime:1.2   // harukiがエイムでATK最大になるまでの時間
 };
 var KO_CHARS={
-  takahiro:{role:"アサシン",hp:7500,atk:1600,spd:1050,dfd:1000,range:1500,width:1000,reload:1.25,atkSpd:650,bullet:2000,gadgetCd:15,charge:1,chargeLabel:"1",
-    desc:"SPD1050、通常攻撃の弾速2000（ハイチャー中は弾速+1000で3000）。ウルトでエイム先へ突進し、突進先の敵に固定2000・周囲に固定1000ダメージ（壁は貫通不可）。突進後は10秒間《大和魂モード》（SPD2000）になり、通常攻撃が半円攻撃（円形状攻撃：射程1500で半径＝射程×15%＝225、円周角＝射程×10%＝150度。即時判定で、攻撃範囲を横に払うエフェクトが出る）の2連射になる。ハイチャー中の大和魂は射程3000で半径450・円周角180度（半円、SPD2500）になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
+  takahiro:{role:"アサシン",hp:7500,atk:1600,spd:1050,dfd:1000,range:1500,width:1000,reload:1.25,atkSpd:650,bullet:2000,gadgetCd:15,charge:1.7,chargeLabel:"1.7",
+    desc:"チャージ率1.7（ウルト・ハイチャー両方）。SPD1050、通常攻撃の弾速2000（ハイチャー中は弾速+1000で3000）。ウルトでエイム先へ突進し、突進先の敵に固定2000・周囲に固定1000ダメージ（壁は貫通不可）。突進後は10秒間《大和魂モード》（SPD2000）になり、通常攻撃が半円攻撃（円形状攻撃：射程1500で半径＝射程×15%＝225、円周角＝射程×10%＝150度。即時判定で、攻撃範囲を横に払うエフェクトが出る）の2連射になる。ハイチャー中の大和魂は射程3000で半径450・円周角180度（半円、SPD2500）になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
   haruki:{role:"サポート",hp:4000,atk:1100,atkMax:2000,spd:2200,dfd:1100,range:1700,width:1100,reload:1.25,atkSpd:1150,bullet:1900,gadgetCd:14,charge:1,chargeLabel:"1",
     desc:"エイム中ATKが1100から最大2000まで上昇し、離すと発射。開始時シールド2000（毎秒400回復）。ウルト：半径2300以内の味方を2000回復（リロード1消費）。ガジェット（14秒・常時発動型）：後ろへ450ジャンプしHPとシールドを全回復、デバフ解除。"},
   koiku:{role:"コントローラー",hp:5000,atk:2000,spd:1200,dfd:1000,range:1100,width:1500,reload:1.30,atkSpd:1500,bullet:1100,gadgetCd:10,pierce:true,waterWalk:true,charge:1.1,chargeHyper:1.4,chargeLabel:"ウルト1.1／ハイチャ1.4",
@@ -8423,8 +8428,8 @@ var KO_CHARS={
     desc:"HPが減るほどATK上昇（最大4000）。通常攻撃は半円攻撃（円形状攻撃：射程1800で半径＝射程×15%＝270、円周角＝射程×10%＝180度（上限）。即時判定で、攻撃範囲を横に払うエフェクトが出る）。ハイチャー中は射程3倍（5400）で半径810・円周角180度（半円）になる。ウルト：射程0〜1000をエイムで調整して突進し、半径350以内の敵に固定2500ダメージ＋SPD10%減少（4秒）。ガジェット（20秒）：残りHPに応じて半径500以内の敵のSPDを10〜70%減少（4秒）。"},
   takahashi:{role:"アタッカー",hp:7500,atk:2000,atkMax:3100,spd:1150,spdMax:1300,dfd:1700,range:900,rangeMax:1200,width:1300,reload:1.25,atkSpd:1000,bullet:800,gadgetCd:15,waterWalk:true,charge:2.5,chargeLabel:"命中で両ゲージ+2.5／毎秒+1",
     desc:"水面を渡れる。1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージ+1。ウルト（エイム型・半径200以内）：ステージが1つ上がり、エイム位置へ残影を残してテレポート。ステージ1〜6で1段ごとにATK+220・SPD+30・射程+60。ハイチャー中は通常攻撃の射幅2倍＋命中で相手SPD-40%（2秒）、ウルトでステージ+3。ガジェット（15秒）：HP1500回復。"},
-  koshii:{role:"スナイパー",hp:7200,atk:2300,spd:1050,dfd:1300,range:1150,width:1200,reload:1,atkSpd:1050,bullet:1000,gadgetCd:9,charge:1.25,chargeLabel:"1.25",
-    desc:"弾が壁に当たると反射し、射程+250・与ダメージ+10%（累積可）。ウルト（固定型・常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程2倍、ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。"},
+  koshii:{role:"スナイパー",hp:7200,atk:2300,spd:1050,dfd:1300,range:1380,width:1200,reload:1,atkSpd:1050,bullet:1000,gadgetCd:9,charge:1.25,chargeLabel:"1.25",
+    desc:"射程1380。弾が壁に当たると反射し、射程+250・与ダメージ+10%（累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程2倍（2760）、ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。"},
   ayumu:{role:"サポート",hp:6200,atk:1300,spd:2150,dfd:1000,range:900,width:1100,reload:1.3,atkSpd:1300,bullet:1250,gadgetCd:15,waterWalk:true,charge:1.5,chargeHyper:2.5,chargeLabel:"ウルト1.5／ハイチャ2.5",
     desc:"水面を渡れる。移動時に残影を残し（草むらの中では敵から見えない）、ダメージを与えると1.5秒間SPD+450。ウルト（非エイム型）：自分と半径200以内の味方のSPD+20%（4秒）、自身はさらにSPD+400。その後、自身は2秒前の位置・HP・リロードに戻る。ハイチャー中は通常攻撃で相手SPD-20%（2秒）、ウルトで6秒間あらゆる障害物を無視して移動でき、通常攻撃が壁を貫通する。ガジェット（15秒）：4秒かけてATK+30%まで上昇（合計8秒持続）。"},
   ktha:{role:"サポート",hp:8200,atk:1800,spd:1200,dfd:1600,range:600,width:1600,reload:1,atkSpd:2200,bullet:1000,gadgetCd:15,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒）",
@@ -9181,7 +9186,7 @@ var KO_CPU_PROFILE={
   koiku:   {desired:680,retreat:0.34,bush:80,ally:0,strafe:200,aimErr:0.026,lead:0.85,cover:40},
   dragon1: {desired:150,retreat:0.16,bush:120,ally:0,strafe:90,aimErr:0.010,lead:0,cover:30},
   takahashi:{desired:580,retreat:0.30,bush:60,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
-  koshii:  {desired:700,retreat:0.34,bush:130,ally:0,strafe:170,aimErr:0.008,lead:0.95,cover:110},
+  koshii:  {desired:850,retreat:0.34,bush:130,ally:0,strafe:170,aimErr:0.004,lead:1,cover:140},
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:340,aimErr:0.008,lead:0.98,cover:90},
   ktha:    {desired:380,retreat:0.30,bush:40,ally:380,strafe:190,aimErr:0.030,lead:0.8,cover:40},
   cota:    {desired:480,retreat:0.32,bush:115,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95},
@@ -9201,6 +9206,11 @@ function cpuPickTarget(u,c){
     if(e.hp<=cpuDmgVs(u,e)*Math.max(1,u.ammo)) score+=330;        // 倒しきれる
     if(d<=reach+40) score+=170;                                    // 今撃てる
     if(s.wallPierce||!koLosBlocked(u.x,u.y,e.x,e.y)) score+=95;    // 見通せる
+    if(u.key==="koshii"){
+      if(d>reach&&d<=reach+650) score+=95;                         // 反射の射程+250×回数で直接射程の外にも届く
+      if(koLosBlocked(u.x,u.y,e.x,e.y)&&d<=reach+650) score+=80;   // 壁の向こうも反射で狙える
+      if(e.hp<=cpuDmgVs(u,e)*1.21) score+=120;                     // 2回反射の+21%で倒しきれる
+    }
     if(KO.t<e.hyperUntil) score+=90;                               // ハイチャー中は先に落とす
     if(e.ult>=KO_CFG.ultMax) score+=55;                            // ウルト持ちを警戒
     if(e.key==="haruki"||e.key==="ayumu"||e.key==="ktha"||e.key==="cota") score+=55; // 柔らかい支援役
@@ -10775,7 +10785,7 @@ function cpuDesiredDist(u,s,target,c){
   }
   if(u.key==="dragon1") want=hyper?430:150;                       // 半円270（ハイチャ810）に貼る
   if(u.key==="takahashi") want=koReach(s)*0.84;                    // ステージで伸びる射程に合わせる
-  if(u.key==="koshii"&&hyper) want=1150;                           // ハイチャ射程2倍で遠くから狙撃
+  if(u.key==="koshii") want=hyper?1450:860;                        // 射程1380（実効1104）／ハイチャ射程2760（実効2208）で遠くから狙撃
   if(u.key==="ktha"&&alliesOf(u).length<2) want=430;
   if(u.key==="cota") want=430;                                     // 円盤620の中距離で行き帰りを当てる
   if(u.key==="okzk") want=600;
@@ -10810,10 +10820,14 @@ function cpuScorePoint(u,c,x,y,target,want,s){
     if(u.ammo>=1&&!c.retreating){
       if(los) score+=185;                                          // 撃てる見通し
       else if(s.wallPierce) score+=35;                             // koikuは壁越しでも撃てる
+      else if(u.key==="koshii"&&d<=koReach(s)+620) score+=30;      // koshiiは反射で壁の向こうを狙える
       else if(d<=koReach(s)+560) score-=270;                       // 見通せない場所で棒立ちしない
     }
-    if(!c.retreating&&d>koReach(s)+30&&!(u.key==="ayumu"&&(c.pattern==="ally-buff"||c.pattern==="escort")))
-      score-=(d-koReach(s)-30)*1.35; // 射程外からは撃てない（ayumuの味方支援中は除く）
+    if(!c.retreating&&d>koReach(s)+30&&!(u.key==="ayumu"&&(c.pattern==="ally-buff"||c.pattern==="escort"))){
+      var overReach=d-koReach(s)-30;
+      // koshiiは反射で射程が伸びる分、直接射程の外でも撃てる位置として評価する
+      score-=overReach*((u.key==="koshii"&&d<=koReach(s)+650)?0.35:1.35);
+    }
     if(los&&u.ammo>=1&&!c.retreating&&d<=koReach(s)) score+=170;   // 今すぐ撃てる位置
     if(c.retreating||u.ammo<1){ if(!los) score+=p.cover; }         // 引く時・リロード中は壁の陰
     var eReach=c._eReach!=null?c._eReach:koReach(koStats(e));
@@ -10846,6 +10860,8 @@ function cpuScorePoint(u,c,x,y,target,want,s){
   // OKZK＋彼女の距離1250未満（ATK+25%）・交叉角度などはパターン採点側で見る
   // koshiiは地雷を置きたい場所（草むら・壁際）へ寄る
   if(u.key==="koshii"&&KO.t>=u.gadgetReadyAt&&(koInBush(x,y)||inAny(x,y,KO_WALLS,90))) score+=55;
+  // koshiiは反射角度を作れる壁際を好む（壁の向こうへの反射レーンを確保する）
+  if(u.key==="koshii"&&target&&u.ammo>=1&&!c.retreating&&inAny(x,y,KO_WALLS,250)) score+=42;
   // 敵の地雷を踏まない
   for(var i=0;i<KO.mines.length;i++){
     var m=KO.mines[i]; if(m.team===u.team) continue;
@@ -11010,7 +11026,7 @@ function cpuDecideSpecials(u,c,target,s){
       if(hyperReady&&e&&d<250){ p.hyper=true; p.ult=true; }        // ハイチャ吹き飛ばし固定3000
       else if((e&&d<275)||koSilenced(u)||(hp<0.42&&e&&d<640)) p.ult=true; // 自衛シールド
     }
-    if(hyperReady&&!p.hyper&&e&&d>520&&d<1750) p.hyper=true;      // 射程2倍で遠距離狙撃
+    if(hyperReady&&!p.hyper&&e&&d>520&&d<2150) p.hyper=true;      // 射程2倍（実効2208）で遠距離狙撃
     if(gadgetReady){
       var myMines=KO.mines.filter(function(m){ return m.ownerId===u.id; });
       var nearMine=myMines.some(function(m){ return dist(m.x,m.y,u.x,u.y)<280; });
@@ -11044,7 +11060,7 @@ function cpuThink(u,dt){
   var c=u.cpu; c.thinkT-=dt; c.strafeT-=dt;
   if(c.strafeT<=0){ c.strafeT=u.key==="ayumu"?0.45+Math.random()*0.6:0.75+Math.random()*0.95; if(Math.random()<0.62) c.strafeDir*=-1; }
   if(c.thinkT>0) return;
-  c.thinkT=u.key==="ayumu"?0.09:0.14;
+  c.thinkT=u.key==="ayumu"?0.09:(u.key==="koshii"?0.10:0.14);
   var s=koStats(u), p=cpuProfile(u);
   cpuTrackEnemies(u,c);
   var target=cpuPickTarget(u,c);
@@ -11052,7 +11068,8 @@ function cpuThink(u,dt){
   c.target=target;
   // 引き際：HPが減ったら壁の陰・草むら・水面へ引いて自然回復。ただし倒しきれる時は押し切る
   var hp=cpuHpFrac(u);
-  var canFinish=target&&target.u.hp<=cpuDmgVs(u,target.u)*Math.max(1,u.ammo)&&target.d<=koReach(s)+60;
+  var canFinish=target&&((target.u.hp<=cpuDmgVs(u,target.u)*Math.max(1,u.ammo)&&target.d<=koReach(s)+60)
+    ||(u.key==="koshii"&&target.u.hp<=cpuDmgVs(u,target.u)*1.21&&target.d<=koReach(s)+650)); // koshiiは2回反射+21%の倒しきりも数える
   var timer=KO.timer, ahead=teamHpRatio(u.team)>teamHpRatio(1-u.team)+0.04;
   var retreatAt=p.retreat, exitAt=0.64;
   if(u.key==="cota"){ retreatAt=cpuCotaCharges(u)>0?0.30:0.38; exitAt=0.58; } // 蝶の逃げがある分粘れる
@@ -11082,33 +11099,209 @@ function cpuThink(u,dt){
     c.discShot=cpuBestDiscShot(u,c,target,hyperShot);
     c.discShotAt=KO.t; c.discShotHyper=hyperShot;
   }
-}
-/* koshiiの壁反射ショット：見通せない時、壁で跳ね返して当てる角度を探す */
-function cpuBankShotAngle(u,e){
-  var base=Math.atan2(e.y-u.y,e.x-u.x), maxRange=koReach(koStats(u))+250;
-  for(var k=0;k<72;k++){
-    var off=(k%2?1:-1)*Math.ceil(k/2)*0.045;
-    var a=base+off, x=u.x, y=u.y, vx=Math.cos(a), vy=Math.sin(a), travelled=0, bounced=false;
-    while(travelled<maxRange){
-      var px=x, py=y; x+=vx*26; y+=vy*26; travelled+=26;
-      if(x<0||x>KO_CFG.mapW||y<0||y>KO_CFG.mapH) break;
-      if(inAny(x,y,KO_WALLS,6)){
-        var hitX=inAny(x,py,KO_WALLS,6), hitY=inAny(px,y,KO_WALLS,6);
-        if(hitX&&!hitY) vx=-vx; else if(hitY&&!hitX) vy=-vy; else { vx=-vx; vy=-vy; }
-        x=px+vx*26; y=py+vy*26; bounced=true;
-        if(inAny(x,y,KO_WALLS,6)) break;
-        continue;
+  if(u.key==="koshii"&&target&&u.ammo>=1&&KO.t>=(c.bankAt||0)){
+    // 反射ショットの計算（鏡像法＋軌道シミュレーション）。重いので0.28秒に1回まで
+    c.bankAt=KO.t+0.28;
+    var bank=null, reachB=koReach(s), tdB=target.d;
+    var losB=!koLosBlocked(u.x,u.y,target.u.x,target.u.y);
+    if(tdB<=reachB+820&&(!losB||tdB>reachB||u.ammo>=3||target.u.hp<=cpuDmgVs(u,target.u)*1.35||KO.t<u.hyperUntil))
+      bank=cpuBestBankShot(u,c,target.u,s);
+    if(!bank){
+      // 狙い先以外でも、壁の向こうの敵を反射で倒しきれるならそちらを計算する
+      var foesB=cpuVisibleEnemies(u);
+      for(var bi=0;bi<foesB.length&&!bank;bi++){
+        var eB=foesB[bi]; if(eB===target.u) continue;
+        var dB=dist(u.x,u.y,eB.x,eB.y);
+        if(dB<=reachB+820&&eB.hp<=cpuDmgVs(u,eB)*1.35&&koLosBlocked(u.x,u.y,eB.x,eB.y))
+          bank=cpuBestBankShot(u,c,eB,s);
       }
-      if(bounced&&dist(x,y,e.x,e.y)<=58) return a;
+    }
+    c.bankShot=bank; c.bankShotAt=KO.t; c.bankLive=null;
+  }
+}
+/* koshiiの壁反射ショット計算：
+   壁の面を鏡に見立てる鏡像法で、1回・2回・3回反射の全ての面の並びについて
+   「どの角度で撃てば反射して敵に届くか」を厳密に解く。候補は実際の弾の動き
+   （壁で反射して射程+250・与ダメージ+10%累積）でシミュレーションして検証し、
+   敵の移動先読み・反射ダメージ・倒しきり・角度ずれへの頑丈さ・飛行時間で採点する。
+   壁の向こうや角の敵、直接射程の外でも反射の射程延長で届く敵を狙える。 */
+var KO_BANK_FACES=null;
+function cpuBankFaces(){
+  if(KO_BANK_FACES) return KO_BANK_FACES;
+  var faces=[];
+  KO_WALLS.forEach(function(w,wi){
+    // 弾は壁から6以内に入ると反射するので、鏡の面は壁を6広げた位置に置く
+    faces.push({axis:"x",c:w.x-6,lo:w.y-6,hi:w.y+w.h+6,n:-1,wall:wi});
+    faces.push({axis:"x",c:w.x+w.w+6,lo:w.y-6,hi:w.y+w.h+6,n:1,wall:wi});
+    faces.push({axis:"y",c:w.y-6,lo:w.x-6,hi:w.x+w.w+6,n:-1,wall:wi});
+    faces.push({axis:"y",c:w.y+w.h+6,lo:w.x-6,hi:w.x+w.w+6,n:1,wall:wi});
+  });
+  KO_BANK_FACES=faces;
+  return faces;
+}
+function cpuBankReflect(pt,f){
+  return f.axis==="x"?{x:2*f.c-pt.x,y:pt.y}:{x:pt.x,y:2*f.c-pt.y};
+}
+/* 区間が壁を横切らないか（両端の近くは除いて刻んで見る） */
+function cpuBankSegClear(ax,ay,bx,by){
+  var d=dist(ax,ay,bx,by);
+  for(var t=38;t<d-30;t+=34){
+    var f=t/d;
+    if(inAny(ax+(bx-ax)*f,ay+(by-ay)*f,KO_WALLS,2)) return false;
+  }
+  return true;
+}
+/* 面の並び seq について鏡像法で反射点を解く。解けなければnull */
+function cpuBankCandidate(u,tx,ty,seq,reach){
+  var k=seq.length, mir=new Array(k+1);
+  mir[k]={x:tx,y:ty};
+  for(var i=k;i>=1;i--) mir[i-1]=cpuBankReflect(mir[i],seq[i-1]);
+  var pathLen=dist(u.x,u.y,mir[0].x,mir[0].y); // 展開した直線距離＝実際の軌道長
+  if(pathLen<200||pathLen>reach+250*k-24) return null; // 反射で伸びる射程に収まるか
+  var prev={x:u.x,y:u.y}, pts=[prev], cum=0;
+  for(var j=1;j<=k;j++){
+    var face=seq[j-1], goal=mir[j-1];
+    var pa=face.axis==="x"?prev.x:prev.y, ga=face.axis==="x"?goal.x:goal.y;
+    if(Math.abs(ga-pa)<1e-6) return null;
+    var t=(face.c-pa)/(ga-pa);
+    if(t<=0.03||t>=0.985) return null;
+    var bx=prev.x+(goal.x-prev.x)*t, by=prev.y+(goal.y-prev.y)*t;
+    var along=face.axis==="x"?by:bx;
+    if(along<face.lo+5||along>face.hi-5) return null; // 角そのものは反射方向が不安定
+    if((face.axis==="x"?(prev.x-face.c):(prev.y-face.c))*face.n<=4) return null; // 面の外側から当たる
+    if(!cpuBankSegClear(prev.x,prev.y,bx,by)) return null;
+    cum+=dist(prev.x,prev.y,bx,by);
+    if(cum>reach+250*(j-1)-8) return null; // 反射する前に射程が尽きないか
+    pts.push({x:bx,y:by}); prev={x:bx,y:by};
+  }
+  if(!cpuBankSegClear(prev.x,prev.y,tx,ty)) return null;
+  pts.push({x:tx,y:ty});
+  return {angle:Math.atan2(pts[1].y-u.y,pts[1].x-u.x),bounces:k,pathLen:pathLen,pts:pts};
+}
+/* 実際の弾の動きで軌道を検証する（敵は到達時刻の予測位置で判定） */
+function cpuBankSim(u,c,angle,e,s){
+  var speed=s.bullet, reach=koReach(s);
+  var x=u.x+Math.cos(angle)*(u.r+8), y=u.y+Math.sin(angle)*(u.r+8);
+  var vx=Math.cos(angle)*speed, vy=Math.sin(angle)*speed;
+  var rangeLeft=reach, travelled=0, bounces=0, minMiss=1e9;
+  var foes=cpuVisibleEnemies(u), hitRBase=rectHalfWidth(s);
+  while(rangeLeft>0&&travelled<reach+1100){
+    var step=12, prevX=x, prevY=y;
+    x+=vx/speed*step; y+=vy/speed*step; travelled+=step; rangeLeft-=step;
+    if(x<0||x>KO_CFG.mapW||y<0||y>KO_CFG.mapH) break;
+    if(inAny(x,y,KO_WALLS,6)){
+      var hitX=inAny(x,prevY,KO_WALLS,6), hitY=inAny(prevX,y,KO_WALLS,6);
+      if(hitX&&!hitY) vx=-vx; else if(hitY&&!hitX) vy=-vy; else { vx=-vx; vy=-vy; }
+      x=prevX+vx/speed*step; y=prevY+vy/speed*step;
+      if(inAny(x,y,KO_WALLS,6)){ x=prevX; y=prevY; }
+      bounces++; rangeLeft+=250; // 反射で射程+250（ダメージ+10%は採点側で数える）
+      if(bounces>6) break;
+    }
+    var t=travelled/speed;
+    for(var i=0;i<foes.length;i++){
+      var foe=foes[i], pred=cpuPredDamped(c,foe,t);
+      var d=dist(x,y,pred.x,pred.y);
+      if(foe===e&&d<minMiss) minMiss=d;
+      if(d<=hitRBase+foe.r*0.82)
+        return {hit:foe,bounces:bounces,travelled:travelled,time:t,minMiss:Math.min(minMiss,d)};
     }
   }
-  return null;
+  return {hit:null,bounces:bounces,travelled:travelled,time:travelled/speed,minMiss:minMiss};
+}
+/* 反射ショットの採点：反射ダメージ・倒しきり・頑丈さ・飛行時間 */
+function cpuBankScore(u,c,angle,e,s,sim){
+  if(!sim||!sim.hit||sim.bounces<1||sim.bounces>3) return null;
+  var mult=Math.pow(1.1,sim.bounces); // 反射ごとに与ダメージ+10%（累積）
+  var dmg=Math.max(1,s.atk*mult-koStats(sim.hit).dfd*0.15);
+  var kill=sim.hit.hp<=dmg;
+  var robust=0; // 角度が少しずれても当たるか
+  [-0.011,0.011].forEach(function(off){
+    var s2=cpuBankSim(u,c,angle+off,e,s);
+    if(s2.hit&&s2.bounces>=1) robust++;
+  });
+  var score=600+(mult-1)*1800+(kill?650:0)+(sim.hit===e?240:60)
+    +robust*110-sim.time*220-sim.bounces*28;
+  return {angle:angle,bounces:sim.bounces,mult:mult,dmg:dmg,kill:kill,
+    robust:robust,score:score,time:sim.time,pathLen:sim.travelled,
+    hitId:sim.hit.id,targetId:e.id};
+}
+/* 鏡像法で解けない配置（角ぎりぎりの反射など）は角度を総当たりして探し、局所探索で詰める */
+function cpuBankScan(u,c,e,s){
+  var seeds=[];
+  for(var i=0;i<720;i++){
+    var a=i/720*Math.PI*2, sim=cpuBankSim(u,c,a,e,s);
+    if(sim.hit&&sim.bounces>=1&&sim.bounces<=3)
+      seeds.push({angle:a,score:600+(Math.pow(1.1,sim.bounces)-1)*1800-sim.time*220});
+  }
+  if(!seeds.length) return null;
+  seeds.sort(function(p,q){ return q.score-p.score; });
+  var best=null, tried=[];
+  for(var j=0;j<seeds.length&&tried.length<5;j++){
+    var seed=seeds[j], dup=false;
+    for(var t=0;t<tried.length;t++) if(Math.abs(tried[t]-seed.angle)<0.03) dup=true;
+    if(dup) continue;
+    tried.push(seed.angle);
+    [-0.006,-0.003,0,0.003,0.006].forEach(function(off){
+      var a2=seed.angle+off;
+      var scored=cpuBankScore(u,c,a2,e,s,cpuBankSim(u,c,a2,e,s));
+      if(scored&&(!best||scored.score>best.score)) best=scored;
+    });
+  }
+  return best;
+}
+/* 一番いい反射ショットを探す。敵の到達時刻予測が変われば解き直す */
+function cpuBestBankShot(u,c,e,s){
+  if(!e||!isFinite(s.bullet)||s.bullet<=0) return null;
+  var reach=koReach(s), faces=cpuBankFaces(), best=null;
+  var guessT=clamp(dist(u.x,u.y,e.x,e.y)/s.bullet,0.15,2.4);
+  for(var iter=0;iter<2;iter++){
+    var pred=cpuPredDamped(c,e,guessT);
+    var buckets=[[],[],[],[]]; // 反射回数ごとの候補
+    function trySeq(seq){
+      var cand=cpuBankCandidate(u,pred.x,pred.y,seq,reach);
+      if(cand) buckets[seq.length].push(cand);
+    }
+    for(var a=0;a<faces.length;a++){
+      var fa=faces[a];
+      // 最初の反射面は、自分のいる側（法線側）にある面だけ
+      if((fa.axis==="x"?(u.x-fa.c):(u.y-fa.c))*fa.n<=10) continue;
+      trySeq([fa]);
+      for(var b=0;b<faces.length;b++){
+        if(b===a) continue;
+        trySeq([fa,faces[b]]);
+        if(reach>1300) continue; // ハイチャー中は2回反射まで（計算量と飛行時間の節約）
+        for(var d2=0;d2<faces.length;d2++){
+          if(d2===b) continue;
+          trySeq([fa,faces[b],faces[d2]]);
+        }
+      }
+    }
+    var iterBest=null;
+    for(var k=1;k<=3;k++){
+      var list=buckets[k];
+      list.sort(function(p,q){ return p.pathLen-q.pathLen; });
+      var seen={}, checked=0;
+      for(var i=0;i<list.length&&checked<28;i++){
+        var cand=list[i], key=Math.round(cand.angle/0.004);
+        if(seen[key]) continue;
+        seen[key]=1; checked++;
+        var scored=cpuBankScore(u,c,cand.angle,e,s,cpuBankSim(u,c,cand.angle,e,s));
+        if(scored&&(!iterBest||scored.score>iterBest.score)) iterBest=scored;
+      }
+    }
+    if(!iterBest) break;
+    best=iterBest;
+    if(Math.abs(best.time-guessT)<0.08) break;
+    guessT=best.time; // 到達時刻の予測位置で解き直す
+  }
+  if(!best) best=cpuBankScan(u,c,e,s); // 鏡像法で解けない配置は総当たりで探す
+  return best;
 }
 /* 飛んでくる弾・突進・点滅中の地雷からの回避方向 */
 function cpuDodgeDir(u,c){
   if(KO.t<c.dodgeUntil) return {x:c.dodgeX,y:c.dodgeY};
   if(KO.t<(c.dodgeReadyAt||0)) return null;
-  var react=u.key==="cota"?0.52:(cpuIsPair(u)?0.42:(u.key==="ayumu"?0.58:(u.key==="haruki"?0.46:(u.key==="dragon1"?0.25:(u.key==="takahiro"?0.31:0.38)))));
+  var react=u.key==="cota"?0.52:(cpuIsPair(u)?0.42:(u.key==="ayumu"?0.58:(u.key==="haruki"?0.46:(u.key==="dragon1"?0.25:(u.key==="takahiro"?0.31:(u.key==="koshii"?0.30:0.38))))));
   for(var i=0;i<KO.projectiles.length;i++){
     var pr=KO.projectiles[i];
     if(pr.team===u.team) continue;
@@ -11208,7 +11401,7 @@ function cpuInput(u,dt){
       cpuPatternFire(u,c,input,target,s);
     }else{
     var lead=isFinite(s.bullet)?clamp(td/Math.max(300,s.bullet),0,0.65)*p.lead:0;
-    var pp=cpuPredictedPos(c,e,lead);
+    var pp=u.key==="koshii"?cpuPredDamped(c,e,td/Math.max(300,s.bullet)):cpuPredictedPos(c,e,lead);
     input.aim=Math.atan2(pp.y-u.y,pp.x-u.x)+(Math.random()-0.5)*2*p.aimErr;
     input.aimDist=td;
     var reach=koReach(s);
@@ -11219,7 +11412,30 @@ function cpuInput(u,dt){
       // 壁貫通はダメージ70%：倒しきれる時・ハイチャー継続ダメージ時だけ撃つ
       canFire=cpuHpFrac(e)<0.42||KO.t<u.hyperUntil;
     }
-    if(canFire&&los){
+    // koshii：計算済みの反射ショットと直接射撃を比べて選ぶ
+    var bankShot=null, bankFire=false;
+    if(u.key==="koshii"&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)&&!u.dash
+       &&c.bankShot&&KO.t-(c.bankShotAt||0)<0.45){
+      if(KO.t>=(c.bankCheckAt||0)){
+        // 発射直前に現在位置・敵の移動で角度を解き直す（0.12秒に1回まで）
+        c.bankCheckAt=KO.t+0.12;
+        var be=null;
+        enemiesOf(u).forEach(function(x){ if(x.id===c.bankShot.targetId) be=x; });
+        c.bankLive=(be&&koVisibleTo(be,u.team))?cpuBestBankShot(u,c,be,s):null;
+      }
+      bankShot=c.bankLive;
+      if(bankShot){
+        var directOk=los&&inRange;
+        var directKill=directOk&&e.hp<=cpuDmgVs(u,e);
+        if(!directOk) bankFire=bankShot.robust>=1||bankShot.kill||u.ammo>=2||c.finishMode;
+        else if(bankShot.kill&&!directKill) bankFire=true; // 反射なら倒しきれる
+        else if(bankShot.bounces>=2&&bankShot.robust>=2&&u.ammo>=2&&td>430) bankFire=true; // 2回反射+21%を狙う
+        else if(bankShot.bounces>=1&&bankShot.robust>=2&&u.ammo>=3&&td>reach*0.72) bankFire=true; // 遠距離は反射+10%で
+      }
+    }
+    if(bankFire){
+      input.aim=bankShot.angle; input.aimDist=bankShot.pathLen||td; input.fire=true;
+    } else if(canFire&&los){
       if(u.key==="haruki"&&KO.t>=u.hyperUntil){
         if(c.chargeStart<0) c.chargeStart=KO.t;
         input.aiming=true;
@@ -11228,9 +11444,6 @@ function cpuInput(u,dt){
         var enough=e.hp<=Math.max(1,chargeAtk-koStats(e).dfd*0.15);
         if(enough||held>=(td<430?0.34:0.82)){ input.fire=true; input.aiming=false; c.chargeStart=-1; }
       } else input.fire=true;
-    } else if(canFire&&!los&&u.key==="koshii"&&td>330&&(u.ammo>=3||cpuHpFrac(e)<0.5)){
-      var bank=cpuBankShotAngle(u,e);                              // 壁反射で当てる
-      if(bank!=null){ input.aim=bank; input.fire=true; }
     } else if(u.key==="haruki") c.chargeStart=-1;
     // K-Tha：敵と味方が同じ直線にいる時は貫通で両方に当てる／敵がいない時は味方へ支援射撃
     if(u.key==="ktha"&&!input.fire&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)){
