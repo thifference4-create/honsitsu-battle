@@ -1316,7 +1316,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月17日（最新）</p>
+      <p class="update-date">2026年12月18日（最新）</p>
+      <ul class="update-list">
+        <li><strong>ノックアウト：特殊キャラ2人を追加（cota・OKZK）</strong>：キャラ選択・CPU・フレンドバトル（ホスト／ゲストとも）で使えるようになりました。既存8キャラと他モードは従来どおりです。CPUも2人の特性に合わせて判断します（cotaは円盤の中距離・蝶の飛び込みと離脱・花の回収、OKZKは彼女の召喚と二人回復・引き寄せ沈黙。彼女はNPCとして自動で戦い、OKZKの近くにいてATK+25%を保とうとします）。</li>
+        <li><strong>ノックアウト：cota（コントローラー）</strong>：HP6500／ATK2100／SPD1300／DFD1500／射程620／射幅3000／リロード1／攻撃速度∞／弾速特殊／チャージ率1.25。水面を渡れます。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってきます（壁に当たるとその時点で戻ります）。円盤の速さはCotaとの距離Aで（640−A）^(5/6)×10と変化し、遠いほど遅くなります。敵には行きと戻りでそれぞれ1回ずつ、発射した瞬間のATKでダメージを与え、円盤が戻るとすぐに撃てます。死ぬと円盤も消えます。通常攻撃中でもスキル・ガジェットが使えます。ウルト（エイム・ポイント型、壁貫通）は開始時にゲージが満タンで、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛びます（オートエイムは一番近い敵の場所）。蝶の間は300/秒で移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできません。当たった敵に1500ダメージ（DFD軽減あり）、到達後は1秒間ATK1.5倍＋失ったHPの10%回復。使い始めるとウルトチャージは0になります。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げます。ハイチャー中のウルトは蝶の移動速度2.5倍で、到達後1.5秒間、与えたダメージの50%を回復します。ガジェット（10秒）はシールド1000。特殊スキルとして、倒されるとその場所に花を1つ残し、次のラウンドで初めてウルトを使うと花の場所まで蝶で飛んで回収し、1.5秒間ATK1.5倍になります。</li>
+        <li><strong>ノックアウト：CPUが進めなくなるバグを修正</strong>：CPUの「詰まり回避」が毎フレームの移動量で判定していたため、移動速度の遅いキャラ（SPD1800未満のほとんど）が詰まっていると誤判定されて前進できず、自陣でうろうろしていました。0.5秒間の移動量で判定するように直したので、CPUがちゃんと敵陣へ進んで交戦するようになりました（cota・OKZK・彼女のCPUもこれで動きます）。キャラの数値バランスは変更していません。</li>
+        <li><strong>ノックアウト：OKZK（アタッカー）</strong>：HP5600／ATK1850／SPD1000／DFD1000／射程1000／射幅1000／攻撃速度1100／弾速1000／チャージ率1.25。通常攻撃を受けた敵は8秒間魅了状態になり、自分（と彼女）は魅了状態の敵へのダメージ+20%です。ウルト（非エイム型）で彼女を隣に召喚します（永久・1人だけ・NPCが自動で戦い、ラウンドをまたいで残って試合終了時に消えます。倒された場合は再召喚が必要です）。彼女がいる時に使うと、自分と彼女の失ったHPの30%をそれぞれ回復し、リロードを全回復します。彼女はHP5600／ATK1700／SPD1100／DFD1000／射程1000／射幅1000／攻撃速度1080／弾速1000／チャージなしで、通常攻撃で敵を8秒魅了し、魅了状態の敵へのダメージ+20%。OKZKと彼女の距離が1250未満の間、二人のATKは共に25%上昇します（絆のラインで表示）。彼女がいる時に倒されると、彼女が身代わりに死に、自分は彼女がいた場所にHP50%で復活します。ハイチャー中は自分あるいは彼女の通常攻撃が当たった敵が0.5秒沈黙し、ウルトで自分と彼女のSPDが2倍になります（ハイチャー中）。ガジェット（18秒）はSPD15%上昇（4秒）で、彼女がいる場合は彼女を自分の近くへ引き寄せ、半径100以内の敵を2秒沈黙させます。彼女は生存人数・合計HP割合の判定には数えません。</li>
+      </ul>
+      <p class="update-date">2026年12月17日</p>
       <ul class="update-list">
         <li><strong>ノックアウト：takahiro《大和魂モード》も半円攻撃に正常化</strong>：大和魂モードの通常攻撃が、長方形判定（通常：縦800・横50、ハイチャー：縦2000・横125）から、dragon1と同じ円形状攻撃の半円（扇形）判定になりました。計算は半径＝射程×15%、円周角＝射程×10%（上限180度）で、通常の大和魂は射程1000なので半径150・円周角100度、ハイチャー中の大和魂は射程2500なので半径375・円周角180度（半円）です。2連射は従来どおりで、エイム表示も扇形になり、攻撃時は扇形の範囲を左端から右端へ横に払うスイープエフェクトが出ます（フレンドバトルのゲスト側でも大和魂の扇形エイムが表示されます）。オートエイムとCPUの発射・間合い判断も半径150（ハイチャー375）に合わせて、届かない距離では撃たず、貼り付く間合いになりました。相手側CPUも大和魂の届く距離に合わせて間合いを広げます。</li>
         <li><strong>ノックアウト：CPUをキャラごとに強化</strong>：CPUの判断をキャラの特性に合わせて作り替えました。立ち位置は射程管理・壁の陰・草むら・水面・味方との距離・地雷回避を考えて選び、敵の動きを先読みして撃ち、飛んでくる弾や突進は横へ避けます。見えなくなった敵は最後に見た位置を探しに行き、HPが減ったら引いて自然回復し、終盤は決着をつけに詰めます。キャラ別では、takahiroはハイチャー＋ウルト突進で大和魂に入って貼り付き、harukiは溜め撃ちのタイミングと後ろ跳び全回復、koikuは壁越し射撃の使い分けとウルト沈黙の狙い先、dragon1は草むらからの接近とハイチャー突進、takahashiはステージを早く上げてテレポートの向きを使い分け、koshiiは壁反射ショットと草むら・壁際・退路への地雷、ayumuは2秒前のHPを見て巻き戻しウルトを使い、K-Thaは味方への支援射撃とカラオケ／集中の切替タイミングを判断します。キャラの数値バランスは変更していません。CPU同士1対1総当たり（28組×16試合＝448試合、左右入れ替え）の勝率は、takahashi73.2%・dragon1 68.8%・takahiro50.9%・K-Tha46.4%・haruki42.0%・ayumu38.4%・koiku33.9%・koshii33.0%でした（引き分け15試合）。</li>
@@ -8368,8 +8375,8 @@ function koShow(id){ KO_VIEWS.forEach(function(v){ var el=$(v); if(el) el.classL
 function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
 function dist(ax,ay,bx,by){ var dx=ax-bx, dy=ay-by; return Math.sqrt(dx*dx+dy*dy); }
 function angDiff(a,b){ var d=a-b; while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2; return d; }
-function koName(k){ return (typeof CHAR_META!=="undefined"&&CHAR_META[k])?CHAR_META[k].displayName:k; }
-function koColor(k){ return (typeof CHAR_COLOR!=="undefined"&&CHAR_COLOR[k])?CHAR_COLOR[k]:"#5b6ee1"; }
+function koName(k){ if(k==="okzk_gf") return "彼女"; return (typeof CHAR_META!=="undefined"&&CHAR_META[k])?CHAR_META[k].displayName:k; }
+function koColor(k){ if(k==="okzk_gf") return "#ff5c8a"; return (typeof CHAR_COLOR!=="undefined"&&CHAR_COLOR[k])?CHAR_COLOR[k]:"#5b6ee1"; }
 function koEsc(t){ if(typeof esc==="function") return esc(t); return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 
 /* 調整しやすい定数 */
@@ -8404,15 +8411,23 @@ var KO_CHARS={
   ayumu:{role:"サポート",hp:6200,atk:1300,spd:2150,dfd:1000,range:900,width:1100,reload:1.3,atkSpd:1300,bullet:1250,gadgetCd:15,waterWalk:true,charge:1.5,chargeHyper:2.5,chargeLabel:"ウルト1.5／ハイチャ2.5",
     desc:"水面を渡れる。移動時に残影を残し、ダメージを与えると1.5秒間SPD+450。ウルト（非エイム型）：自分と半径200以内の味方のSPD+20%（4秒）、自身はさらにSPD+400。その後、自身は2秒前の位置・HP・リロードに戻る。ハイチャー中は通常攻撃で相手SPD-20%（2秒）、ウルトで6秒間あらゆる障害物を無視して移動でき、通常攻撃が壁を貫通する。ガジェット（15秒）：4秒かけてATK+30%まで上昇（合計8秒持続）。"},
   ktha:{role:"サポート",hp:8200,atk:1800,spd:1200,dfd:1600,range:600,width:1600,reload:1,atkSpd:2200,bullet:1000,gadgetCd:15,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒）",
-    desc:"通常攻撃は敵を貫通する。味方に当たるとカラオケモードではHP500回復、集中モードではSPD+500（2秒）。チャージは時間制でウルト5秒・ハイチャ20秒で満タン。ウルトでカラオケ⇔集中を切替え、カラオケ切替時は味方全員800回復、集中切替時は味方全員ATK+10%（4秒）。カラオケ中は自分のダメージ+5%、集中中は味方全員のダメージ+10%。ハイチャー中は通常攻撃ダメージ+10%、ウルトで6秒間《覚醒モード》（両モード同時）。ガジェット（15秒・常時発動型）：シールド30。"}
+    desc:"通常攻撃は敵を貫通する。味方に当たるとカラオケモードではHP500回復、集中モードではSPD+500（2秒）。チャージは時間制でウルト5秒・ハイチャ20秒で満タン。ウルトでカラオケ⇔集中を切替え、カラオケ切替時は味方全員800回復、集中切替時は味方全員ATK+10%（4秒）。カラオケ中は自分のダメージ+5%、集中中は味方全員のダメージ+10%。ハイチャー中は通常攻撃ダメージ+10%、ウルトで6秒間《覚醒モード》（両モード同時）。ガジェット（15秒・常時発動型）：シールド30。"},
+  cota:{role:"コントローラー",hp:6500,atk:2100,spd:1300,dfd:1500,range:620,width:3000,reload:1,reloadLabel:"1（円盤が戻るまで撃てない）",atkSpd:9999,atkSpdLabel:"∞",bullet:1000,bulletLabel:"特殊（距離で変化）",gadgetCd:10,waterWalk:true,disc:true,ammoMax:1,charge:1.25,chargeLabel:"1.25",
+    desc:"水面を渡れる。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってくる（壁に当たるとその時点で戻る）。円盤の速さはCotaとの距離Aで（640−A）^(5/6)×10と変化し、遠いほど遅くなる。敵には行きと戻りでそれぞれ1回ずつ、発射した瞬間のATKでダメージを与える。円盤が戻るとすぐに撃てる。死ぬと円盤も消える。通常攻撃中でもスキル・ガジェットが使える。ウルト（エイム・ポイント型、壁貫通）：開始時にゲージが満タンで、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛ぶ（オートエイムは一番近い敵の場所）。蝶の間は300/秒で移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできない。当たった敵に1500ダメージ。到達後は1秒間ATK1.5倍＋失ったHPの10%回復。使い始めるとウルトチャージは0になる。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げる。ハイチャー中のウルトは蝶の移動速度2.5倍で、到達後1.5秒間、与えたダメージの50%を回復する。ガジェット（10秒）：シールド1000。特殊スキル：倒されるとその場所に花を1つ残し、次のラウンドで初めてウルトを使うと花の場所まで蝶で飛んで回収し、1.5秒間ATK1.5倍になる。"},
+  okzk:{role:"アタッカー",hp:5600,atk:1850,spd:1000,dfd:1000,range:1000,width:1000,reload:1.25,atkSpd:1100,bullet:1000,gadgetCd:18,charge:1.25,chargeLabel:"1.25",
+    desc:"通常攻撃を受けた敵は8秒間魅了状態になり、自分（と彼女）は魅了状態の敵へのダメージ+20%。ウルト（非エイム型）：彼女を隣に召喚する（永久・1人だけ・NPCが自動で戦う。ラウンドをまたいで残り、試合終了時に消える。倒された場合は再召喚が必要）。彼女がいる時に使うと、自分と彼女の失ったHPの30%をそれぞれ回復し、リロードを全回復する。彼女はHP5600／ATK1700／SPD1100／DFD1000／射程1000／射幅1000／攻撃速度1080／弾速1000で、通常攻撃で敵を8秒魅了し、魅了状態の敵へのダメージ+20%。OKZKと彼女の距離が1250未満の間、二人のATKは共に25%上昇する。彼女がいる時に倒されると、彼女が身代わりに死に、自分は彼女がいた場所にHP50%で復活する。ハイチャー中は自分あるいは彼女の通常攻撃が当たった敵が0.5秒沈黙し、ウルトで自分と彼女のSPDが2倍になる（ハイチャー中）。ガジェット（18秒）：SPD15%上昇（4秒）。彼女がいる場合は彼女を自分の近くへ引き寄せ、半径100以内の敵を2秒沈黙させる。"},
+  okzk_gf:{role:"彼女（NPC）",hp:5600,atk:1700,spd:1100,dfd:1000,range:1000,width:1000,reload:1.25,atkSpd:1080,bullet:1000,gadgetCd:9999,charge:0,chargeLabel:"なし",
+    desc:"OKZKのウルトで召喚される彼女（NPC）。"}
 };
-var KO_CHAR_KEYS=["takahiro","haruki","koiku","dragon1","takahashi","koshii","ayumu","ktha"];
+function koAmmoMax(key){ return KO_CHARS[key].ammoMax||KO_CFG.ammoMax; }
+var KO_CHAR_KEYS=["takahiro","haruki","koiku","dragon1","takahashi","koshii","ayumu","ktha","cota","okzk"];
 /* エイム型ウルトの射程・射幅（実効射程＝射程×80%）。harukiのウルトは半径2300の範囲回復で方向なし */
 var KO_ULT_AIM={
   takahiro:{range:1500,width:2000},
   koiku:{range:1200,width:1000},
   dragon1:{range:1250,width:1000},
-  takahashi:{range:250,width:400} // 実効射程250×80%＝半径200以内のテレポート
+  takahashi:{range:250,width:400}, // 実効射程250×80%＝半径200以内のテレポート
+  cota:{range:2500,width:1000} // ポイント型：エイムした場所へ蝶ダッシュ（ドラッグ量の換算用に実効2000）
 };
 function koUltRange(key){ return KO_ULT_AIM[key]?KO_ULT_AIM[key].range*0.8:2300; }
 
@@ -8476,8 +8491,10 @@ function makeUnit(id,team,slot,key,control,name){
   var c=KO_CHARS[key];
   return {id:id,team:team,slot:slot,key:key,control:control,name:name||koName(key),
     x:0,y:0,r:KO_CFG.unitR,hp:c.hp,maxHp:c.hp,shield:0,harukiShield:key==="haruki"?2000:0,
-    alive:true,facing:team===0?0:Math.PI,ammo:KO_CFG.ammoMax,nextShotAt:0,lastShotAt:-99,reloadAcc:0,
-    ult:0,hyperGauge:0,hyperUntil:0,gadgetReadyAt:0,
+    alive:true,facing:team===0?0:Math.PI,ammo:koAmmoMax(key),ammoMax:koAmmoMax(key),nextShotAt:0,lastShotAt:-99,reloadAcc:0,
+    ult:key==="cota"?KO_CFG.ultMax:0,hyperGauge:0,hyperUntil:0,gadgetReadyAt:0,
+    discsOut:0,ultCharges:0,butterfly:false,flowerPending:false,cotaLifestealUntil:0,
+    charmUntil:0,isGirlfriend:false,ownerId:0,okzkHyperSpdUntil:0,
     silenceUntil:0,rootUntil:0,slowPct:0,slowUntil:0,spdBuffPct:0,spdBuffUntil:0,bulletBuffPct:0,bulletBuffUntil:0,
     gadgetShieldBuff:false,yamatoUntil:0,lastHurtAt:-99,revealedUntil:0,aimStart:-1,wasAiming:false,
     stage:1,mode:"karaoke",awakenUntil:0,phaseUntil:0,spdFlatAmt:0,spdFlatUntil:0,ultFlatUntil:0,
@@ -8489,7 +8506,7 @@ function resetUnitForRound(u,size){
   u.x=p.x; u.y=p.y; u.hp=c.hp; u.maxHp=c.hp; u.alive=true;
   u.shield=0; u.harukiShield=u.key==="haruki"?2000:0;
   u.facing=u.team===0?0:Math.PI;
-  u.ammo=KO_CFG.ammoMax; u.nextShotAt=0; u.lastShotAt=-99; u.reloadAcc=0;
+  u.ammo=koAmmoMax(u.key); u.ammoMax=koAmmoMax(u.key); u.nextShotAt=0; u.lastShotAt=-99; u.reloadAcc=0;
   u.hyperUntil=0; u.gadgetReadyAt=0;
   u.silenceUntil=0; u.rootUntil=0; u.slowPct=0; u.slowUntil=0;
   u.spdBuffPct=0; u.spdBuffUntil=0; u.bulletBuffPct=0; u.bulletBuffUntil=0;
@@ -8498,7 +8515,10 @@ function resetUnitForRound(u,size){
   u.stage=1; u.mode="karaoke"; u.awakenUntil=0; u.phaseUntil=0;
   u.spdFlatAmt=0; u.spdFlatUntil=0; u.ultFlatUntil=0;
   u.atkBuffPct=0; u.atkBuffUntil=0; u.ayumuGadgetAt=-99; u.history=[]; u.lastGhostAt=0;
-  // ウルト・ハイチャーゲージはラウンドをまたいで持ち越す
+  u.discsOut=0; u.butterfly=false; u.cotaLifestealUntil=0; u.charmUntil=0; u.okzkHyperSpdUntil=0;
+  // cota：花が残っていれば、このラウンドの初回ウルトで花の場所へ飛んで回収する
+  u.flowerPending=!!(KO&&KO.flowers&&KO.flowers.some(function(f){ return f.ownerId===u.id; }));
+  // ウルト・ハイチャーゲージ（cotaの蝶ダッシュ残り回数も）はラウンドをまたいで持ち越す
 }
 function createMatch(cfg){
   // cfg: {size, mode:"cpu"|"host", picks:[[keys],[keys]], controls:[[..],[..]], names:[[..],[..]]}
@@ -8508,7 +8528,7 @@ function createMatch(cfg){
   }
   KO={mode:cfg.mode,size:cfg.size,myTeam:cfg.myTeam||0,myId:cfg.myId||1,
     t:0,phase:"count",phaseT:KO_CFG.countTime,round:1,score:[0,0],timer:KO_CFG.roundTime,
-    units:units,projectiles:[],floats:[],pendingHits:[],mines:[],ghosts:[],effects:[],over:false,winner:null,reason:"",banner:"",uidC:1};
+    units:units,projectiles:[],floats:[],pendingHits:[],pendingDiscs:[],mines:[],ghosts:[],effects:[],flowers:[],over:false,winner:null,reason:"",banner:"",uidC:1};
   units.forEach(function(u){ resetUnitForRound(u,cfg.size); });
   koLogLines=[]; koLog("ノックアウト開始！ "+cfg.size+"対"+cfg.size+"・2ラウンド先取");
   return KO;
@@ -8516,6 +8536,10 @@ function createMatch(cfg){
 function unitById(id){ if(!KO) return null; for(var i=0;i<KO.units.length;i++) if(KO.units[i].id===id) return KO.units[i]; return null; }
 function enemiesOf(u){ return KO.units.filter(function(e){ return e.team!==u.team&&e.alive; }); }
 function alliesOf(u){ return KO.units.filter(function(e){ return e.team===u.team&&e.alive; }); }
+/* OKZKの彼女（NPC）。死んだ彼女のユニットは再召喚時に再利用する */
+function girlfriendUnit(u){ for(var i=0;i<KO.units.length;i++){ var g=KO.units[i]; if(g.isGirlfriend&&g.ownerId===u.id) return g; } return null; }
+function girlfriendOf(u){ var g=girlfriendUnit(u); return (g&&g.alive)?g:null; }
+function ownerOf(g){ return g&&g.isGirlfriend?unitById(g.ownerId):null; }
 function koVisibleTo(enemy,team){
   if(!enemy.alive) return false;
   if(!koInBush(enemy.x,enemy.y)) return true;
@@ -8537,7 +8561,7 @@ function nearestEnemy(u,visibleOnly){
 function koStats(u){
   var c=KO_CHARS[u.key], hyper=KO.t<u.hyperUntil;
   var s={atk:c.atk,spd:c.spd,dfd:c.dfd,range:c.range,width:c.width,reload:c.reload,atkSpd:c.atkSpd,
-    bullet:c.bullet,wallPierce:!!c.pierce,enemyPierce:!!(c.pierce||c.enemyPierce),melee:!!c.melee,circle:!!c.circle,hyper:hyper,yamato:false};
+    bullet:c.bullet,wallPierce:!!c.pierce,enemyPierce:!!(c.pierce||c.enemyPierce),melee:!!c.melee,circle:!!c.circle,disc:!!c.disc,hyper:hyper,yamato:false};
   if(u.key==="dragon1") s.atk=c.atk+(c.atkMax-c.atk)*(1-clamp(u.hp/u.maxHp,0,1));
   if(u.key==="takahashi"){
     var st=clamp(u.stage||1,1,6)-1; // ステージ1〜6：ATK+220・SPD+30・射程+60／段
@@ -8557,7 +8581,10 @@ function koStats(u){
   // K-Tha集中モード（覚醒含む）：味方全員のダメージ+10%
   for(var i=0;i<KO.units.length;i++){ var a=KO.units[i];
     if(a.team===u.team&&a.alive&&a.key==="ktha"&&(a.mode==="focus"||KO.t<a.awakenUntil)){ s.atk*=1.10; break; } }
-  if(KO.t<u.atkBuffUntil) s.atk*=1+u.atkBuffPct/100;
+  if(KO.t<u.atkBuffUntil) s.atk*=1+u.atkBuffPct/100; // cota蝶到達後のATK1.5倍（50%）など
+  // OKZKと彼女：距離1250未満の間、二人のATK共に25%上昇
+  if(u.key==="okzk"){ var gf1=girlfriendOf(u); if(gf1&&dist(u.x,u.y,gf1.x,gf1.y)<1250) s.atk*=1.25; }
+  if(u.isGirlfriend){ var ow1=ownerOf(u); if(ow1&&ow1.alive&&dist(u.x,u.y,ow1.x,ow1.y)<1250) s.atk*=1.25; }
   if(u.key==="takahiro"&&KO.t<u.yamatoUntil){
     // 《大和魂モード》の通常攻撃は半円（円形状）攻撃：半径＝射程×15%、円周角＝射程×10%（上限180度）
     // 通常は射程1000で半径150・100度、ハイチャー中は射程2500で半径375・180度
@@ -8578,6 +8605,7 @@ function koMoveSpeed(u){
   if(KO.t<u.slowUntil) pct-=u.slowPct;
   if(KO.t<u.spdFlatUntil) flat+=u.spdFlatAmt; // ayumu命中+450／K-Tha集中の味方+500
   if(KO.t<u.ultFlatUntil) flat+=400; // ayumuウルト自身+400
+  if(KO.t<u.okzkHyperSpdUntil) pct+=100; // OKZKハイチャウルト：自分と彼女のSPD×2
   return Math.max(0,(s.spd+flat)*0.2*(1+pct/100));
 }
 function applySlow(e,pct,dur){
@@ -8594,7 +8622,7 @@ function addSweep(x,y,r,color,angle,dur,arc){
   if(KO.effects.length>24) KO.effects.shift();
 }
 function addGhost(u,life){
-  KO.ghosts.push({x:u.x,y:u.y,key:u.key,team:u.team,born:KO.t,until:KO.t+(life||0.4)});
+  KO.ghosts.push({x:u.x,y:u.y,key:u.key,team:u.team,butterfly:!!u.butterfly,born:KO.t,until:KO.t+(life||0.4)});
   if(KO.ghosts.length>60) KO.ghosts.shift();
 }
 function koSilenced(u){ return KO.t<u.silenceUntil||KO.t<u.rootUntil; }
@@ -8610,6 +8638,7 @@ function chargeGauges(src,dmg){
     return;
   }
   if(src.key==="ktha") return; // チャージ率なし（時間制のみ）
+  if(src.isGirlfriend) return; // OKZKの彼女はチャージなし
   // ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率
   var c=KO_CHARS[src.key], rateUlt=(c.charge!=null?c.charge:1);
   var rateHyper=(c.chargeHyper!=null?c.chargeHyper:rateUlt);
@@ -8620,6 +8649,8 @@ function chargeGauges(src,dmg){
 function applyDamage(src,target,raw,opts){
   opts=opts||{};
   if(!target.alive||raw<=0) return 0;
+  // OKZK／彼女は魅了状態の敵へのダメージ+20%
+  if(src&&(src.key==="okzk"||src.isGirlfriend)&&src.team!==target.team&&KO.t<target.charmUntil) raw*=1.2;
   var dmg=opts.fixed?raw:Math.max(1,raw-koStats(target).dfd*0.15);
   var dealt=dmg;
   if(target.harukiShield>0){ var a=Math.min(target.harukiShield,dmg); target.harukiShield-=a; dmg-=a; }
@@ -8629,12 +8660,32 @@ function applyDamage(src,target,raw,opts){
   if(src&&src.team!==target.team){
     chargeGauges(src,dealt);
     if(src.key==="haruki"&&KO.t<src.hyperUntil) healUnit(src,dealt*0.3);
+    if(src.key==="cota"&&KO.t<src.cotaLifestealUntil&&src.alive) healUnit(src,dealt*0.5); // ハイチャウルト到達後1.5秒：与ダメージの50%回復
     if(src.key==="ayumu"){ src.spdFlatAmt=Math.max(KO.t<src.spdFlatUntil?src.spdFlatAmt:0,450); src.spdFlatUntil=KO.t+1.5; }
     if(opts.koikuHyperDot) target.dots.push({srcId:src.id,until:KO.t+4,dps:250}); // 4秒かけて固定1000（累積可）
   }
   addFloat(target.x,target.y-58,String(Math.round(dealt)),target.team===KO.myTeam?"#ff5252":"#ffffff");
   if(target.hp<=0&&target.alive){
-    target.hp=0; target.alive=false; target.dash=null;
+    // OKZK：彼女がいる時に倒されると、彼女が死に、彼女がいた場所にHP50%で復活する
+    if(target.key==="okzk"){
+      var gf=girlfriendOf(target);
+      if(gf){
+        gf.alive=false; gf.hp=0; gf.dash=null;
+        target.x=gf.x; target.y=gf.y; target.hp=target.maxHp*0.5; target.dash=null; target.butterfly=false;
+        koLog("彼女が身代わりになって、OKZKがHP50%で復活した！");
+        addFloat(target.x,target.y-92,"彼女が身代わりに…！","#ff5c8a");
+        addSweep(target.x,target.y,180,"#ff5c8a",target.facing,0.5);
+        return dealt;
+      }
+    }
+    target.hp=0; target.alive=false; target.dash=null; target.butterfly=false;
+    if(target.key==="cota"){
+      // 倒された場所に花を1つ残す（次のラウンドの初回ウルトで回収）
+      KO.flowers=KO.flowers.filter(function(f){ return f.ownerId!==target.id; });
+      KO.flowers.push({x:target.x,y:target.y,team:target.team,ownerId:target.id});
+      koLog("CoTaが倒れ、その場所に花が残った");
+      addFloat(target.x,target.y-92,"花が残った","#f48fb1");
+    }
     koLog(koName(target.key)+" が倒れた！");
     addFloat(target.x,target.y-90,"KO!","#ffd54f");
   }
@@ -8673,7 +8724,7 @@ function circleAttack(s){
   return {r:s.range*0.15, arc:Math.min(Math.PI, s.range*0.10*Math.PI/180)};
 }
 /* 攻撃が実際に届く距離（オートエイム・CPUの発射判断用） */
-function koReach(s){ return s.circle?circleAttack(s).r:s.range*0.8; }
+function koReach(s){ return s.circle?circleAttack(s).r:(s.disc?s.range:s.range*0.8); } // cotaの円盤は射程620の最先端まで飛ぶ
 function angleDiff(a,b){
   var d=(a-b)%(Math.PI*2);
   if(d>Math.PI) d-=Math.PI*2;
@@ -8707,6 +8758,14 @@ function meleeHit(u,angle,s){
   });
   return hit;
 }
+/* cotaの円盤：射程620の最先端（攻撃開始時の位置）まで進んで戻る。速さは距離Aで (640-A)^(5/6)×10。
+   行きと戻りでそれぞれ1回ずつダメージ（発射した瞬間のATK）。壁に当たるとその時点で戻る。 */
+function spawnDisc(u,angle,atk,hyper,dmgMul){
+  KO.projectiles.push({id:KO.uidC++,kind:"cota-disc",x:u.x,y:u.y,team:u.team,ownerId:u.id,
+    atk:atk*dmgMul,hyper:hyper,phase:"out",
+    tipX:u.x+Math.cos(angle)*KO_CHARS.cota.range,tipY:u.y+Math.sin(angle)*KO_CHARS.cota.range,
+    hitOut:{},hitBack:{},rot:0,bounces:0,hitIds:{},allyHitIds:{}});
+}
 function tryFire(u,input){
   if(!u.alive||u.dash||koSilenced(u)) return false;
   if(u.ammo<1||KO.t<u.nextShotAt) return false;
@@ -8718,6 +8777,14 @@ function tryFire(u,input){
   if(s.melee){
     meleeHit(u,angle,s);
     if(s.yamato) KO.pendingHits.push({at:KO.t+0.18,unitId:u.id,angle:angle}); // 大和魂モード：2連射
+    return true;
+  }
+  if(u.key==="cota"){
+    // リロードは1つだけ：円盤が戻るまで次は撃てない（ammoは戻った時に回復）。
+    // ハイチャー中は0.2秒後にもう1枚（ダメージ50%）。通常攻撃中でもスキル・ガジェットは使える。
+    u.discsOut+=s.hyper?2:1;
+    spawnDisc(u,angle,s.atk,s.hyper,1);
+    if(s.hyper) KO.pendingDiscs.push({at:KO.t+0.2,unitId:u.id,angle:angle,atk:s.atk});
     return true;
   }
   var atk=s.atk;
@@ -8735,15 +8802,17 @@ function tryFire(u,input){
     reflect:u.key==="koshii",allyEffect:u.key==="ktha",
     slowPct:(u.key==="takahashi"&&s.hyper)?40:((u.key==="ayumu"&&s.hyper)?20:0),
     slowDur:2,
+    charm:(u.key==="okzk"||u.isGirlfriend), // OKZK／彼女：当たった敵を8秒魅了
+    hyperSilence:((u.key==="okzk"&&s.hyper)||(u.isGirlfriend&&ownerOf(u)&&KO.t<ownerOf(u).hyperUntil)), // ハイチャー中は当たった敵が0.5秒沈黙
     koikuHyperDot:(u.key==="koiku"&&s.hyper)});
   return true;
 }
-function startDash(u,tx,ty,speed,kind,wallPierce){
+function startDash(u,tx,ty,speed,kind,wallPierce,opts){
   var d=dist(u.x,u.y,tx,ty);
-  u.dash={tx:tx,ty:ty,speed:Math.max(1,speed),kind:kind,wallPierce:!!wallPierce};
-  if(d<4){ var k=kind; u.dash=null; dashArrive(u,k); }
+  u.dash={tx:tx,ty:ty,speed:Math.max(1,speed),kind:kind,wallPierce:!!wallPierce,hitIds:{},flower:!!(opts&&opts.flower)};
+  if(d<4){ var dsh=u.dash; u.dash=null; dashArrive(u,kind,dsh); }
 }
-function dashArrive(u,kind){
+function dashArrive(u,kind,dsh){
   if(kind==="takahiro-ult"){
     var near=null,bd=1e18;
     enemiesOf(u).forEach(function(e){ var d=dist(u.x,u.y,e.x,e.y); if(d<bd){bd=d;near=e;} });
@@ -8756,6 +8825,23 @@ function dashArrive(u,kind){
     u.yamatoUntil=KO.t+KO_CFG.yamatoDur;
     koLog(koName(u.key)+" が《大和魂モード》に入った！");
     addFloat(u.x,u.y-92,"大和魂モード","#ffd54f");
+  } else if(kind==="cota-butterfly"){
+    u.butterfly=false;
+    var hyperB=KO.t<u.hyperUntil;
+    // 到達後1秒間ATK1.5倍＋失ったHPの10%回復（花を回収した場合はATK1.5倍が1.5秒）
+    var buffDur=(dsh&&dsh.flower)?1.5:1;
+    u.atkBuffPct=Math.max(KO.t<u.atkBuffUntil?u.atkBuffPct:0,50);
+    u.atkBuffUntil=Math.max(u.atkBuffUntil,KO.t+buffDur);
+    healUnit(u,(u.maxHp-u.hp)*0.1);
+    if(hyperB) u.cotaLifestealUntil=KO.t+1.5; // ハイチャー：到達後1.5秒、与ダメージの50%回復
+    if(dsh&&dsh.flower){
+      KO.flowers=KO.flowers.filter(function(f){ return f.ownerId!==u.id; });
+      koLog("CoTaが花を回収した！ 1.5秒間ATK1.5倍");
+      addFloat(u.x,u.y-92,"花を回収！ ATK1.5倍","#f48fb1");
+      addSweep(u.x,u.y,170,"#f48fb1",u.facing,0.5);
+    } else {
+      addFloat(u.x,u.y-92,"ATK1.5倍","#ffb74d");
+    }
   } else if(kind==="dragon-ult"){
     addSweep(u.x,u.y,350,"#ff8a65",u.facing,0.45);
     enemiesOf(u).forEach(function(e){
@@ -8771,11 +8857,17 @@ function koStageName(stage){
   return names[clamp(stage,1,6)-1];
 }
 function tryUlt(u,input){
-  if(!u.alive||u.dash) return false;
+  if(!u.alive||u.dash||u.isGirlfriend) return false;
   var always=u.key==="koshii"; // 常時発動型は行動不能状態でも発動できる
   if(!always&&koSilenced(u)) return false;
-  if(u.ult<KO_CFG.ultMax) return false;
+  // cota：蝶ダッシュの残り回数がある間はゲージなしで使える（使い始めるとチャージは0になる）
+  var cotaCharges=u.key==="cota"&&u.ultCharges>0;
+  if(!cotaCharges&&u.ult<KO_CFG.ultMax) return false;
   var hyper=KO.t<u.hyperUntil;
+  if(u.key==="cota"){
+    if(u.ultCharges<=0){ u.ultCharges=3; } // 1回のチャージで3回まで
+    u.ultCharges-=1;
+  }
   u.ult=0; u.revealedUntil=KO.t+KO_CFG.revealTime;
   // ウルトもタップ（方向未指定）なら射程内の一番近い見えている敵へオートエイム
   var ultRange=koUltRange(u.key);
@@ -8893,11 +8985,72 @@ function tryUlt(u,input){
       addFloat(u.x,u.y-92,"カラオケモード","#f48fb1");
     }
     addSweep(u.x,u.y,340,hyper?"#e879f9":(u.mode==="focus"?"#90caf9":"#f48fb1"),u.facing,0.5);
+  } else if(u.key==="cota"){
+    // ポイント型・壁貫通：エイムした場所へ蝶に変身して飛ぶ（300/秒、ハイチャー中は2.5倍）。
+    // オートエイムは一番近い敵の場所。花があるラウンドの初回は花の場所へ飛んで回収する。
+    var flower=null;
+    if(u.flowerPending){
+      for(var fi=0;fi<KO.flowers.length;fi++) if(KO.flowers[fi].ownerId===u.id) flower=KO.flowers[fi];
+    }
+    u.flowerPending=false;
+    var tx3,ty3;
+    if(flower){ tx3=flower.x; ty3=flower.y; }
+    else if(resolved.target){ tx3=resolved.target.u.x; ty3=resolved.target.u.y; }
+    else {
+      var dd3=resolved.auto?600:(input.aimDist>0?input.aimDist:600);
+      tx3=u.x+Math.cos(angle)*dd3; ty3=u.y+Math.sin(angle)*dd3;
+    }
+    tx3=clamp(tx3,50,KO_CFG.mapW-50); ty3=clamp(ty3,50,KO_CFG.mapH-50);
+    u.facing=Math.atan2(ty3-u.y,tx3-u.x);
+    u.butterfly=true; u.lastGhostAt=0;
+    koLog(koName(u.key)+" が蝶になって飛んだ！（残り"+u.ultCharges+"回）");
+    startDash(u,tx3,ty3,hyper?750:300,"cota-butterfly",true,{flower:!!flower});
+  } else if(u.key==="okzk"){
+    var gf2=girlfriendOf(u);
+    if(gf2){
+      // 彼女がいる時：自分と彼女の失ったHPの30%をそれぞれ回復＋リロード全回復
+      healUnit(u,(u.maxHp-u.hp)*0.3);
+      healUnit(gf2,(gf2.maxHp-gf2.hp)*0.3);
+      u.ammo=koAmmoMax(u.key); u.reloadAcc=0;
+      gf2.ammo=koAmmoMax(gf2.key); gf2.reloadAcc=0;
+      koLog("OKZKのウルト！ 二人とも回復＋リロード全回復");
+      addFloat(u.x,u.y-92,"二人で回復","#ff5c8a");
+      addSweep(u.x,u.y,220,"#ff5c8a",u.facing,0.5);
+    } else {
+      // 彼女を隣に召喚する（永久・1人だけ・NPC）
+      var gf3=girlfriendUnit(u);
+      if(!gf3){
+        gf3=makeUnit(KO.uidC++*1000+u.id,u.team,u.slot,"okzk_gf","npc","彼女");
+        gf3.isGirlfriend=true; gf3.ownerId=u.id;
+        KO.units.push(gf3);
+      }
+      var placedG=false;
+      for(var ga=0;ga<12&&!placedG;ga++){
+        var gang=u.facing+Math.PI/2+ga*Math.PI/6;
+        var gx=clamp(u.x+Math.cos(gang)*100,50,KO_CFG.mapW-50), gy=clamp(u.y+Math.sin(gang)*100,50,KO_CFG.mapH-50);
+        if(!koBlocked(gx,gy,gf3)){ gf3.x=gx; gf3.y=gy; placedG=true; }
+      }
+      if(!placedG){ gf3.x=u.x; gf3.y=u.y; }
+      gf3.hp=gf3.maxHp; gf3.alive=true; gf3.shield=0; gf3.dash=null; gf3.cpu=null;
+      gf3.ammo=koAmmoMax(gf3.key); gf3.reloadAcc=0; gf3.nextShotAt=0;
+      gf3.silenceUntil=0; gf3.rootUntil=0; gf3.slowPct=0; gf3.slowUntil=0; gf3.charmUntil=0;
+      gf3.ult=0; gf3.hyperGauge=0; gf3.hyperUntil=0; gf3.gadgetReadyAt=KO.t+9999;
+      gf3.facing=u.facing; gf3.lastHurtAt=-99; gf3.revealedUntil=KO.t+KO_CFG.revealTime;
+      koLog("OKZKが彼女を召喚した！");
+      addFloat(gf3.x,gf3.y-92,"彼女が来た！","#ff5c8a");
+      addSweep(gf3.x,gf3.y,200,"#ff5c8a",u.facing,0.5);
+    }
+    if(hyper){
+      // ハイチャウルト：自分と彼女のSPD×2（ハイチャー中）
+      u.okzkHyperSpdUntil=u.hyperUntil;
+      var gf4=girlfriendOf(u); if(gf4) gf4.okzkHyperSpdUntil=u.hyperUntil;
+      addFloat(u.x,u.y-124,"二人ともSPD×2","#e879f9");
+    }
   }
   return true;
 }
 function tryGadget(u,input){
-  if(!u.alive||u.dash) return false;
+  if(!u.alive||u.dash||u.isGirlfriend) return false;
   if(KO.t<u.gadgetReadyAt) return false;
   var always=u.key==="haruki"||u.key==="ktha"; // 常時発動型は行動不能状態でも発動できる
   if(!always&&koSilenced(u)) return false;
@@ -8943,12 +9096,40 @@ function tryGadget(u,input){
   } else if(u.key==="ktha"){
     u.shield+=30;
     addFloat(u.x,u.y-92,"シールド30","#4dd0e1");
+  } else if(u.key==="cota"){
+    u.shield+=1000;
+    addFloat(u.x,u.y-92,"シールド1000","#4dd0e1");
+  } else if(u.key==="okzk"){
+    applySpdBuff(u,15,4); // SPD15%上昇（4秒）
+    var gf5=girlfriendOf(u);
+    if(gf5){
+      // 彼女を自分の近くへ引き寄せ、半径100以内の敵を2秒沈黙させる
+      addGhost(gf5,0.5);
+      var placed5=false;
+      for(var ga5=0;ga5<12&&!placed5;ga5++){
+        var gang5=u.facing+Math.PI/2+ga5*Math.PI/6;
+        var gx5=clamp(u.x+Math.cos(gang5)*100,50,KO_CFG.mapW-50), gy5=clamp(u.y+Math.sin(gang5)*100,50,KO_CFG.mapH-50);
+        if(!koBlocked(gx5,gy5,gf5)){ gf5.x=gx5; gf5.y=gy5; placed5=true; }
+      }
+      if(!placed5){ gf5.x=u.x; gf5.y=u.y; }
+      gf5.dash=null;
+      enemiesOf(u).forEach(function(e){
+        if(dist(u.x,u.y,e.x,e.y)<=100+e.r){
+          e.silenceUntil=Math.max(e.silenceUntil,KO.t+2);
+          addFloat(e.x,e.y-92,"沈黙","#ce93d8");
+        }
+      });
+      addSweep(u.x,u.y,100,"#ff5c8a",u.facing,0.45);
+      addFloat(u.x,u.y-92,"彼女を引き寄せた","#ff5c8a");
+    } else {
+      addFloat(u.x,u.y-92,"SPD+15%","#69f0ae");
+    }
   }
   koLog(koName(u.key)+" のガジェット！");
   return true;
 }
 function tryHyper(u){
-  if(!u.alive||u.dash) return false;
+  if(!u.alive||u.dash||u.isGirlfriend) return false;
   if(u.hyperGauge<KO_CFG.hyperMax||KO.t<u.hyperUntil) return false;
   u.hyperGauge=0; u.hyperUntil=KO.t+KO_CFG.hyperDur;
   u.revealedUntil=KO.t+KO_CFG.revealTime;
@@ -8973,7 +9154,10 @@ var KO_CPU_PROFILE={
   takahashi:{desired:580,retreat:0.30,bush:60,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
   koshii:  {desired:700,retreat:0.34,bush:130,ally:0,strafe:170,aimErr:0.008,lead:0.95,cover:110},
   ayumu:   {desired:520,retreat:0.32,bush:50,ally:430,strafe:300,aimErr:0.019,lead:0.9,cover:50},
-  ktha:    {desired:380,retreat:0.30,bush:40,ally:380,strafe:190,aimErr:0.030,lead:0.8,cover:40}
+  ktha:    {desired:380,retreat:0.30,bush:40,ally:380,strafe:190,aimErr:0.030,lead:0.8,cover:40},
+  cota:    {desired:430,retreat:0.32,bush:80,ally:0,strafe:210,aimErr:0.028,lead:0.8,cover:70},
+  okzk:    {desired:600,retreat:0.30,bush:60,ally:0,strafe:190,aimErr:0.024,lead:0.85,cover:60},
+  okzk_gf: {desired:560,retreat:0.38,bush:40,ally:430,strafe:170,aimErr:0.030,lead:0.8,cover:50}
 };
 function cpuProfile(u){ return KO_CPU_PROFILE[u.key]||KO_CPU_PROFILE.takahiro; }
 function cpuHpFrac(u){ return u.hp/Math.max(1,u.maxHp); }
@@ -8990,7 +9174,8 @@ function cpuPickTarget(u,c){
     if(s.wallPierce||!koLosBlocked(u.x,u.y,e.x,e.y)) score+=95;    // 見通せる
     if(KO.t<e.hyperUntil) score+=90;                               // ハイチャー中は先に落とす
     if(e.ult>=KO_CFG.ultMax) score+=55;                            // ウルト持ちを警戒
-    if(e.key==="haruki"||e.key==="ayumu"||e.key==="ktha") score+=55; // 柔らかい支援役
+    if(e.key==="haruki"||e.key==="ayumu"||e.key==="ktha"||e.key==="cota") score+=55; // 柔らかい支援役
+    if(e.isGirlfriend) score+=60;                                  // 彼女を落とせばOKZKの身代わり復活を防げる
     if(e.key==="dragon1"&&cpuHpFrac(e)>0.5) score-=70;             // 硬いタンクは後回し
     alliesOf(u).forEach(function(a){ if(a!==u&&a.cpu&&a.cpu.targetId===e.id) score+=65; });
     if(c.targetId===e.id) score+=70;                               // 狙いをコロコロ変えない
@@ -9027,6 +9212,8 @@ function cpuDesiredDist(u,s,target,c){
   if(u.key==="takahashi") want=koReach(s)*0.84;                    // ステージで伸びる射程に合わせる
   if(u.key==="koshii"&&hyper) want=1150;                           // ハイチャ射程2倍で遠くから狙撃
   if(u.key==="ktha"&&alliesOf(u).length<2) want=430;
+  if(u.key==="cota") want=430;                                     // 円盤620の中距離で行き帰りを当てる
+  if(u.key==="okzk") want=600;
   if(target){
     var eReach=koReach(koStats(target.u)), myReach=koReach(s);
     // 自分のほうが長射程なら、相手の射程の外から撃つ
@@ -9034,8 +9221,8 @@ function cpuDesiredDist(u,s,target,c){
     // 相手が近接（dragon1・大和魂）なら間合いを広げる
     if((target.u.key==="dragon1"||KO.t<target.u.yamatoUntil)&&!s.melee) want=Math.max(want,eReach+260);
   }
-  if(u.ammo<1) want+=280;                                          // 弾切れは下がってリロード
-  else if(u.ammo<2&&!s.melee) want+=90;
+  if(u.ammo<1&&!(u.key==="cota"&&u.discsOut>0)) want+=280;          // 弾切れは下がってリロード（cotaの円盤飛行中は除く）
+  else if(u.ammo<2&&!s.melee&&u.key!=="cota") want+=90;
   var aliveA=alliesOf(u).length, aliveE=enemiesOf(u).length;
   if(aliveA<aliveE) want+=130;                                     // 人数不利は慎重に
   if(aliveA>aliveE&&!s.melee) want-=60;                            // 人数有利は押し込む
@@ -9090,6 +9277,9 @@ function cpuScorePoint(u,c,x,y,target,want,s){
     if(p.ally>0) score-=Math.abs(nd-p.ally)*0.34;
     else if(nd<185) score-=(185-nd)*0.8;
   }
+  // 彼女はOKZKの近くにいてATK+25%（距離1250未満）を保つ。OKZKも彼女から離れすぎない
+  if(u.isGirlfriend){ var ow2=ownerOf(u); if(ow2&&ow2.alive) score-=Math.max(0,dist(x,y,ow2.x,ow2.y)-650)*0.45; }
+  if(u.key==="okzk"){ var gf6=girlfriendOf(u); if(gf6) score-=Math.max(0,dist(x,y,gf6.x,gf6.y)-900)*0.2; }
   // koshiiは地雷を置きたい場所（草むら・壁際）へ寄る
   if(u.key==="koshii"&&KO.t>=u.gadgetReadyAt&&(koInBush(x,y)||inAny(x,y,KO_WALLS,90))) score+=55;
   // 敵の地雷を踏まない
@@ -9282,6 +9472,33 @@ function cpuDecideSpecials(u,c,target,s){
     }
     if(hyperReady&&!p.hyper&&e&&d<620) p.hyper=true;
     if(gadgetReady&&(koSilenced(u)||(e&&d<580)||(hp<0.72&&e&&d<840))) p.gadget=true;
+  } else if(u.key==="cota"){
+    var ultAvail=u.ultCharges>0||ultReady;
+    if(ultAvail&&u.flowerPending&&e&&d<980){
+      p.ult=true; aimAtTarget(2000);                               // 花を回収してATK1.5倍で戦う
+    } else if(ultAvail&&e){
+      if(hp<0.35&&d<520){                                          // 危ない時は蝶で離脱
+        p.ult=true;
+        p.aim=Math.atan2(u.y-e.y,u.x-e.x); p.aimDist=760;
+      } else if(d<780&&(u.ammo<1||cpuHpFrac(e)<0.45||hyperActive)){
+        if(hyperReady) p.hyper=true;                               // ハイチャ蝶は速くて吸血付き
+        p.ult=true; aimAtTarget(2000);                             // 蝶で飛び込んで接触＋ATK1.5倍
+      }
+    }
+    if(hyperReady&&!p.hyper&&e&&d<620) p.hyper=true;              // 円盤2枚＋SPD-70%
+    if(gadgetReady&&hp<0.62&&e&&d<720) p.gadget=true;             // シールド1000
+  } else if(u.key==="okzk"){
+    var gf7=girlfriendOf(u);
+    if(ultReady){
+      if(!gf7){ if(hyperReady&&e&&d<820) p.hyper=true; p.ult=true; } // 彼女を召喚
+      else if((u.maxHp-u.hp)+(gf7.maxHp-gf7.hp)>1900||hp<0.42){
+        if(hyperReady&&e&&d<820) p.hyper=true;                     // ハイチャウルトで二人ともSPD×2
+        p.ult=true;                                                // 二人で回復＋リロード全回復
+      }
+    }
+    if(hyperReady&&!p.hyper&&gf7&&e&&d<800) p.hyper=true;         // 二人の攻撃で0.5秒沈黙
+    if(gadgetReady&&gf7&&e&&(d<210||dist(u.x,u.y,gf7.x,gf7.y)>950)) p.gadget=true; // 引き寄せ＋半径100沈黙
+    else if(gadgetReady&&!gf7&&e&&d<420&&hp<0.5) p.gadget=true;   // SPD+15%で離脱
   }
   // 死に際にハイチャーを抱えたまま倒れない
   if(hyperReady&&!p.hyper&&hp<0.3&&e&&d<900&&u.key!=="takahiro") p.hyper=true;
@@ -9407,11 +9624,14 @@ function cpuInput(u,dt){
     var ml=Math.sqrt(input.mx*input.mx+input.my*input.my);
     if(ml>1){ input.mx/=ml; input.my/=ml; }
   }
-  // 詰まり回避：動きたいのに進めていない場合は横へ回り込む
+  // 詰まり回避：動きたいのに進めていない場合は横へ回り込む。
+  // 0.5秒の窓で移動量を見る（毎フレーム判定だと移動速度360未満のキャラを詰まりと誤判定する）
   if(c.lastX==null){ c.lastX=u.x; c.lastY=u.y; c.stuckT=0; }
-  if(dist(u.x,u.y,c.lastX,c.lastY)<6&&(input.mx||input.my)) c.stuckT+=dt; else c.stuckT=0;
-  c.lastX=u.x; c.lastY=u.y;
-  if(c.stuckT>0.65){ c.unstickUntil=KO.t+0.85; c.stuckT=0; c.strafeDir*=-1; }
+  c.stuckT+=dt;
+  if(c.stuckT>=0.5){
+    if((input.mx||input.my)&&dist(u.x,u.y,c.lastX,c.lastY)<20){ c.unstickUntil=KO.t+0.85; c.strafeDir*=-1; }
+    c.lastX=u.x; c.lastY=u.y; c.stuckT=0;
+  }
   if(c.unstickUntil&&KO.t<c.unstickUntil){
     var px=-input.my*c.strafeDir, py=input.mx*c.strafeDir;
     if(px||py){ input.mx=px; input.my=py; }
@@ -9510,12 +9730,20 @@ function stepUnit(u,input,dt){
   // 移動
   if(u.dash){
     var dsh=u.dash, dx=dsh.tx-u.x, dy=dsh.ty-u.y, d=Math.sqrt(dx*dx+dy*dy), step=dsh.speed*dt;
-    if(d<=Math.max(step,2)){ u.x=dsh.tx; u.y=dsh.ty; u.dash=null; dashArrive(u,dsh.kind); }
+    if(d<=Math.max(step,2)){ u.x=dsh.tx; u.y=dsh.ty; u.dash=null; dashArrive(u,dsh.kind,dsh); }
     else {
       var nx=u.x+dx/d*step, ny=u.y+dy/d*step;
       var wallHit=!dsh.wallPierce&&inAny(nx,ny,KO_WALLS,KO_CFG.unitR*0.5);
-      if(wallHit){ u.dash=null; dashArrive(u,dsh.kind); }
+      if(wallHit){ u.dash=null; dashArrive(u,dsh.kind,dsh); }
       else { u.x=clamp(nx,40,KO_CFG.mapW-40); u.y=clamp(ny,40,KO_CFG.mapH-40); u.facing=Math.atan2(dy,dx); }
+    }
+    if(dsh.kind==="cota-butterfly"&&u.alive){
+      // 蝶の間は残影を残し、当たった敵に1500ダメージ（1回のダッシュで敵1人につき1回）
+      if(KO.t-u.lastGhostAt>=0.05){ u.lastGhostAt=KO.t; addGhost(u,0.42); }
+      enemiesOf(u).forEach(function(e){
+        if(dsh.hitIds[e.id]) return;
+        if(dist(u.x,u.y,e.x,e.y)<=u.r*0.4+e.r){ dsh.hitIds[e.id]=1; applyDamage(u,e,1500,{}); }
+      });
     }
   } else if(!koRooted(u)){
     var mx=input.mx||0, my=input.my||0, ml=Math.sqrt(mx*mx+my*my);
@@ -9529,11 +9757,12 @@ function stepUnit(u,input,dt){
     }
   }
   // リロード：攻撃していない時（次の弾までの時間を過ぎたら）1.25秒÷リロード率ごとに1弾
-  if(u.ammo<KO_CFG.ammoMax&&KO.t>=u.nextShotAt){
+  // cotaはリロード1つだけ・特殊で、円盤が戻ってきた時にすぐに撃てるようになる（時間では回復しない）
+  if(u.key!=="cota"&&u.ammo<koAmmoMax(u.key)&&KO.t>=u.nextShotAt){
     u.reloadAcc+=dt;
     var interval=KO_CFG.reloadBase/koStats(u).reload;
-    while(u.reloadAcc>=interval&&u.ammo<KO_CFG.ammoMax){ u.reloadAcc-=interval; u.ammo+=1; }
-    if(u.ammo>=KO_CFG.ammoMax) u.reloadAcc=0;
+    while(u.reloadAcc>=interval&&u.ammo<koAmmoMax(u.key)){ u.reloadAcc-=interval; u.ammo+=1; }
+    if(u.ammo>=koAmmoMax(u.key)) u.reloadAcc=0;
   }
   // 時間制チャージ：takahashiは毎秒両ゲージ+1、K-Thaはウルト5秒・ハイチャ20秒で満タン（毎秒+1ずつ）
   if(u.key==="takahashi"||u.key==="ktha"){
@@ -9566,9 +9795,57 @@ function stepUnit(u,input,dt){
     u.dots=keep;
   }
 }
+/* cotaの円盤1枚分の移動。戻ってきたらtrue（消滅）。速さ=(640-A)^(5/6)×10（A=Cotaとの距離） */
+function stepDisc(p,dt){
+  var owner=unitById(p.ownerId);
+  if(!owner||!owner.alive){ // 死んだら円盤も消える
+    if(owner) owner.discsOut=Math.max(0,owner.discsOut-1);
+    return true;
+  }
+  p.rot=(p.rot||0)+dt*14;
+  var remain=dt;
+  while(remain>0){
+    var A=dist(p.x,p.y,owner.x,owner.y);
+    var speed=A<640?Math.pow(640-A,5/6)*10:900;
+    speed=Math.max(speed,110);
+    var sub=Math.min(remain,30/speed), stepLen=speed*sub;
+    remain-=sub;
+    if(p.phase==="out"){
+      var dx=p.tipX-p.x, dy=p.tipY-p.y, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<=stepLen){ p.x=p.tipX; p.y=p.tipY; p.phase="back"; }
+      else {
+        var nx=p.x+dx/d*stepLen, ny=p.y+dy/d*stepLen;
+        if(inAny(nx,ny,KO_WALLS,10)){ p.phase="back"; } // 壁に当たったらその時点で戻る
+        else { p.x=nx; p.y=ny; }
+      }
+    } else {
+      var bx=owner.x-p.x, by=owner.y-p.y, bd=Math.sqrt(bx*bx+by*by);
+      if(bd<=Math.max(stepLen,owner.r)){
+        owner.discsOut=Math.max(0,owner.discsOut-1);
+        if(owner.discsOut<=0) owner.ammo=koAmmoMax(owner.key); // 戻ってきたらすぐに撃てる
+        return true;
+      }
+      p.x+=bx/bd*stepLen; p.y+=by/bd*stepLen; // 戻りは壁を越えてCotaの元へ
+    }
+    // 敵に当たる間、行きと戻りでそれぞれ1回のみダメージ
+    var hitSet=p.phase==="out"?p.hitOut:p.hitBack;
+    for(var i=0;i<KO.units.length;i++){
+      var e=KO.units[i];
+      if(!e.alive||e.team===p.team||hitSet[e.id]) continue;
+      if(dist(p.x,p.y,e.x,e.y)<=75+e.r*0.82){
+        hitSet[e.id]=1;
+        applyDamage(owner,e,p.atk,{});
+        if(p.hyper&&e.alive) applySlow(e,70,2); // ハイチャー：当たった敵のSPD-70%（2秒）
+      }
+    }
+    if(!owner.alive){ owner.discsOut=Math.max(0,owner.discsOut-1); return true; }
+  }
+  return false;
+}
 function stepProjectiles(dt){
   var keep=[];
   KO.projectiles.forEach(function(p){
+    if(p.kind==="cota-disc"){ if(!stepDisc(p,dt)) keep.push(p); return; }
     var speed=Math.sqrt(p.vx*p.vx+p.vy*p.vy), remain=speed*dt, dead=false;
     while(remain>0&&!dead){
       var step=Math.min(remain,34), prevX=p.x, prevY=p.y;
@@ -9621,6 +9898,8 @@ function stepProjectiles(dt){
             if(owner&&owner.key==="koiku"&&p.throughWall) atk*=0.5; // 壁貫通時はダメージ半減
             applyDamage(owner,e,atk,{koikuHyperDot:p.koikuHyperDot});
             if(p.slowPct&&e.alive) applySlow(e,p.slowPct,p.slowDur||2);
+            if(p.charm&&e.alive){ e.charmUntil=KO.t+8; addFloat(e.x,e.y-92,"魅了","#ff5c8a"); } // OKZK／彼女：8秒魅了
+            if(p.hyperSilence&&e.alive) e.silenceUntil=Math.max(e.silenceUntil,KO.t+0.5); // ハイチャー中：0.5秒沈黙
           }
           if(!p.enemyPierce){ dead=true; break; }
         }
@@ -9631,9 +9910,9 @@ function stepProjectiles(dt){
   });
   KO.projectiles=keep;
 }
-function aliveCount(team){ return KO.units.filter(function(u){ return u.team===team&&u.alive; }).length; }
+function aliveCount(team){ return KO.units.filter(function(u){ return u.team===team&&u.alive&&!u.isGirlfriend; }).length; }
 function teamHpRatio(team){
-  var a=0,b=0; KO.units.forEach(function(u){ if(u.team===team){ a+=Math.max(0,u.hp); b+=u.maxHp; } });
+  var a=0,b=0; KO.units.forEach(function(u){ if(u.team===team&&!u.isGirlfriend){ a+=Math.max(0,u.hp); b+=u.maxHp; } });
   return b?a/b:0;
 }
 function endRound(winner,reason){
@@ -9641,7 +9920,8 @@ function endRound(winner,reason){
   KO.phase="roundEnd"; KO.phaseT=KO_CFG.roundEndTime; KO.roundWinner=winner;
   KO.banner=winner==null?"引き分け":(winner===KO.myTeam?"ラウンド勝利！":"ラウンド敗北");
   koLog("ラウンド"+KO.round+"終了："+(winner==null?"引き分け":(winner===0?"左チーム":"右チーム")+"の勝ち")+"（"+reason+"） スコア "+KO.score[0]+"-"+KO.score[1]);
-  KO.projectiles=[]; KO.pendingHits=[]; KO.mines=[]; KO.ghosts=[]; KO.effects=[];
+  KO.projectiles=[]; KO.pendingHits=[]; KO.pendingDiscs=[]; KO.mines=[]; KO.ghosts=[]; KO.effects=[];
+  // 彼女は永久召喚でラウンドをまたいで残り、試合（バトル）終了時に消える。花も次のラウンドへ残る
 }
 function nextRoundOrEnd(){
   if(KO.score[0]>=KO_CFG.roundsToWin||KO.score[1]>=KO_CFG.roundsToWin){
@@ -9653,8 +9933,17 @@ function nextRoundOrEnd(){
     return;
   }
   KO.round+=1; KO.timer=KO_CFG.roundTime;
+  var gfAlive={};
+  KO.units.forEach(function(u){ if(u.isGirlfriend) gfAlive[u.id]=u.alive; });
+  KO.units=KO.units.filter(function(u){ return !u.isGirlfriend||gfAlive[u.id]; }); // 倒されていた彼女は消える（再召喚が必要）
   KO.units.forEach(function(u){ resetUnitForRound(u,KO.size); });
-  KO.projectiles=[]; KO.floats=[]; KO.pendingHits=[]; KO.mines=[]; KO.ghosts=[]; KO.effects=[];
+  KO.units.forEach(function(u){ // 生き残った彼女はOKZKの隣から次のラウンドを始める
+    if(!u.isGirlfriend) return;
+    var ow=ownerOf(u);
+    if(ow){ u.x=clamp(ow.x+(ow.team===0?100:-100),50,KO_CFG.mapW-50); u.y=ow.y; u.facing=ow.facing; }
+    u.gadgetReadyAt=KO.t+9999;
+  });
+  KO.projectiles=[]; KO.floats=[]; KO.pendingHits=[]; KO.pendingDiscs=[]; KO.mines=[]; KO.ghosts=[]; KO.effects=[];
   KO.phase="count"; KO.phaseT=KO_CFG.countTime;
   koLog("ラウンド"+KO.round+"開始");
 }
@@ -9679,7 +9968,7 @@ function stepMatch(dt){
   KO.units.forEach(function(u){
     if(!u.alive) return;
     var input;
-    if(u.control==="cpu") input=cpuInput(u,dt);
+    if(u.control==="cpu"||u.control==="npc") input=cpuInput(u,dt); // 彼女（NPC）もCPU判断で戦う
     else if(u.control==="human-guest") input=koGuestInput;
     else input=koLocalInput;
     stepUnit(u,input,dt);
@@ -9691,6 +9980,16 @@ function stepMatch(dt){
     else pend.push(ph);
   });
   KO.pendingHits=pend;
+  // cotaハイチャー：0.2秒後の2枚目の円盤（ダメージ50%）
+  var pendD=[];
+  KO.pendingDiscs.forEach(function(pd){
+    if(KO.t>=pd.at){
+      var du=unitById(pd.unitId);
+      if(du&&du.alive) spawnDisc(du,pd.angle,pd.atk,true,0.5);
+      else if(du) du.discsOut=Math.max(0,du.discsOut-1);
+    } else pendD.push(pd);
+  });
+  KO.pendingDiscs=pendD;
   stepProjectiles(dt);
   // 地雷（koshiiガジェット）：敵が半径50以内に入ると1秒点滅して爆発
   if(KO.mines.length){
@@ -9851,10 +10150,45 @@ function drawKo(state,now){
     if(age<0||age>life) return;
     ctx.save(); ctx.globalAlpha=0.42*(1-age/life);
     ctx.fillStyle=koColor(g.key);
-    ctx.beginPath(); ctx.arc(g.x,g.y,KO_CFG.unitR,0,7); ctx.fill();
-    ctx.fillStyle="#fff"; ctx.font="bold 40px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.fillText(koName(g.key).charAt(0),g.x,g.y+2);
+    if(g.butterfly){ // cotaの蝶の残影（本来の40%サイズ）
+      ctx.beginPath(); ctx.ellipse(g.x,g.y,KO_CFG.unitR*0.42,KO_CFG.unitR*0.26,0,0,7); ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.arc(g.x,g.y,KO_CFG.unitR,0,7); ctx.fill();
+      ctx.fillStyle="#fff"; ctx.font="bold 40px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText(koName(g.key).charAt(0),g.x,g.y+2);
+    }
     ctx.restore();
+  });
+  // cotaの花（倒された場所に残り、次のラウンドの初回ウルトで回収する）
+  (state.flowers||[]).forEach(function(fl){
+    ctx.save();
+    var pulse=1+0.12*Math.sin(now*5);
+    ctx.strokeStyle="#2e7d32"; ctx.lineWidth=5; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(fl.x,fl.y+8); ctx.lineTo(fl.x,fl.y+34); ctx.stroke(); ctx.lineCap="butt";
+    ctx.fillStyle="#43a047";
+    ctx.beginPath(); ctx.ellipse(fl.x+13,fl.y+24,13,6,-0.5,0,7); ctx.fill();
+    ctx.fillStyle="#f48fb1";
+    for(var pi=0;pi<5;pi++){
+      var pa=pi*Math.PI*2/5-Math.PI/2;
+      ctx.beginPath();
+      ctx.ellipse(fl.x+Math.cos(pa)*17*pulse,fl.y+Math.sin(pa)*17*pulse,14*pulse,10*pulse,pa,0,7);
+      ctx.fill();
+    }
+    ctx.fillStyle="#ffd54f";
+    ctx.beginPath(); ctx.arc(fl.x,fl.y,10*pulse,0,7); ctx.fill();
+    ctx.restore();
+  });
+  // OKZKと彼女：距離1250未満でATK+25%が付いている間、絆のラインを表示
+  state.units.forEach(function(u){
+    if(u.key!=="okzk"||!u.alive) return;
+    state.units.forEach(function(g){
+      if(!g.isGirlfriend||g.ownerId!==u.id||!g.alive) return;
+      if(dist(u.x,u.y,g.x,g.y)>=1250) return;
+      ctx.save();
+      ctx.strokeStyle="rgba(255,92,138,.55)"; ctx.lineWidth=4; ctx.setLineDash([12,10]);
+      ctx.beginPath(); ctx.moveTo(u.x,u.y); ctx.lineTo(g.x,g.y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+    });
   });
   // 地雷（koshiiガジェット）。点滅中は爆発範囲（半径200）を表示
   (state.mines||[]).forEach(function(m){
@@ -9941,7 +10275,15 @@ function drawKo(state,now){
       ctx.fillStyle=fill; ctx.strokeStyle=stroke; ctx.lineWidth=3;
       ctx.beginPath(); ctx.arc(me.x,me.y,r,0,7); ctx.fill(); ctx.stroke();
     };
-    if(aimIn.ultAiming&&me.key==="takahashi"){
+    if(aimIn.ultAiming&&me.key==="cota"){
+      var flw=null;
+      if(me.flowerPending)(state.flowers||[]).forEach(function(f){ if(f.ownerId===me.id) flw=f; });
+      var cpx=flw?flw.x:me.x+ax*clamp(aimIn.aimDist||600,0,2000);
+      var cpy=flw?flw.y:me.y+ay*clamp(aimIn.aimDist||600,0,2000);
+      ctx.strokeStyle="rgba(255,213,79,.8)"; ctx.lineWidth=4; ctx.setLineDash([16,12]);
+      ctx.beginPath(); ctx.moveTo(me.x,me.y); ctx.lineTo(cpx,cpy); ctx.stroke(); ctx.setLineDash([]);
+      aimMarker(cpx,cpy,flw?"#f48fb1":"#ffd54f");
+    } else if(aimIn.ultAiming&&me.key==="takahashi"){
       // テレポート範囲は半径200の円＋マウス位置の着地点マーカー
       selfRing(200,"rgba(255,255,255,.8)","rgba(255,179,0,.20)");
       var td=clamp(aimIn.aimDist||200,0,200);
@@ -9949,6 +10291,7 @@ function drawKo(state,now){
     } else if(aimIn.ultAiming&&!KO_ULT_AIM[me.key]){
       // 方向なしスキル：効果半径とマウスポインターの方向・場所を表示
       if(me.key==="koshii"||me.key==="ayumu") selfRing(200,"rgba(255,213,79,.85)","rgba(255,179,0,.16)");
+      else if(me.key==="okzk") selfRing(me.r+90,"rgba(255,92,138,.85)","rgba(255,92,138,.14)"); // 彼女の召喚位置
       else selfRing(me.r+40,"rgba(255,213,79,.85)","rgba(255,179,0,.16)");
       var ud=clamp(aimIn.aimDist||0,0,900);
       aimMarker(me.x+ax*ud,me.y+ay*ud,"#ffd54f");
@@ -9964,6 +10307,8 @@ function drawKo(state,now){
         ctx.strokeStyle="rgba(105,240,174,.75)"; ctx.lineWidth=4; ctx.setLineDash([16,12]);
         ctx.beginPath(); ctx.moveTo(me.x,me.y); ctx.lineTo(lx,ly); ctx.stroke(); ctx.setLineDash([]);
         aimMarker(lx,ly,"#69f0ae");
+      } else if(me.key==="okzk"){
+        selfRing(100,"rgba(255,92,138,.85)","rgba(255,92,138,.14)"); // 引き寄せ後の沈黙半径100
       } else if(me.key==="dragon1"){
         selfRing(500,"rgba(105,240,174,.8)","rgba(22,194,74,.13)"); // 鈍足の半径500
       } else if(me.key==="koshii"){
@@ -10000,7 +10345,7 @@ function drawKo(state,now){
           ms.range=now<(me.hyperUntil||0)?2500:1000; ms.width=ms.range;
         }
       }
-      var L=ms.range*0.8, halfW=rectHalfWidth(ms);
+      var L=ms.disc?ms.range:ms.range*0.8, halfW=rectHalfWidth(ms); // cotaの円盤は射程620まで
       var soft=aimIn.pcAim&&!aimIn.aiming&&!aimIn.ultAiming; // 常時エイム表示は薄め
       ctx.translate(me.x,me.y); ctx.rotate(aimIn.aim);
       ctx.fillStyle=aimIn.ultAiming?"rgba(255,179,0,.32)":(soft?"rgba(255,255,255,.13)":(ms.melee?"rgba(255,213,79,.30)":"rgba(255,255,255,.26)"));
@@ -10029,6 +10374,33 @@ function drawKo(state,now){
     if(!koVisibleDraw(state,u,now)) return;
     var own=u.team===state.myTeam;
     var inBush=koInBush(u.x,u.y);
+    if(u.butterfly){
+      // cotaの蝶：サイズは本来の40%、名前は表示しない（HPバーのみ）
+      ctx.save();
+      if(own&&inBush) ctx.globalAlpha=0.72;
+      var br=u.r*0.4, flap=Math.sin(now*26+u.id*2);
+      ctx.fillStyle="rgba(0,0,0,.22)";
+      ctx.beginPath(); ctx.ellipse(u.x,u.y+br*0.9,br*0.95,br*0.32,0,0,7); ctx.fill();
+      ctx.translate(u.x,u.y); ctx.rotate(u.facing);
+      ctx.fillStyle=own?"#ffb74d":"#ff8a80";
+      [-1,1].forEach(function(side){
+        ctx.save(); ctx.rotate(side*(0.55+0.4*flap));
+        ctx.beginPath(); ctx.ellipse(br*0.15,side*br*0.95,br*1.05,br*0.62,side*0.5,0,7); ctx.fill();
+        ctx.fillStyle="rgba(255,255,255,.75)";
+        ctx.beginPath(); ctx.ellipse(br*0.3,side*br*1.05,br*0.42,br*0.26,side*0.5,0,7); ctx.fill();
+        ctx.restore();
+      });
+      ctx.fillStyle="#4e342e";
+      ctx.beginPath(); ctx.ellipse(0,0,br*0.95,br*0.34,0,0,7); ctx.fill();
+      ctx.restore();
+      ctx.save();
+      var bw=76,bpct=clamp(u.hp/u.maxHp,0,1),bbarY=u.y-br-30;
+      ctx.fillStyle="#14161c"; rr(u.x-bw/2-3,bbarY-3,bw+6,16,7); ctx.fill();
+      ctx.fillStyle="#3a3f47"; rr(u.x-bw/2,bbarY,bw,11,5); ctx.fill();
+      if(bpct>0){ ctx.fillStyle=own?"#35d42e":"#ff2d2d"; rr(u.x-bw/2,bbarY,bw*bpct,11,5); ctx.fill(); }
+      ctx.restore();
+      return;
+    }
     ctx.save();
     if(own&&inBush) ctx.globalAlpha=0.72;
     if(now<(u.hyperUntil||0)){
@@ -10050,6 +10422,10 @@ function drawKo(state,now){
     if((u.shield||0)+(u.harukiShield||0)>0){
       ctx.lineWidth=5; ctx.strokeStyle="rgba(77,208,225,.9)";
       ctx.beginPath(); ctx.arc(u.x,u.y,u.r+13,0,7); ctx.stroke();
+    }
+    if(now<(u.charmUntil||0)){ // 魅了状態
+      ctx.lineWidth=5; ctx.strokeStyle="rgba(255,92,138,.95)";
+      ctx.beginPath(); ctx.arc(u.x,u.y,u.r+19+3*Math.sin(now*7+u.id),0,7); ctx.stroke();
     }
     // 向き
     ctx.strokeStyle="#fff"; ctx.lineWidth=7; ctx.lineCap="round"; ctx.beginPath();
@@ -10088,6 +10464,8 @@ function drawKo(state,now){
     if(u.key==="ktha") tags.push(now<(u.awakenUntil||0)?"覚醒モード":(u.mode==="focus"?"集中モード":"カラオケモード"));
     if(now<(u.phaseUntil||0)) tags.push("障害物無視");
     if(now<(u.slowUntil||0)) tags.push("鈍足");
+    if(now<(u.charmUntil||0)) tags.push("魅了");
+    if(u.isGirlfriend) tags.push("彼女");
     if(own&&inBush) tags.push("草むら");
     if(tags.length){
       ctx.font="bold 25px sans-serif"; ctx.lineWidth=6; ctx.strokeStyle="rgba(255,255,255,.92)";
@@ -10100,6 +10478,36 @@ function drawKo(state,now){
   // 弾
   (state.projectiles||[]).forEach(function(p){
     var own=p.team===state.myTeam;
+    if(p.kind==="cota-disc"){
+      ctx.save();
+      ctx.translate(p.x,p.y); ctx.rotate(now*11+(p.id||0));
+      ctx.fillStyle="rgba(0,0,0,.22)";
+      ctx.beginPath(); ctx.ellipse(4,10,72,26,0,0,7); ctx.fill();
+      var dg=ctx.createRadialGradient(-18,-18,8,0,0,75);
+      dg.addColorStop(0,own?"#ffcc80":"#ffcdd2");
+      dg.addColorStop(0.65,own?"#ff8f00":"#e53935");
+      dg.addColorStop(1,own?"#e65100":"#b71c1c");
+      ctx.fillStyle=dg;
+      ctx.beginPath(); ctx.arc(0,0,75,0,7); ctx.fill();
+      ctx.lineWidth=5; ctx.strokeStyle="rgba(62,39,35,.8)";
+      ctx.beginPath(); ctx.arc(0,0,75,0,7); ctx.stroke();
+      // 模様：放射状の弧とドット
+      ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=8; ctx.lineCap="round";
+      for(var di=0;di<4;di++){
+        ctx.beginPath(); ctx.arc(0,0,52,di*Math.PI/2+0.25,di*Math.PI/2+1.15); ctx.stroke();
+      }
+      ctx.fillStyle="#fff";
+      for(var dj=0;dj<6;dj++){
+        var da=dj*Math.PI/3;
+        ctx.beginPath(); ctx.arc(Math.cos(da)*30,Math.sin(da)*30,7,0,7); ctx.fill();
+      }
+      ctx.fillStyle="#4e342e";
+      ctx.beginPath(); ctx.arc(0,0,13,0,7); ctx.fill();
+      ctx.fillStyle="#ffd54f";
+      ctx.beginPath(); ctx.arc(0,0,6,0,7); ctx.fill();
+      ctx.restore();
+      return;
+    }
     ctx.fillStyle=p.kind==="koiku-ult"?"rgba(206,147,216,.45)":((p.bounces||0)>0?"rgba(206,147,216,.5)":(own?"rgba(80,170,255,.4)":"rgba(255,90,80,.4)"));
     ctx.beginPath(); ctx.arc(p.x,p.y,p.kind==="koiku-ult"?30:22,0,7); ctx.fill();
     ctx.fillStyle=p.kind==="koiku-ult"?"#ce93d8":((p.bounces||0)>0?"#ba68c8":(own?"#64b5f6":"#ff8a80"));
@@ -10152,7 +10560,10 @@ function koUpdateHud(state,now){
     $("ko-shield-fill").style.width=(clamp(sh/2200,0,1)*100)+"%";
     $("ko-shield-num").textContent=sh>0?String(Math.ceil(sh)):"";
     var ammoEl=$("ko-ammo");
-    for(var i=0;i<ammoEl.children.length;i++) ammoEl.children[i].className=i<me.ammo?"on":"";
+    for(var i=0;i<ammoEl.children.length;i++){
+      ammoEl.children[i].className=i<me.ammo?"on":"";
+      ammoEl.children[i].style.display=i<koAmmoMax(me.key)?"":"none"; // cotaのリロードは1つだけ
+    }
     $("ko-ult-fill").style.width=(clamp(me.ult/KO_CFG.ultMax,0,1)*100)+"%";
     $("ko-ult-bar").className="ko-bar ult"+(me.ult>=KO_CFG.ultMax?" ready":"");
     $("ko-hyper-fill").style.width=(clamp(me.hyperGauge/KO_CFG.hyperMax,0,1)*100)+"%";
@@ -10161,20 +10572,25 @@ function koUpdateHud(state,now){
     $("ko-gadget-num").textContent=gcd>0?("ガジェット "+Math.ceil(gcd)+"秒"):"ガジェットOK";
     var modeEl=$("ko-mode-num");
     if(modeEl){
+      var myGf=state.units.filter(function(u){ return u.isGirlfriend&&u.ownerId===me.id&&u.alive; })[0];
       modeEl.textContent=me.key==="ktha"?(now<(me.awakenUntil||0)?"覚醒モード":(me.mode==="focus"?"集中モード":"カラオケモード"))
         :(me.key==="takahashi"?("ステージ"+(me.stage||1))
-        :(me.key==="ayumu"&&now<(me.phaseUntil||0)?"障害物無視 "+Math.ceil(me.phaseUntil-now)+"秒":""));
+        :(me.key==="ayumu"&&now<(me.phaseUntil||0)?"障害物無視 "+Math.ceil(me.phaseUntil-now)+"秒"
+        :(me.key==="cota"?((me.ultCharges||0)>0?("蝶ダッシュ残り"+me.ultCharges+"回"):(me.flowerPending?"花あり：ウルトで回収":""))
+        :(me.key==="okzk"?(myGf?("彼女 HP"+Math.ceil(myGf.hp)):"彼女なし"):""))));
     }
     var bu=$("ko-btn-ult"), bg=$("ko-btn-gadget"), bh=$("ko-btn-hyper");
     if(bu){
-      bu.className="ko-cbtn ult"+(me.ult>=KO_CFG.ultMax?" ready":" cd");
+      bu.className="ko-cbtn ult"+((me.ult>=KO_CFG.ultMax||(me.ultCharges||0)>0)?" ready":" cd");
       var ultLbl=me.key==="ktha"?("ウルト<span class='sublbl'>"+(now<(me.awakenUntil||0)?"覚醒中":(me.mode==="focus"?"カラオケへ":"集中へ"))+"</span>")
-        :(me.key==="takahashi"?("ウルト<span class='sublbl'>テレポート</span>"):"ウルト");
+        :(me.key==="takahashi"?("ウルト<span class='sublbl'>テレポート</span>")
+        :(me.key==="cota"?("ウルト<span class='sublbl'>蝶ダッシュ"+((me.ultCharges||0)>0?"残り"+me.ultCharges:"×3")+"</span>")
+        :(me.key==="okzk"?("ウルト<span class='sublbl'>"+(state.units.some(function(u){ return u.isGirlfriend&&u.ownerId===me.id&&u.alive; })?"二人で回復":"彼女召喚")+"</span>"):"ウルト")));
       if(bu.innerHTML!==ultLbl) bu.innerHTML=ultLbl;
     }
     if(bg){
       bg.className="ko-cbtn gadget"+(gcd<=0?" ready":" cd");
-      var gName={takahashi:"回復",koshii:"地雷",ayumu:"ATK上昇",ktha:"シールド30"}[me.key]||"ガジェット";
+      var gName={takahashi:"回復",koshii:"地雷",ayumu:"ATK上昇",ktha:"シールド30",cota:"シールド1000",okzk:"彼女引き寄せ"}[me.key]||"ガジェット";
       var gLbl=gcd>0?(gName+"<span class='cdnum'>"+Math.ceil(gcd)+"</span>"):gName;
       if(bg.innerHTML!==gLbl) bg.innerHTML=gLbl;
     }
@@ -10575,14 +10991,17 @@ function koUnitSnap(u){
     ult:Math.round(u.ult*100)/100,hyperGauge:Math.round(u.hyperGauge*100)/100,
     hyperUntil:u.hyperUntil,gadgetReadyAt:u.gadgetReadyAt,silenceUntil:u.silenceUntil,rootUntil:u.rootUntil,
     yamatoUntil:u.yamatoUntil,revealedUntil:u.revealedUntil,stage:u.stage,mode:u.mode,
-    awakenUntil:u.awakenUntil,phaseUntil:u.phaseUntil,slowUntil:u.slowUntil};
+    awakenUntil:u.awakenUntil,phaseUntil:u.phaseUntil,slowUntil:u.slowUntil,
+    butterfly:!!u.butterfly,ultCharges:u.ultCharges||0,flowerPending:!!u.flowerPending,
+    charmUntil:u.charmUntil||0,isGirlfriend:!!u.isGirlfriend,ownerId:u.ownerId||0};
 }
 function koHostSendSnap(){
   if(!KO||KO.mode!=="host") return;
   koSend({k:"ko-snap",t:KO.t,phase:KO.phase,round:KO.round,score:KO.score.slice(),timer:KO.timer,
     banner:KO.banner,over:KO.over,winner:KO.winner,reason:KO.reason,size:KO.size,
     units:KO.units.map(koUnitSnap),
-    projectiles:KO.projectiles.map(function(p){ return {x:Math.round(p.x),y:Math.round(p.y),team:p.team,kind:p.kind,bounces:p.bounces||0}; }),
+    projectiles:KO.projectiles.map(function(p){ return {id:p.id,x:Math.round(p.x),y:Math.round(p.y),team:p.team,kind:p.kind,bounces:p.bounces||0}; }),
+    flowers:KO.flowers.map(function(f){ return {x:Math.round(f.x),y:Math.round(f.y),team:f.team,ownerId:f.ownerId}; }),
     mines:KO.mines.map(function(m){ return {x:Math.round(m.x),y:Math.round(m.y),team:m.team,triggerAt:m.triggerAt}; }),
     ghosts:KO.ghosts.slice(-30),effects:KO.effects.slice(-16),
     floats:KO.floats.slice(-14),log:koLogLines.slice(0,8)});
@@ -10615,7 +11034,7 @@ function koGuestRenderState(){
       var d=koGuest.disp[u.id]; if(d){ c.x=d.x; c.y=d.y; }
       return c;
     }),
-    projectiles:s.projectiles||[],floats:s.floats||[],mines:s.mines||[],ghosts:s.ghosts||[],effects:s.effects||[]};
+    projectiles:s.projectiles||[],floats:s.floats||[],mines:s.mines||[],ghosts:s.ghosts||[],effects:s.effects||[],flowers:s.flowers||[]};
 }
 function koCreateRoom(){
   if(typeof Peer==="undefined"){ koPvpStatus("通信ライブラリ（PeerJS）を読み込めませんでした。ページを再読み込みしてください。"); return; }
@@ -10677,7 +11096,7 @@ function koRenderCharCards(){
     var rng=c.rangeMax?c.range+"〜"+c.rangeMax:c.range;
     b.innerHTML='<span class="ko-char-head"><span class="ko-char-ava" style="background:'+koColor(k)+'">'+koEsc(koName(k).charAt(0))+'</span>'
       +'<span><span class="ko-char-name">'+koEsc(koName(k))+'</span><br><span class="ko-char-role">'+c.role+'</span></span></span>'
-      +'<span class="ko-char-stats">HP'+c.hp+'／ATK'+atk+'／SPD'+spd+'／DFD'+c.dfd+'<br>射程'+rng+'／射幅'+c.width+'／リロード率'+c.reload+'／攻撃速度'+c.atkSpd+'／弾速'+(isFinite(c.bullet)?c.bullet:"∞")+(c.chargeLabel?'<br>チャージ率'+c.chargeLabel:'')+'</span>'
+      +'<span class="ko-char-stats">HP'+c.hp+'／ATK'+atk+'／SPD'+spd+'／DFD'+c.dfd+'<br>射程'+rng+'／射幅'+c.width+'／リロード'+(c.reloadLabel||('率'+c.reload))+'／攻撃速度'+(c.atkSpdLabel||c.atkSpd)+'／弾速'+(c.bulletLabel||(isFinite(c.bullet)?c.bullet:"∞"))+(c.chargeLabel?'<br>チャージ率'+c.chargeLabel:'')+'</span>'
       +'<span class="ko-char-desc" style="display:block">'+c.desc+'</span>';
     b.onclick=function(){
       koSel.char=k; koRenderCharCards();
@@ -10702,8 +11121,8 @@ function koInit(){
       koSel.control=b.getAttribute("data-kocontrol");
       document.querySelectorAll("[data-kocontrol]").forEach(function(x){ x.classList.toggle("on",x===b); });
       $("ko-control-note").textContent=koSel.control==="touch"
-        ?"スマホ：左スティックで移動、右スティックを倒して離すとその方向へ通常攻撃、タップだけなら射程内の一番近い敵にオートエイムします。ウルトボタンはタップで一番近い敵にオートエイム、ドラッグして離すとその方向へエイムして発射します（koikuの沈黙弾などのエイム型ウルト対応。突進系はドラッグ量で距離調整）。ハイチャー・ガジェットはボタンで発動します。"
-        :"PC：WASDで移動し、常にマウスポインターの方向へエイムします。クリックでその方向へ通常攻撃（harukiは長押しで溜めて離して発射）、スペースで射程内の一番近い敵にオートエイム通常攻撃。Eキーを押している間はガジェットをマウスポインターの方向または場所へエイムし、離すと発動します。Rキーを押している間はスキル（ウルト）をマウスポインターの方向または場所へエイムし、離すと発動します（突進系はマウス位置までの距離、takahashiはマウス位置へテレポート）。Fキーでハイチャーです。Qのオートエイムウルトと右クリックのウルトも使えます。";
+        ?"スマホ：左スティックで移動、右スティックを倒して離すとその方向へ通常攻撃、タップだけなら射程内の一番近い敵にオートエイムします。ウルトボタンはタップで一番近い敵にオートエイム、ドラッグして離すとその方向へエイムして発射します（koikuの沈黙弾などのエイム型ウルト対応。突進系はドラッグ量で距離調整）。ハイチャー・ガジェットはボタンで発動します。cotaのウルトはドラッグした方向・距離の場所へ蝶ダッシュします（花があるラウンドの初回は花の場所へ飛んで回収します）。"
+        :"PC：WASDで移動し、常にマウスポインターの方向へエイムします。クリックでその方向へ通常攻撃（harukiは長押しで溜めて離して発射）、スペースで射程内の一番近い敵にオートエイム通常攻撃。Eキーを押している間はガジェットをマウスポインターの方向または場所へエイムし、離すと発動します。Rキーを押している間はスキル（ウルト）をマウスポインターの方向または場所へエイムし、離すと発動します（突進系はマウス位置までの距離、takahashiはマウス位置へテレポート）。Fキーでハイチャーです。Qのオートエイムウルトと右クリックのウルトも使えます。cotaはRでマウスポインターの場所へ蝶ダッシュします（花があるラウンドの初回は花の場所へ飛んで回収します）。";
     };
   });
   koRenderCharCards();
