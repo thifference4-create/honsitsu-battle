@@ -616,7 +616,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .ko-cbtn .cdnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
   @media (max-width:640px){ .ko-stick{width:104px;height:104px;bottom:12px} .ko-stick.left{left:10px} .ko-stick.right{right:10px} .ko-btns{right:126px;bottom:10px;gap:8px} .ko-cbtn{width:54px;height:54px;font-size:.66rem;line-height:1.15;padding:2px} .ko-gauges{width:min(330px,72%);bottom:auto;top:8px} .ko-topbar{flex-wrap:nowrap;gap:5px} .ko-ticon{width:25px;height:25px;font-size:.72rem;border-width:2px} .ko-score{padding:3px 9px;gap:5px;font-size:.9rem} #btn-ko-quit{padding:5px 9px;min-height:2rem} }
   @media (orientation:portrait) and (max-width:640px){ .ko-btns{right:12px;bottom:136px} }
-  .ko-pc-hint{position:absolute;left:10px;bottom:8px;z-index:5;background:rgba(18,20,38,.62);color:#fff;border-radius:8px;padding:5px 10px;font-size:.74rem;font-weight:bold;pointer-events:none;line-height:1.6}
   .ko-result{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:rgba(10,12,28,.55);padding:14px}
   .ko-result-box{background:var(--panel);color:var(--ink);border:3px solid #ffd54f;border-radius:14px;padding:18px 20px;text-align:center;max-width:420px;width:100%;box-shadow:0 12px 34px rgba(0,0,0,.45)}
   .ko-result-title{font-size:1.9rem;font-weight:900;margin-bottom:4px}
@@ -1250,7 +1249,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <button class="ko-cbtn ult" id="ko-btn-ult" type="button">ウルト</button>
         </div>
         <div class="ko-stick right" id="ko-stick-aim"><span class="stick-lbl">通常攻撃</span><span class="knob" id="ko-knob-aim"></span></div>
-        <div class="ko-pc-hint hidden" id="ko-pc-hint">WASD：移動／常にマウスポインターの方向へエイム／クリック：通常攻撃（harukiは長押しで溜めて離して発射）／スペース：オートエイム通常攻撃<br>E長押し：ガジェットをマウス方向・場所へエイム（離すと発動）／R長押し：スキル（ウルト）をマウス方向・場所へエイム（離すと発動）／F：ハイチャー<br>Q：オートエイムウルト／右クリック：マウス方向へウルト（takahashiはマウス位置へテレポート）／K-Thaはウルトでカラオケ⇔集中を切替</div>
         <div class="ko-result hidden" id="ko-result">
           <div class="ko-result-box">
             <div class="ko-result-title" id="ko-res-title">勝利！</div>
@@ -1324,6 +1322,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月18日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックアウト：PC版の対戦画面下の操作説明を削除</strong>：PC操作で対戦中、画面下に出ていた操作説明（WASD・E・R・Fなどのチュートリアル表示）がHP・ウルト・ハイチャーなどのゲージに重なって見えにくかったため、表示を消しました。ゲージ類がそのまま見えるようになります。操作説明は対戦開始前の設定画面で確認できます。スマホ操作は従来どおりです。</li>
         <li><strong>ノックアウト：dragon1の射程を1.2倍に強化</strong>：dragon1の射程が1500→1800になりました。半円攻撃は半径＝射程×15%＝270、円周角は180度（上限）です。ハイチャー中の射程3倍はそのままで、射程5400・半径810・円周角180度（半円）になります。キャラ選択画面のステータス表示も射程1800になります。</li>
         <li><strong>ノックアウト：ayumuのCPUをパターン化して大幅強化</strong>：ayumuのCPUが、状況ごとに行動パターンを切り替えるようになりました。ウルトは2秒前巻き戻しの価値を毎回採点します（回復量・弾の戻り・戻り先が安全かどうか・味方への速度バフ・飛んでくる弾の回避）。価値が低い間は温存して保険にし、保険がある間は前に出て撃ち合ってから安全なうちに戻ります。味方への速度バフは、追撃・離脱・近接の味方を見て半径200へ寄せてから使います。ハイチャーはウルトと合わせて障害物無視＋壁貫通射撃にするのが基本で、壁の陰から撃ち続けたり壁を抜けて裏を取ったりします。単体では命中スローで近接を剥がしたり逃げる敵を追ったりします。ガジェットのATK上昇は交戦が続く場面まで温存し、ピーク（4〜8秒）に合わせて詰めます。立ち回りは速度2150＋命中時+450を活かした間合い管理・小刻みな切り返し、残影が隠れる草むらでの待ち伏せ、水面（渡れない敵は追ってこられない）からの牽制、残影を見せて追わせてから草むら・水面へ消えるフェイント、逃げる敵の先回り、見えない敵の捜索（草むらで待ち続けません）、味方がいる間は支援範囲を離れず集中砲火する判断まで入っています。弾除けは敵弾・cotaの円盤の行き／戻り・koshiiの反射弾・突進の到達範囲・点滅中の地雷・近接の薙ぎ範囲を軌道予測し、複数の敵の弾が同時に来ても一番当たらない方向へ避けます。キャラの数値バランスは変更していません。</li>
         <li><strong>ノックアウト：秘密コードを追加</strong>：対戦開始前の設定画面に秘密コードの入力枠を追加しました。正しいコードを入力して対戦を始めると、自分のキャラがCPU操作になり、カメラが自分のキャラを追従する観戦モードになります（操作UIは無効化されます）。空欄・コードが違う場合は通常どおり自分で操作します。CPU戦・フレンドバトル（ホスト／ゲストとも）で使えます。</li>
@@ -12205,7 +12204,6 @@ function koApplyControlUi(){
   $("ko-stick-move").classList.toggle("hidden",!touch);
   $("ko-stick-aim").classList.toggle("hidden",!touch);
   $("ko-btns").classList.toggle("hidden",!touch);
-  $("ko-pc-hint").classList.toggle("hidden",koSel.control!=="pc"||koSecretCpu);
 }
 function koEnterBattle(){
   koLocalInput=blankInput(); koGuestInput=blankInput();
