@@ -597,6 +597,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .ko-bar.shieldbar i{background:#4dd0e1}
   .ko-bar.ult i{background:linear-gradient(90deg,#ffb300,#ffd54f)}
   .ko-bar.hyper i{background:linear-gradient(90deg,#9333ea,#e879f9)}
+  .ko-bar.atkcd i{background:linear-gradient(90deg,#ff8a3d,#ffd54f);transition:none}
+  #ko-atkcd-num{white-space:nowrap;min-width:5.2em}
   .ko-bar.ready{box-shadow:0 0 0 2px rgba(255,213,79,.9),0 0 12px rgba(255,213,79,.8)}
   .ko-ammo{display:inline-flex;gap:3px}
   .ko-ammo i{width:16px;height:9px;border-radius:3px;background:rgba(255,255,255,.25);display:block}
@@ -704,7 +706,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="panel">
       <button class="ko-hero" id="btn-ko-home" type="button">
         <span class="ko-hero-title">ノックアウト</span>
-        <span class="ko-hero-desc">ブロスタ風のトップダウン・リアルタイム対戦（1対1／2対2／3対3、CPU戦＋ルームコード対人戦）。自分で1キャラを操作して相手チームを全滅させよう。2ラウンド先取・1ラウンド3分</span>
+        <span class="ko-hero-desc">ブロスタ風のトップダウン・リアルタイム対戦（1対1／2対2／3対3、CPU戦＋ルームコード対人戦）。自分で1キャラを操作して相手チームを全滅させよう。2ラウンド先取・1ラウンド2分。開始30秒後から外側より毒ガスが侵食し、2分ちょうどでマップ全体が毒ガスに覆われます</span>
       </button>
     </div>
 <div class="panel">
@@ -1161,7 +1163,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <section id="view-ko-setup" class="hidden">
     <div class="panel">
       <h2>ノックアウト</h2>
-      <p class="small">ブロスタ風のトップダウン・リアルタイム対戦です。自分で1キャラを操作して、相手チームを全滅させたら1ラウンド獲得。2ラウンド先取で勝利です（復活なし、1ラウンド3分）。マップは賞金稼ぎ「言い訳厳禁」を参考にした左右対称マップ（2500×1200）で、壁は移動と弾を遮り、草むらの中は敵から見えません。水面はkoiku・takahashi・ayumu・cota・Kochiだけ渡れます。画面は横持ちがおすすめです。</p>
+      <p class="small">ブロスタ風のトップダウン・リアルタイム対戦です。自分で1キャラを操作して、相手チームを全滅させたら1ラウンド獲得。2ラウンド先取で勝利です（復活なし、1ラウンド2分）。開始から30秒経過するとマップの外側から毒ガスが内側へ侵食し始め、安全地帯は縦横とも縮んでいき、2分ちょうどでマップ全体が毒ガスに覆われます。毒ガスの中では毎秒最大HPの5%のダメージを受けます（シールドでは防げず、自然回復も止まります）。マップは賞金稼ぎ「言い訳厳禁」を参考にした左右対称マップ（2500×1200）で、壁は移動と弾を遮り、草むらの中は敵から見えません。水面はkoiku・takahashi・ayumu・cota・Kochiだけ渡れます。画面は横持ちがおすすめです。</p>
       <h3 style="margin-top:12px">人数</h3>
       <div class="ko-seg" id="ko-size-seg">
         <button type="button" data-kosize="1">1対1</button>
@@ -1217,7 +1219,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
     <div class="panel">
       <h2>ルールメモ</h2>
-      <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程判定は長方形で、縦＝射程×80%、横＝射幅×5%です（エイム表示も長方形）。ただし円形状攻撃（dragon1の通常攻撃と、takahiro《大和魂モード》の通常攻撃）は扇形で、半径＝射程×15%、円周角＝射程×10%（上限180度）です。dragon1は射程1800なので半径270・円周角180度（上限）で、ハイチャー中は射程3倍（5400）で半径810・円周角180度（半円）になります。takahiroの大和魂は射程1350なので半径202.5・円周角135度で、ハイチャー中の大和魂は射程2700で半径405・円周角180度（半円）になります。エイム表示も扇形で、攻撃時は範囲を横に払うエフェクトが出ます。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
+      <p class="small">試合時間は1ラウンド2分です。開始から30秒経過したところで、マップの外側から毒ガス（緑色の霧）が内側に向かって侵食し始めます。安全地帯はマップの縦横に比例して縮み続け、2分ちょうどでマップ全体が毒ガスに侵食されます（安全地帯は中心で閉じます）。毒ガスの中にいるキャラ（彼女・兵隊も含む）は毎秒最大HPの5%の継続ダメージを受けます。毒ガスのダメージはシールドでは防げず、受けている間は自然回復も始まりません。CPUは毒ガスを避けて安全地帯の内側へ移動します。フレンドバトルでもホスト権威で毒ガスの侵食とダメージが同期されます。</p>
+      <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程判定は長方形で、縦＝射程×80%、横＝射幅×5%です（エイム表示も長方形）。ただし円形状攻撃（dragon1の通常攻撃と、takahiro《大和魂モード》の通常攻撃）は扇形で、半径＝射程×15%、円周角＝射程×10%（上限180度）です。dragon1は射程1800なので半径270・円周角180度（上限）で、ハイチャー中は射程3倍（5400）で半径810・円周角180度（半円）になります。takahiroの大和魂は射程1350なので半径202.5・円周角135度で、ハイチャー中の大和魂は射程2700で半径405・円周角180度（半円）になります。エイム表示も扇形で、攻撃時は範囲を横に払うエフェクトが出ます。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。画面下のゲージ欄の「次の攻撃」ゲージは、次の通常攻撃を打てるまでの時間（攻撃速度のクールダウンと、弾0の時のリロード残り）を表し、満タンで「攻撃OK」になります（cotaは円盤が戻るまでの目安です）。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
       <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiroが1.7、haruki・dragon1が1、koikuがウルト1.1／ハイチャ1.4、koshiiが1.25、ayumuがウルト1.5／ハイチャ2.5。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。ハイチャーは7秒持続します。ガジェットは使用回数制限なしのクールタイム制で、常時発動型（haruki）は行動不能状態でも発動できます。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの13%です（攻撃しても止まりません）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒400回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン、PCのスペースとQ）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
       <p class="small">takahiroのウルト突進は速度700/秒で、突進中は軍艦大和に変身して無敵になります。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走します。《大和魂モード》は突進が終わったあと10秒間発動し、通常攻撃は半円攻撃（射程1350で半径202.5・円周角135度、ハイチャー中は射程2700で半径405・円周角180度）の2連射で、ダメージを2回与えます。Kochiのウルトでは兵隊（盾兵・弓兵・剣兵・暗報者）が呼ばれ、ガジェットの信号機の半径300以内では敵はスキル（ウルト）を使えません。koshiiを操作する時は視野が通常の1.2倍になります。</p>
       <p class="small">新キャラのチャージはキャラごとに違います。takahashiは1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージが+1されます（ウルトはステージ上昇＋半径200以内のエイム位置へテレポート）。koshiiは射程1380（実効1104、ハイチャー中は射程2760・実効2208）・チャージ率1.25で、弾は壁で反射して射程+250・与ダメージ+10%（累積可）になります。koshiiのCPUは鏡像法で1〜3回反射の角度を計算し、敵の移動先読み・反射ごとの射程延長とダメージ上昇・倒しきれるかどうかまで採点して、壁の向こうや角の敵を反射で狙います。ayumuはチャージ率がウルト1.5・ハイチャ2.5です。K-Thaは与ダメージではチャージせず、ウルトは5秒・ハイチャーは20秒で時間経過により満タンになります（通常攻撃は敵を貫通し、味方に当たるとモードに応じた効果。ウルトでカラオケ⇔集中を切り替え、現在のモードは画面に表示されます）。「常時発動型」（harukiのガジェット、koshiiのウルト、K-Thaのガジェット）は沈黙・拘束などの行動不能状態でも発動できます。</p>
@@ -1229,7 +1232,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="panel ko-battle-panel">
       <div class="ko-topbar">
         <span class="ko-team-icons" id="ko-ally-icons"></span>
-        <span class="ko-score"><span class="ko-pips" id="ko-pips-me"></span><span id="ko-timer">3:00</span><span class="ko-pips foe" id="ko-pips-foe"></span></span>
+        <span class="ko-score"><span class="ko-pips" id="ko-pips-me"></span><span id="ko-timer">2:00</span><span class="ko-pips foe" id="ko-pips-foe"></span></span>
         <span class="ko-team-icons" id="ko-foe-icons"></span>
         <button class="ghost" id="btn-ko-quit" type="button">退出</button>
       </div>
@@ -1240,6 +1243,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <div class="ko-gauge-row"><span class="lbl">HP</span><span class="ko-bar hp"><i id="ko-hp-fill" style="width:100%"></i></span><span id="ko-hp-num"></span></div>
           <div class="ko-gauge-row" id="ko-shield-row"><span class="lbl">シールド</span><span class="ko-bar shieldbar"><i id="ko-shield-fill" style="width:0%"></i></span><span id="ko-shield-num"></span></div>
           <div class="ko-gauge-row"><span class="lbl">弾</span><span class="ko-ammo" id="ko-ammo"><i></i><i></i><i></i></span><span class="lbl">ウルト</span><span class="ko-bar ult" id="ko-ult-bar"><i id="ko-ult-fill" style="width:0%"></i></span></div>
+          <div class="ko-gauge-row"><span class="lbl">次の攻撃</span><span class="ko-bar atkcd" id="ko-atkcd-bar"><i id="ko-atkcd-fill" style="width:100%"></i></span><span id="ko-atkcd-num">攻撃OK</span></div>
           <div class="ko-gauge-row"><span class="lbl">ハイチャー</span><span class="ko-bar hyper" id="ko-hyper-bar"><i id="ko-hyper-fill" style="width:0%"></i></span><span id="ko-gadget-num"></span><span id="ko-mode-num"></span></div>
         </div>
         <div class="ko-stick left" id="ko-stick-move"><span class="stick-lbl">移動</span><span class="knob" id="ko-knob-move"></span></div>
@@ -1322,6 +1326,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月19日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックアウト：次の攻撃までのクールダウンゲージを追加</strong>：画面下のゲージ欄（HP・弾・ウルト・ハイチャーの下）に「次の攻撃」ゲージを追加しました。通常攻撃を撃つとゲージが減り、攻撃速度による次の弾までの時間（1÷攻撃速度×1000秒）に合わせて溜まっていきます。弾が0の時はリロード（1.25秒÷リロード率で1弾回復）の残り時間も合わせて表示され、満タンになると光って「攻撃OK」と表示されます。cotaは円盤が戻ってくるまでの目安が表示されます。同じゲージはプレイヤーキャラの直下にも表示されるので、スマホでもキャラの下で確認できます。フレンドバトル（ゲスト側）でもホストから同期されて表示されます。</li>
+        <li><strong>ノックアウト：takahashiの弾速を強化</strong>：takahashiの通常攻撃の弾速が800→1000になりました。キャラ選択画面のステータス表示とキャラ説明も弾速1000になります。他のステータスや他モードのtakahashiは変わりません。</li>
+        <li><strong>ノックアウト：試合時間を2分に変更＋毒ガスを追加</strong>：1ラウンドの試合時間が3分から2分になりました。試合開始から30秒経過したところで、マップの外側から毒ガス（緑色の霧）が内側に向かってだんだん侵食してきます。安全地帯はマップの縦横に比例して縮み続け、2分ちょうどでマップ全体が毒ガスに侵食されます（安全地帯は中心で閉じます）。毒ガスの中にいるキャラ（彼女・兵隊も含む）は毎秒最大HPの5%の継続ダメージを受けます（シールドでは防げず、受けている間は自然回復も始まりません）。開始25秒で毒ガスの接近がログとヒントで知らされ、毒ガスの中にいる間はヒントに警告が出ます。CPUは毒ガスの侵食を先読みして安全地帯の内側へ移動し、毒ガスの中の立ち位置を避けて判断します。フレンドバトルでもホスト権威で毒ガスの侵食・ダメージが同期され、ゲスト側にも同じ緑色の霧が表示されます。時間切れの判定（生存人数→合計HP割合）は従来どおりです。</li>
         <li><strong>ノックアウト：Kochiの剣兵の攻撃範囲を変更</strong>：剣兵の半円状攻撃の攻撃範囲が、takahiro《大和魂モード》の通常攻撃と同じ半径202.5・中心角135度になりました（射程表記は3000→1350です。半径＝射程×15%、中心角＝射程×10%の計算です）。剣兵のCPUの間合いも新しい半径に合わせています。他のステータス（HP5800／ATK2600／SPD1250／DFD2000／攻撃速度1900、命中時10ノックバック）は変わりません。</li>
         <li><strong>新キャラKochi（特殊キャラ）を追加</strong>：通常モード（ターン制・階層モード（塔）・対人戦）とノックアウトで使えるようになりました。キャッスルガーディングには未実装です。通常モードはHP140／ATK100／回避（JST）250／DFD100で、相手にダメージを与える時、ダメージが本来の50%〜210%までランダムになります。スキル（ウルト）〈過去問〉は自分のステータス4つ（HP・ATK・JST・DFD）の中の一つがランダムに2倍になり（永続。HPが当たると最大HPと現在HPが両方2倍）、ガジェットは2ターン受けるダメージ-40%です（効果終了後クールタイム3）。ノックアウトはコントローラーで水面を渡れ、HP6600／ATK2300／SPD1250／DFD1200／射程950／射幅1700／チャージ率2.5／攻撃速度1200／弾速1600です。ウルト（非エイム型）で盾兵・弓兵・剣兵・暗報者のうちランダムに一体を身近に呼びます（CPU操作・アイコンは通常より30%小さい。兵隊は生存人数・合計HP割合の判定には数えず、ラウンドが終わると消えます）。盾兵はHP6000／ATK0／SPD900／DFD10000で通常攻撃はできませんが、盾を向けた方向から来る長方形判定の攻撃をすべて無効化して弾を打ち消し、Kochiのダメージの60%を身代わりします。弓兵はHP4800／ATK2000／SPD500／DFD1000／射程2500／射幅1000／攻撃速度800／弾速2000で壁を貫通し、半径500以内の草むらが見えます。剣兵はHP5800／ATK2600／SPD1250／DFD2000／射程1350／攻撃速度1900の半円状攻撃（半径202.5・中心角135度）で、ダメージを与えた相手を10ノックバックします。暗報者はHP5000／ATK4000／SPD2600／DFD0／射程1000／攻撃速度700の半円状攻撃で、半径200以内に敵がいない時は透明状態になります。ハイチャー中は通常攻撃でダメージを与えると0.5秒間透明になり、ウルトで兵隊を4人とも呼び出します。ガジェット（クールタイム20秒）は信号機を設置し、その半径300以内の敵は5秒間スキル（ウルト）を使うことができません。CPUもKochiと兵隊を使います。</li>
         <li><strong>ノックアウト：諸変更</strong>：キャラ選択時のキャラ説明をなくしました（ステータス表示はそのままです）。koshiiの視野（プレイヤーがkoshiiのときのカメラ表示範囲）が通常の1.2倍になりました。takahiroは射程が1500→1350（-10%）、射幅が1000→1400（+40%）になり、《大和魂モード》の射程も1350（半径202.5・円周角135度）、ハイチャー大和魂は射程2700（半径405・円周角180度）になりました。ウルトの突進速度は700/秒になり、突進中は軍艦大和に変身して無敵になります。エイムした距離に達する前に壁に当たった場合はバウンドし、敵にぶつかる時以外はエイムした距離を完走します。</li>
@@ -8451,7 +8458,8 @@ function koEsc(t){ if(typeof esc==="function") return esc(t); return String(t==n
 /* 調整しやすい定数 */
 var KO_CFG={
   mapW:2500, mapH:1200,
-  roundTime:180, roundsToWin:2, countTime:2, roundEndTime:2.6,
+  roundTime:120, roundsToWin:2, countTime:2, roundEndTime:2.6,
+  gasStart:30, gasDpsPct:0.05, // 毒ガス：開始30秒後から侵食し2分ちょうどで全面侵食。中では毎秒最大HPの5%ダメージ
   ultMax:5, hyperMax:20,
   // チャージ：ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率（個別指定キャラを除く）
   hyperDur:7,
@@ -8473,8 +8481,8 @@ var KO_CHARS={
     desc:"通常攻撃は壁貫通（壁を貫通した場合は与ダメージ70%）で、水面を渡れる。ウルト：エイム方向の敵を4秒間、攻撃・スキル・ガジェットできなくする。ガジェット（10秒）：ハイチャーゲージ+4、SPDと弾速が4秒間15%上昇。"},
   dragon1:{role:"タンク",hp:9000,atk:2500,atkMax:4000,spd:1200,dfd:2000,range:1800,width:1500,reload:1,atkSpd:1000,bullet:Infinity,gadgetCd:20,melee:true,circle:true,charge:1,chargeLabel:"1",
     desc:"HPが減るほどATK上昇（最大4000）。通常攻撃は半円攻撃（円形状攻撃：射程1800で半径＝射程×15%＝270、円周角＝射程×10%＝180度（上限）。即時判定で、攻撃範囲を横に払うエフェクトが出る）。ハイチャー中は射程3倍（5400）で半径810・円周角180度（半円）になる。ウルト：射程0〜1000をエイムで調整して突進し、半径350以内の敵に固定2500ダメージ＋SPD10%減少（4秒）。ガジェット（20秒）：残りHPに応じて半径500以内の敵のSPDを10〜70%減少（4秒）。"},
-  takahashi:{role:"アタッカー",hp:7500,atk:2000,atkMax:3100,spd:1150,spdMax:1300,dfd:1700,range:900,rangeMax:1200,width:1300,reload:1.25,atkSpd:1000,bullet:800,gadgetCd:15,waterWalk:true,charge:2.5,chargeLabel:"命中で両ゲージ+2.5／毎秒+1",
-    desc:"水面を渡れる。1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージ+1。ウルト（エイム型・半径200以内）：ステージが1つ上がり、エイム位置へ残影を残してテレポート。ステージ1〜6で1段ごとにATK+220・SPD+30・射程+60。ハイチャー中は通常攻撃の射幅2倍＋命中で相手SPD-40%（2秒）、ウルトでステージ+3。ガジェット（15秒）：HP1500回復。"},
+  takahashi:{role:"アタッカー",hp:7500,atk:2000,atkMax:3100,spd:1150,spdMax:1300,dfd:1700,range:900,rangeMax:1200,width:1300,reload:1.25,atkSpd:1000,bullet:1000,gadgetCd:15,waterWalk:true,charge:2.5,chargeLabel:"命中で両ゲージ+2.5／毎秒+1",
+    desc:"水面を渡れる。弾速1000。1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージ+1。ウルト（エイム型・半径200以内）：ステージが1つ上がり、エイム位置へ残影を残してテレポート。ステージ1〜6で1段ごとにATK+220・SPD+30・射程+60。ハイチャー中は通常攻撃の射幅2倍＋命中で相手SPD-40%（2秒）、ウルトでステージ+3。ガジェット（15秒）：HP1500回復。"},
   koshii:{role:"スナイパー",hp:7200,atk:2300,spd:1050,dfd:1300,range:1380,width:1200,reload:1,atkSpd:1050,bullet:1000,gadgetCd:9,charge:1.25,chargeLabel:"1.25",
     desc:"射程1380。弾が壁に当たると反射し、射程+250・与ダメージ+10%（累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程2倍（2760）、ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。"},
   ayumu:{role:"サポート",hp:6200,atk:1300,spd:2150,dfd:1000,range:900,width:1100,reload:1.3,atkSpd:1300,bullet:1250,gadgetCd:15,waterWalk:true,charge:1.5,chargeHyper:2.5,chargeLabel:"ウルト1.5／ハイチャ2.5",
@@ -8552,6 +8560,29 @@ function koLosBlocked(x1,y1,x2,y2){
   for(var i=1;i<steps;i++){ var t=i/steps; if(inAny(x1+(x2-x1)*t,y1+(y2-y1)*t,KO_WALLS,4)) return true; }
   return false;
 }
+/* 毒ガス：開始30秒後から外側より侵食し、2分ちょうど（timer=0）で全面侵食。
+   安全地帯はマップの縦横に比例して縮み、中心で閉じる（侵食量は横:縦＝mapW:mapH）。 */
+function koGasProgress(timer){
+  var elapsed=KO_CFG.roundTime-timer;
+  return clamp((elapsed-KO_CFG.gasStart)/(KO_CFG.roundTime-KO_CFG.gasStart),0,1);
+}
+function koGasInset(timer){
+  var p=koGasProgress(timer);
+  return {p:p,x:p*KO_CFG.mapW/2,y:p*KO_CFG.mapH/2};
+}
+function koInGas(x,y,timer){
+  var ins=koGasInset(timer);
+  if(ins.p<=0) return false;
+  return x<ins.x||x>KO_CFG.mapW-ins.x||y<ins.y||y>KO_CFG.mapH-ins.y;
+}
+/* 安全地帯までの余裕（正＝内側で境界までの距離、負＝毒ガスの中で境界までの距離）。
+   lookahead秒後の侵食で判定するので、CPUは毒ガスが届く前に内側へ寄れる。 */
+function koGasMargin(x,y,lookahead){
+  var timer=KO.timer-(lookahead||0);
+  var ins=koGasInset(timer);
+  if(ins.p<=0) return 1e9;
+  return Math.min(x-ins.x,KO_CFG.mapW-ins.x-x,y-ins.y,KO_CFG.mapH-ins.y-y);
+}
 
 /* ---------- 状態 ---------- */
 var KO=null; // 対戦状態（CPU戦・ホスト）／ゲストはスナップショットを保持
@@ -8605,7 +8636,7 @@ function resetUnitForRound(u,size){
   u.stage=1; u.mode="karaoke"; u.awakenUntil=0; u.phaseUntil=0;
   u.spdFlatAmt=0; u.spdFlatUntil=0; u.ultFlatUntil=0;
   u.atkBuffPct=0; u.atkBuffUntil=0; u.ayumuGadgetAt=-99; u.history=[]; u.lastGhostAt=0;
-  u.discsOut=0; u.butterfly=false; u.cotaLifestealUntil=0; u.charmUntil=0; u.okzkHyperSpdUntil=0; u.invisUntil=0; u.r=KO_CFG.unitR*(u.isSoldier?0.7:1);
+  u.discsOut=0; u.butterfly=false; u.cotaLifestealUntil=0; u.charmUntil=0; u.okzkHyperSpdUntil=0; u.invisUntil=0; u.gasFloatAcc=0; u.r=KO_CFG.unitR*(u.isSoldier?0.7:1);
   // cota：花が残っていれば、このラウンドの初回ウルトで花の場所へ飛んで回収する
   u.flowerPending=!!(KO&&KO.flowers&&KO.flowers.some(function(f){ return f.ownerId===u.id; }));
   // ウルト・ハイチャーゲージ（cotaの蝶ダッシュ残り回数も）はラウンドをまたいで持ち越す
@@ -8618,7 +8649,7 @@ function createMatch(cfg){
   }
   KO={mode:cfg.mode,size:cfg.size,myTeam:cfg.myTeam||0,myId:cfg.myId||1,
     t:0,phase:"count",phaseT:KO_CFG.countTime,round:1,score:[0,0],timer:KO_CFG.roundTime,
-    units:units,projectiles:[],floats:[],pendingHits:[],pendingDiscs:[],mines:[],signals:[],ghosts:[],effects:[],flowers:[],over:false,winner:null,reason:"",banner:"",uidC:1};
+    units:units,projectiles:[],floats:[],pendingHits:[],pendingDiscs:[],mines:[],signals:[],ghosts:[],effects:[],flowers:[],over:false,winner:null,reason:"",banner:"",uidC:1,gasWarned:false,gasStarted:false};
   units.forEach(function(u){ resetUnitForRound(u,cfg.size); });
   koLogLines=[]; koLog("ノックアウト開始！ "+cfg.size+"対"+cfg.size+"・2ラウンド先取");
   return KO;
@@ -8749,7 +8780,7 @@ function chargeGauges(src,dmg){
 function applyDamage(src,target,raw,opts){
   opts=opts||{};
   if(!target.alive||raw<=0) return 0;
-  if(koInvincible(target)){ addFloat(target.x,target.y-92,"無敵","#90caf9"); return 0; } // takahiro突進中（軍艦大和）は無敵
+  if(!opts.gas&&koInvincible(target)){ addFloat(target.x,target.y-92,"無敵","#90caf9"); return 0; } // takahiro突進中（軍艦大和）は無敵（毒ガスは貫通）
   // OKZK／彼女は魅了状態の敵へのダメージ+20%
   if(src&&(src.key==="okzk"||src.isGirlfriend)&&src.team!==target.team&&KO.t<target.charmUntil) raw*=1.2;
   var dmg=opts.fixed?raw:Math.max(1,raw-koStats(target).dfd*0.15);
@@ -8769,8 +8800,10 @@ function applyDamage(src,target,raw,opts){
     }
   }
   var dealt=dmg;
-  if(target.harukiShield>0){ var a=Math.min(target.harukiShield,dmg); target.harukiShield-=a; dmg-=a; }
-  if(dmg>0&&target.shield>0){ var b=Math.min(target.shield,dmg); target.shield-=b; dmg-=b; }
+  if(!opts.gas){ // 毒ガスはシールドでは防げない
+    if(target.harukiShield>0){ var a=Math.min(target.harukiShield,dmg); target.harukiShield-=a; dmg-=a; }
+    if(dmg>0&&target.shield>0){ var b=Math.min(target.shield,dmg); target.shield-=b; dmg-=b; }
+  }
   if(dmg>0) target.hp-=dmg;
   target.lastHurtAt=KO.t;
   if(src&&src.team!==target.team&&!opts.shoulder){
@@ -8781,7 +8814,7 @@ function applyDamage(src,target,raw,opts){
     if(src.key==="ayumu"){ src.spdFlatAmt=Math.max(KO.t<src.spdFlatUntil?src.spdFlatAmt:0,450); src.spdFlatUntil=KO.t+1.5; }
     if(opts.koikuHyperDot) target.dots.push({srcId:src.id,until:KO.t+4,dps:250}); // 4秒かけて固定1000（累積可）
   }
-  addFloat(target.x,target.y-58,String(Math.round(dealt)),target.team===KO.myTeam?"#ff5252":"#ffffff");
+  if(!opts.quiet) addFloat(target.x,target.y-58,String(Math.round(dealt)),target.team===KO.myTeam?"#ff5252":"#ffffff");
   if(target.hp<=0&&target.alive){
     // OKZK：彼女がいる時に倒されると、彼女が死に、彼女がいた場所にHP50%で復活する
     if(target.key==="okzk"){
@@ -11015,6 +11048,10 @@ function cpuScorePoint(u,c,x,y,target,want,s){
   // 壁際・端に追い込まれない（退路を残す）
   var edge=Math.min(x,KO_CFG.mapW-x,y,KO_CFG.mapH-y);
   if(edge<170) score-=(170-edge)*1.7;
+  // 毒ガス：3秒後の侵食で毒ガスに入る候補は避け、境界近くも不利にする
+  var gasM=koGasMargin(x,y,3);
+  if(gasM<0) score+=gasM*6-900;
+  else if(gasM<220) score-=(220-gasM)*2.2;
   score+=cpuPatternScorePoint(u,c,x,y,target,want,s);
   return score;
 }
@@ -11586,8 +11623,31 @@ function soldierInput(u,dt){
   avoidBlocked();
   return input;
 }
+/* 毒ガス回避の移動補正：毒ガスの中なら安全地帯へ直行し、侵食が迫る境界近くでは内側へ押し戻す。
+   攻撃のエイムはそのまま残すので、逃げながら撃てる。 */
+function koGasSteer(u,input){
+  if(koRooted(u)||u.dash) return input;
+  var margin=koGasMargin(u.x,u.y,0);
+  if(margin>=340) return input; // 安全地帯の十分内側
+  var ins=koGasInset(KO.timer-2.2); // 2.2秒後の安全地帯の内側（余白付き）を目指す
+  var pad=70;
+  var tx=clamp(u.x,ins.x+pad,KO_CFG.mapW-ins.x-pad);
+  var ty=clamp(u.y,ins.y+pad,KO_CFG.mapH-ins.y-pad);
+  var dx=tx-u.x, dy=ty-u.y, d=Math.sqrt(dx*dx+dy*dy);
+  if(d<8){
+    // すでに目指す点にいるが境界が迫っている場合は中心方向へ
+    dx=KO_CFG.mapW/2-u.x; dy=KO_CFG.mapH/2-u.y; d=Math.sqrt(dx*dx+dy*dy)||1;
+    if(margin>150) return input;
+  }
+  var w=margin<0?1:(margin<150?0.85:0.45); // 毒ガスの中では最優先で逃げる
+  input.mx=input.mx*(1-w)+(dx/d)*w;
+  input.my=input.my*(1-w)+(dy/d)*w;
+  var ml=Math.sqrt(input.mx*input.mx+input.my*input.my);
+  if(ml>0.01){ input.mx/=ml; input.my/=ml; }
+  return input;
+}
 function cpuInput(u,dt){
-  if(u.isSoldier) return soldierInput(u,dt);
+  if(u.isSoldier) return koGasSteer(u,soldierInput(u,dt));
   cpuThink(u,dt);
   var c=u.cpu, input=blankInput(), s=koStats(u), p=cpuProfile(u);
   var dx=c.tx-u.x, dy=c.ty-u.y, d=Math.sqrt(dx*dx+dy*dy);
@@ -11725,7 +11785,7 @@ function cpuInput(u,dt){
     if(c.pending.aim!=null){ input.aim=c.pending.aim; input.aimDist=c.pending.aimDist||input.aimDist; }
   }
   c.pending.aim=null; c.pending.aimDist=0;
-  return input;
+  return koGasSteer(u,input);
 }
 
 /* ---------- シミュレーション本体 ---------- */
@@ -11986,7 +12046,7 @@ function nextRoundOrEnd(){
     koLog("試合終了："+KO.reason);
     return;
   }
-  KO.round+=1; KO.timer=KO_CFG.roundTime;
+  KO.round+=1; KO.timer=KO_CFG.roundTime; KO.gasWarned=false; KO.gasStarted=false;
   var gfAlive={};
   KO.units.forEach(function(u){ if(u.isGirlfriend) gfAlive[u.id]=u.alive; });
   KO.units=KO.units.filter(function(u){ return !u.isSoldier&&(!u.isGirlfriend||gfAlive[u.id]); }); // 兵隊はラウンド終了で消える。倒されていた彼女も消える（再召喚が必要）
@@ -12018,6 +12078,15 @@ function stepMatch(dt){
   }
   if(KO.phase!=="fight") return;
   KO.timer-=dt;
+  var gasElapsed=KO_CFG.roundTime-KO.timer;
+  if(!KO.gasWarned&&gasElapsed>=KO_CFG.gasStart-5){
+    KO.gasWarned=true;
+    koLog("まもなく毒ガスが外側から侵食してくる！");
+  }
+  if(!KO.gasStarted&&gasElapsed>=KO_CFG.gasStart){
+    KO.gasStarted=true;
+    koLog("毒ガスが侵食し始めた！ 安全地帯は中心へ縮んでいく");
+  }
   // 入力収集（CPU／ローカル／ゲストは同じ入力形式）
   KO.units.forEach(function(u){
     if(!u.alive) return;
@@ -12068,6 +12137,15 @@ function stepMatch(dt){
       } else keepMines.push(m);
     });
     KO.mines=keepMines;
+  }
+  // 毒ガス：中に入っている全キャラ（彼女・兵隊も含む）に毎秒最大HPの5%ダメージ
+  if(koGasProgress(KO.timer)>0){
+    KO.units.forEach(function(u){
+      if(!u.alive||!koInGas(u.x,u.y,KO.timer)) return;
+      u.gasFloatAcc=(u.gasFloatAcc||0)+dt;
+      if(u.gasFloatAcc>=1){ u.gasFloatAcc=0; addFloat(u.x,u.y-92,"毒ガス","#69f0ae"); }
+      applyDamage(null,u,u.maxHp*KO_CFG.gasDpsPct*dt,{fixed:true,gas:true,quiet:true});
+    });
   }
   KO.signals=(KO.signals||[]).filter(function(sg){ return KO.t<sg.until; });
   KO.ghosts=KO.ghosts.filter(function(g){ return KO.t<g.until; });
@@ -12207,6 +12285,55 @@ function drawKo(state,now){
     }
   });
   var me=koMyUnit(state);
+  // 次の攻撃クールダウンゲージ（プレイヤーキャラの直下。満タンで打てる）
+  function drawAtkCdUnder(u){
+    var cd=koAttackCooldown(state,u,now);
+    var cw=118, cy=u.y+u.r+14;
+    ctx.save();
+    ctx.globalAlpha=1;
+    ctx.fillStyle="#14161c"; rr(u.x-cw/2-3,cy-3,cw+6,18,8); ctx.fill();
+    ctx.fillStyle="#3a3f47"; rr(u.x-cw/2,cy,cw,12,6); ctx.fill();
+    if(cd.pct>0){
+      ctx.fillStyle=cd.ready?"#ffd54f":"#ff8a3d";
+      rr(u.x-cw/2,cy,cw*clamp(cd.pct,0,1),12,6); ctx.fill();
+    }
+    if(cd.ready){
+      ctx.strokeStyle="rgba(255,213,79,.95)"; ctx.lineWidth=3;
+      rr(u.x-cw/2-3,cy-3,cw+6,18,8); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // 毒ガス：外側から侵食する緑色の霧（安全地帯は縦横に比例して縮み中心で閉じる）
+  var gasP=(typeof state.gas==="number")?state.gas:koGasProgress(state.timer);
+  if(gasP>0){
+    var giX=gasP*KO_CFG.mapW/2, giY=gasP*KO_CFG.mapH/2;
+    ctx.save();
+    ctx.fillStyle="rgba(27,94,32,.58)";
+    ctx.fillRect(0,0,KO_CFG.mapW,giY);                                   // 上
+    ctx.fillRect(0,KO_CFG.mapH-giY,KO_CFG.mapW,giY);                     // 下
+    ctx.fillRect(0,giY,giX,KO_CFG.mapH-giY*2);                           // 左
+    ctx.fillRect(KO_CFG.mapW-giX,giY,giX,KO_CFG.mapH-giY*2);             // 右
+    // 霧の泡（決定的な配置でゆっくり膨らむ）
+    ctx.fillStyle="rgba(105,240,174,.20)";
+    for(var gy2=80;gy2<KO_CFG.mapH;gy2+=150) for(var gx2=80;gx2<KO_CFG.mapW;gx2+=150){
+      if(gx2>=giX&&gx2<=KO_CFG.mapW-giX&&gy2>=giY&&gy2<=KO_CFG.mapH-giY) continue; // 安全地帯には描かない
+      var seed2=Math.sin(gx2*12.9898+gy2*78.233)*43758.5453;
+      var frac=seed2-Math.floor(seed2);
+      var br2=34+frac*38+Math.sin(now*1.6+frac*6.28)*7;
+      ctx.beginPath(); ctx.arc(gx2+(frac-0.5)*60,gy2+(frac-0.5)*60,br2,0,7); ctx.fill();
+    }
+    // 安全地帯の境界（明るい緑の枠＋外側のぼんやりした光）
+    if(gasP<1){
+      ctx.strokeStyle="rgba(105,240,174,.30)"; ctx.lineWidth=26;
+      ctx.strokeRect(giX,giY,KO_CFG.mapW-giX*2,KO_CFG.mapH-giY*2);
+      ctx.strokeStyle="rgba(105,240,174,.95)"; ctx.lineWidth=6;
+      ctx.strokeRect(giX,giY,KO_CFG.mapW-giX*2,KO_CFG.mapH-giY*2);
+      ctx.strokeStyle="rgba(255,255,255,.75)"; ctx.lineWidth=2; ctx.setLineDash([22,16]);
+      ctx.strokeRect(giX,giY,KO_CFG.mapW-giX*2,KO_CFG.mapH-giY*2);
+      ctx.setLineDash([]);
+    }
+    ctx.restore();
+  }
   // 残影（ayumu移動時・takahashiテレポート時など）
   (state.ghosts||[]).forEach(function(g){
     var age=now-g.born, life=Math.max(0.01,g.until-g.born);
@@ -12502,6 +12629,7 @@ function drawKo(state,now){
       ctx.fillStyle="#14161c"; rr(u.x-bw/2-3,bbarY-3,bw+6,16,7); ctx.fill();
       ctx.fillStyle="#3a3f47"; rr(u.x-bw/2,bbarY,bw,11,5); ctx.fill();
       if(bpct>0){ ctx.fillStyle=own?"#35d42e":"#ff2d2d"; rr(u.x-bw/2,bbarY,bw*bpct,11,5); ctx.fill(); }
+      if(u.id===state.myId) drawAtkCdUnder(u);
       ctx.restore();
       return;
     }
@@ -12603,11 +12731,13 @@ function drawKo(state,now){
     if(koInvisibleDraw(state,u,now)) tags.push("透明");
     if((u.dashKind==="takahiro-ult")||(u.dash&&u.dash.kind==="takahiro-ult")) tags.push("軍艦大和・無敵");
     if(own&&inBush) tags.push("草むら");
+    if(u.id===state.myId) drawAtkCdUnder(u);
     if(tags.length){
       ctx.font="bold 25px sans-serif"; ctx.lineWidth=6; ctx.strokeStyle="rgba(255,255,255,.92)";
       var tt=tags.join("・");
-      ctx.strokeText(tt,u.x,u.y+u.r+38);
-      ctx.fillStyle="#4a148c"; ctx.fillText(tt,u.x,u.y+u.r+38);
+      var tagY=u.y+u.r+(u.id===state.myId?64:38);
+      ctx.strokeText(tt,u.x,tagY);
+      ctx.fillStyle="#4a148c"; ctx.fillText(tt,u.x,tagY);
     }
     ctx.restore();
   });
@@ -12663,6 +12793,39 @@ function drawKo(state,now){
   ctx.setTransform(1,0,0,1,0,0);
 }
 
+/* 次の通常攻撃を打てるまでの割合（0〜1）と表示ラベル。
+   攻撃速度のクールダウン（nextShotAt）と、弾0の時のリロード残りを合わせる。
+   cotaは円盤が戻ってくるまでの目安。ゲスト側は同期されたnextShotAt/reloadAccを使う。 */
+function koAttackCooldown(state,me,now){
+  if(!me||!me.alive) return {pct:0,ready:false,label:""};
+  var atkSpd, reload;
+  if(state===KO){ var st=koStats(me); atkSpd=st.atkSpd; reload=st.reload; }
+  else{
+    var c=KO_CHARS[me.key]; atkSpd=c.atkSpd; reload=c.reload;
+    var hyper=now<(me.hyperUntil||0);
+    if(me.key==="takahiro"&&now<(me.yamatoUntil||0)){ atkSpd=hyper?2200:1200; reload=0.75; }
+    else if(hyper&&me.key==="takahiro") atkSpd+=150;
+    if(hyper&&me.key==="dragon1") atkSpd*=1.5;
+  }
+  var shotInterval=1000/Math.max(1,atkSpd);
+  var leftShot=Math.max(0,(me.nextShotAt||0)-now);
+  if(me.key==="cota"&&me.ammo<1){
+    var disc=null;
+    (state.projectiles||[]).forEach(function(pr){ if(pr.kind==="cota-disc"&&pr.ownerId===me.id) disc=pr; });
+    if(!disc) return {pct:0,ready:false,label:"円盤戻り中"};
+    var dd=dist(me.x,me.y,disc.x,disc.y);
+    var pct=disc.phase==="back"?0.5+0.5*clamp(1-dd/620,0,1):0.5*clamp(dd/620,0,1);
+    return {pct:pct,ready:false,label:"円盤戻り中"};
+  }
+  if(me.ammo>=1){
+    if(leftShot<=0) return {pct:1,ready:true,label:(now<(me.silenceUntil||0)||now<(me.rootUntil||0))?"沈黙中":"攻撃OK"};
+    return {pct:clamp(1-leftShot/shotInterval,0,1),ready:false,label:"あと"+leftShot.toFixed(1)+"秒"};
+  }
+  var reloadInterval=KO_CFG.reloadBase/Math.max(0.01,reload);
+  var left=leftShot+Math.max(0,reloadInterval-(me.reloadAcc||0));
+  return {pct:clamp(1-left/(shotInterval+reloadInterval),0,1),ready:false,label:"リロード "+left.toFixed(1)+"秒"};
+}
+
 /* ---------- HUD ---------- */
 function fmtClock(sec){ sec=Math.max(0,Math.ceil(sec)); return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2); }
 function koUpdateHud(state,now){
@@ -12686,6 +12849,8 @@ function koUpdateHud(state,now){
   pips(state.score[state.myTeam],"ko-pips-me");
   pips(state.score[1-state.myTeam],"ko-pips-foe");
   $("ko-timer").textContent=state.phase==="count"?("ラウンド"+state.round):fmtClock(state.timer);
+  var meInGas=!!(me&&me.alive&&state.phase==="fight"&&koInGas(me.x,me.y,state.timer));
+  $("ko-timer").style.color=meInGas?"#ff5252":((state.phase==="fight"&&state.timer<=KO_CFG.roundTime-KO_CFG.gasStart)?"#2e7d32":"");
   var banner=$("ko-banner");
   if(state.banner&&!state.over){ banner.classList.remove("hidden"); $("ko-banner-text").textContent=state.banner; }
   else banner.classList.add("hidden");
@@ -12700,6 +12865,10 @@ function koUpdateHud(state,now){
       ammoEl.children[i].className=i<me.ammo?"on":"";
       ammoEl.children[i].style.display=i<koAmmoMax(me.key)?"":"none"; // cotaのリロードは1つだけ
     }
+    var atkCd=koAttackCooldown(state,me,now);
+    $("ko-atkcd-fill").style.width=(atkCd.pct*100)+"%";
+    $("ko-atkcd-bar").className="ko-bar atkcd"+(atkCd.ready?" ready":"");
+    $("ko-atkcd-num").textContent=atkCd.label;
     $("ko-ult-fill").style.width=(clamp(me.ult/KO_CFG.ultMax,0,1)*100)+"%";
     $("ko-ult-bar").className="ko-bar ult"+(me.ult>=KO_CFG.ultMax?" ready":"");
     $("ko-hyper-fill").style.width=(clamp(me.hyperGauge/KO_CFG.hyperMax,0,1)*100)+"%";
@@ -12738,12 +12907,15 @@ function koUpdateHud(state,now){
     if(bh) bh.className="ko-cbtn hyper"+(me.hyperGauge>=KO_CFG.hyperMax?" ready":" cd");
     var hint=$("ko-hint");
     if(hint){
-      hint.textContent=koSecretCpu?(me.alive?"秘密コード：自分のキャラはCPUが操作しています（観戦中）。カメラは自分のキャラを追従します。":"秘密コード：自分のキャラは倒れました。味方を観戦中です（次のラウンドで復活します）。"):
+      var gasSoon=state.phase==="fight"&&state.timer<=KO_CFG.roundTime-KO_CFG.gasStart+5&&state.timer>KO_CFG.roundTime-KO_CFG.gasStart;
+      hint.textContent=meInGas?"毒ガスの中！ 毎秒最大HPの5%ダメージを受ける。安全地帯（緑の枠の内側）へ逃げよう。":
+        (gasSoon?"まもなく毒ガスが外側から侵食してくる！ 内側へ寄っておこう。":
+        (koSecretCpu?(me.alive?"秘密コード：自分のキャラはCPUが操作しています（観戦中）。カメラは自分のキャラを追従します。":"秘密コード：自分のキャラは倒れました。味方を観戦中です（次のラウンドで復活します）。"):
         (!me.alive?"倒れました。味方を観戦中です（次のラウンドで復活します）。":
         (now<(me.rootUntil||0)?"拘束中：動けません。":
         (now<(me.silenceUntil||0)?"沈黙中：攻撃・ウルト・ガジェットが使えません（移動はできます）。":
         (now<(me.hyperUntil||0)?"ハイチャー中！ 残り"+Math.ceil(me.hyperUntil-now)+"秒":
-        (me.ult>=KO_CFG.ultMax?"ウルトが使えます！":"相手チーム全滅でラウンド勝利。草むらに隠れて奇襲しよう。")))));
+        (me.ult>=KO_CFG.ultMax?"ウルトが使えます！":"相手チーム全滅でラウンド勝利。草むらに隠れて奇襲しよう。")))))));
     }
   }
   if(state.over){
@@ -13133,7 +13305,7 @@ function startHostMatch(){
 function koUnitSnap(u){
   return {id:u.id,team:u.team,slot:u.slot,key:u.key,name:u.name,x:Math.round(u.x),y:Math.round(u.y),r:u.r,
     hp:Math.round(u.hp),maxHp:u.maxHp,shield:Math.round(u.shield),harukiShield:Math.round(u.harukiShield),
-    alive:u.alive,facing:Math.round(u.facing*1000)/1000,ammo:u.ammo,
+    alive:u.alive,facing:Math.round(u.facing*1000)/1000,ammo:u.ammo,nextShotAt:u.nextShotAt||0,reloadAcc:Math.round((u.reloadAcc||0)*1000)/1000,
     ult:Math.round(u.ult*100)/100,hyperGauge:Math.round(u.hyperGauge*100)/100,
     hyperUntil:u.hyperUntil,gadgetReadyAt:u.gadgetReadyAt,silenceUntil:u.silenceUntil,rootUntil:u.rootUntil,
     yamatoUntil:u.yamatoUntil,revealedUntil:u.revealedUntil,stage:u.stage,mode:u.mode,
@@ -13143,10 +13315,10 @@ function koUnitSnap(u){
 }
 function koHostSendSnap(){
   if(!KO||KO.mode!=="host") return;
-  koSend({k:"ko-snap",t:KO.t,phase:KO.phase,round:KO.round,score:KO.score.slice(),timer:KO.timer,
+  koSend({k:"ko-snap",t:KO.t,phase:KO.phase,round:KO.round,score:KO.score.slice(),timer:KO.timer,gas:koGasProgress(KO.timer),
     banner:KO.banner,over:KO.over,winner:KO.winner,reason:KO.reason,size:KO.size,
     units:KO.units.map(koUnitSnap),
-    projectiles:KO.projectiles.map(function(p){ return {id:p.id,x:Math.round(p.x),y:Math.round(p.y),team:p.team,kind:p.kind,bounces:p.bounces||0}; }),
+    projectiles:KO.projectiles.map(function(p){ return {id:p.id,x:Math.round(p.x),y:Math.round(p.y),team:p.team,kind:p.kind,bounces:p.bounces||0,ownerId:p.ownerId||0,phase:p.phase||null}; }),
     flowers:KO.flowers.map(function(f){ return {x:Math.round(f.x),y:Math.round(f.y),team:f.team,ownerId:f.ownerId}; }),
     mines:KO.mines.map(function(m){ return {x:Math.round(m.x),y:Math.round(m.y),team:m.team,triggerAt:m.triggerAt}; }),
     signals:(KO.signals||[]).map(function(sg){ return {x:Math.round(sg.x),y:Math.round(sg.y),team:sg.team,until:sg.until}; }),
@@ -13175,7 +13347,7 @@ function koGuestRenderState(){
   });
   Object.keys(koGuest.disp).forEach(function(id){ if(!seen[id]) delete koGuest.disp[id]; });
   return {mode:"guest",size:s.size,myTeam:1,myId:koGuest.myId,phase:s.phase,round:s.round,
-    score:s.score,timer:s.timer,banner:s.banner,over:s.over,winner:s.winner,reason:s.reason,now:now,
+    score:s.score,timer:s.timer,gas:(typeof s.gas==="number"?s.gas:koGasProgress(s.timer)),banner:s.banner,over:s.over,winner:s.winner,reason:s.reason,now:now,
     units:s.units.map(function(u){
       var c={}; for(var k in u) c[k]=u[k];
       var d=koGuest.disp[u.id]; if(d){ c.x=d.x; c.y=d.y; }
@@ -13316,7 +13488,8 @@ window.KO_TEST={version:1,cfg:KO_CFG,chars:KO_CHARS,walls:KO_WALLS,water:KO_WATE
   pause:function(v){ koPaused=!!v; },
   stats:koStats, visibleTo:koVisibleTo, blocked:koBlocked, autoAim:autoAimTarget, resolveAim:resolveAim,
   fire:tryFire, ult:tryUlt, gadget:tryGadget, hyper:tryHyper, damage:applyDamage, rectHalfWidth:rectHalfWidth, cpuInput:cpuInput,
-  circleAttack:circleAttack, reach:koReach, meleeHit:meleeHit, summonSoldier:summonSoldier, invisible:koInvisible, invincible:koInvincible};
+  circleAttack:circleAttack, reach:koReach, meleeHit:meleeHit, summonSoldier:summonSoldier, invisible:koInvisible, invincible:koInvincible,
+  gasProgress:koGasProgress, gasInset:koGasInset, inGas:koInGas, gasMargin:koGasMargin, gasSteer:koGasSteer, attackCooldown:koAttackCooldown};
 })();
 </script>
 
