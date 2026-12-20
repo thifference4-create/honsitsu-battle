@@ -642,6 +642,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .ko-res-controls{position:sticky;bottom:-16px;background:var(--panel);padding:10px 0 2px;margin-top:10px}
   @media (max-width:560px){ .ko-result{padding:8px} .ko-result-box{padding:10px} .ko-result-title{font-size:1.4rem} .ko-res-score{font-size:1.3rem} .ko-res-teams{gap:8px;margin-top:6px} .ko-res-row{grid-template-columns:minmax(0,1.35fr) repeat(5,minmax(0,.66fr));padding:3px 5px;margin-bottom:3px} .ko-res-num{font-size:.76rem} .ko-res-name{font-size:.78rem} .ko-res-ava{width:24px;height:24px} .ko-res-note{font-size:.62rem;margin-top:6px} .ko-res-controls{display:grid;grid-template-columns:1fr 1.35fr 1.15fr;gap:6px;bottom:-10px;padding-top:8px} .ko-res-controls button{padding:10px 4px;font-size:.82rem;white-space:nowrap} }
   .ko-log{margin-top:8px}
+  .ko-brief{position:absolute;inset:0;z-index:7;display:flex;align-items:flex-start;justify-content:center;background:rgba(10,12,28,.45);padding:10px;pointer-events:none}
+  .ko-brief-box{background:rgba(18,20,38,.88);color:#fff;border:2px solid #ffd54f;border-radius:12px;padding:10px 14px;max-width:680px;width:100%;max-height:92%;overflow-y:auto}
+  .ko-brief-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .ko-brief-row{display:flex;gap:9px;align-items:flex-start;padding:5px 0;border-top:1px solid rgba(255,255,255,.18);font-size:.8rem;line-height:1.45;text-align:left}
+  .ko-lobby-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;border:1.5px solid var(--line);border-radius:9px;margin-bottom:6px}
+  .ko-lobby-row .who{font-weight:bold}
+  .ko-lobby-row button{padding:5px 10px;font:inherit;font-weight:bold;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+  .ko-lobby-row button.on{border-color:#e65100;background:rgba(230,81,0,.14)}
   #ko-mode-num{color:#ffd54f;white-space:nowrap}
   .ko-cbtn .sublbl{display:block;font-size:.62rem;line-height:1.1;opacity:.95}
 </style>
@@ -726,7 +734,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="panel">
       <button class="ko-hero" id="btn-ko-home" type="button">
         <span class="ko-hero-title">ノックアウト</span>
-        <span class="ko-hero-desc">ブロスタ風のトップダウン・リアルタイム対戦（1対1／2対2／3対3、CPU戦＋ルームコード対人戦）。自分で1キャラを操作して相手チームを全滅させよう。2ラウンド先取・1ラウンド2分。開始30秒後から外側より毒ガスが侵食し、2分ちょうどでマップ全体が毒ガスに覆われます</span>
+        <span class="ko-hero-desc">ブロスタ風のトップダウン・リアルタイム対戦（CPU戦＋ルームコード対人戦）。ノックアウト（1対1／2対2／3対3・2ラウンド先取）、ノックループ（復活あり・合計20デス）、バトルロワイヤル（8人・パワーキューブ）、レジェンダリア（5対5・LoL風レーン戦）の4モード</span>
       </button>
     </div>
 <div class="panel">
@@ -1089,6 +1097,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2>キャッスルガーディング：デッキ編成</h2>
       <p class="small">14キャラから8体選んでデッキを作ります。選んだデッキはこの端末に保存されます。各キャラの数字は配置コスト（エリクサー）です。</p>
       <p>選択中：<span class="cg-deck-count" id="cg-deck-count">0 / 8</span></p>
+      <h3 style="margin-top:12px">人数</h3>
+      <div class="ko-seg" id="cg-size-seg">
+        <button type="button" data-cgsize="1" class="on">1対1</button>
+        <button type="button" data-cgsize="2">2対2</button>
+        <button type="button" data-cgsize="3">3対3</button>
+      </div>
+      <p class="small">2対2・3対3では、各プレイヤーが自分のデッキ・手札・エリクサーを持ち、味方と協力して相手チームのタワーを攻めます。CPU戦では味方・敵ともCPUが担当します。</p>
+      <div class="field">
+        <label class="flabel" for="cg-secret-code">秘密コード（任意）</label>
+        <input type="text" id="cg-secret-code" class="code-input" maxlength="32" placeholder="秘密コードを入力" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      </div>
       <div id="cg-deck-list" class="chars"></div>
       <p id="cg-deck-msg" class="status"></p>
       <div class="controls">
@@ -1125,7 +1144,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <section id="view-castle-pvp" class="hidden">
     <div class="panel">
       <h2>キャッスルガーディング：フレンドバトル</h2>
-      <p class="small">ルームコードで友達と対戦します。ホストが対戦を進行し（ホスト権威）、ゲストの配置はホストが検証してから反映されます。入力遅延200msは両者共通です。デッキは各自の保存デッキ（8体）を使います。</p>
+      <p class="small">ルームコードで友達と対戦します（1対1／2対2／3対3。人数はデッキ編成画面で選択）。ホストが対戦を進行し（ホスト権威）、参加者の配置はホストが検証してから反映されます。入力遅延200msは全員共通です。デッキは各自の保存デッキ（8体）を使い、不足分はCPUが担当します。ロビーで敵味方の配置を変更できます。途中で抜けた参加者の担当はCPUに代わり、同じ名前で再参加すると本人が戻ります。</p>
       <div class="field">
         <label class="flabel" for="cg-host-code">ルームコード（任意：自分で決められます）</label>
         <input type="text" id="cg-host-code" class="code-input" maxlength="16" placeholder="空欄ならランダムなコードになります" autocomplete="off" autocapitalize="off" spellcheck="false" />
@@ -1183,14 +1202,31 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <section id="view-ko-setup" class="hidden">
     <div class="panel">
       <h2>ノックアウト</h2>
-      <p class="small">ブロスタ風のトップダウン・リアルタイム対戦です。自分で1キャラを操作して、相手チームを全滅させたら1ラウンド獲得。2ラウンド先取で勝利です（復活なし、1ラウンド2分）。開始から30秒経過するとマップの外側から毒ガスが内側へ侵食し始め、安全地帯は縦横とも縮んでいき、2分ちょうどでマップ全体が毒ガスに覆われます。毒ガスの中では毎秒最大HPの15%のダメージを受けます（シールドでは防げず、自然回復も止まります）。マップは賞金稼ぎ「言い訳厳禁」を参考にした左右対称マップ（2500×1200）で、壁は移動と弾を遮り、草むらの中は敵から見えません。水面はkoiku・takahashi・ayumu・cota・Kochiだけ渡れます。画面は横持ちがおすすめです。試合が終わるとリザルト画面で勝敗・ラウンドスコアと、各キャラのキル数・デス数・与ダメージ・回復量・被ダメージ（全ラウンド通算）を確認でき、再戦・キャラ選択・ホームへのボタンも出ます（フレンドバトルでは両者に表示されます）。</p>
-      <h3 style="margin-top:12px">人数</h3>
+      <p class="small">ブロスタ風のトップダウン・リアルタイム対戦です。自分で1キャラを操作して、相手チームを全滅させたら1ラウンド獲得。2ラウンド先取で勝利です（復活なし、1ラウンド2分）。開始から30秒経過するとマップの外側から毒ガスが内側へ侵食し始め、安全地帯は縦横とも縮んでいき、2分ちょうどでマップ全体が毒ガスに覆われます。毒ガスの中では毎秒最大HPの15%のダメージを受けます（シールドでは防げず、自然回復も止まります）。マップは賞金稼ぎ「言い訳厳禁」を参考にした左右対称マップ（3536×1697、面積は従来の2倍）で、壁は移動と弾を遮り、草むらの中は敵から見えません。水面はkoiku・takahashi・ayumu・cota・Kochiだけ渡れます。画面は横持ちがおすすめです。試合が終わるとリザルト画面で勝敗・ラウンドスコアと、各キャラのキル数・デス数・与ダメージ・回復量・被ダメージ（全ラウンド通算）を確認でき、再戦・キャラ選択・ホームへのボタンも出ます（フレンドバトルでは両者に表示されます）。</p>
+      <h3 style="margin-top:12px">モード</h3>
+      <div class="ko-seg" id="ko-mode-seg">
+        <button type="button" data-komode="knockout" class="on">ノックアウト</button>
+        <button type="button" data-komode="loop">ノックループ</button>
+        <button type="button" data-komode="royale">バトルロワイヤル（8人）</button>
+        <button type="button" data-komode="legend">レジェンダリア（5対5）</button>
+      </div>
+      <p class="small" id="ko-mode-desc"></p>
+      <h3 style="margin-top:12px" id="ko-size-head">人数</h3>
       <div class="ko-seg" id="ko-size-seg">
         <button type="button" data-kosize="1">1対1</button>
         <button type="button" data-kosize="2">2対2</button>
         <button type="button" data-kosize="3" class="on">3対3</button>
       </div>
-      <p class="small">味方・敵の不足分はCPUが操作します。フレンドバトルでは、ホストとゲストがそれぞれ自分のキャラを操作し、残りはCPUです。</p>
+      <p class="small">味方・敵の不足分はCPUが操作します。フレンドバトルでは、参加者がそれぞれ自分のキャラを操作し、残りはCPUです。ロビーで敵味方の配置を変更できます。</p>
+      <h3 style="margin-top:12px">ピック方式</h3>
+      <div class="ko-seg" id="ko-pick-seg">
+        <button type="button" data-kopick="normal" class="on">通常（ランダム編成）</button>
+        <button type="button" data-kopick="draft">ガチバ式ピック（交互選択）</button>
+      </div>
+      <div id="ko-draft" class="hidden" style="margin-top:8px">
+        <p class="small" id="ko-draft-info"></p>
+        <div class="controls"><button class="action" id="btn-ko-draft-start" type="button" style="background:#e65100">ガチバ式ピック開始</button></div>
+      </div>
       <h3 style="margin-top:12px">自分のキャラ</h3>
       <div class="ko-char-grid" id="ko-char-grid"></div>
       <p class="small" style="margin-top:6px">味方CPUと敵はランダムに決まります（重複あり）。</p>
@@ -1205,7 +1241,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <label class="flabel" for="ko-secret-code">秘密コード（任意）</label>
         <input type="text" id="ko-secret-code" class="code-input" maxlength="32" placeholder="秘密コードを入力" autocomplete="off" autocapitalize="off" spellcheck="false" />
       </div>
-      <p class="small" id="ko-secret-note">正しい秘密コードを入力して対戦を始めると、自分のキャラがCPU操作になり、観戦できます（カメラは自分のキャラを追従し、操作UIは無効になります）。空欄・コードが違う場合は通常どおり自分で操作します。CPU戦・フレンドバトル（ホスト／ゲストとも）で使えます。</p>
+      <p class="small" id="ko-secret-note"></p>
       <div class="controls">
         <button class="action" id="btn-ko-cpu" type="button" style="background:#e65100">CPU戦をはじめる</button>
         <button class="action sub" id="btn-ko-setup-back" type="button">トップへ戻る</button>
@@ -1231,6 +1267,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <div id="ko-pvp-room" class="hidden">
         <div class="codebox"><span class="small">ルームコード</span><span class="code" id="ko-room-code">------</span><span class="badge" id="ko-conn-badge">接続待ち</span></div>
         <div id="ko-pvp-info" style="margin-top:10px"></div>
+        <div id="ko-lobby-list" style="margin-top:8px"></div>
         <div class="controls">
           <button class="action hidden" id="btn-ko-pvp-start" type="button" disabled>対戦開始（ホスト）</button>
           <button class="action sub" id="btn-ko-pvp-leave" type="button">退出する</button>
@@ -1259,6 +1296,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <div class="ko-wrap" id="ko-wrap">
         <canvas id="ko-canvas" width="1280" height="720"></canvas>
         <div class="ko-banner hidden" id="ko-banner"><span id="ko-banner-text"></span></div>
+        <div class="ko-brief hidden" id="ko-brief">
+          <div class="ko-brief-box">
+            <div class="ko-brief-head"><strong>ウルト・ガジェットの性能</strong><span id="ko-brief-count"></span></div>
+            <div id="ko-brief-list"></div>
+          </div>
+        </div>
         <div class="ko-gauges" id="ko-gauges">
           <div class="ko-gauge-row"><span class="lbl">HP</span><span class="ko-bar hp"><i id="ko-hp-fill" style="width:100%"></i></span><span id="ko-hp-num"></span></div>
           <div class="ko-gauge-row" id="ko-shield-row"><span class="lbl">シールド</span><span class="ko-bar shieldbar"><i id="ko-shield-fill" style="width:0%"></i></span><span id="ko-shield-num"></span></div>
@@ -1347,7 +1390,22 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月19日（最新）</p>
+      <p class="update-date">2026年12月20日（最新）</p>
+      <ul class="update-list">
+        <li><strong>ノックアウト：新キャラHigashisu（スナイパー・特殊）を追加</strong>：HP6700／ATK3100／SPD1050／DFD1800／射程1250／射幅1050／チャージ率1.7／攻撃速度600／弾速1800。特殊として半径500以内の草むらが見えます（草むら内の敵が見えます）。通常攻撃は連続した3弾で、1弾あたりのダメージは1/3です。命中すると相手のSPDが1秒間20%低下し、自身の次の3弾が打てるまでの時間が0.9秒短縮され、リロードが0.4増えます。ダメージを与えることに成功すると8秒間ベーシスト状態になり、与ダメージ+5%になります（キャラの上に表示）。ウルトは半径200以内に不協和音を響かせて2500ダメージを与え、範囲内の壁をそのラウンド中破壊し（通行・弾通過可能、次のラウンドで戻ります）、敵を範囲外までノックバックし、自身は4秒間ダメージを50%軽減します。ハイチャー中の通常攻撃は射程1.5倍で敵を追跡（ホーミング）します。ハイチャーウルトはハイチャー中（7秒）、半径200以内に不協和音を発信し続け、中の敵は毎秒1500ダメージを受けて沈黙になり、不協和音を通過した自分の弾は命中した敵に4秒かけて1000の毒ダメージを与えます（重複可）。ガジェット（非エイム型・クールタイム20秒）は2秒間ATK2.0倍になり、次の攻撃は3弾とも壁を貫通して少しだけ敵を追跡します。CPUもHigashisuを使い、草むら・壁の陰からの狙撃、近づかれた時のウルト吹き飛ばし、ハイチャー＋不協和音の立ち回りをします。</li>
+        <li><strong>ノックアウト：新モード「ノックループ」を追加（1対1・2対2・3対3）</strong>：死んだら3秒で自陣スポーンに復活します（復活直後は短い無敵）。どちらかのチームが合計20デスしたら終了で、試合時間は3分、毒ガスなしです。マップは通常ノックアウトと同サイズで真平、障害物・水面・草むらはありません。3分経過時はデスの少ない側の勝ち、同数なら引き分けです。画面上に両チームのデス数が表示されます。</li>
+        <li><strong>ノックアウト：新モード「バトルロワイヤル」を追加（8人）</strong>：8人全員敵同士で、最後の1人が勝ちです。試合時間3分、毒ガスあり（3分で全体を覆います）。マップは正方形で面積は通常の9倍、壁・草むら・水面があります。マップに落ちているパワーキューブを拾うとHP・ATK・DFDが1個で+10%上がり、10個で2倍になります。倒した敵は持っていたキューブをその場に落とします。時間切れ時はキューブの多い人（同数ならHPの多い人）の勝ちです。CPU戦は自分以外CPU、フレンドバトルでは参加者＋CPUで8人になります。</li>
+        <li><strong>ノックアウト：新モード「レジェンダリア」を追加（5対5）</strong>：リーグ・オブ・レジェンド（LoL）のサモナーズリフトを参照した5対5です。正方形マップにトップ・ミッド・ボットの3レーンがあり、各レーンに外側・内側・インヒビタータワーとインヒビター、拠点にネクサスとネクサスタワー2基があります。川とジャングルがあり、バフモンスター（討伐でATK+15%・90秒）、ドラゴン（討伐でチーム全員の与ダメージ+6%累積）、バロン相当（討伐でミニオン強化・180秒）がいます。ミニオンウェーブ（近接3＋遠隔3、3ウェーブごとに砲撃1。インヒビターを壊したレーンにはスーパーミニオン相当の追加）が30秒ごとに両チームから出発し、レーンを進んで敵ミニオン・タワーと戦います。経験値とレベルアップ（上限18、レベルごとにHP・ATK・DFD+8%）があり、死亡するとレベルに応じた復活待ちのあと自陣の泉に復活します（泉では回復します）。インヒビターは破壊から5分後に復活します。ネクサスを破壊したチームの勝ちです。装備（アイテム購入）は実装していません。使えるキャラはノックアウトのキャラ＋Minagawaです。CPU戦は自分＋味方CPU4対敵CPU5、フレンドバトルでは参加者を両チームに配置して不足分はCPUです。</li>
+        <li><strong>レジェンダリア：Minagawaを追加</strong>：HP6400／ATK2100／SPD1250／DFD1300／射程950／射幅1200／チャージ率1.4／攻撃速度1150／弾速1400。ウルトはキャスガの死の領域を参照し、一番近い敵へ走って半径260の死の領域を3秒展開します。領域内の敵は毎秒最大HPの12%のダメージを受け、終了時に領域内に残った敵は即死します（建造物は最大HPの20%ダメージ）。ハイチャー中は紫の火の海で2秒展開し、自身は無敵＋移動速度2倍になります。ガジェット（クールタイム16秒）は6秒間チャージ率1.25倍です。</li>
+        <li><strong>キャッスルガーディング：2対2・3対3を追加</strong>：デッキ編成画面で人数を選べるようになりました。各プレイヤーが自分のデッキ・手札・エリクサーを持ち、味方と協力して相手チームのタワーを攻めます。CPU戦では味方・敵ともCPUが担当し、フレンドバトルでは参加者を配置して不足分はCPUです。ユニットの上限は人数分に増えます。</li>
+        <li><strong>フレンドバトル：全モード対応＋ロビー画面＋ガチバ式ピック</strong>：ノックアウトの全モード（ノックアウト／ノックループ／バトルロワイヤル／レジェンダリア）とキャスガ（1対1／2対2／3対3）でフレンドバトルができるようになりました。ロビー画面で参加者の敵味方の配置を変更できます（バトルロワイヤルは参加順）。キャラ選択は通常（ランダム編成）に加えてガチバ式ピック（交互に選択・重複なし）も選べ、CPU戦でも使えます。不足分はCPUが担当します。</li>
+        <li><strong>フレンドバトル：途中で抜けてもCPUが代行</strong>：試合の途中で参加者が抜けたり切断したりすると、そのキャラ／担当はCPUに代わって試合が続きます。同じ名前で再参加すると、本人の操作に戻ります（キャスガも同様です）。</li>
+        <li><strong>試合開始前5秒のブリーフィングを追加</strong>：試合開始前の5秒間、参加キャラ全員のウルト・ガジェットの性能が表示され、読んでから試合が始まります（CPU戦・フレンドバトルとも）。</li>
+        <li><strong>ノックアウト：諸変更</strong>：CoTaのATKが1600→1200になりました。koshiiは1回の攻撃で6弾発射し、1弾あたりのダメージが1/5になりました（合計は従来の1.2倍相当。6弾とも壁反射します）。K-ThaはATK1700になり、通常攻撃が敵・壁を貫通するようになり、攻撃速度が2200→4400（2倍）になりました。OKZKと彼女の弾速が1000→1200、takahiroの弾速が2000→2400（ハイチャー中3000→3600）になりました（いずれも1.2倍）。CPUは、敵が視界にいない時に最後に見た位置の記憶から索敵射撃や捜索をするようになりました。CoTaはハイチャー中、通常攻撃中以外は移動時に自動で蝶状態（壁貫通・高速）になり、攻撃開始で蝶状態を解除して1秒間ATK2倍になります（蝶ダッシュ到着時のATKも1.5倍から2倍に変更）。takahiroのウルトは、突進が当たった敵に沈黙2秒と3秒かけて合計600の継続ダメージも与えるようになりました。CoTaのウルトは試合開始時に自動でたまらなくなり（開始時ゲージ0）、死んだあとの花へ飛んで回収する蝶ダッシュはウルトチャージ0のまま固定で、ゲージを消費しません。</li>
+        <li><strong>ノックアウト：K-ThaのCPUをサポート寄りに変更</strong>：K-ThaのCPUが、味方の近く・少し後ろに位置取って支援する立ち回りになりました。支援する味方は、カラオケモードではHPが減った味方、集中モードでは加速（SPD+500）が切れて交戦中の味方を優先して選び、その味方から約300の距離（支援射撃の実効射程480以内）で、味方より敵に近づかない位置を選びます。見える敵がいない時も一人で前に出ず、味方の後ろについて行きます。通常攻撃は、味方への支援射撃（カラオケのHP500回復／集中のSPD+500）を敵への射撃より優先します（敵を1発で倒しきれる時と、貫通で味方と敵の両方に当たる直線の時は敵を撃ちます）。味方の移動を先読みして当てるので、動いている味方にも支援が届きやすくなりました。狙う敵も、味方を脅かす敵や、味方の向こう側で貫通の直線にいる敵を優先します。ウルトのモード切替も、味方のHPが減ればカラオケへ戻って全体回復し、味方が元気な間は集中で加速・火力支援する判断になりました。HPが減った時は早めに引いて支援を続けます。味方がいない1対1では従来どおり自分で撃ち合います。キャラの数値バランスは変更していません。</li>
+        <li><strong>ノックアウト：マップの面積を2倍に拡大</strong>：マップが2500×1200から3536×1697になりました（縦横それぞれ約1.414倍で、面積はちょうど2倍です）。壁・草むら・水面の配置と大きさ、スポーン位置、中央ライン、市松模様も同じ倍率で拡大し、左右対称のレイアウトはそのままです。毒ガスの侵食も新しいマップの縦横に比例して進み、開始30秒から侵食して2分ちょうどで全面が覆われる点は変わりません。カメラの表示範囲とキャラの大きさ・速度・射程などの数値は変えていないので、広くなった分だけ移動と位置取りの余地が増えます。CPUの捜索位置や中央への寄せ方も新しいマップに合わせています。フレンドバトルでも同じマップで同期されます。</li>
+      </ul>
+      <p class="update-date">2026年12月19日</p>
       <ul class="update-list">
         <li><strong>ノックアウト：dragon1は2000ダメージを受けるごとに1チャージ</strong>：dragon1が、2000ダメージを受けるごとにウルトゲージとハイチャーゲージの両方が+1されるようになりました。判定は累積ダメージで、2000未満の端数は持ち越します（例：1200ダメージを受けたあと800ダメージを受けると+1チャージ）。シールドで受けた分と毒ガスのダメージも数えます。ゲージの上限は従来どおりウルト5・ハイチャー20で、累積の端数とゲージはラウンドをまたいで持ち越します。与ダメージによるチャージ（チャージ率1）は従来どおりで、キャラ選択画面のチャージ率表示とキャラ説明にも追加しました。他モードのdragon1は変わりません。</li>
         <li><strong>ノックアウト：koshiiのハイチャーを変更（射程5倍＋攻撃速度2倍）</strong>：koshiiのハイチャー中の通常攻撃が、射程5倍（1380→6900、実効射程1104→5520）＋攻撃速度2倍（1050→2100、次の弾までの時間は約0.95秒→約0.48秒）になりました。従来のハイチャー射程2倍（2760・実効2208）は置き換えです。壁反射で射程+250・与ダメージ+10%（累積可）になる点や、ハイチャー中にウルトで吹き飛ばした敵への固定3000ダメージは従来どおりです。エイム表示・次の攻撃ゲージ・CPUの間合いも新しい射程と攻撃速度に合わせています。通常時の射程1380・攻撃速度1050や他モードのkoshiiは変わりません。</li>
@@ -1379,7 +1437,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <li><strong>ノックアウト：バランス調整</strong>：cotaのATKを2100→1600に下げました（ノックアウトのみ。円盤の行き・戻りのダメージと、キャラ選択画面のステータス表示もATK1600になります。他モードのcotaは変わりません）。</li>
         <li><strong>ノックアウト：cotaの蝶状態を強化</strong>：蝶ダッシュの移動速度が2倍になりました（通常300/秒→600/秒、ハイチャー中750/秒→1500/秒。ハイチャー中の2.5倍はそのままです）。蝶状態では壁を貫通して移動できます（壁に当たっても止まらず、そのまま通り抜けます）。</li>
         <li><strong>ノックアウト：特殊キャラ2人を追加（cota・OKZK）</strong>：キャラ選択・CPU・フレンドバトル（ホスト／ゲストとも）で使えるようになりました。既存8キャラと他モードは従来どおりです。CPUも2人の特性に合わせて判断します（cotaは円盤の中距離・蝶の飛び込みと離脱・花の回収、OKZKは彼女の召喚と二人回復・引き寄せ沈黙。彼女はNPCとして自動で戦い、OKZKの近くにいてATK+25%を保とうとします）。</li>
-        <li><strong>ノックアウト：cota（コントローラー）</strong>：HP6500／ATK1600／SPD1300／DFD1500／射程620／射幅3000／リロード1／攻撃速度∞／弾速特殊／チャージ率1.25。水面を渡れます。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってきます（壁に当たるとその時点で戻ります）。円盤の速さはCotaとの距離Aで（640−A）^(5/6)×10と変化し、遠いほど遅くなります。敵には行きと戻りでそれぞれ1回ずつ、発射した瞬間のATKでダメージを与え、円盤が戻るとすぐに撃てます。死ぬと円盤も消えます。通常攻撃中でもスキル・ガジェットが使えます。ウルト（エイム・ポイント型、壁貫通）は開始時にゲージが満タンで、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛びます（オートエイムは一番近い敵の場所）。蝶の間は300/秒で移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできません。当たった敵に1500ダメージ（DFD軽減あり）、到達後は1秒間ATK1.5倍＋失ったHPの10%回復。使い始めるとウルトチャージは0になります。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げます。ハイチャー中のウルトは蝶の移動速度2.5倍で、到達後1.5秒間、与えたダメージの50%を回復します。ガジェット（10秒）はシールド1000。特殊スキルとして、倒されるとその場所に花を1つ残し、次のラウンドで初めてウルトを使うと花の場所まで蝶で飛んで回収し、1.5秒間ATK1.5倍になります。</li>
+        <li><strong>ノックアウト：cota（コントローラー）</strong>：HP6500／ATK1600／SPD1300／DFD1500／射程620／射幅3000／リロード1／攻撃速度∞／弾速特殊／チャージ率1.25。水面を渡れます。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってきます（壁に当たるとその時点で戻ります）。円盤の速さはCotaとの距離Aで（640−A）^(5/6)×10と変化し、遠いほど遅くなります。敵には行きと戻りでそれぞれ1回ずつ、発射した瞬間のATKでダメージを与え、円盤が戻るとすぐに撃てます。死ぬと円盤も消えます。通常攻撃中でもスキル・ガジェットが使えます。ウルト（エイム・ポイント型、壁貫通）は開始時にゲージが満タンで、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛びます（オートエイムは一番近い敵の場所）。蝶の間は300/秒で移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできません。当たった敵に1500ダメージ（DFD軽減あり）、到達後は1秒間ATK2倍＋失ったHPの10%回復。ハイチャー中は通常攻撃中以外、移動時に自動で蝶状態（壁貫通・高速）になり、攻撃開始で蝶状態を解除して1秒間ATK2倍になる。使い始めるとウルトチャージは0になります。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げます。ハイチャー中のウルトは蝶の移動速度2.5倍で、到達後1.5秒間、与えたダメージの50%を回復します。ガジェット（10秒）はシールド1000。特殊スキルとして、倒されるとその場所に花を1つ残し、次のラウンドで初めてウルトを使うと花の場所まで蝶で飛んで回収し、1.5秒間ATK1.5倍になります。</li>
         <li><strong>ノックアウト：CPUが進めなくなるバグを修正</strong>：CPUの「詰まり回避」が毎フレームの移動量で判定していたため、移動速度の遅いキャラ（SPD1800未満のほとんど）が詰まっていると誤判定されて前進できず、自陣でうろうろしていました。0.5秒間の移動量で判定するように直したので、CPUがちゃんと敵陣へ進んで交戦するようになりました（cota・OKZK・彼女のCPUもこれで動きます）。キャラの数値バランスは変更していません。</li>
         <li><strong>ノックアウト：OKZK（アタッカー）</strong>：HP5600／ATK1850／SPD1000／DFD1000／射程1000／射幅1000／攻撃速度1100／弾速1000／チャージ率1.25。通常攻撃を受けた敵は8秒間魅了状態になり、自分（と彼女）は魅了状態の敵へのダメージ+20%です。ウルト（非エイム型）で彼女を隣に召喚します（永久・1人だけ・NPCが自動で戦い、ラウンドをまたいで残って試合終了時に消えます。倒された場合は再召喚が必要です）。彼女がいる時に使うと、自分と彼女の失ったHPの30%をそれぞれ回復し、リロードを全回復します。彼女はHP5600／ATK1700／SPD1100／DFD1000／射程1000／射幅1000／攻撃速度1080／弾速1000／チャージなしで、通常攻撃で敵を8秒魅了し、魅了状態の敵へのダメージ+20%。OKZKと彼女の距離が1250未満の間、二人のATKは共に25%上昇します（絆のラインで表示）。彼女がいる時に倒されると、彼女が身代わりに死に、自分は彼女がいた場所にHP50%で復活します。ハイチャー中は自分あるいは彼女の通常攻撃が当たった敵が0.5秒沈黙し、ウルトで自分と彼女のSPDが2倍になります（ハイチャー中）。ガジェット（18秒）はSPD15%上昇（4秒）で、彼女がいる場合は彼女を自分の近くへ引き寄せ、半径100以内の敵を2秒沈黙させます。彼女は生存人数・合計HP割合の判定には数えません。</li>
       </ul>
@@ -6284,7 +6342,7 @@ function makeTower(side,kind,x,y){
 function makeSide(deck,isCpu){
   var d=deck.slice();
   for(var i=d.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=d[i]; d[i]=d[j]; d[j]=t; }
-  return {isCpu:isCpu,elixir:5,deck:d,hand:[],queue:[],deployCount:{},units:[],
+  return {isCpu:isCpu,team:isCpu?"C":"P",id:isCpu?"cpu-main":"host",name:isCpu?"CPU":"あなた",elixir:5,deck:d,hand:[],queue:[],deployCount:{},units:[],
     towers:isCpu?[makeTower("C","princess",187,250),makeTower("C","princess",563,250),makeTower("C","king",375,105)]
                  :[makeTower("P","princess",187,750),makeTower("P","princess",563,750),makeTower("P","king",375,895)]};
 }
@@ -6296,22 +6354,65 @@ function initHand(S){ S.hand=[]; S.queue=S.deck.slice(); for(var i=0;i<4;i++) S.
 function laneOf(x){ return x<375?0:1; }
 function towerAt(S,kind,lane){ for(var i=0;i<S.towers.length;i++){ var t=S.towers[i]; if(t.kind===kind&&(kind==="king"||laneOf(t.x)===lane)) return t; } return null; }
 
-var cgDiffKey="futsuu", cgDeckAlt=0;
-function startCastleBattle(){
-  if(cgDeckSel.length!==8) cgDeckSel=cgLoadDeck();
+var cgDiffKey="futsuu", cgDeckAlt=0, cgTeamSize=1;
+function cgSecretCodeMatches(){ var el=$("cg-secret-code"); return !!el&&el.value.trim().toLowerCase()==="thifference"; }
+function cgMakeController(deck,team,opts,aggregate){
+  opts=opts||{};
+  var d=deck.slice();
+  for(var i=d.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=d[i]; d[i]=d[j]; d[j]=t; }
+  return {id:opts.id||("cpu-"+team+"-"+Math.random()),name:opts.name||"CPU",team:team,
+    isCpu:opts.isCpu!==false,secretCpu:!!opts.secretCpu,disconnected:false,
+    elixir:5,deck:d,hand:[],queue:[],deployCount:{},
+    units:aggregate.units,towers:aggregate.towers,aiT:Math.random()*0.8};
+}
+function cgRandomDeck(){
+  var keys=CG_CHAR_KEYS.slice();
+  for(var i=keys.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=keys[i]; keys[i]=keys[j]; keys[j]=t; }
+  return keys.slice(0,8);
+}
+function cgStartMatch(mode,participants){
+  // participants: [{id,name,deck,team,secretCpu}] 先頭がホスト（自分）
   var diff=CG_DIFFS[cgDiffKey];
-  var cpuDeck=diff.decks[cgDeckAlt%2]; cgDeckAlt++;
-  G={t:0,phase:"main",over:false,winner:null,reason:"",mode:"cpu",
-     P:makeSide(cgDeckSel.slice(),false), C:makeSide(cpuDeck.slice(),true),
+  var host=participants[0];
+  var firstEnemy=participants.filter(function(x){return x.team==="C";})[0];
+  var enemyDeck=firstEnemy?firstEnemy.deck:diff.decks[cgDeckAlt%2];
+  G={t:0,phase:"main",over:false,winner:null,reason:"",mode:mode,teamSize:cgTeamSize,
+     P:makeSide(host.deck.slice(),false), C:makeSide(enemyDeck.slice(),true),
      sel:-1, aiT:0, aiNext:1.2, log:[], raf:0, lastTs:0, sudden:false,
-     deployQueue:[], snapT:0, uidC:1, deathTimers:[], acc:0, hudT:0, fx:[], fxPend:[]};
-  initHand(G.P); initHand(G.C);
+     deployQueue:[], snapT:0, uidC:1, deathTimers:[], acc:0, hudT:0, fx:[], fxPend:[],controllers:[]};
+  G.P.id="host"; G.P.name=host.name||"あなた"; G.P.secretCpu=!!host.secretCpu; G.P.isCpu=!!host.secretCpu;
+  G.C.id=firstEnemy?firstEnemy.id:"cpu-main"; G.C.name=firstEnemy?firstEnemy.name:"CPU";
+  G.C.isCpu=firstEnemy?!!firstEnemy.secretCpu:true; G.C.secretCpu=firstEnemy?!!firstEnemy.secretCpu:false;
+  G.controllers.push(G.P);
+  if(firstEnemy||cgTeamSize>=1) G.controllers.push(G.C);
+  // 残りの参加者
+  participants.slice(1).forEach(function(pt){
+    if(pt===firstEnemy) return;
+    var agg=pt.team==="P"?G.P:G.C;
+    G.controllers.push(cgMakeController(pt.deck,pt.team,{id:pt.id,name:pt.name,isCpu:!!pt.secretCpu,secretCpu:pt.secretCpu},agg));
+  });
+  // 不足分をCPUで補充（各プレイヤーが自分のデッキ・手札・エリクサーを持つ）
+  ["P","C"].forEach(function(team){
+    var count=G.controllers.filter(function(c){return c.team===team;}).length;
+    for(var i=count;i<cgTeamSize;i++){
+      var agg=team==="P"?G.P:G.C;
+      var deck=mode==="cpu"?diff.decks[(cgDeckAlt+i)%2]:cgRandomDeck();
+      G.controllers.push(cgMakeController(deck,team,{id:"cpu-"+team+"-"+i,name:"CPU",isCpu:true},agg));
+    }
+  });
+  cgDeckAlt++;
+  G.controllers.forEach(function(c){ initHand(c); });
   $("cg-result").classList.add("hidden");
-  cgLog("対戦開始！ 難易度："+diff.name);
   cgShow("view-castle-battle");
   updateHud(); updateHud();
   cancelAnimationFrame(G.raf); G.lastTs=0;
   G.raf=requestAnimationFrame(loop);
+}
+function startCastleBattle(){
+  if(cgDeckSel.length!==8) cgDeckSel=cgLoadDeck();
+  var diff=CG_DIFFS[cgDiffKey];
+  cgStartMatch("cpu",[{id:"host",name:"あなた",deck:cgDeckSel.slice(),team:"P",secretCpu:cgSecretCodeMatches()}]);
+  cgLog("対戦開始！ "+cgTeamSize+"対"+cgTeamSize+"・難易度："+diff.name);
 }
 function cgLog(m){ if(!G) return; G.log.unshift(m); if(G.log.length>30) G.log.pop(); var el=$("cg-log"); if(el) el.textContent=G.log.join("\n"); }
 function elixirRate(){ if(!G) return 1/2.8; if(G.phase==="ot") return 3/2.8; var remain=600-G.t; return (remain<=120?2:1)/2.8; } // 試合は10分（600秒）＋延長120秒
@@ -6332,7 +6433,7 @@ function endBattle(winner,reason){
 
 /* ---------- 配置 ---------- */
 function canDeployAt(S,x,y){
-  var top=S.isCpu;
+  var top=S.team==="C";
   var minY=top?15:505, maxY=top?495:985;
   if(!top){ // 自陣：敵プリンセス破壊後はそのレーン側のみ拡張
     var lane=laneOf(x); var et=towerAt(G.C,"princess",lane);
@@ -6347,11 +6448,11 @@ function deploy(S,handIdx,x,y){
   var card=S.hand[handIdx]; if(!card) return false;
   var cost=CG_COST[card.key];
   if(S.elixir<cost) return false;
-  if(S.units.filter(function(u){return u.hp>0;}).length>=16) return false;
+  if(S.units.filter(function(u){return u.hp>0;}).length>=16*(G.teamSize||1)) return false;
   if(!canDeployAt(S,x,y)) return false;
   S.elixir-=cost;
   var st=cgStats(card.key);
-  var u={key:card.key,side:S.isCpu?"C":"P",x:x,y:y,vx:0,vy:0,r:cgRadius(card.key),
+  var u={key:card.key,side:S.team,ownerId:S.id,x:x,y:y,vx:0,vy:0,r:cgRadius(card.key),
     maxHp:st.hp,hp:st.hp,atk:st.atk,jst:st.jst,dfd:st.dfd,age:0,cd:0.5,charge:card.hyper?5:0,
     silenceUntil:0,shield:0,shieldDecay:0,hyperUntil:0,hyper:!!card.hyper,
     gadgetAt:1.5,gadgetDone:false,stage:0,jstMod:0,jstModUntil:0,boostPct:0,boostUntil:0,
@@ -6363,7 +6464,7 @@ function deploy(S,handIdx,x,y){
   if(card.hyper) u.hyperUntil=G.t+20;
   S.units.push(u);
   S.deployCount[card.key]=(S.deployCount[card.key]||0)+1;
-  if(card.hyper){ S.deployCount[card.key]=0; cgLog((S.isCpu?"CPU":"あなた")+"の "+cgName(card.key)+" がハイチャ状態で登場！（20秒・特別効果："+(CG_HYPER_DESC[card.key]||"")+"）"); }
+  if(card.hyper){ S.deployCount[card.key]=0; cgLog((S.name||"CPU")+"の "+cgName(card.key)+" がハイチャ状態で登場！（20秒・特別効果："+(CG_HYPER_DESC[card.key]||"")+"）"); }
   if(card.hyper&&card.key==="dragon1"){ // ハイチャ特別：出現した瞬間、半径50以内の敵全員（タワー含む）に120ダメージ
     fxRing(u.x,u.y,50,u.side);
     var sp=splashTargets(u.x,u.y,50,foeOf(S));
@@ -6390,12 +6491,12 @@ function deploy(S,handIdx,x,y){
   }
   S.queue.push(card.key);
   S.hand[handIdx]=drawCard(S);
-  if(!S.isCpu){ G.sel=-1; updateHud(); }
+  if(S===G.P){ G.sel=-1; updateHud(); }
   return true;
 }
 
 /* ---------- 戦闘ヘルパー ---------- */
-function foeOf(S){ return S===G.P?G.C:G.P; }
+function foeOf(S){ return (S.team||(S===G.P?"P":"C"))==="P"?G.C:G.P; }
 function sideOfUnit(u){ return u.side==="P"?G.P:G.C; }
 function dist2(ax,ay,bx,by){ var dx=ax-bx,dy=ay-by; return Math.sqrt(dx*dx+dy*dy); }
 function edgeD(ax,ay,ar,bx,by,br){ return dist2(ax,ay,bx,by)-ar-br; }
@@ -7718,6 +7819,29 @@ function cpuThink(){
   }
 }
 
+function cgSimpleAi(c,dt){
+  c.aiT=(c.aiT||0)-dt;
+  if(c.aiT>0) return;
+  c.aiT=0.7+Math.random()*0.7;
+  var affordable=c.hand.map(function(card,i){ return card&&CG_COST[card.key]<=c.elixir?i:-1; }).filter(function(i){return i>=0;});
+  if(!affordable.length) return;
+  if(c.elixir<6&&Math.random()<0.45) return; // エリクサーを少し溜める
+  var idx=affordable[Math.floor(Math.random()*affordable.length)];
+  var foe=c.team==="P"?G.C:G.P, mine=c.team==="P"?G.P:G.C;
+  // 防衛：自陣に入った敵がいるレーンへ。攻め：弱いタワーのレーンへ
+  var invaders=foe.units.filter(function(u){ return u.hp>0&&(c.team==="P"?u.y>470:u.y<530); });
+  var lane;
+  if(invaders.length) lane=laneOf(invaders[0].x);
+  else {
+    var t0=towerAt(foe,"princess",0), t1=towerAt(foe,"princess",1);
+    lane=(t0&&t0.alive?t0.hp:1e9)<=(t1&&t1.alive?t1.hp:1e9)?0:1;
+    if(Math.random()<0.3) lane=1-lane;
+  }
+  var x=(lane?563:187)+(Math.random()*160-80);
+  var y=c.team==="P"?560+Math.random()*220:440-Math.random()*220;
+  if(invaders.length) y=c.team==="P"?Math.min(900,invaders[0].y+120):Math.max(100,invaders[0].y-120);
+  deploy(c,idx,clamp(x,40,710),clamp(y,30,970));
+}
 /* ---------- シミュレーション1ステップ（20Hz固定） ---------- */
 function step(dt){
   G.t+=dt;
@@ -7734,7 +7858,7 @@ function step(dt){
     return;
   }
   var rate=elixirRate();
-  [G.P,G.C].forEach(function(S){ S.elixir=Math.min(10,S.elixir+rate*dt); });
+  (G.controllers||[G.P,G.C]).forEach(function(S){ S.elixir=Math.min(10,S.elixir+rate*dt); });
   // 入力遅延キュー（対人戦：両者200ms）
   for(var qi=G.deployQueue.length-1;qi>=0;qi--){
     var q=G.deployQueue[qi];
@@ -7767,17 +7891,22 @@ function step(dt){
   }
   G.P.units=G.P.units.filter(function(u){return u.hp>0;});
   G.C.units=G.C.units.filter(function(u){return u.hp>0;});
+  (G.controllers||[]).forEach(function(c){ c.units=c.team==="P"?G.P.units:G.C.units; c.towers=c.team==="P"?G.P.towers:G.C.towers; });
   G.P.towers.forEach(function(t){ updateTower(t,dt); });
   G.C.towers.forEach(function(t){ updateTower(t,dt); });
-  // CPU AI：0.5秒ごとに脅威評価、反応間隔ごとに配置判断
+  // CPU AI：メイン敵CPUは従来の強化AI、その他のCPU担当（味方・追加敵・離脱代行・秘密コード）は簡易AI
   if(G.mode==="cpu"){
     var diff=CG_DIFFS[cgDiffKey];
     G.aiEvalT=(G.aiEvalT||0)+dt;
     var evalInt=cgDiffKey==="oni"?0.1:(cgDiffKey==="tsuyoi"?0.2:0.5);
     if(G.aiEvalT>=evalInt){ cpuEvaluate(G.aiEvalT); G.aiEvalT=0; }
     G.aiT+=dt;
-    if(G.aiT>=diff.react){ G.aiT=0; cpuThink(); }
+    if(G.aiT>=diff.react){ G.aiT=0; if(G.C.isCpu) cpuThink(); }
   }
+  (G.controllers||[]).forEach(function(c){
+    if(c===G.C&&G.mode==="cpu") return; // メイン敵は強化AI
+    if(c.isCpu||c.disconnected) cgSimpleAi(c,dt);
+  });
   // ホスト：100msごとにスナップショット送信
   if(G.mode==="host"){
     G.snapT+=dt;
@@ -7786,9 +7915,9 @@ function step(dt){
 }
 
 /* ---------- 描画 ---------- */
-var cgGuest={active:false,cur:null,prev:null,disp:{},raf:0,lastTs:0,sel:-1,over:false,fxList:[],fxNow:0};
-function viewerFlip(){ return cgGuest.active; }
-function mySideObj(){ return cgGuest.active?G.C:G.P; }
+var cgGuest={active:false,cur:null,prev:null,disp:{},raf:0,lastTs:0,sel:-1,over:false,fxList:[],fxNow:0,myTeam:"C",secretCpu:false};
+function viewerFlip(){ return cgGuest.active&&cgGuest.myTeam==="C"; }
+function mySideObj(){ return G.P; }
 function VY(y){ return viewerFlip()?1000-y:y; }
 function drawArena(ctx,W,H,state,now){
   // state: {P:{units,towers}, C:{units,towers}} ／ クラロワ風アリーナ配色
@@ -8214,13 +8343,13 @@ function onCanvasTap(ev){
   ev.preventDefault();
   var p=cgCanvasPoint(ev);
   if(cgGuest.active){
-    if(cgGuest.over||cgGuest.sel<0||!cgGuest.cur) return;
-    var hand=cgGuest.cur.C.hand, card=hand[cgGuest.sel]; if(!card) return;
+    if(cgGuest.over||cgGuest.sel<0||!cgGuest.cur||cgGuest.secretCpu) return;
+    var hand=(cgGuest.cur.me||cgGuest.cur.C).hand, card=hand[cgGuest.sel]; if(!card) return;
     cgSend({k:"cg-deploy",hand:cgGuest.sel,key:card.key,x:Math.round(p.x),y:Math.round(p.y)});
     cgGuest.sel=-1; guestUpdateHud();
     return;
   }
-  if(!G||G.over||G.sel<0) return;
+  if(!G||G.over||G.sel<0||G.P.secretCpu) return;
   var card=G.P.hand[G.sel]; if(!card) return;
   if(G.mode==="host"){ // 入力遅延200ms（ホスト自身も共通）
     G.deployQueue.push({S:G.P,key:card.key,x:p.x,y:p.y,at:G.t+0.2});
@@ -8230,104 +8359,183 @@ function onCanvasTap(ev){
 }
 
 /* ---------- 対人戦（フレンドバトル：ホスト権威＋スナップショット同期） ---------- */
-var cgNet={peer:null,conn:null,isHost:false,code:"",hostDeck:null,guestDeck:null,hostName:"",guestName:"",connected:false,snapTimer:0};
-function cgSend(obj){ if(cgNet.conn&&cgNet.connected){ try{ cgNet.conn.send({type:"cg",msg:obj}); }catch(e){} } }
+var cgNet={peer:null,conn:null,conns:{},isHost:false,code:"",hostDeck:null,guestDeck:null,hostName:"",guestName:"",connected:false,snapTimer:0,participants:[]};
+function cgSend(obj,participantId){
+  if(cgNet.isHost){
+    if(participantId){ var c=cgNet.conns[participantId]; if(c) try{c.send({type:"cg",msg:obj});}catch(e){} return; }
+    Object.keys(cgNet.conns).forEach(function(id){ try{cgNet.conns[id].send({type:"cg",msg:obj});}catch(e){} });
+    return;
+  }
+  if(cgNet.conn&&cgNet.connected){ try{ cgNet.conn.send({type:"cg",msg:obj}); }catch(e){} }
+}
 function cgPvpStatus(t){ var el=$("cg-pvp-status"); if(el) el.textContent=t; }
-function cgEsc(t){ if(typeof esc==="function") return esc(t); return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function cgEsc(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function cgLobbyPayload(){
+  return {k:"cg-lobby",teamSize:cgTeamSize,
+    participants:cgNet.participants.map(function(pt){ return {id:pt.id,name:pt.name,team:pt.team,deck:pt.deck,connected:pt.connected}; })};
+}
+function cgBroadcastLobby(){ if(cgNet.isHost) cgSend(cgLobbyPayload()); }
 function cgRenderPvpDecks(){
   var el=$("cg-pvp-decks"); if(!el) return;
-  function list(name,deck){ return "<p style='margin:4px 0'><strong>"+cgEsc(name)+"</strong>：" +(deck?deck.map(function(k){return cgEsc(cgName(k));}).join(" / "):"未接続")+"</p>"; }
-  el.innerHTML=list("ホスト（"+(cgNet.hostName||"ホスト")+"）のデッキ",cgNet.hostDeck)+list("ゲスト（"+(cgNet.guestName||"ゲスト")+"）のデッキ",cgNet.guestDeck);
+  var html="<p style='margin:4px 0'><strong>"+cgTeamSize+"対"+cgTeamSize+"</strong>（不足分はCPU）</p>";
+  cgNet.participants.forEach(function(pt){
+    html+="<div class='ko-lobby-row'><span>"+(pt.team==="P"?"味方":"敵")+"：<strong>"+cgEsc(pt.name)+"</strong>"
+      +(pt.id==="host"?"（ホスト）":"")+(pt.connected?"":"（切断中・CPU代行）")
+      +"<br><span class='small'>"+(pt.deck?pt.deck.map(function(k){return cgEsc(cgName(k));}).join(" / "):"")+"</span></span>";
+    if(cgNet.isHost) html+='<button type="button" class="ghost" data-cgteam="'+cgEsc(pt.id)+'">'+(pt.team==="P"?"敵へ":"味方へ")+"</button>";
+    html+="</div>";
+  });
+  el.innerHTML=html;
+  el.querySelectorAll("[data-cgteam]").forEach(function(b){
+    b.onclick=function(){
+      var pt=cgNet.participants.filter(function(x){return x.id===b.getAttribute("data-cgteam");})[0];
+      if(!pt) return;
+      pt.team=pt.team==="P"?"C":"P";
+      cgRenderPvpDecks(); cgBroadcastLobby();
+    };
+  });
+  var st=$("btn-cg-pvp-start");
+  if(st){ st.classList.toggle("hidden",!cgNet.isHost); st.disabled=!cgNet.isHost; }
 }
 function sideSnap(S){
   return { elixir:Math.round(S.elixir*100)/100, hand:S.hand.map(function(c){return c?{key:c.key,hyper:!!c.hyper}:null;}), next:S.queue[0]||null,
     units:S.units.filter(function(u){return u.hp>0;}).map(function(u){ return {uid:u.uid,key:u.key,side:u.side,x:Math.round(u.x),y:Math.round(u.y),r:u.r,hp:Math.round(u.hp),maxHp:u.maxHp,shield:Math.round(u.shield),charge:Math.round(u.charge*10)/10,hyper:!!u.hyper,hyperUntil:u.hyperUntil,silenceUntil:u.silenceUntil,deathUntil:u.deathUntil||0,age:Math.round(u.age*10)/10,minaZone:u.minaZone?(u.minaZone.hyper?2:1):0,slow:(u.slowUntil&&G.t<u.slowUntil)?1:0,retreat:(u.retreatUntil&&G.t<u.retreatUntil)?1:0}; }),
     towers:S.towers.map(function(t){ return {x:t.x,y:t.y,r:t.r,kind:t.kind,side:t.side,hp:Math.round(t.hp),maxHp:t.maxHp,alive:t.alive,active:t.active,shield:Math.round(t.shield),deathUntil:t.deathUntil||0,silenceUntil:t.silenceUntil||0,crysHp:crystalPresent(t)?Math.round(t.crystalHp):-1,crysIn:(!t.alive&&t.crystalAt>0&&G.t<t.crystalAt)?Math.ceil(t.crystalAt-G.t):-1}; }) };
 }
-function cgHostSendSnap(){
+function cgControllerSnap(c){
+  return {elixir:Math.round(c.elixir*100)/100,hand:c.hand.map(function(x){return x?{key:x.key,hyper:!!x.hyper}:null;}),next:c.queue[0]||null,team:c.team,secretCpu:!!c.secretCpu};
+}
+function cgHostSendSnap(onlyId){
   if(!G||G.mode!=="host") return;
-  cgSend({k:"cg-snap",t:Math.round(G.t*100)/100,phase:G.phase,over:G.over,winner:G.winner,reason:G.reason,
-    P:sideSnap(G.P),C:sideSnap(G.C),log:G.log.slice(0,8),fx:(G.fxPend||[]).slice()});
+  var base={k:"cg-snap",t:Math.round(G.t*100)/100,phase:G.phase,over:G.over,winner:G.winner,reason:G.reason,
+    P:sideSnap(G.P),C:sideSnap(G.C),log:G.log.slice(0,8),fx:(G.fxPend||[]).slice()};
   G.fxPend=[];
+  cgNet.participants.forEach(function(pt){
+    if(pt.id==="host") return;
+    if(onlyId&&pt.id!==onlyId) return;
+    var ctrl=(G.controllers||[]).filter(function(c){return c.id===pt.id;})[0];
+    var msg={}; for(var k in base) msg[k]=base[k];
+    msg.myTeam=pt.team; msg.me=ctrl?cgControllerSnap(ctrl):null;
+    cgSend(msg,pt.id);
+  });
 }
 function startCastlePvpBattle(){
   cgDeckSel=cgLoadDeck();
-  G={t:0,phase:"main",over:false,winner:null,reason:"",mode:"host",
-     P:makeSide(cgNet.hostDeck.slice(),false), C:makeSide(cgNet.guestDeck.slice(),true),
-     sel:-1, aiT:0, aiNext:0, log:[], raf:0, lastTs:0, sudden:false,
-     deployQueue:[], snapT:0, uidC:1, deathTimers:[], acc:0, hudT:0, fx:[], fxPend:[]};
-  initHand(G.P); initHand(G.C);
-  $("cg-result").classList.add("hidden");
-  cgLog("フレンドバトル開始！（ホスト権威・入力遅延200ms）");
-  cgSend({k:"cg-start",hostDeck:cgNet.hostDeck,guestDeck:cgNet.guestDeck});
-  cgShow("view-castle-battle");
-  updateHud();
-  cancelAnimationFrame(G.raf); G.lastTs=0;
-  G.raf=requestAnimationFrame(loop);
+  cgNet.participants.forEach(function(pt){ if(pt.id==="host"){ pt.deck=cgDeckSel.slice(); pt.secretCpu=cgSecretCodeMatches(); } });
+  var parts=cgNet.participants.slice(0,cgTeamSize*2).map(function(pt){
+    return {id:pt.id,name:pt.name,deck:(pt.deck||cgRandomDeck()).slice(),team:pt.team,secretCpu:!!pt.secretCpu};
+  });
+  cgStartMatch("host",parts);
+  cgLog("フレンドバトル開始！ "+cgTeamSize+"対"+cgTeamSize+"（ホスト権威・入力遅延200ms）");
+  cgNet.participants.forEach(function(pt){
+    if(pt.id!=="host") cgSend({k:"cg-start",myTeam:pt.team,teamSize:cgTeamSize,secretCpu:!!pt.secretCpu},pt.id);
+  });
   if(cgNet.snapTimer) clearInterval(cgNet.snapTimer);
-  cgNet.snapTimer=setInterval(cgHostSendSnap,100);
+  cgNet.snapTimer=setInterval(function(){ cgHostSendSnap(); },100);
+  cgHostSendSnap();
 }
 function cgCleanupNet(){
   if(cgNet.snapTimer){ clearInterval(cgNet.snapTimer); cgNet.snapTimer=0; }
+  Object.keys(cgNet.conns||{}).forEach(function(id){ try{cgNet.conns[id].close();}catch(e){} });
   try{ if(cgNet.conn) cgNet.conn.close(); }catch(e){}
   try{ if(cgNet.peer) cgNet.peer.destroy(); }catch(e){}
-  cgNet.conn=null; cgNet.peer=null; cgNet.connected=false; cgNet.guestDeck=null;
+  cgNet.conn=null; cgNet.conns={}; cgNet.peer=null; cgNet.connected=false; cgNet.guestDeck=null; cgNet.participants=[];
   cgGuest.active=false; if(cgGuest.raf) cancelAnimationFrame(cgGuest.raf);
 }
 function cgGenCode(){ var ch="abcdefghjkmnpqrstuvwxyz23456789",s=""; for(var i=0;i<6;i++) s+=ch[Math.floor(Math.random()*ch.length)]; return s; }
 function cgSetupConn(conn,isHostSide){
+  var participantId=null;
   conn.on("open",function(){
     cgNet.connected=true;
     var b=$("cg-conn-badge"); if(b){ b.textContent="接続中"; b.className="badge ok"; }
-    if(isHostSide){ cgPvpStatus("ゲストが接続しました。相手のデッキ確認を待っています…"); }
-    else { cgSend({k:"cg-hello",name:(typeof myName==="function"?myName("ゲスト"):"ゲスト"),deck:cgLoadDeck()}); cgPvpStatus("接続しました。ホストの応答を待っています…"); }
+    if(isHostSide){ cgPvpStatus("参加者が接続しました。デッキ確認を待っています…"); }
+    else { cgSend({k:"cg-hello",name:(typeof myName==="function"?myName("ゲスト"):"ゲスト"),deck:cgLoadDeck(),secretCpu:cgSecretCodeMatches()}); cgPvpStatus("接続しました。ホストの応答を待っています…"); }
   });
   conn.on("data",function(data){
     if(!data||data.type!=="cg") return;
     var m=data.msg||{};
-    if(isHostSide) cgHostOnMsg(m); else cgGuestOnMsg(m);
+    if(isHostSide){
+      if(m.k==="cg-hello") participantId=cgHostHello(conn,m);
+      else if(participantId) cgHostOnMsg(m,participantId);
+    } else cgGuestOnMsg(m);
   });
   function onDisc(){
-    cgNet.connected=false;
-    var b=$("cg-conn-badge"); if(b){ b.textContent="切断"; b.className="badge ng"; }
     if(isHostSide){
-      cgPvpStatus("相手が切断しました。再接続を待つか、退出してください。");
-      if(G&&G.mode==="host"&&!G.over) endBattle("P","相手が切断しました");
-      var st=$("btn-cg-pvp-start"); if(st) st.disabled=true;
+      if(participantId){
+        delete cgNet.conns[participantId];
+        var pt=cgNet.participants.filter(function(x){return x.id===participantId;})[0];
+        if(pt){ pt.connected=false; cgLog(pt.name+" が切断しました。担当はCPUに代わります。"); }
+        if(G&&G.mode==="host") (G.controllers||[]).forEach(function(c){ if(c.id===participantId) c.disconnected=true; });
+        cgRenderPvpDecks(); cgBroadcastLobby();
+        cgPvpStatus("参加者が切断しました。担当はCPUが代行し、試合は続きます。同じ名前で再参加すると本人が戻ります。");
+      }
     } else {
-      cgPvpStatus("ホストとの接続が切れました。");
-      if(cgGuest.active&&!cgGuest.over) guestShowResult("C","ホストが切断しました");
+      cgNet.connected=false;
+      var b=$("cg-conn-badge"); if(b){ b.textContent="切断"; b.className="badge ng"; }
+      cgPvpStatus("ホストとの接続が切れました。同じルームコード・同じ名前で再参加すると、CPU代行中の自分の担当に戻れます。");
     }
   }
   conn.on("close",onDisc); conn.on("error",onDisc);
 }
-function cgHostOnMsg(m){
-  if(m.k==="cg-hello"){
-    cgNet.guestDeck=(m.deck||[]).slice(); cgNet.guestName=m.name||"ゲスト";
-    cgSend({k:"cg-lobby",hostDeck:cgNet.hostDeck,guestDeck:cgNet.guestDeck,hostName:cgNet.hostName,guestName:cgNet.guestName});
-    cgRenderPvpDecks();
-    cgPvpStatus("ゲスト「"+cgNet.guestName+"」が参加しました。両者のデッキを確認して対戦開始を押してください。");
-    var st=$("btn-cg-pvp-start"); if(st) st.disabled=false;
-    return;
+function cgHostHello(conn,m){
+  var name=m.name||"ゲスト", id="g:"+name;
+  var pt=cgNet.participants.filter(function(x){return x.id===id;})[0];
+  var rejoin=!!pt;
+  if(!pt){
+    var pCount=cgNet.participants.filter(function(x){return x.team==="P";}).length;
+    var cCount=cgNet.participants.filter(function(x){return x.team==="C";}).length;
+    pt={id:id,name:name,team:cCount<=pCount?"C":"P",deck:(m.deck||[]).slice(),secretCpu:!!m.secretCpu,connected:true};
+    cgNet.participants.push(pt);
+  } else {
+    pt.connected=true; pt.deck=(m.deck||pt.deck||[]).slice(); pt.secretCpu=!!m.secretCpu;
   }
+  cgNet.conns[id]=conn; cgNet.connected=true;
+  cgNet.guestDeck=pt.deck; cgNet.guestName=name;
+  cgSend(cgLobbyPayload(),id); cgBroadcastLobby();
+  cgRenderPvpDecks();
+  cgPvpStatus(name+" が"+(rejoin?"再参加":"参加")+"しました。配置を確認して対戦開始を押してください。");
+  if(G&&G.mode==="host"&&!G.over){
+    var ctrl=(G.controllers||[]).filter(function(c){return c.id===id;})[0];
+    if(ctrl){
+      ctrl.disconnected=false; ctrl.secretCpu=!!pt.secretCpu; ctrl.isCpu=!!pt.secretCpu;
+      cgSend({k:"cg-start",myTeam:pt.team,teamSize:cgTeamSize,secretCpu:!!pt.secretCpu},id);
+      cgHostSendSnap(id);
+      cgLog(name+" が戻りました。本人操作に復帰します。");
+    }
+  }
+  return id;
+}
+function cgHostOnMsg(m,participantId){
   if(m.k==="cg-deploy"){
     if(!G||G.mode!=="host"||G.over) return;
-    var c=G.C.hand[m.hand]; if(!c||c.key!==m.key) return; // 手札検証（コスト・配置域は実行時にdeploy()が検証）
-    G.deployQueue.push({S:G.C,key:m.key,x:m.x,y:m.y,at:G.t+0.2});
+    var ctrl=(G.controllers||[]).filter(function(c){return c.id===participantId;})[0];
+    if(!ctrl||ctrl.secretCpu||ctrl.disconnected) return;
+    var c=ctrl.hand[m.hand]; if(!c||c.key!==m.key) return;
+    G.deployQueue.push({S:ctrl,key:m.key,x:m.x,y:m.y,at:G.t+0.2});
     return;
   }
-  if(m.k==="cg-rematch"){ if(G&&G.over&&cgNet.guestDeck) startCastlePvpBattle(); return; }
-  if(m.k==="cg-quit"){ if(G&&G.mode==="host"&&!G.over) endBattle("P","相手が退出しました"); cgPvpStatus("相手が退出しました。"); return; }
+  if(m.k==="cg-rematch"){ if(G&&G.over) startCastlePvpBattle(); return; }
+  if(m.k==="cg-quit"){
+    var pt=cgNet.participants.filter(function(x){return x.id===participantId;})[0];
+    if(pt) pt.connected=false;
+    if(G&&G.mode==="host") (G.controllers||[]).forEach(function(c){ if(c.id===participantId) c.disconnected=true; });
+    cgLog((pt?pt.name:"参加者")+" が退出しました。担当はCPUに代わります。");
+    cgRenderPvpDecks(); cgBroadcastLobby();
+    return;
+  }
 }
 function cgGuestOnMsg(m){
   if(m.k==="cg-lobby"){
-    cgNet.hostDeck=m.hostDeck; cgNet.guestDeck=m.guestDeck; cgNet.hostName=m.hostName||"ホスト"; cgNet.guestName=m.guestName||"ゲスト";
+    cgTeamSize=m.teamSize||cgTeamSize;
+    cgNet.participants=m.participants||[];
+    document.querySelectorAll("[data-cgsize]").forEach(function(x){ x.classList.toggle("on",+x.getAttribute("data-cgsize")===cgTeamSize); });
     cgRenderPvpDecks();
-    cgPvpStatus("接続完了。両者のデッキを確認できます。ホストが対戦を開始するのを待っています…");
+    cgPvpStatus("接続完了。参加者と配置を確認できます。ホストが対戦を開始するのを待っています…");
     return;
   }
   if(m.k==="cg-start"){
     cgGuest.active=true; cgGuest.cur=null; cgGuest.disp={}; cgGuest.sel=-1; cgGuest.over=false; cgGuest.fxList=[]; cgGuest.fxNow=0;
+    cgGuest.myTeam=m.myTeam||"C"; cgGuest.secretCpu=!!m.secretCpu;
     $("cg-result").classList.add("hidden");
     cgShow("view-castle-battle");
     if(cgGuest.raf) cancelAnimationFrame(cgGuest.raf);
@@ -8336,31 +8544,35 @@ function cgGuestOnMsg(m){
   }
   if(m.k==="cg-snap"){
     cgGuest.cur=m;
+    if(m.myTeam) cgGuest.myTeam=m.myTeam;
+    if(m.me) cgGuest.secretCpu=!!m.me.secretCpu;
     if(m.fx&&m.fx.length){ m.fx.forEach(function(f){ var c={}; for(var kk in f) c[kk]=f[kk]; c.t0=cgGuest.fxNow+(f.rel||0); cgGuest.fxList.push(c); }); }
     var lg=$("cg-log"); if(lg&&m.log) lg.textContent=m.log.join("\n");
     if(m.over&&!cgGuest.over) guestShowResult(m.winner,m.reason);
     return;
   }
-  if(m.k==="cg-hostquit"){ if(cgGuest.active&&!cgGuest.over) guestShowResult("C","ホストが退出しました"); return; }
+  if(m.k==="cg-hostquit"){ if(cgGuest.active&&!cgGuest.over) guestShowResult(cgGuest.myTeam==="P"?"C":"P","ホストが退出しました"); return; }
 }
 function guestShowResult(winner,reason){
   cgGuest.over=true;
-  $("cg-res-title").textContent=winner==="C"?"勝利！":(winner==="P"?"敗北…":"引き分け");
+  $("cg-res-title").textContent=winner===cgGuest.myTeam?"勝利！":(winner?"敗北…":"引き分け");
   $("cg-res-detail").textContent=reason||"";
   $("cg-result").classList.remove("hidden");
 }
 function guestUpdateHud(){
   var s=cgGuest.cur; if(!s) return;
-  var mc=0,fc=0;
-  s.P.towers.forEach(function(t){ if(t.kind==="princess"&&!t.alive) fc++; });
-  s.C.towers.forEach(function(t){ if(t.kind==="princess"&&!t.alive) mc++; });
-  if(!s.C.towers[2].alive&&s.C.towers.length) {}
+  var myTeam=cgGuest.myTeam||"C", foeTeam=myTeam==="P"?"C":"P";
+  var mc=s[foeTeam].towers.filter(function(t){return t.kind==="princess"&&!t.alive;}).length
+        +(!s[foeTeam].towers[2].alive?1:0);
+  var fc=s[myTeam].towers.filter(function(t){return t.kind==="princess"&&!t.alive;}).length
+        +(!s[myTeam].towers[2].alive?1:0);
   $("cg-crowns").innerHTML=cgCrownsHtml(mc,fc,s.phase==="ot");
   var remain=s.phase==="ot"?Math.max(0,120-(s.t-600)):Math.max(0,600-s.t); // 試合は10分＋延長120秒
   var tm=$("cg-timer"); tm.textContent=fmtTime(remain); tm.className="cg-timer"+(s.phase==="ot"?" ot":"");
-  renderElixirBar(s.C.elixir);
-  var gsig=s.C.hand.map(function(c){return c?c.key+(c.hyper?"H":""):"-";}).join(",")+"|"+Math.floor(s.C.elixir)+"|"+cgGuest.sel+"|"+(s.C.next||"");
-  if(gsig!==guestUpdateHud._sig){ guestUpdateHud._sig=gsig; handHtml(s.C.hand,s.C.next,s.C.elixir,cgGuest.sel,function(i){ cgGuest.sel=(cgGuest.sel===i?-1:i); guestUpdateHud._sig=null; guestUpdateHud(); }); }
+  var me=s.me||s[myTeam];
+  renderElixirBar(me.elixir);
+  var gsig=me.hand.map(function(c){return c?c.key+(c.hyper?"H":""):"-";}).join(",")+"|"+Math.floor(me.elixir)+"|"+cgGuest.sel+"|"+(me.next||"");
+  if(gsig!==guestUpdateHud._sig){ guestUpdateHud._sig=gsig; handHtml(me.hand,me.next,me.elixir,cgGuest.sel,function(i){ cgGuest.sel=(cgGuest.sel===i?-1:i); guestUpdateHud._sig=null; guestUpdateHud(); }); }
   var hint=$("cg-hint"); if(hint) hint.textContent=cgGuest.sel>=0?"配置する場所（自陣）をタップしてください。":"カードを選んで、自陣（下半分）をタップして配置しよう。";
 }
 function guestLoop(ts){
@@ -8381,7 +8593,7 @@ function guestLoop(ts){
       });
     });
     Object.keys(cgGuest.disp).forEach(function(id){ if(!seen[id]) delete cgGuest.disp[id]; });
-    var state={P:{units:[],towers:s.P.towers},C:{units:[],towers:s.C.towers},me:true};
+    var state={P:{units:[],towers:s.P.towers},C:{units:[],towers:s.C.towers},me:cgGuest.myTeam==="C"};
     Object.keys(cgGuest.disp).forEach(function(id){ var d=cgGuest.disp[id]; state[d.side].units.push(d); });
     var cv=$("cg-canvas");
     if(cv){ var gctx=cv.getContext("2d"); drawArena(gctx,750,1000,state,s.t); drawFx(gctx,cgGuest.fxList,cgGuest.fxNow); }
@@ -8394,14 +8606,15 @@ function cgCreateRoom(){
   cgCleanupNet();
   var inp=$("cg-host-code"), code=(inp?inp.value.trim().toLowerCase():"")||cgGenCode();
   if(code.length<4||code.length>16||!/^[a-z0-9_-]+$/.test(code)){ cgPvpStatus("ルームコードは4〜16文字の半角英数字（-と_も可）で入力してください。"); return; }
-  cgNet.isHost=true; cgNet.code=code; cgNet.hostDeck=cgLoadDeck(); cgNet.guestDeck=null;
+  cgNet.isHost=true; cgNet.code=code; cgNet.hostDeck=cgLoadDeck(); cgNet.guestDeck=null; cgNet.conns={};
   cgNet.hostName=(typeof myName==="function"?myName("ホスト"):"ホスト");
+  cgNet.participants=[{id:"host",name:cgNet.hostName,team:"P",deck:cgNet.hostDeck.slice(),secretCpu:cgSecretCodeMatches(),connected:true}];
   $("cg-room-code").textContent=code;
   $("cg-pvp-room").classList.remove("hidden");
   cgRenderPvpDecks();
   cgPvpStatus("ルームを作成しました。このコードを相手に伝えてください。");
   cgNet.peer=new Peer("tegaki-castle-"+code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
-  cgNet.peer.on("connection",function(conn){ if(cgNet.conn){ try{conn.close();}catch(e){} return; } cgNet.conn=conn; cgSetupConn(conn,true); });
+  cgNet.peer.on("connection",function(conn){ cgSetupConn(conn,true); });
   cgNet.peer.on("error",function(err){ cgPvpStatus("接続エラー（"+err.type+"）。コードが使用中の場合は別のコードにしてください。"); });
 }
 function cgJoinRoom(){
@@ -8409,7 +8622,7 @@ function cgJoinRoom(){
   var code=$("cg-join-code").value.trim().toLowerCase();
   if(code.length<4||code.length>16||!/^[a-z0-9_-]+$/.test(code)){ cgPvpStatus("ルームコードは4〜16文字の半角英数字で入力してください。"); return; }
   cgCleanupNet();
-  cgNet.isHost=false; cgNet.code=code; cgNet.guestDeck=cgLoadDeck();
+  cgNet.isHost=false; cgNet.code=code; cgNet.guestDeck=cgLoadDeck(); cgNet.participants=[];
   $("cg-room-code").textContent=code;
   $("cg-pvp-room").classList.remove("hidden");
   cgPvpStatus("ホストに接続しています…");
@@ -8433,6 +8646,13 @@ $("btn-cg-deck-back").onclick=function(){ cgShow("view-home"); };
 $("btn-cg-deck-next").onclick=function(){ cgSaveDeck(); cgShow("view-castle-diff"); };
 $("btn-cg-to-pvp").onclick=function(){ cgSaveDeck(); cgShow("view-castle-pvp"); };
 $("btn-cg-diff-back").onclick=function(){ cgShow("view-castle-deck"); };
+document.querySelectorAll("[data-cgsize]").forEach(function(b){
+  b.onclick=function(){
+    cgTeamSize=+b.getAttribute("data-cgsize");
+    document.querySelectorAll("[data-cgsize]").forEach(function(x){ x.classList.toggle("on",x===b); });
+    if(cgNet.isHost){ cgRenderPvpDecks(); cgBroadcastLobby(); }
+  };
+});
 document.querySelectorAll("[data-cgdiff]").forEach(function(b){
   b.onclick=function(){ cgDiffKey=b.getAttribute("data-cgdiff"); startCastleBattle(); };
 });
@@ -8444,7 +8664,7 @@ $("btn-cg-quit").onclick=function(){
 };
 $("btn-cg-rematch").onclick=function(){
   if(cgGuest.active){ cgSend({k:"cg-rematch"}); cgGuest.over=false; $("cg-result").classList.add("hidden"); return; }
-  if(G&&G.mode==="host"){ if(cgNet.guestDeck) startCastlePvpBattle(); return; }
+  if(G&&G.mode==="host"){ startCastlePvpBattle(); return; }
   startCastleBattle();
 };
 $("btn-cg-res-diff").onclick=function(){
@@ -8454,12 +8674,13 @@ $("btn-cg-res-diff").onclick=function(){
 $("btn-cg-res-home").onclick=function(){ cgStopBattle(); cgCleanupNet(); cgShow("view-home"); };
 $("btn-cg-create").onclick=cgCreateRoom;
 $("btn-cg-join").onclick=cgJoinRoom;
-$("btn-cg-pvp-start").onclick=function(){ if(cgNet.isHost&&cgNet.guestDeck) startCastlePvpBattle(); };
+$("btn-cg-pvp-start").onclick=function(){ if(cgNet.isHost) startCastlePvpBattle(); };
 $("btn-cg-pvp-leave").onclick=function(){ cgCleanupNet(); $("cg-pvp-room").classList.add("hidden"); cgPvpStatus("退出しました。"); };
 $("btn-cg-pvp-back").onclick=function(){ cgShow("view-castle-deck"); };
-window.CG_TEST={ version:1, costs:CG_COST, loadDeck:cgLoadDeck, matchup:CG_MATCHUP, matchupVal:matchupVal,
-  get state(){ return G; }, get guest(){ return cgGuest; },
-  startCpu:startCastleBattle, startPvp:startCastlePvpBattle, deploy:deploy, drawCard:drawCard, step:step };
+window.CG_TEST={ version:2, costs:CG_COST, loadDeck:cgLoadDeck, matchup:CG_MATCHUP, matchupVal:matchupVal,
+  get state(){ return G; }, get guest(){ return cgGuest; }, get net(){ return cgNet; }, get teamSize(){ return cgTeamSize; },
+  startCpu:function(opts){ opts=opts||{}; if(opts.teamSize) cgTeamSize=opts.teamSize; if(opts.diff) cgDiffKey=opts.diff; startCastleBattle(); return G; },
+  startPvp:startCastlePvpBattle, deploy:deploy, drawCard:drawCard, step:step };
 })();
 </script>
 
@@ -8477,13 +8698,13 @@ function dist(ax,ay,bx,by){ var dx=ax-bx, dy=ay-by; return Math.sqrt(dx*dx+dy*dy
 function angDiff(a,b){ var d=a-b; while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2; return d; }
 var KO_SOLDIER_NAMES={kochi_shield:"盾兵",kochi_bow:"弓兵",kochi_sword:"剣兵",kochi_spy:"暗報者"};
 var KO_SOLDIER_KEYS=["kochi_shield","kochi_bow","kochi_sword","kochi_spy"];
-function koName(k){ if(k==="okzk_gf") return "彼女"; if(KO_SOLDIER_NAMES[k]) return KO_SOLDIER_NAMES[k]; return (typeof CHAR_META!=="undefined"&&CHAR_META[k])?CHAR_META[k].displayName:k; }
-function koColor(k){ if(k==="okzk_gf") return "#ff5c8a"; var sc={kochi_shield:"#78909c",kochi_bow:"#8e24aa",kochi_sword:"#c62828",kochi_spy:"#283593"}; if(sc[k]) return sc[k]; return (typeof CHAR_COLOR!=="undefined"&&CHAR_COLOR[k])?CHAR_COLOR[k]:"#5b6ee1"; }
+function koName(k){ if(k==="okzk_gf") return "彼女"; if(k==="higashisu") return "Higashisu"; if(k==="minagawa") return "Minagawa"; if(KO_SOLDIER_NAMES[k]) return KO_SOLDIER_NAMES[k]; return (typeof CHAR_META!=="undefined"&&CHAR_META[k])?CHAR_META[k].displayName:k; }
+function koColor(k){ if(k==="okzk_gf") return "#ff5c8a"; var sc={kochi_shield:"#78909c",kochi_bow:"#8e24aa",kochi_sword:"#c62828",kochi_spy:"#283593",higashisu:"#00b39b",minagawa:"#00b2e0",lg_minion_melee:"#8d6e63",lg_minion_caster:"#5e35b1",lg_minion_siege:"#6d4c41",lg_tower:"#546e7a",lg_inhibitor:"#00897b",lg_nexus:"#283593",lg_buff:"#2e7d32",lg_dragon:"#c62828",lg_baron:"#6a1b9a"}; if(sc[k]) return sc[k]; return (typeof CHAR_COLOR!=="undefined"&&CHAR_COLOR[k])?CHAR_COLOR[k]:"#5b6ee1"; }
 function koEsc(t){ if(typeof esc==="function") return esc(t); return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 
 /* 調整しやすい定数 */
 var KO_CFG={
-  mapW:2500, mapH:1200,
+  mapW:3536, mapH:1697, // 面積が従来（2500×1200）の2倍。縦横それぞれ約1.414倍
   roundTime:120, roundsToWin:2, countTime:2, roundEndTime:2.6,
   gasStart:30, gasDpsPct:0.15, // 毒ガス：開始30秒後から侵食し2分ちょうどで全面侵食。中では毎秒最大HPの15%ダメージ
   ultMax:5, hyperMax:20,
@@ -8499,8 +8720,8 @@ var KO_CFG={
   harukiChargeTime:1.2   // harukiがエイムでATK最大になるまでの時間
 };
 var KO_CHARS={
-  takahiro:{role:"アサシン",hp:7500,atk:1600,spd:1050,dfd:1000,range:1350,width:1400,reload:1.25,atkSpd:650,bullet:2000,gadgetCd:15,charge:1.7,chargeLabel:"1.7",
-    desc:"射程1350／射幅1400。チャージ率1.7（ウルト・ハイチャー両方）。SPD1050、通常攻撃の弾速2000（ハイチャー中は弾速+1000で3000）。ウルトでエイム先へ速度700/秒で突進し、突進中は軍艦大和に変身して無敵。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走する。突進先の敵に固定2000・周囲に固定1000ダメージ。突進後は10秒間《大和魂モード》（SPD2000）になり、通常攻撃が半円攻撃（円形状攻撃：射程1350で半径＝射程×15%＝202.5、円周角＝射程×10%＝135度。即時判定で、攻撃範囲を横に払うエフェクトが出る）の2連射になる。ハイチャー中の大和魂は射程2700で半径405・円周角180度（半円、SPD2500）になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
+  takahiro:{role:"アサシン",hp:7500,atk:1600,spd:1050,dfd:1000,range:1350,width:1400,reload:1.25,atkSpd:650,bullet:2400,gadgetCd:15,charge:1.7,chargeLabel:"1.7",
+    desc:"射程1350／射幅1400。チャージ率1.7（ウルト・ハイチャー両方）。SPD1050、通常攻撃の弾速2400（1.2倍。ハイチャー中は弾速+1200で3600）。ウルトでエイム先へ速度700/秒で突進し、突進中は軍艦大和に変身して無敵。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走する。突進先の敵に固定2000・周囲に固定1000ダメージ。突進が当たった敵には沈黙2秒と、3秒かけて合計600の継続ダメージも与える。突進後は10秒間《大和魂モード》（SPD2000）になり、通常攻撃が半円攻撃（円形状攻撃：射程1350で半径＝射程×15%＝202.5、円周角＝射程×10%＝135度。即時判定で、攻撃範囲を横に払うエフェクトが出る）の2連射になる。ハイチャー中の大和魂は射程2700で半径405・円周角180度（半円、SPD2500）になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
   haruki:{role:"サポート",hp:4000,atk:1100,atkMax:2000,spd:2200,dfd:1100,range:1700,width:1100,reload:1.25,atkSpd:1150,bullet:1900,gadgetCd:14,charge:1,chargeLabel:"1",
     desc:"エイム中ATKが1100から最大2000まで上昇し、離すと発射。開始時シールド2000（毎秒400回復）。ウルト：半径2300以内の味方を2000回復（リロード1消費）。ガジェット（14秒・常時発動型）：後ろへ450ジャンプしHPとシールドを全回復、デバフ解除。"},
   koiku:{role:"コントローラー",hp:5000,atk:2000,spd:1200,dfd:1000,range:1100,width:1500,reload:1.30,atkSpd:1500,bullet:1100,gadgetCd:10,pierce:true,waterWalk:true,charge:1.1,chargeHyper:1.4,chargeLabel:"ウルト1.1／ハイチャ1.4",
@@ -8510,16 +8731,16 @@ var KO_CHARS={
   takahashi:{role:"アタッカー",hp:7500,atk:2000,atkMax:3100,spd:1150,spdMax:1300,dfd:1700,range:900,rangeMax:1200,width:1300,reload:1.25,atkSpd:1000,bullet:1000,gadgetCd:15,waterWalk:true,charge:2.5,chargeLabel:"命中で両ゲージ+2.5／毎秒+1",
     desc:"水面を渡れる。弾速1000。1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージ+1。ウルト（エイム型・半径200以内）：ステージが1つ上がり、エイム位置へ残影を残してテレポート。ステージ1〜6で1段ごとにATK+220・SPD+30・射程+60。ハイチャー中は通常攻撃の射幅2倍＋命中で相手SPD-40%（2秒）、ウルトでステージ+3。ガジェット（15秒）：HP1500回復。"},
   koshii:{role:"スナイパー",hp:7200,atk:2300,spd:1050,dfd:1300,range:1380,width:1200,reload:1,atkSpd:1050,bullet:1000,gadgetCd:9,charge:1.25,chargeLabel:"1.25",
-    desc:"射程1380。弾が壁に当たると反射し、射程+250・与ダメージ+10%（累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程5倍（1380→6900、実効1104→5520）＋攻撃速度2倍（1050→2100）、ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。"},
+    desc:"射程1380。1回の攻撃で6弾を発射し、1弾あたりのダメージは1/5（合計は従来の1.2倍相当）。弾が壁に当たると反射し、射程+250・与ダメージ+10%（累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程5倍（1380→6900、実効1104→5520）＋攻撃速度2倍（1050→2100）、ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。"},
   ayumu:{role:"サポート",hp:6200,atk:1300,spd:2150,dfd:1000,range:900,width:1100,reload:1.3,atkSpd:1300,bullet:1250,gadgetCd:15,waterWalk:true,charge:1.5,chargeHyper:2.5,chargeLabel:"ウルト1.5／ハイチャ2.5",
     desc:"水面を渡れる。移動時に残影を残し（草むらの中では敵から見えない）、ダメージを与えると1.5秒間SPD+450。ウルト（非エイム型）：自分と半径200以内の味方のSPD+20%（4秒）、自身はさらにSPD+400。その後、自身は2秒前の位置・HP・リロードに戻る。ハイチャー中は通常攻撃で相手SPD-20%（2秒）、ウルトで6秒間あらゆる障害物を無視して移動でき、通常攻撃が壁を貫通する。ガジェット（15秒）：4秒かけてATK+30%まで上昇（合計8秒持続）。"},
-  ktha:{role:"サポート",hp:8200,atk:1800,spd:1200,dfd:1600,range:600,width:1600,reload:1,atkSpd:2200,bullet:1000,gadgetCd:15,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒）",
-    desc:"通常攻撃は敵を貫通する。味方に当たるとカラオケモードではHP500回復、集中モードではSPD+500（2秒）。チャージは時間制でウルト5秒・ハイチャ20秒で満タン。ウルトでカラオケ⇔集中を切替え、カラオケ切替時は味方全員800回復、集中切替時は味方全員ATK+10%（4秒）。カラオケ中は自分のダメージ+5%、集中中は味方全員のダメージ+10%。ハイチャー中は通常攻撃ダメージ+10%、ウルトで6秒間《覚醒モード》（両モード同時）。ガジェット（15秒・常時発動型）：シールド30。"},
-  cota:{role:"コントローラー",hp:6500,atk:1600,spd:1300,dfd:1500,range:620,width:3000,reload:1,reloadLabel:"1（円盤が戻るまで撃てない）",atkSpd:9999,atkSpdLabel:"∞",bullet:1000,bulletLabel:"特殊（距離で変化）",gadgetCd:10,waterWalk:true,disc:true,ammoMax:1,charge:1.25,chargeLabel:"1.25",
-    desc:"水面を渡れる。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってくる（壁に当たるとその時点で戻る）。円盤の速さはCotaとの距離Aで（640−A）^(5/6)×10と変化し、遠いほど遅くなる。敵には行きと戻りでそれぞれ1回ずつ、発射した瞬間のATKでダメージを与える。円盤が戻るとすぐに撃てる。死ぬと円盤も消える。通常攻撃中でもスキル・ガジェットが使える。ウルト（エイム・ポイント型、壁貫通）：開始時にゲージが満タンで、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛ぶ（オートエイムは一番近い敵の場所）。蝶の間は600/秒で壁を貫通して移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできない。当たった敵に1500ダメージ。到達後は1秒間ATK1.5倍＋失ったHPの10%回復。使い始めるとウルトチャージは0になる。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げる。ハイチャー中のウルトは蝶の移動速度2.5倍で、到達後1.5秒間、与えたダメージの50%を回復する。ガジェット（10秒）：シールド1000。特殊スキル：倒されるとその場所に花を1つ残し、次のラウンドで初めてウルトを使うと花の場所まで蝶で飛んで回収し、1.5秒間ATK1.5倍になる。"},
-  okzk:{role:"アタッカー",hp:5600,atk:1850,spd:1000,dfd:1000,range:1000,width:2000,reload:1.25,atkSpd:1100,bullet:1000,gadgetCd:18,charge:1.25,chargeLabel:"1.25",
-    desc:"射程1000／射幅2000。通常攻撃を受けた敵は8秒間魅了状態になり、自分（と彼女）は魅了状態の敵へのダメージ+20%。ウルト（非エイム型）：彼女を隣に召喚する（永久・1人だけ・NPCが自動で戦う。ラウンドをまたいで残り、試合終了時に消える。倒された場合は再召喚が必要）。彼女がいる時に使うと、自分と彼女の失ったHPの30%をそれぞれ回復し、リロードを全回復する。彼女はHP5600／ATK1700／SPD1100／DFD1000／射程1000／射幅2000／攻撃速度1080／弾速1000で、通常攻撃で敵を8秒魅了し、魅了状態の敵へのダメージ+20%。OKZKと彼女の距離が1250未満の間、二人のATKは共に25%上昇する。彼女がいる時に倒されると、彼女が身代わりに死に、自分は彼女がいた場所にHP50%で復活する。ハイチャー中は自分あるいは彼女の通常攻撃が当たった敵が0.5秒沈黙し、ウルトで自分と彼女のSPDが2倍になる（ハイチャー中）。ガジェット（18秒）：SPD15%上昇（4秒）。彼女がいる場合は彼女を自分の近くへ引き寄せ、半径100以内の敵を2秒沈黙させる。"},
-  okzk_gf:{role:"彼女（NPC）",hp:5600,atk:1700,spd:1100,dfd:1000,range:1000,width:2000,reload:1.25,atkSpd:1080,bullet:1000,gadgetCd:9999,charge:0,chargeLabel:"なし",
+  ktha:{role:"サポート",hp:8200,atk:1700,spd:1200,dfd:1600,range:600,width:1600,reload:1,atkSpd:4400,bullet:1000,gadgetCd:15,pierce:true,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒）",
+    desc:"通常攻撃は敵と壁を貫通し、攻撃速度4400（2倍）。ATK1700。味方に当たるとカラオケモードではHP500回復、集中モードではSPD+500（2秒）。チャージは時間制でウルト5秒・ハイチャ20秒で満タン。ウルトでカラオケ⇔集中を切替え、カラオケ切替時は味方全員800回復、集中切替時は味方全員ATK+10%（4秒）。カラオケ中は自分のダメージ+5%、集中中は味方全員のダメージ+10%。ハイチャー中は通常攻撃ダメージ+10%、ウルトで6秒間《覚醒モード》（両モード同時）。ガジェット（15秒・常時発動型）：シールド30。"},
+  cota:{role:"コントローラー",hp:6500,atk:1200,spd:1300,dfd:1500,range:620,width:3000,reload:1,reloadLabel:"1（円盤が戻るまで撃てない）",atkSpd:9999,atkSpdLabel:"∞",bullet:1000,bulletLabel:"特殊（距離で変化）",gadgetCd:10,waterWalk:true,disc:true,ammoMax:1,charge:1.25,chargeLabel:"1.25",
+    desc:"水面を渡れる。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってくる（壁に当たるとその時点で戻る）。円盤の速さはCotaとの距離Aで（640−A）^(5/6)×10と変化し、遠いほど遅くなる。敵には行きと戻りでそれぞれ1回ずつ、発射した瞬間のATKでダメージを与える。円盤が戻るとすぐに撃てる。死ぬと円盤も消える。通常攻撃中でもスキル・ガジェットが使える。ウルト（エイム・ポイント型、壁貫通）：試合開始時のゲージは0で、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛ぶ（オートエイムは一番近い敵の場所）。蝶の間は600/秒で壁を貫通して移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできない。当たった敵に1500ダメージ。到達後は1秒間ATK1.5倍＋失ったHPの10%回復。使い始めるとウルトチャージは0になる。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げる。ハイチャー中のウルトは蝶の移動速度2.5倍で、到達後1.5秒間、与えたダメージの50%を回復する。ガジェット（10秒）：シールド1000。特殊スキル：倒されるとその場所に花を1つ残し、次のラウンドで初めてウルトを使うと花の場所まで蝶で飛んで回収し、1.5秒間ATK2倍になる（花へ飛ぶ分はウルトチャージ0のまま固定で、ゲージを消費しない）。"},
+  okzk:{role:"アタッカー",hp:5600,atk:1850,spd:1000,dfd:1000,range:1000,width:2000,reload:1.25,atkSpd:1100,bullet:1200,gadgetCd:18,charge:1.25,chargeLabel:"1.25",
+    desc:"射程1000／射幅2000。通常攻撃を受けた敵は8秒間魅了状態になり、自分（と彼女）は魅了状態の敵へのダメージ+20%。ウルト（非エイム型）：彼女を隣に召喚する（永久・1人だけ・NPCが自動で戦う。ラウンドをまたいで残り、試合終了時に消える。倒された場合は再召喚が必要）。彼女がいる時に使うと、自分と彼女の失ったHPの30%をそれぞれ回復し、リロードを全回復する。彼女はHP5600／ATK1700／SPD1100／DFD1000／射程1000／射幅2000／攻撃速度1080／弾速1200で、通常攻撃で敵を8秒魅了し、魅了状態の敵へのダメージ+20%。OKZKと彼女の距離が1250未満の間、二人のATKは共に25%上昇する。彼女がいる時に倒されると、彼女が身代わりに死に、自分は彼女がいた場所にHP50%で復活する。ハイチャー中は自分あるいは彼女の通常攻撃が当たった敵が0.5秒沈黙し、ウルトで自分と彼女のSPDが2倍になる（ハイチャー中）。ガジェット（18秒）：SPD15%上昇（4秒）。彼女がいる場合は彼女を自分の近くへ引き寄せ、半径100以内の敵を2秒沈黙させる。"},
+  okzk_gf:{role:"彼女（NPC）",hp:5600,atk:1700,spd:1100,dfd:1000,range:1000,width:2000,reload:1.25,atkSpd:1080,bullet:1200,gadgetCd:9999,charge:0,chargeLabel:"なし",
     desc:"OKZKのウルトで召喚される彼女（NPC）。射程1000／射幅2000。"},
   kochi:{role:"コントローラー",hp:6600,atk:2300,spd:1250,dfd:1200,range:950,width:1700,reload:1.25,atkSpd:1200,bullet:1600,gadgetCd:20,waterWalk:true,charge:2.5,chargeLabel:"2.5",
     desc:"水面を渡れる。ウルト（非エイム型）：盾兵・弓兵・剣兵・暗報者のうちランダムに一体を身近に呼ぶ（CPU操作・アイコンは通常より30%小さい）。盾兵は通常攻撃できないが盾を向けた方向から来る長方形判定の攻撃をすべて無効化して弾を打ち消し、Kochiのダメージの60%を身代わりする。弓兵は壁を貫通し半径500以内の草むらが見える。剣兵は半円状攻撃（射程1350・半径202.5・中心角135度）で当たった相手を10ノックバックする。暗報者は半円状攻撃で半径200以内に敵がいない時透明になる。ハイチャー中は通常攻撃でダメージを与えると0.5秒間透明になり、ウルトで兵隊を4人とも呼び出す。ガジェット（20秒）：信号機を設置し、その半径300以内の敵は5秒間スキル（ウルト）を使うことができない。"},
@@ -8530,10 +8751,28 @@ var KO_CHARS={
   kochi_sword:{role:"剣兵（NPC）",hp:5800,atk:2600,spd:1250,dfd:2000,range:1350,width:1350,reload:1,atkSpd:1900,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,
     desc:"Kochiのウルトで呼ばれる剣兵（NPC）。半円状攻撃（射程1350で半径202.5・中心角135度、takahiro《大和魂モード》の通常攻撃と同じ攻撃範囲）。相手にダメージを与えた時、相手を10ノックバックする。"},
   kochi_spy:{role:"暗報者（NPC）",hp:5000,atk:4000,spd:2600,dfd:0,range:1000,width:1000,reload:1,atkSpd:700,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,
-    desc:"Kochiのウルトで呼ばれる暗報者（NPC）。半円状攻撃（射程1000で半径150・円周角100度）。半径200以内に敵がいない時、透明状態になる。"}
+    desc:"Kochiのウルトで呼ばれる暗報者（NPC）。半円状攻撃（射程1000で半径150・円周角100度）。半径200以内に敵がいない時、透明状態になる。"},
+  higashisu:{role:"スナイパー・特殊",hp:6700,atk:3100,spd:1050,dfd:1800,range:1250,width:1050,reload:1.25,atkSpd:600,bullet:1800,gadgetCd:20,charge:1.7,chargeLabel:"1.7",
+    ultDesc:"半径200以内に不協和音を響かせ2500ダメージ。範囲内の壁をそのラウンド中破壊し、敵を範囲外までノックバック。自身は4秒間ダメージ50%軽減。ハイチャー中は半径200の不協和音を発信し続け、入った敵は毎秒1500ダメージ＋沈黙。不協和音を通過した自分の弾は4秒かけて1000の毒ダメージ（重複可）。",
+    gadgetDesc:"2秒間ATK2.0倍。次の攻撃（3弾とも）は壁を貫通し、少しだけ敵を追跡する。",
+    desc:"特殊：半径500以内の草むらが見える（草むら内の敵が見える）。通常攻撃は連続した3弾で、1弾あたりのダメージは1/3。当たると相手のSPD-20%（1秒）、自身の次の3弾が打てるまでの時間が0.9秒短縮され、リロードが0.4増える。ダメージを与えることに成功するとベーシスト状態（8秒、与ダメージ+5%）に入る。ウルト：半径200以内に不協和音を響かせ2500ダメージ、範囲内の壁をそのラウンド中破壊し、敵を範囲外までノックバック、自身は4秒間ダメージ50%軽減。ハイチャー中は通常攻撃の射程1.5倍＋敵を追跡し、ウルトは半径200の不協和音を発信し続けて入った敵に毎秒1500ダメージ＋沈黙、不協和音を通過した弾は4秒かけて1000の毒ダメージ（重複可）。ガジェット（20秒・非エイム型）：2秒間ATK2.0倍、次の攻撃（3弾とも）は壁貫通＋少しだけ敵を追跡。"},
+  minagawa:{role:"アサシン（レジェンダリア）",hp:6400,atk:2100,spd:1250,dfd:1300,range:950,width:1200,reload:1.2,atkSpd:1150,bullet:1400,gadgetCd:16,charge:1.4,chargeLabel:"1.4",
+    ultDesc:"キャスガの死の領域を参照：最寄りの敵へ走り、半径260の死の領域を3秒展開する。領域内の敵は毎秒最大HPの12%ダメージを受け、終了時に領域内に残った敵は即死（タワー等の建造物は最大HP20%ダメージ）。ハイチャー中は紫の火の海（2秒・無敵・移動速度2倍）。",
+    gadgetDesc:"3ターン相当（6秒）の間、ウルトとハイチャーのチャージ率が1.25倍になる。",
+    desc:"レジェンダリア専用（ノックアウト水準で設定：HP6400／ATK2100／SPD1250／DFD1300／射程950／射幅1200／攻撃速度1150／弾速1400／チャージ率1.4）。ウルトはキャスガの《数学研究会》の死の領域を参照し、最寄りの敵へ走って半径260の死の領域を3秒展開する。領域内の敵は毎秒最大HP12%ダメージ、終了時に残った敵は即死（建造物は最大HP20%ダメージ）。ガジェット（16秒）：6秒間チャージ率1.25倍。"},
+  lg_minion_melee:{role:"近接ミニオン",hp:1800,atk:420,spd:820,dfd:600,range:260,width:900,reload:1,atkSpd:900,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,desc:"レーンを進む近接ミニオン。"},
+  lg_minion_caster:{role:"遠隔ミニオン",hp:1300,atk:520,spd:820,dfd:400,range:780,width:900,reload:1,atkSpd:850,bullet:1200,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"レーンを進む遠隔ミニオン。"},
+  lg_minion_siege:{role:"砲撃ミニオン",hp:4200,atk:900,spd:760,dfd:900,range:980,width:1100,reload:1,atkSpd:550,bullet:1000,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"建造物に強い砲撃ミニオン。"},
+  lg_tower:{role:"タワー",hp:26000,atk:1500,spd:0,dfd:1600,range:1150,width:1600,reload:1,atkSpd:750,bullet:1700,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"レーンを守るタワー。"},
+  lg_inhibitor:{role:"インヒビター",hp:18000,atk:0,spd:0,dfd:1200,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,desc:"破壊されると相手にスーパーミニオンが出る。"},
+  lg_nexus:{role:"ネクサス",hp:32000,atk:0,spd:0,dfd:1400,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,desc:"破壊で勝利。"},
+  lg_buff:{role:"バフモンスター",hp:9000,atk:800,spd:700,dfd:900,range:420,width:1000,reload:1,atkSpd:800,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,desc:"倒すとバフと経験値を得る。"},
+  lg_dragon:{role:"ドラゴン",hp:22000,atk:1100,spd:650,dfd:1100,range:700,width:1200,reload:1,atkSpd:700,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,desc:"倒したチーム全員の与ダメージが上がる。"},
+  lg_baron:{role:"バロン",hp:34000,atk:1400,spd:600,dfd:1300,range:760,width:1300,reload:1,atkSpd:650,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,desc:"倒したチームのミニオンが強化される。"}
 };
 function koAmmoMax(key){ return KO_CHARS[key].ammoMax||KO_CFG.ammoMax; }
-var KO_CHAR_KEYS=["takahiro","haruki","koiku","dragon1","takahashi","koshii","ayumu","ktha","cota","okzk","kochi"];
+var KO_CHAR_KEYS=["takahiro","haruki","koiku","dragon1","takahashi","koshii","ayumu","ktha","cota","okzk","kochi","higashisu"];
+var KO_LEGEND_KEYS=KO_CHAR_KEYS.concat(["minagawa"]);
 /* エイム型ウルトの射程・射幅（実効射程＝射程×80%）。harukiのウルトは半径2300の範囲回復で方向なし */
 var KO_ULT_AIM={
   takahiro:{range:1350,width:2000},
@@ -8543,28 +8782,115 @@ var KO_ULT_AIM={
   cota:{range:2500,width:1000} // ポイント型：エイムした場所へ蝶ダッシュ（ドラッグ量の換算用に実効2000）
 };
 function koUltRange(key){ return KO_ULT_AIM[key]?KO_ULT_AIM[key].range*0.8:2300; }
+var KO_ULT_DESC={
+ takahiro:"ウルト：エイム先へ速度700/秒で突進（軍艦大和で無敵・壁バウンド）。突進先の敵に固定2000・周囲に固定1000、沈黙2秒＋3秒で合計600の継続ダメージ。突進後10秒《大和魂モード》。",
+ haruki:"ウルト：半径2300以内の味方を2000回復（リロード1消費）。ハイチャー中は失ったHPの30%も追加回復し、超過分はシールド。",
+ koiku:"ウルト：エイム方向の敵を4秒沈黙（ハイチャー中は拘束も追加）。",
+ dragon1:"ウルト：エイム距離へ突進し、半径350以内の敵に固定2500ダメージ＋SPD-10%（4秒）。ハイチャー中は発動時に半径500の敵を沈黙。",
+ takahashi:"ウルト：ステージ+1（ハイチャー中+3）＋半径200以内へテレポート。ステージごとにATK+220・SPD+30・射程+60。",
+ koshii:"ウルト（常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし＋SPD+25%（4秒）＋状態異常解除。ハイチャー中は吹き飛ばした敵に固定3000。",
+ ayumu:"ウルト：自分と半径200以内の味方SPD+20%（4秒）、自身は2秒前の位置・HP・リロードへ巻き戻る。ハイチャー中は6秒間障害物無視＋壁貫通射撃。",
+ ktha:"ウルト：カラオケ⇔集中を切替。カラオケ切替で味方全員800回復、集中切替で味方全員ATK+10%（4秒）。ハイチャー中は6秒《覚醒モード》。",
+ cota:"ウルト：エイムした場所へ蝶ダッシュ（3回まで）。当たった敵に1500ダメージ、到達後1秒ATK2倍＋失ったHP10%回復。花がある時は初回に花へ飛んで回収（チャージ0固定）。",
+ okzk:"ウルト：彼女を召喚。彼女がいる時は二人とも失ったHP30%回復＋リロード全回復。ハイチャー中は二人ともSPD2倍。",
+ kochi:"ウルト：盾兵・弓兵・剣兵・暗報者のランダム1体を召喚（ハイチャー中は4人全員＋命中で0.5秒透明）。",
+ higashisu:"ウルト：半径200に不協和音2500ダメージ＋壁破壊＋範囲外へノックバック＋自身4秒ダメージ50%軽減。ハイチャー中は不協和音を発信し続け毎秒1500＋沈黙、通過した弾に4秒1000毒。",
+ minagawa:"ウルト：最寄りの敵へ走り半径260の死の領域を3秒展開。領域内は毎秒最大HP12%ダメージ、終了時に残った敵は即死（建造物は最大HP20%）。"
+};
+var KO_GADGET_DESC={
+ takahiro:"ガジェット（15秒）：シールド1200＋状態異常解除＋SPD+10%。",
+ haruki:"ガジェット（14秒・常時発動型）：後ろへ450ジャンプしHP・シールド全回復＋デバフ解除。",
+ koiku:"ガジェット（10秒）：ハイチャーゲージ+4、SPDと弾速+15%（4秒）。",
+ dragon1:"ガジェット（20秒）：残りHPに応じて半径500以内の敵のSPDを10〜70%低下（4秒）。",
+ takahashi:"ガジェット（15秒）：HP1500回復。",
+ koshii:"ガジェット（9秒）：地雷設置。敵が半径50に入ると1秒後に爆発し半径200に固定1500＋SPD-40%（3秒）。",
+ ayumu:"ガジェット（15秒）：4秒かけてATK+30%まで上昇（合計8秒）。",
+ ktha:"ガジェット（15秒・常時発動型）：シールド30。",
+ cota:"ガジェット（10秒）：シールド1000。",
+ okzk:"ガジェット（18秒）：SPD+15%（4秒）。彼女がいる場合は彼女を引き寄せ、半径100の敵を2秒沈黙。",
+ kochi:"ガジェット（20秒）：信号機設置。半径300以内の敵は5秒間ウルト使用不可。",
+ higashisu:"ガジェット（20秒・非エイム型）：2秒間ATK2.0倍、次の攻撃（3弾とも）は壁貫通＋少しだけ追跡。",
+ minagawa:"ガジェット（16秒）：6秒間チャージ率1.25倍。"
+};
+function koUltDesc(k){ return KO_ULT_DESC[k]||(KO_CHARS[k]&&KO_CHARS[k].ultDesc)||""; }
+function koGadgetDesc(k){ return KO_GADGET_DESC[k]||(KO_CHARS[k]&&KO_CHARS[k].gadgetDesc)||""; }
 
-/* マップ：賞金稼ぎ「言い訳厳禁」を参考に左右対称（x=1250で対称） */
+/* マップ：賞金稼ぎ「言い訳厳禁」を参考に左右対称（x=1768で対称）。
+   壁・草むら・水面は従来（2500×1200）から縦横とも約1.414倍に拡大し、面積2倍にした */
 function mirrorRect(r){ return {x:KO_CFG.mapW-r.x-r.w,y:r.y,w:r.w,h:r.h}; }
 function symmetric(list){ var out=[]; list.forEach(function(r){ out.push(r); var m=mirrorRect(r); if(Math.abs(m.x-r.x)>0.5) out.push(m); }); return out; }
 var KO_WALLS=symmetric([
-  {x:1180,y:150,w:140,h:290},   // 中央の壁（上下。中央に隙間）
-  {x:620,y:140,w:90,h:300},
-  {x:620,y:760,w:90,h:300},
-  {x:900,y:465,w:200,h:70},
-  {x:900,y:665,w:200,h:70}
+  {x:1669,y:212,w:198,h:410},   // 中央の壁（上下。中央に隙間）
+  {x:877,y:198,w:127,h:424},
+  {x:877,y:1075,w:127,h:424},
+  {x:1273,y:658,w:283,h:99},
+  {x:1273,y:940,w:283,h:99}
 ]);
 var KO_WATER=symmetric([
-  {x:820,y:110,w:260,h:170},
-  {x:820,y:920,w:260,h:170}
+  {x:1160,y:156,w:368,h:240},
+  {x:1160,y:1301,w:368,h:240}
 ]);
 var KO_BUSHES=symmetric([
-  {x:1050,y:470,w:400,h:260},   // 中央の草むら
-  {x:480,y:170,w:220,h:200},
-  {x:480,y:830,w:220,h:200},
-  {x:950,y:55,w:600,h:105},
-  {x:950,y:1040,w:600,h:105}
+  {x:1485,y:665,w:566,h:368},   // 中央の草むら
+  {x:679,y:240,w:311,h:283},
+  {x:679,y:1174,w:311,h:283},
+  {x:1343,y:78,w:850,h:148},
+  {x:1343,y:1471,w:850,h:148}
 ]);
+var KO_WALLS_BASE=KO_WALLS.slice(), KO_WATER_BASE=KO_WATER.slice(), KO_BUSHES_BASE=KO_BUSHES.slice();
+var KO_WALLS_ALL=KO_WALLS.slice(), KO_GAME_MODE="knockout";
+var KO_MODES={
+  knockout:{name:"ノックアウト",roundTime:120,gasStart:30,mapW:3536,mapH:1697},
+  loop:{name:"ノックループ",roundTime:180,gasStart:9999,mapW:3536,mapH:1697},
+  royale:{name:"バトルロワイヤル",roundTime:180,gasStart:30,mapW:7348,mapH:7348},
+  legend:{name:"レジェンダリア",roundTime:3600,gasStart:9999,mapW:9000,mapH:9000}
+};
+function koSeeded(seed){ var x=seed; return function(){ x=(x*1103515245+12345)%2147483648; return x/2147483648; }; }
+function koApplyModeMap(mode){
+  KO_GAME_MODE=KO_MODES[mode]?mode:"knockout";
+  var m=KO_MODES[KO_GAME_MODE];
+  KO_CFG.mapW=m.mapW; KO_CFG.mapH=m.mapH; KO_CFG.roundTime=m.roundTime; KO_CFG.gasStart=m.gasStart;
+  if(KO_GAME_MODE==="knockout"){ KO_WALLS_ALL=KO_WALLS_BASE.slice(); KO_WATER=KO_WATER_BASE.slice(); KO_BUSHES=KO_BUSHES_BASE.slice(); }
+  else if(KO_GAME_MODE==="loop"){ KO_WALLS_ALL=[]; KO_WATER=[]; KO_BUSHES=[]; }
+  else if(KO_GAME_MODE==="royale"){
+    // ブロスタのバトロワ参照：正方形・面積は通常の9倍。壁・草むら・水面を点対称に散らす
+    var rnd=koSeeded(20261220), walls=[],water=[],bush=[];
+    function addSym(list,r){ list.push(r); list.push({x:m.mapW-r.x-r.w,y:m.mapH-r.y-r.h,w:r.w,h:r.h}); }
+    for(var i=0;i<26;i++){
+      var wx=500+rnd()*3000, wy=500+rnd()*6200, ww=180+rnd()*420, wh=140+rnd()*380;
+      if(Math.abs(wx+ww/2-m.mapW/2)<520&&Math.abs(wy+wh/2-m.mapH/2)<520) continue;
+      addSym(walls,{x:wx,y:wy,w:ww,h:wh});
+    }
+    for(var j=0;j<14;j++) addSym(water,{x:600+rnd()*2800,y:600+rnd()*6000,w:320+rnd()*420,h:240+rnd()*320});
+    for(var k=0;k<30;k++) addSym(bush,{x:420+rnd()*3100,y:420+rnd()*6400,w:300+rnd()*520,h:240+rnd()*420});
+    bush.push({x:m.mapW/2-430,y:m.mapH/2-430,w:860,h:860});
+    KO_WALLS_ALL=walls; KO_WATER=water; KO_BUSHES=bush;
+  } else if(KO_GAME_MODE==="legend"){
+    // LoLサモナーズリフト参照：正方形、川は対角線、ジャングルに壁・草むら
+    var rnd2=koSeeded(777), walls2=[],water2=[],bush2=[];
+    for(var t=0;t<=12;t++){ var cx=650+t*(7700/12), cy=8350-t*(7700/12); water2.push({x:cx-330,y:cy-330,w:660,h:660}); }
+    for(var a=0;a<34;a++){
+      var x=900+rnd2()*7200,y=900+rnd2()*7200;
+      if(Math.abs(x+y-9000)<760) continue; // 川
+      if(Math.abs(x-y)<620) continue; // ミッドレーン
+      if(x<1500||x>7500||y<1500||y>7500) continue; // サイドレーン沿い
+      walls2.push({x:x,y:y,w:220+rnd2()*380,h:180+rnd2()*320});
+    }
+    for(var b=0;b<26;b++){
+      var bx=1000+rnd2()*7000,by=1000+rnd2()*7000;
+      if(Math.abs(bx-by)<520) continue;
+      bush2.push({x:bx,y:by,w:300+rnd2()*360,h:240+rnd2()*300});
+    }
+    KO_WALLS_ALL=walls2; KO_WATER=water2; KO_BUSHES=bush2;
+  }
+  KO_WALLS=KO_WALLS_ALL.slice();
+  if(typeof KO_BANK_FACES!=="undefined") KO_BANK_FACES=null;
+}
+function koRefreshWalls(brokenOverride){
+  var broken=brokenOverride||(KO&&KO.brokenWalls)||{};
+  KO_WALLS=KO_WALLS_ALL.filter(function(w,i){ return !broken[i]; });
+  if(typeof KO_BANK_FACES!=="undefined") KO_BANK_FACES=null;
+}
 function inRect(x,y,r,pad){ pad=pad||0; return x>=r.x-pad&&x<=r.x+r.w+pad&&y>=r.y-pad&&y<=r.y+r.h+pad; }
 function inAny(x,y,list,pad){ for(var i=0;i<list.length;i++) if(inRect(x,y,list[i],pad)) return true; return false; }
 function koInBush(x,y){ return inAny(x,y,KO_BUSHES,0); }
@@ -8573,6 +8899,7 @@ function koBlocked(x,y,u){
   if(x<r||x>KO_CFG.mapW-r||y<r||y>KO_CFG.mapH-r) return true;
   // ayumuハイチャウルト中はあらゆる障害物を無視して移動できる
   if(u&&u.phaseUntil>KO.t) return false;
+  if(u&&u.butterfly) return false; // cota蝶状態（ダッシュ／ハイチャー自動蝶）は壁貫通
   var wallPierce=u&&(u.key==="takahiro"&&u.yamatoUntil>KO.t&&u.hyperUntil>KO.t);
   // 障害物の中にいる場合は脱出できるよう移動を許可する（ayumuの効果終了時など）
   var inside=u&&(inAny(u.x,u.y,KO_WALLS,r)||inAny(u.x,u.y,KO_WATER,r));
@@ -8589,6 +8916,7 @@ function koLosBlocked(x1,y1,x2,y2){
 /* 毒ガス：開始30秒後から外側より侵食し、2分ちょうど（timer=0）で全面侵食。
    安全地帯はマップの縦横に比例して縮み、中心で閉じる（侵食量は横:縦＝mapW:mapH）。 */
 function koGasProgress(timer){
+  if(KO_CFG.gasStart>=KO_CFG.roundTime) return 0; // 毒ガスなしモード（ノックループ／レジェンダリア）
   var elapsed=KO_CFG.roundTime-timer;
   return clamp((elapsed-KO_CFG.gasStart)/(KO_CFG.roundTime-KO_CFG.gasStart),0,1);
 }
@@ -8612,17 +8940,14 @@ function koGasMargin(x,y,lookahead){
 
 /* ---------- 状態 ---------- */
 var KO=null; // 対戦状態（CPU戦・ホスト）／ゲストはスナップショットを保持
-var koSel={size:3,char:"takahiro",control:"touch"};
+var koSel={size:3,char:"takahiro",control:"touch",gameMode:"knockout",pick:"normal"};
 var koSecretCpu=false; // 秘密コードが合っている間、自分のキャラはCPU操作（観戦）
 function koSecretCodeMatches(){
   var el=$("ko-secret-code");
   return !!el&&el.value.trim().toLowerCase()==="thifference";
 }
 function koUpdateSecretNote(){
-  var el=$("ko-secret-note"); if(!el) return;
-  el.textContent=koSecretCodeMatches()
-    ?"秘密コードを確認しました。このまま対戦を始めると、自分のキャラがCPU操作になり、観戦できます（カメラは自分のキャラを追従し、操作UIは無効になります）。"
-    :"正しい秘密コードを入力して対戦を始めると、自分のキャラがCPU操作になり、観戦できます（カメラは自分のキャラを追従し、操作UIは無効になります）。空欄・コードが違う場合は通常どおり自分で操作します。CPU戦・フレンドバトル（ホスト／ゲストとも）で使えます。";
+  var el=$("ko-secret-note"); if(el) el.textContent=""; // 説明は表示しない
 }
 var koLocalInput=null, koGuestInput=null;
 function blankInput(){ return {mx:0,my:0,aim:null,aiming:false,aimDist:0,fire:false,ult:false,gadget:false,hyper:false,autoFire:false,autoUlt:false,ultAiming:false,gadgetAiming:false,pcAim:false}; }
@@ -8631,22 +8956,47 @@ var koLogLines=[];
 function koLog(m){ koLogLines.unshift(m); if(koLogLines.length>24) koLogLines.pop(); var el=$("ko-log"); if(el) el.textContent=koLogLines.join("\n"); }
 
 function spawnPos(team,slot,size){
-  var ys=size===1?[600]:(size===2?[420,780]:[330,600,870]);
-  return {x:team===0?300:KO_CFG.mapW-300, y:ys[slot]};
+  if(KO_GAME_MODE==="royale"){
+    var ang=team/8*Math.PI*2-Math.PI/2, rad=KO_CFG.mapW*0.36;
+    return {x:KO_CFG.mapW/2+Math.cos(ang)*rad, y:KO_CFG.mapH/2+Math.sin(ang)*rad};
+  }
+  if(KO_GAME_MODE==="legend"){
+    var bx=team===0?760:KO_CFG.mapW-760, by=team===0?KO_CFG.mapH-760:760;
+    var off=[[-160,-160],[160,-120],[0,0],[-120,160],[170,170]][slot%5];
+    return {x:bx+(team===0?off[0]:-off[0]), y:by+(team===0?off[1]:-off[1])};
+  }
+  var ys=size===1?[849]:(size===2?[594,1103]:(size===5?[300,580,849,1118,1398]:[467,849,1230]));
+  return {x:team===0?424:KO_CFG.mapW-424, y:ys[slot%ys.length]};
+}
+function koIsHero(u){ return !!u&&!u.isGirlfriend&&!u.isSoldier&&!u.isMinion&&!u.isStructure&&!u.isMonster; }
+function koScaleMult(u){
+  var m=1+(u.cubes||0)*0.10; // パワーキューブ1個+10%、10個で2倍
+  if(KO&&KO.gameMode==="legend") m*=1+Math.max(0,(u.level||1)-1)*0.08; // レベルアップでHP・ATK・DFD上昇
+  return m;
+}
+function koApplyScaling(u){
+  var c=KO_CHARS[u.key]; if(!c) return;
+  var oldMax=u.maxHp||c.hp, nm=Math.round(c.hp*koScaleMult(u));
+  u.maxHp=nm;
+  if(u.alive) u.hp=clamp(u.hp+(nm-oldMax),1,nm);
 }
 function makeUnit(id,team,slot,key,control,name){
   var c=KO_CHARS[key];
   return {id:id,team:team,slot:slot,key:key,control:control,name:name||koName(key),
     x:0,y:0,r:KO_CFG.unitR,hp:c.hp,maxHp:c.hp,shield:0,harukiShield:key==="haruki"?2000:0,
     alive:true,facing:team===0?0:Math.PI,ammo:koAmmoMax(key),ammoMax:koAmmoMax(key),nextShotAt:0,lastShotAt:-99,reloadAcc:0,
-    ult:key==="cota"?KO_CFG.ultMax:0,hyperGauge:0,hyperUntil:0,gadgetReadyAt:0,dragonTakenAcc:0,
+    ult:0,hyperGauge:0,hyperUntil:0,gadgetReadyAt:0,dragonTakenAcc:0,
     discsOut:0,ultCharges:0,butterfly:false,flowerPending:false,cotaLifestealUntil:0,
     charmUntil:0,isGirlfriend:false,isSoldier:false,ownerId:0,okzkHyperSpdUntil:0,invisUntil:0,
     silenceUntil:0,rootUntil:0,slowPct:0,slowUntil:0,spdBuffPct:0,spdBuffUntil:0,bulletBuffPct:0,bulletBuffUntil:0,
     gadgetShieldBuff:false,yamatoUntil:0,lastHurtAt:-99,revealedUntil:0,aimStart:-1,wasAiming:false,
     stage:1,mode:"karaoke",awakenUntil:0,phaseUntil:0,spdFlatAmt:0,spdFlatUntil:0,ultFlatUntil:0,
     atkBuffPct:0,atkBuffUntil:0,ayumuGadgetAt:-99,history:[],lastGhostAt:0,
-    dash:null,dots:[],cpu:null,res:{k:0,d:0,dmg:0,heal:0,taken:0}}; // res＝リザルト用戦績（全ラウンド通算、ラウンドリセットでは消さない）
+    dash:null,dots:[],cpu:null,res:{k:0,d:0,dmg:0,heal:0,taken:0},
+    level:1,xp:0,cubes:0,respawnAt:0,invulnUntil:0,bassistUntil:0,dmgCutUntil:0,dmgCutRate:0,
+    higaGadgetUntil:0,higaNextPierce:false,higaAuraUntil:0,chargeBuffUntil:0,minaZoneUntil:0,
+    isMinion:false,isStructure:false,isMonster:false,structKind:"",lane:0,wpIdx:0,homeX:0,homeY:0,
+    participantId:"",disconnected:false,buffUntil:0,teamBuffDmg:0}; // res＝リザルト用戦績（全ラウンド通算）
 }
 function resetUnitForRound(u,size){
   var c=KO_CHARS[u.key], p=spawnPos(u.team,u.slot,size);
@@ -8663,21 +9013,126 @@ function resetUnitForRound(u,size){
   u.spdFlatAmt=0; u.spdFlatUntil=0; u.ultFlatUntil=0;
   u.atkBuffPct=0; u.atkBuffUntil=0; u.ayumuGadgetAt=-99; u.history=[]; u.lastGhostAt=0;
   u.discsOut=0; u.butterfly=false; u.cotaLifestealUntil=0; u.charmUntil=0; u.okzkHyperSpdUntil=0; u.invisUntil=0; u.gasFloatAcc=0; u.r=KO_CFG.unitR*(u.isSoldier?0.7:1);
+  u.respawnAt=0; u.invulnUntil=0; u.bassistUntil=0; u.dmgCutUntil=0; u.dmgCutRate=0;
+  u.higaGadgetUntil=0; u.higaNextPierce=false; u.higaAuraUntil=0; u.chargeBuffUntil=0; u.minaZoneUntil=0; u.dots=[];
+  if(!(KO&&(KO.gameMode==="legend"||KO.gameMode==="royale"))){ u.level=1; u.xp=0; u.cubes=0; }
+  koApplyScaling(u); u.hp=u.maxHp;
   // cota：花が残っていれば、このラウンドの初回ウルトで花の場所へ飛んで回収する
   u.flowerPending=!!(KO&&KO.flowers&&KO.flowers.some(function(f){ return f.ownerId===u.id; }));
   // ウルト・ハイチャーゲージ（cotaの蝶ダッシュ残り回数も）はラウンドをまたいで持ち越す
 }
-function createMatch(cfg){
-  // cfg: {size, mode:"cpu"|"host", picks:[[keys],[keys]], controls:[[..],[..]], names:[[..],[..]]}
-  var units=[], id=1;
-  for(var team=0;team<2;team++) for(var slot=0;slot<cfg.size;slot++){
-    units.push(makeUnit(id++,team,slot,cfg.picks[team][slot],cfg.controls[team][slot],cfg.names?cfg.names[team][slot]:null));
+function koLanePath(team,lane){
+  var W=KO_CFG.mapW,H=KO_CFG.mapH;
+  var blue={x:760,y:H-760}, red={x:W-760,y:760};
+  var pts;
+  if(lane===0) pts=[blue,{x:760,y:760},red];                 // トップ
+  else if(lane===2) pts=[blue,{x:W-760,y:H-760},red];        // ボット
+  else pts=[blue,{x:W/2,y:H/2},red];                          // ミッド
+  if(team===1) pts=pts.slice().reverse();
+  return pts;
+}
+function koLanePoint(team,lane,frac){
+  var pts=koLanePath(team,lane), total=0, segs=[];
+  for(var i=0;i<pts.length-1;i++){ var d=dist(pts[i].x,pts[i].y,pts[i+1].x,pts[i+1].y); segs.push(d); total+=d; }
+  var want=clamp(frac,0,1)*total;
+  for(var j=0;j<segs.length;j++){
+    if(want<=segs[j]){ var t=segs[j]?want/segs[j]:0;
+      return {x:pts[j].x+(pts[j+1].x-pts[j].x)*t,y:pts[j].y+(pts[j+1].y-pts[j].y)*t}; }
+    want-=segs[j];
   }
-  KO={mode:cfg.mode,size:cfg.size,myTeam:cfg.myTeam||0,myId:cfg.myId||1,
-    t:0,phase:"count",phaseT:KO_CFG.countTime,round:1,score:[0,0],timer:KO_CFG.roundTime,
-    units:units,projectiles:[],floats:[],pendingHits:[],pendingDiscs:[],mines:[],signals:[],ghosts:[],effects:[],flowers:[],over:false,winner:null,reason:"",banner:"",uidC:1,gasWarned:false,gasStarted:false};
+  return pts[pts.length-1];
+}
+function koAddNpcUnit(key,team,x,y,opts){
+  opts=opts||{};
+  var u=makeUnit(KO.uidC++*1000+KO.units.length+7,team,opts.slot||0,key,"npc",opts.name||koName(key));
+  u.x=x; u.y=y; u.homeX=x; u.homeY=y; u.facing=team===0?-Math.PI/4:Math.PI*0.75;
+  u.isMinion=!!opts.isMinion; u.isStructure=!!opts.isStructure; u.isMonster=!!opts.isMonster;
+  u.structKind=opts.structKind||""; u.lane=opts.lane||0;
+  if(u.isStructure) u.r=opts.r||120;
+  if(u.isMinion) u.r=34;
+  if(u.isMonster) u.r=opts.r||86;
+  u.gadgetReadyAt=KO.t+9999;
+  koApplyScaling(u); u.hp=u.maxHp;
+  KO.units.push(u);
+  return u;
+}
+function koSetupLegend(){
+  // LoL構成：各レーン 外側タワー・内側タワー・インヒビタータワー・インヒビター、ネクサス＋ネクサスタワー2基
+  [0,1].forEach(function(team){
+    [0,1,2].forEach(function(lane){
+      [[0.30,"outer"],[0.17,"inner"],[0.075,"inhib-tower"]].forEach(function(spec){
+        var pt=koLanePoint(team,lane,spec[0]);
+        koAddNpcUnit("lg_tower",team,pt.x,pt.y,{isStructure:true,structKind:spec[1],lane:lane,r:118,name:"タワー"});
+      });
+      var ip=koLanePoint(team,lane,0.035);
+      koAddNpcUnit("lg_inhibitor",team,ip.x,ip.y,{isStructure:true,structKind:"inhibitor",lane:lane,r:104,name:"インヒビター"});
+    });
+    var base=spawnPos(team,2,5);
+    koAddNpcUnit("lg_tower",team,base.x+(team===0?330:-330),base.y+(team===0?-330:330),{isStructure:true,structKind:"nexus-tower",r:118,name:"ネクサスタワー"});
+    koAddNpcUnit("lg_tower",team,base.x+(team===0?330:-330),base.y+(team===0?180:-180),{isStructure:true,structKind:"nexus-tower",r:118,name:"ネクサスタワー"});
+    koAddNpcUnit("lg_nexus",team,base.x,base.y,{isStructure:true,structKind:"nexus",r:150,name:"ネクサス"});
+  });
+  // ジャングル：バフモンスター／ドラゴン（ボット側の川）／バロン（トップ側の川）
+  var W=KO_CFG.mapW,H=KO_CFG.mapH;
+  [[2400,5600],[5600,2400],[3400,7000],[7000,3400]].forEach(function(pt,i){
+    var m=koAddNpcUnit("lg_buff",2,pt[0],pt[1],{isMonster:true,structKind:"buff",r:82,name:"バフモンスター"});
+    m.team=2; // 中立
+  });
+  var dr=koAddNpcUnit("lg_dragon",2,W*0.66,H*0.66,{isMonster:true,structKind:"dragon",r:104,name:"ドラゴン"}); dr.team=2;
+  var ba=koAddNpcUnit("lg_baron",2,W*0.34,H*0.34,{isMonster:true,structKind:"baron",r:116,name:"バロン"}); ba.team=2;
+  KO.minionTimer=8; KO.waveCount=0; KO.inhibDown={}; KO.teamBuff=[0,0]; KO.baronUntil=[0,0];
+}
+function koSpawnWave(){
+  KO.waveCount=(KO.waveCount||0)+1;
+  [0,1].forEach(function(team){
+    [0,1,2].forEach(function(lane){
+      var base=koLanePoint(team,lane,0.02);
+      var comp=["lg_minion_melee","lg_minion_melee","lg_minion_melee","lg_minion_caster","lg_minion_caster","lg_minion_caster"];
+      if(KO.waveCount%3===0) comp.push("lg_minion_siege");
+      if(KO.inhibDown&&KO.inhibDown[(1-team)+"-"+lane]) comp.push("lg_minion_siege","lg_minion_melee","lg_minion_melee"); // スーパーミニオン相当
+      comp.forEach(function(k,i){
+        var u=koAddNpcUnit(k,team,base.x+(i%3-1)*86,base.y+Math.floor(i/3)*86,{isMinion:true,lane:lane,name:koName(k)});
+        if(KO.baronUntil&&KO.t<KO.baronUntil[team]){ u.maxHp=Math.round(u.maxHp*1.5); u.hp=u.maxHp; u.teamBuffDmg=0.5; }
+      });
+    });
+  });
+  koLog("ミニオンウェーブ"+KO.waveCount+"が出発した");
+}
+function createMatch(cfg){
+  // cfg: {size, mode:"cpu"|"host", gameMode, picks, controls, names} または {units:[{team,slot,key,control,name,participantId}]}
+  var gameMode=cfg.gameMode||"knockout";
+  koApplyModeMap(gameMode);
+  var units=[], id=1;
+  if(cfg.units){
+    cfg.units.forEach(function(spec){
+      var u=makeUnit(id++,spec.team,spec.slot,spec.key,spec.control,spec.name);
+      u.participantId=spec.participantId||"";
+      units.push(u);
+    });
+  } else {
+    for(var team=0;team<2;team++) for(var slot=0;slot<cfg.size;slot++){
+      units.push(makeUnit(id++,team,slot,cfg.picks[team][slot],cfg.controls[team][slot],cfg.names?cfg.names[team][slot]:null));
+    }
+  }
+  KO={mode:cfg.mode,gameMode:gameMode,size:cfg.size,myTeam:cfg.myTeam||0,myId:cfg.myId||1,
+    t:0,phase:"count",phaseT:cfg.countTime!=null?cfg.countTime:KO_CFG.countTime,round:1,score:[0,0],timer:KO_CFG.roundTime,
+    units:units,projectiles:[],floats:[],pendingHits:[],pendingDiscs:[],pendingShots:[],mines:[],signals:[],ghosts:[],effects:[],flowers:[],
+    cubes:[],brokenWalls:{},deaths:{},over:false,winner:null,reason:"",banner:"",uidC:1,gasWarned:false,gasStarted:false,
+    minionTimer:8,waveCount:0,inhibDown:{},teamBuff:[0,0],baronUntil:[0,0],participants:cfg.participants||[]};
   units.forEach(function(u){ resetUnitForRound(u,cfg.size); });
-  koLogLines=[]; koLog("ノックアウト開始！ "+cfg.size+"対"+cfg.size+"・2ラウンド先取");
+  if(gameMode==="royale"){
+    var rnd=koSeeded(4242);
+    for(var i=0;i<26;i++){
+      var cx=700+rnd()*(KO_CFG.mapW-1400), cy=700+rnd()*(KO_CFG.mapH-1400);
+      if(koBlocked(cx,cy,null)) continue;
+      KO.cubes.push({x:cx,y:cy,n:1});
+    }
+    for(var c2=0;c2<6;c2++) KO.cubes.push({x:KO_CFG.mapW/2+(c2%3-1)*260,y:KO_CFG.mapH/2+(Math.floor(c2/3)-0.5)*300,n:1});
+  }
+  if(gameMode==="legend") koSetupLegend();
+  koLogLines=[];
+  var modeName=KO_MODES[gameMode].name;
+  koLog(modeName+"開始！ "+(gameMode==="royale"?"8人バトルロワイヤル":(gameMode==="legend"?"5対5・ネクサス破壊で勝利":cfg.size+"対"+cfg.size+(gameMode==="loop"?"・先に合計20デスした側の負け":"・2ラウンド先取"))));
   return KO;
 }
 function unitById(id){ if(!KO) return null; for(var i=0;i<KO.units.length;i++) if(KO.units[i].id===id) return KO.units[i]; return null; }
@@ -8702,7 +9157,7 @@ function koVisibleTo(enemy,team){
   if(!koInBush(enemy.x,enemy.y)) return true;
   if(KO.t<enemy.revealedUntil) return true;
   for(var i=0;i<KO.units.length;i++){ var a=KO.units[i];
-    if(a.team===team&&a.alive&&dist(a.x,a.y,enemy.x,enemy.y)<=(a.key==="kochi_bow"?500:KO_CFG.bushRevealDist)) return true; } // 弓兵は半径500以内の草むらが見える
+    if(a.team===team&&a.alive&&dist(a.x,a.y,enemy.x,enemy.y)<=(a.key==="kochi_bow"||a.key==="higashisu"?500:KO_CFG.bushRevealDist)) return true; } // 弓兵・Higashisuは半径500以内の草むらが見える
   return false;
 }
 function nearestEnemy(u,visibleOnly){
@@ -8749,13 +9204,23 @@ function koStats(u){
     if(hyper){ s.atk=3000; s.spd=2500; s.dfd=1200; s.range=2700; s.width=2700; s.reload=0.75; s.atkSpd=2200; s.wallPierce=true; }
     else { s.atk=2500; s.spd=2000; s.dfd=1200; s.range=1350; s.width=1350; s.reload=0.75; s.atkSpd=1200; }
   }
-  if(hyper&&u.key==="takahiro"&&!s.yamato){ s.atkSpd+=150; s.bullet+=1000; }
+  if(hyper&&u.key==="takahiro"&&!s.yamato){ s.atkSpd+=150; s.bullet+=1200; } // 弾速2400→ハイチャー3600
+  if(u.key==="higashisu"){
+    if(hyper) s.range*=1.5; // ハイチャー：射程1.5倍＋追跡
+    if(KO.t<u.bassistUntil) s.atk*=1.05; // ベーシスト状態：与ダメージ+5%
+    if(KO.t<u.higaGadgetUntil) s.atk*=2.0; // ガジェット：2秒間ATK2.0倍
+  }
+  var scaleM=koScaleMult(u);
+  if(scaleM!==1){ s.atk*=scaleM; s.dfd*=scaleM; }
+  if(u.teamBuffDmg) s.atk*=1+u.teamBuffDmg;
+  if(KO.teamBuff&&u.team<2&&KO.teamBuff[u.team]) s.atk*=1+KO.teamBuff[u.team]; // ドラゴンバフ
   if(hyper&&u.key==="dragon1"){ s.range*=3; s.atkSpd*=1.5; }
   if(KO.t<u.bulletBuffUntil&&isFinite(s.bullet)) s.bullet*=1+u.bulletBuffPct/100;
   s.pierce=s.wallPierce; // 旧参照互換（壁貫通）
   return s;
 }
 function koMoveSpeed(u){
+  if(u.key==="cota"&&u.butterfly&&KO.t<u.hyperUntil&&!u.dash) return 1500; // ハイチャー自動蝶：高速移動
   var s=koStats(u), pct=0, flat=0;
   if(KO.t<u.spdBuffUntil) pct+=u.spdBuffPct;
   if(u.gadgetShieldBuff&&u.shield>0) pct+=10;
@@ -8800,6 +9265,7 @@ function chargeGauges(src,dmg){
   var c=KO_CHARS[src.key], rateUlt=(c.charge!=null?c.charge:1);
   var rateHyper=(c.chargeHyper!=null?c.chargeHyper:rateUlt);
   var gain=dmg/Math.max(1,koStats(src).atk*0.8);
+  if(KO.t<src.chargeBuffUntil) gain*=1.25; // minagawaガジェット
   src.ult=clamp(src.ult+gain*rateUlt,0,KO_CFG.ultMax);
   src.hyperGauge=clamp(src.hyperGauge+gain*rateHyper,0,KO_CFG.hyperMax);
 }
@@ -8814,9 +9280,11 @@ function applyDamage(src,target,raw,opts){
   opts=opts||{};
   if(!target.alive||raw<=0) return 0;
   if(!opts.gas&&koInvincible(target)){ addFloat(target.x,target.y-92,"無敵","#90caf9"); return 0; } // takahiro突進中（軍艦大和）は無敵（毒ガスは貫通）
+  if(!opts.gas&&KO.t<target.invulnUntil){ if(!opts.quiet) addFloat(target.x,target.y-92,"無敵","#90caf9"); return 0; } // 復活直後の無敵
   // OKZK／彼女は魅了状態の敵へのダメージ+20%
   if(src&&(src.key==="okzk"||src.isGirlfriend)&&src.team!==target.team&&KO.t<target.charmUntil) raw*=1.2;
   var dmg=opts.fixed?raw:Math.max(1,raw-koStats(target).dfd*0.15);
+  if(!opts.gas&&KO.t<target.dmgCutUntil) dmg*=1-(target.dmgCutRate||0); // Higashisuウルト：4秒間ダメージ50%軽減
   // 盾兵：Kochiのダメージの60%を身代わりする（身代わり分は盾兵のシールド・HPで受ける）
   if(target.key==="kochi"&&!opts.shoulder&&src&&src.team!==target.team){
     var shieldSoldier=null, ssD=1e18;
@@ -8877,7 +9345,8 @@ function applyDamage(src,target,raw,opts){
       }
     }
     target.hp=0; target.alive=false; target.dash=null; target.butterfly=false;
-    if(!target.isGirlfriend&&!target.isSoldier){ // キル・デスはメインキャラのみ（毒ガス死はキルなし）
+    koOnDeath(src,target);
+    if(!target.isGirlfriend&&!target.isSoldier&&!target.isMinion&&!target.isStructure&&!target.isMonster){ // キル・デスはメインキャラのみ（毒ガス死はキルなし）
       if(!target.res) target.res={k:0,d:0,dmg:0,heal:0,taken:0};
       target.res.d+=1;
       if(src&&src.team!==target.team){ var killRes=koResOf(src); if(killRes) killRes.k+=1; }
@@ -8893,6 +9362,48 @@ function applyDamage(src,target,raw,opts){
     addFloat(target.x,target.y-90,"KO!","#ffd54f");
   }
   return dealt;
+}
+function koGainXp(u,amt){
+  if(!u||!koIsHero(u)||KO.gameMode!=="legend") return;
+  u.xp=(u.xp||0)+amt;
+  var need=function(lv){ return 180+(lv-1)*140; };
+  while(u.level<18&&u.xp>=need(u.level)){
+    u.xp-=need(u.level); u.level+=1;
+    koApplyScaling(u); healUnit(u,u.maxHp*0.18);
+    addFloat(u.x,u.y-120,"Lv"+u.level+"！","#ffd54f");
+    koLog(koName(u.key)+" がレベル"+u.level+"になった");
+  }
+}
+function koOnDeath(src,target){
+  if(koIsHero(target)){
+    KO.deaths[target.team]=(KO.deaths[target.team]||0)+1;
+    if(KO.gameMode==="loop") target.respawnAt=KO.t+3;
+    else if(KO.gameMode==="legend") target.respawnAt=KO.t+Math.min(30,5+(target.level||1)*1.2);
+    if(KO.gameMode==="royale"&&(target.cubes||0)>0){
+      KO.cubes.push({x:target.x,y:target.y,n:target.cubes});
+      addFloat(target.x,target.y-120,"パワーキューブ×"+target.cubes+"を落とした","#e879f9");
+      target.cubes=0;
+    }
+    if(KO.gameMode==="legend"){
+      if(src&&koIsHero(src)) koGainXp(src,220);
+      KO.units.forEach(function(a){ if(a.alive&&koIsHero(a)&&a.team!==target.team&&dist(a.x,a.y,target.x,target.y)<1500) koGainXp(a,70); });
+    }
+  }
+  if(target.isMinion&&KO.gameMode==="legend"){
+    KO.units.forEach(function(a){ if(a.alive&&koIsHero(a)&&a.team!==target.team&&dist(a.x,a.y,target.x,target.y)<1300) koGainXp(a,target.key==="lg_minion_siege"?90:42); });
+  }
+  if(target.isMonster&&src&&src.team<2){
+    if(target.structKind==="buff"){ src.buffUntil=KO.t+90; src.atkBuffPct=Math.max(KO.t<src.atkBuffUntil?src.atkBuffPct:0,15); src.atkBuffUntil=KO.t+90; koGainXp(src,260); koLog(koName(src.key)+" がバフを獲得！ ATK+15%（90秒）"); }
+    if(target.structKind==="dragon"){ KO.teamBuff[src.team]=(KO.teamBuff[src.team]||0)+0.06; KO.units.forEach(function(a){ if(a.team===src.team) koGainXp(a,180); }); koLog((src.team===0?"青":"赤")+"チームがドラゴンを倒した！ 全員の与ダメージ+6%"); }
+    if(target.structKind==="baron"){ KO.baronUntil[src.team]=KO.t+180; KO.units.forEach(function(a){ if(a.team===src.team) koGainXp(a,320); }); koLog((src.team===0?"青":"赤")+"チームがバロンを倒した！ ミニオン強化（180秒）"); }
+    target.respawnAt=KO.t+(target.structKind==="buff"?120:240);
+  }
+  if(target.isStructure&&KO.gameMode==="legend"){
+    koLog((target.team===0?"青":"赤")+"チームの"+target.name+"が破壊された！");
+    addSweep(target.x,target.y,320,"#ffd54f",0,0.7);
+    if(target.structKind==="inhibitor"){ KO.inhibDown[target.team+"-"+target.lane]=true; target.respawnAt=KO.t+300; koLog("インヒビター破壊：相手のそのレーンにスーパーミニオンが出る（5分後に復活）"); }
+    if(target.structKind==="nexus"){ KO.nexusDown=target.team; }
+  }
 }
 function healUnit(u,amt,src){
   if(!u.alive||amt<=0) return 0;
@@ -8980,11 +9491,34 @@ function spawnDisc(u,angle,atk,hyper,dmgMul){
     tipX:u.x+Math.cos(angle)*KO_CHARS.cota.range,tipY:u.y+Math.sin(angle)*KO_CHARS.cota.range,
     hitOut:{},hitBack:{},rot:0,bounces:0,hitIds:{},allyHitIds:{}});
 }
+function koSpawnBullet(u,angle,atk,s,extra){
+  var p={id:KO.uidC++,x:u.x+Math.cos(angle)*(u.r+8),y:u.y+Math.sin(angle)*(u.r+8),
+    vx:Math.cos(angle)*s.bullet,vy:Math.sin(angle)*s.bullet,team:u.team,ownerId:u.id,atk:atk,
+    rangeLeft:s.range*0.8,travelled:0,wallPierce:s.wallPierce,enemyPierce:s.enemyPierce,kind:"normal",
+    hitR0:rectHalfWidth(s),hitRGrow:0,hitIds:{},allyHitIds:{},bounces:0,
+    reflect:u.key==="koshii",allyEffect:u.key==="ktha",
+    slowPct:(u.key==="takahashi"&&s.hyper)?40:((u.key==="ayumu"&&s.hyper)?20:0),
+    slowDur:2,
+    charm:(u.key==="okzk"||u.isGirlfriend),
+    hyperSilence:((u.key==="okzk"&&s.hyper)||(u.isGirlfriend&&ownerOf(u)&&KO.t<ownerOf(u).hyperUntil)),
+    koikuHyperDot:(u.key==="koiku"&&s.hyper)};
+  if(extra) for(var k in extra) p[k]=extra[k];
+  KO.projectiles.push(p);
+  return p;
+}
 function tryFire(u,input){
   if(!u.alive||u.dash||koSilenced(u)) return false;
   if(KO_CHARS[u.key].noAttack) return false; // 盾兵は通常攻撃できない
   if(u.ammo<1||KO.t<u.nextShotAt) return false;
   var s=koStats(u);
+  if(u.key==="cota"&&u.butterfly&&KO.t<u.hyperUntil&&!u.dash){
+    // ハイチャー自動蝶：攻撃開始で蝶状態を解除し、1秒間ATK2倍
+    u.butterfly=false;
+    u.atkBuffPct=Math.max(KO.t<u.atkBuffUntil?u.atkBuffPct:0,100);
+    u.atkBuffUntil=Math.max(u.atkBuffUntil,KO.t+1);
+    addFloat(u.x,u.y-92,"蝶解除！ ATK2倍","#ffb74d");
+    s=koStats(u);
+  }
   var angle=resolveAim(u,input,koReach(s),!!input.autoFire||input.aim==null).angle;
   u.facing=angle; u.ammo-=1; u.lastShotAt=KO.t;
   u.nextShotAt=KO.t+1000/s.atkSpd; // 次の弾までの時間＝1/攻撃速度×1000秒
@@ -9002,6 +9536,25 @@ function tryFire(u,input){
     if(s.hyper) KO.pendingDiscs.push({at:KO.t+0.2,unitId:u.id,angle:angle,atk:s.atk});
     return true;
   }
+  if(u.key==="koshii"){
+    // 1回の攻撃で6弾、1弾あたりダメージ1/5（合計1.2倍相当）。各弾が壁反射する
+    for(var bi=0;bi<6;bi++){
+      var ba=angle+(bi-2.5)*0.045;
+      koSpawnBullet(u,ba,s.atk/5,s,{});
+    }
+    return true;
+  }
+  if(u.key==="higashisu"){
+    // 連続した3弾、1弾あたりダメージ1/3。ハイチャーは追跡、ガジェット後の次攻撃は壁貫通＋少し追跡
+    var pierceNext=!!u.higaNextPierce; u.higaNextPierce=false;
+    var homing=s.hyper?3.6:(pierceNext?1.25:0);
+    var tgt=autoAimTarget(u,koReach(s)+120);
+    for(var hi=0;hi<3;hi++){
+      KO.pendingShots.push({at:KO.t+hi*0.13,unitId:u.id,angle:angle,atk:s.atk/3,range:s.range,width:s.width,bullet:s.bullet,
+        wallPierce:pierceNext,homing:homing,targetId:tgt?tgt.u.id:0});
+    }
+    return true;
+  }
   var atk=s.atk;
   if(u.key==="haruki"){
     if(s.hyper) atk=KO_CHARS.haruki.atkMax;
@@ -9010,22 +9563,13 @@ function tryFire(u,input){
       atk=KO_CHARS.haruki.atk+(KO_CHARS.haruki.atkMax-KO_CHARS.haruki.atk)*held;
     }
   }
-  KO.projectiles.push({id:KO.uidC++,x:u.x+Math.cos(angle)*(u.r+8),y:u.y+Math.sin(angle)*(u.r+8),
-    vx:Math.cos(angle)*s.bullet,vy:Math.sin(angle)*s.bullet,team:u.team,ownerId:u.id,atk:atk,
-    rangeLeft:s.range*0.8,travelled:0,wallPierce:s.wallPierce,enemyPierce:s.enemyPierce,kind:"normal",
-    hitR0:rectHalfWidth(s),hitRGrow:0,hitIds:{},allyHitIds:{},bounces:0,
-    reflect:u.key==="koshii",allyEffect:u.key==="ktha",
-    slowPct:(u.key==="takahashi"&&s.hyper)?40:((u.key==="ayumu"&&s.hyper)?20:0),
-    slowDur:2,
-    charm:(u.key==="okzk"||u.isGirlfriend), // OKZK／彼女：当たった敵を8秒魅了
-    hyperSilence:((u.key==="okzk"&&s.hyper)||(u.isGirlfriend&&ownerOf(u)&&KO.t<ownerOf(u).hyperUntil)), // ハイチャー中は当たった敵が0.5秒沈黙
-    koikuHyperDot:(u.key==="koiku"&&s.hyper)});
+  koSpawnBullet(u,angle,atk,s,{});
   return true;
 }
 function startDash(u,tx,ty,speed,kind,wallPierce,opts){
   var d=dist(u.x,u.y,tx,ty);
   u.dash={tx:tx,ty:ty,speed:Math.max(1,speed),kind:kind,wallPierce:!!wallPierce,hitIds:{},flower:!!(opts&&opts.flower),
-    bounce:!!(opts&&opts.bounce),remain:d,dx:d>0.01?(tx-u.x)/d:Math.cos(u.facing),dy:d>0.01?(ty-u.y)/d:Math.sin(u.facing)};
+    bounce:!!(opts&&opts.bounce),hyper:!!(opts&&opts.hyper),remain:d,dx:d>0.01?(tx-u.x)/d:Math.cos(u.facing),dy:d>0.01?(ty-u.y)/d:Math.sin(u.facing)};
   if(d<4){ var dsh=u.dash; u.dash=null; dashArrive(u,kind,dsh); }
 }
 /* Kochiの兵隊を身近に呼ぶ（CPU操作・アイコンは通常より30%小さい） */
@@ -9053,7 +9597,8 @@ function dashArrive(u,kind,dsh){
     enemiesOf(u).forEach(function(e){ var d=dist(u.x,u.y,e.x,e.y); if(d<bd){bd=d;near=e;} });
     enemiesOf(u).forEach(function(e){
       var d=dist(u.x,u.y,e.x,e.y);
-      if(near&&e===near&&bd<=300) applyDamage(u,e,2000,{fixed:true});
+      if(near&&e===near&&bd<=300){ applyDamage(u,e,2000,{fixed:true});
+        if(e.alive&&!koInvincible(e)){ e.silenceUntil=Math.max(e.silenceUntil,KO.t+2); e.dots.push({srcId:u.id,until:KO.t+3,dps:200}); addFloat(e.x,e.y-92,"沈黙＋継続ダメージ","#ce93d8"); } }
       else if(d<=460) applyDamage(u,e,1000,{fixed:true});
     });
     addSweep(u.x,u.y,460,"#ffd54f",u.facing,0.45);
@@ -9063,20 +9608,26 @@ function dashArrive(u,kind,dsh){
   } else if(kind==="cota-butterfly"){
     u.butterfly=false;
     var hyperB=KO.t<u.hyperUntil;
-    // 到達後1秒間ATK1.5倍＋失ったHPの10%回復（花を回収した場合はATK1.5倍が1.5秒）
+    // 到達後1秒間ATK2倍＋失ったHPの10%回復（花を回収した場合はATK2倍が1.5秒）
     var buffDur=(dsh&&dsh.flower)?1.5:1;
-    u.atkBuffPct=Math.max(KO.t<u.atkBuffUntil?u.atkBuffPct:0,50);
+    u.atkBuffPct=Math.max(KO.t<u.atkBuffUntil?u.atkBuffPct:0,100);
     u.atkBuffUntil=Math.max(u.atkBuffUntil,KO.t+buffDur);
     healUnit(u,(u.maxHp-u.hp)*0.1);
     if(hyperB) u.cotaLifestealUntil=KO.t+1.5; // ハイチャー：到達後1.5秒、与ダメージの50%回復
     if(dsh&&dsh.flower){
       KO.flowers=KO.flowers.filter(function(f){ return f.ownerId!==u.id; });
-      koLog("CoTaが花を回収した！ 1.5秒間ATK1.5倍");
-      addFloat(u.x,u.y-92,"花を回収！ ATK1.5倍","#f48fb1");
+      koLog("CoTaが花を回収した！ 1.5秒間ATK2倍");
+      addFloat(u.x,u.y-92,"花を回収！ ATK2倍","#f48fb1");
       addSweep(u.x,u.y,170,"#f48fb1",u.facing,0.5);
     } else {
-      addFloat(u.x,u.y-92,"ATK1.5倍","#ffb74d");
+      addFloat(u.x,u.y-92,"ATK2倍","#ffb74d");
     }
+  } else if(kind==="minagawa-ult"){
+    u.minaZoneUntil=KO.t+((dsh&&dsh.hyper)?2:3);
+    u.minaZoneHyper=!!(dsh&&dsh.hyper);
+    if(dsh&&dsh.hyper){ u.invulnUntil=Math.max(u.invulnUntil,KO.t+2); applySpdBuff(u,100,2); }
+    addSweep(u.x,u.y,260,(dsh&&dsh.hyper)?"#e879f9":"#69f0ae",u.facing,0.6);
+    koLog("Minagawaの死の領域が展開された！");
   } else if(kind==="dragon-ult"){
     addSweep(u.x,u.y,350,"#ff8a65",u.facing,0.45);
     enemiesOf(u).forEach(function(e){
@@ -9100,14 +9651,15 @@ function tryUlt(u,input){
   var always=u.key==="koshii"; // 常時発動型は行動不能状態でも発動できる
   if(!always&&koSilenced(u)) return false;
   // cota：蝶ダッシュの残り回数がある間はゲージなしで使える（使い始めるとチャージは0になる）
+  var cotaFlowerFree=u.key==="cota"&&u.flowerPending&&(KO.flowers||[]).some(function(f){ return f.ownerId===u.id; });
   var cotaCharges=u.key==="cota"&&u.ultCharges>0;
-  if(!cotaCharges&&u.ult<KO_CFG.ultMax) return false;
+  if(!cotaFlowerFree&&!cotaCharges&&u.ult<KO_CFG.ultMax) return false;
   var hyper=KO.t<u.hyperUntil;
-  if(u.key==="cota"){
+  if(u.key==="cota"&&!cotaFlowerFree){
     if(u.ultCharges<=0){ u.ultCharges=3; } // 1回のチャージで3回まで
     u.ultCharges-=1;
   }
-  u.ult=0; u.revealedUntil=KO.t+KO_CFG.revealTime;
+  u.ult=0; u.revealedUntil=KO.t+KO_CFG.revealTime; // 花へ飛ぶ分はチャージ0固定（消費なし）
   // ウルトもタップ（方向未指定）なら射程内の一番近い見えている敵へオートエイム
   var ultRange=koUltRange(u.key);
   var resolved=resolveAim(u,input,ultRange,!!input.autoUlt||input.aim==null);
@@ -9288,6 +9840,46 @@ function tryUlt(u,input){
       var gf4=girlfriendOf(u); if(gf4) gf4.okzkHyperSpdUntil=u.hyperUntil;
       addFloat(u.x,u.y-124,"二人ともSPD×2","#e879f9");
     }
+  } else if(u.key==="higashisu"){
+    if(hyper){
+      // ハイチャーウルト：半径200の不協和音をハイチャー中発信し続ける（毎秒1500＋沈黙、通過弾は毒）
+      u.higaAuraUntil=u.hyperUntil;
+      u.dmgCutRate=0.5; u.dmgCutUntil=Math.max(u.dmgCutUntil,KO.t+4);
+      addSweep(u.x,u.y,200,"#00b39b",u.facing,0.6);
+      koLog("Higashisuのハイチャウルト！ 不協和音を発信し続ける");
+      addFloat(u.x,u.y-92,"不協和音発信中","#00b39b");
+    } else {
+      // 半径200に2500ダメージ＋壁破壊（そのラウンド中）＋範囲外へノックバック＋自身4秒ダメージ50%軽減
+      var brokenN=0;
+      KO_WALLS_ALL.forEach(function(w,i){
+        if(KO.brokenWalls[i]) return;
+        var cx=clamp(u.x,w.x,w.x+w.w), cy=clamp(u.y,w.y,w.y+w.h);
+        if(dist(u.x,u.y,cx,cy)<=200){ KO.brokenWalls[i]=true; brokenN++; }
+      });
+      if(brokenN) koRefreshWalls();
+      enemiesOf(u).forEach(function(e){
+        var ed=dist(u.x,u.y,e.x,e.y);
+        if(ed>200+e.r) return;
+        applyDamage(u,e,2500,{fixed:true});
+        if(e.alive&&!e.isStructure){
+          var ux=ed>0.01?(e.x-u.x)/ed:Math.cos(u.facing), uy=ed>0.01?(e.y-u.y)/ed:Math.sin(u.facing);
+          var txp=clamp(u.x+ux*(200+e.r+30),50,KO_CFG.mapW-50), typ=clamp(u.y+uy*(200+e.r+30),50,KO_CFG.mapH-50);
+          if(!koBlocked(txp,typ,e)){ e.x=txp; e.y=typ; }
+          e.dash=null;
+        }
+      });
+      u.dmgCutRate=0.5; u.dmgCutUntil=KO.t+4;
+      addSweep(u.x,u.y,200,"#00b39b",u.facing,0.55);
+      koLog("Higashisuのウルト！ 不協和音"+(brokenN?"（壁"+brokenN+"枚破壊）":""));
+      addFloat(u.x,u.y-92,"不協和音！","#00b39b");
+    }
+  } else if(u.key==="minagawa"){
+    // キャスガの死の領域参照：最寄りの敵へ走り、半径260の死の領域を展開
+    var nearM=nearestEnemy(u,false);
+    var mtx=nearM?nearM.u.x:u.x+Math.cos(angle)*500, mty=nearM?nearM.u.y:u.y+Math.sin(angle)*500;
+    koLog("Minagawaのウルト！ 死の領域を展開する");
+    addFloat(u.x,u.y-92,"《数学研究会》","#00b2e0");
+    startDash(u,clamp(mtx,50,KO_CFG.mapW-50),clamp(mty,50,KO_CFG.mapH-50),hyper?1000:650,"minagawa-ult",true,{hyper:hyper});
   } else if(u.key==="kochi"){
     if(hyper){
       // ハイチャウルト：兵隊を4人とも呼び出す
@@ -9379,6 +9971,12 @@ function tryGadget(u,input){
     } else {
       addFloat(u.x,u.y-92,"SPD+15%","#69f0ae");
     }
+  } else if(u.key==="higashisu"){
+    u.higaGadgetUntil=KO.t+2; u.higaNextPierce=true;
+    addFloat(u.x,u.y-92,"ATK2.0倍・次弾貫通追跡","#00b39b");
+  } else if(u.key==="minagawa"){
+    u.chargeBuffUntil=KO.t+6;
+    addFloat(u.x,u.y-92,"チャージ率1.25倍","#00b2e0");
   } else if(u.key==="kochi"){
     // 信号機を設置：半径300以内の敵は5秒間スキル（ウルト）を使うことができない
     KO.signals.push({id:KO.uidC++,x:u.x,y:u.y,team:u.team,ownerId:u.id,until:KO.t+5});
@@ -9415,7 +10013,7 @@ var KO_CPU_PROFILE={
   takahashi:{desired:580,retreat:0.30,bush:60,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
   koshii:  {desired:850,retreat:0.34,bush:130,ally:0,strafe:170,aimErr:0.004,lead:1,cover:140},
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:340,aimErr:0.008,lead:0.98,cover:90},
-  ktha:    {desired:380,retreat:0.30,bush:40,ally:380,strafe:190,aimErr:0.030,lead:0.8,cover:40},
+  ktha:    {desired:460,retreat:0.38,bush:70,ally:300,strafe:150,aimErr:0.015,lead:0.85,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:115,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95},
   okzk:    {desired:620,retreat:0.30,bush:85,ally:0,strafe:235,aimErr:0.010,lead:0.95,cover:85},
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:225,aimErr:0.012,lead:0.95,cover:95},
@@ -9423,11 +10021,48 @@ var KO_CPU_PROFILE={
   kochi_shield:{desired:220,retreat:0,   bush:0, ally:170,strafe:60, aimErr:0,    lead:0,   cover:0},
   kochi_bow:   {desired:1050,retreat:0.45,bush:90,ally:0,strafe:180,aimErr:0.012,lead:0.95,cover:60},
   kochi_sword: {desired:150,retreat:0.15,bush:60,ally:0,strafe:120,aimErr:0.010,lead:0,   cover:20},
-  kochi_spy:   {desired:110,retreat:0.25,bush:120,ally:0,strafe:200,aimErr:0.010,lead:0,  cover:40}
+  kochi_spy:   {desired:110,retreat:0.25,bush:120,ally:0,strafe:200,aimErr:0.010,lead:0,  cover:40},
+  higashisu:   {desired:880,retreat:0.36,bush:150,ally:0,strafe:190,aimErr:0.008,lead:0.95,cover:130},
+  minagawa:    {desired:640,retreat:0.30,bush:90,ally:0,strafe:240,aimErr:0.012,lead:0.9,cover:80},
+  lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
+  lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
+  lg_minion_siege:{desired:700,retreat:0,bush:0,ally:0,strafe:30,aimErr:0.02,lead:0.5,cover:0}
 };
 function cpuProfile(u){ return KO_CPU_PROFILE[u.key]||KO_CPU_PROFILE.takahiro; }
 function cpuHpFrac(u){ return u.hp/Math.max(1,u.maxHp); }
 function cpuDmgVs(u,e){ return Math.max(1,koStats(u).atk-koStats(e).dfd*0.15); }
+/* K-Tha（サポートCPU）：支援すべき味方を選ぶ。
+   カラオケ中はHPが減った味方、集中中は加速が切れた味方を優先し、
+   どちらでもなければ一番近い味方（前衛）についていく。味方がいなければnull（1対1は通常戦闘）。 */
+function cpuKthaSupportAlly(u){
+  var best=null,bestScore=-1e18;
+  alliesOf(u).forEach(function(a){
+    if(a===u||a.isSoldier) return;
+    var d=dist(u.x,u.y,a.x,a.y), score=-d*0.35;
+    var missing=a.maxHp-a.hp;
+    if(u.mode==="karaoke"||KO.t<u.awakenUntil) score+=missing*0.55;      // 回復が要る味方を優先
+    if(u.mode==="focus"||KO.t<u.awakenUntil){
+      if(KO.t>=a.spdFlatUntil) score+=420;                                // 加速が切れた味方
+      var foeNear=enemiesOf(u).some(function(e){ return koVisibleTo(e,u.team)&&dist(a.x,a.y,e.x,e.y)<820; });
+      if(foeNear) score+=260;                                             // 交戦中の味方への加速は価値が高い
+    }
+    if(cpuHpFrac(a)<0.5) score+=380;                                      // 瀕死の味方を見捨てない
+    if(score>bestScore){ bestScore=score; best=a; }
+  });
+  return best;
+}
+/* その味方へ今支援射撃する価値があるか（カラオケ回復／集中加速） */
+function cpuKthaAllyNeedsShot(u,a){
+  if(!a) return false;
+  var awaken=KO.t<u.awakenUntil;
+  if((u.mode==="karaoke"||awaken)&&a.maxHp-a.hp>=450) return true;
+  if((u.mode==="focus"||awaken)&&KO.t>=a.spdFlatUntil){
+    // 集中の加速は、交戦中・追撃中・離脱中の味方にだけ撃つ（無駄撃ち防止）
+    var foeNear=enemiesOf(u).some(function(e){ return koVisibleTo(e,u.team)&&dist(a.x,a.y,e.x,e.y)<900; });
+    if(foeNear||cpuHpFrac(a)<0.6) return true;
+  }
+  return false;
+}
 /* 狙う敵の選択：近い・倒しきれる・射程内・見通せる・危険な相手を優先し、味方と集中砲火する */
 function cpuPickTarget(u,c){
   var s=koStats(u), reach=koReach(s), best=null, bestScore=-1e18;
@@ -9448,8 +10083,22 @@ function cpuPickTarget(u,c){
     if(e.key==="haruki"||e.key==="ayumu"||e.key==="ktha"||e.key==="cota") score+=55; // 柔らかい支援役
     if(e.isGirlfriend) score+=60;                                  // 彼女を落とせばOKZKの身代わり復活を防げる
     if(e.isSoldier) score+=e.key==="kochi_shield"?-90:40;          // 盾兵は硬いので後回し、他の兵隊は落とす価値あり
+    if(e.isStructure) score-=d>1250?900:260;                      // 建造物は近づいた時だけ狙う
+    if(e.isMinion) score+=d<900?40:-420;                           // ミニオンは近くのものだけ処理
+    if(e.isMonster) score-=d>900?700:120;
     if(e.key==="dragon1"&&cpuHpFrac(e)>0.5) score-=70;             // 硬いタンクは後回し
     alliesOf(u).forEach(function(a){ if(a!==u&&a.cpu&&a.cpu.targetId===e.id) score+=65; });
+    if(u.key==="ktha"){
+      var sup=cpuKthaSupportAlly(u);
+      if(sup){
+        var sd=dist(sup.x,sup.y,e.x,e.y);
+        if(sd<760) score+=(760-sd)*0.55;                                  // 味方を脅かす敵を優先
+        // 味方の向こう側に敵がいる直線なら、貫通で味方支援と敵攻撃を両立できる
+        var lane=cpuSegDist(sup.x,sup.y,u.x,u.y,e.x,e.y);
+        var beyond=dist(u.x,u.y,e.x,e.y)>dist(u.x,u.y,sup.x,sup.y);
+        if(beyond&&lane<95) score+=230;
+      }
+    }
     if(c.targetId===e.id) score+=70;                               // 狙いをコロコロ変えない
     if(score>bestScore){ bestScore=score; best={u:e,d:d}; }
   });
@@ -9465,7 +10114,7 @@ function cpuTrackEnemies(u,c){
       var dt=KO.t-v.t, nvx=(e.x-v.x)/dt, nvy=(e.y-v.y)/dt;
       v.vx=v.vx*0.45+nvx*0.55; v.vy=v.vy*0.45+nvy*0.55; v.x=e.x; v.y=e.y; v.t=KO.t;
     } else c.vel[e.id]={x:e.x,y:e.y,vx:0,vy:0,t:KO.t};
-    c.lastSeen[e.id]={x:e.x,y:e.y,t:KO.t,key:e.key};
+    c.lastSeen[e.id]={x:e.x,y:e.y,t:KO.t,key:e.key,id:e.id};
   });
 }
 function cpuPredictedPos(c,e,leadTime){
@@ -10528,7 +11177,7 @@ function cpuAyumuScorePoint(u,c,x,y,target,want,s){
     var goal=null,goalT=-1;
     for(var sid in c.lastSeen){ var ls=c.lastSeen[sid];
       if(KO.t-ls.t<8&&ls.t>goalT){ goal=ls; goalT=ls.t; } }
-    if(!goal) goal={x:1250+(u.team===0?180:-180),y:600};
+    if(!goal) goal={x:KO_CFG.mapW/2+(u.team===0?255:-255),y:KO_CFG.mapH/2};
     score-=dist(x,y,goal.x,goal.y)*0.62;
     if((inBush||inWater)&&dist(x,y,goal.x,goal.y)>430) score-=170;
   }
@@ -10607,8 +11256,8 @@ function cpuAyumuCandidates(u,c,target,want){
     for(var sid2 in c.lastSeen){ var ls2=c.lastSeen[sid2];
       if(KO.t-ls2.t<8&&ls2.t>seenT){ seen=ls2; seenT=ls2.t; } }
     if(seen) ring(seen.x,seen.y,240,8,0);
-    cand.push({x:1250,y:330},{x:1250,y:600},{x:1250,y:870},
-              {x:u.team===0?1650:850,y:330},{x:u.team===0?1650:850,y:600},{x:u.team===0?1650:850,y:870});
+    cand.push({x:KO_CFG.mapW/2,y:467},{x:KO_CFG.mapW/2,y:849},{x:KO_CFG.mapW/2,y:1230},
+              {x:u.team===0?2333:1202,y:467},{x:u.team===0?2333:1202,y:849},{x:u.team===0?2333:1202,y:1230});
   }
   return cand;
 }
@@ -11019,7 +11668,12 @@ function cpuDesiredDist(u,s,target,c){
   if(u.key==="dragon1") want=hyper?430:150;                       // 半円270（ハイチャ810）に貼る
   if(u.key==="takahashi") want=koReach(s)*0.84;                    // ステージで伸びる射程に合わせる
   if(u.key==="koshii") want=hyper?1900:860;                        // 射程1380（実効1104）／ハイチャ射程6900（実効5520）・攻撃速度2倍で遠くから狙撃
-  if(u.key==="ktha"&&alliesOf(u).length<2) want=430;
+  if(u.key==="ktha"){
+    // サポート：味方がいる間は実効射程480の後ろ寄り（460）で支援し、前に出過ぎない。
+    // 1対1（味方なし）の時だけ通常の撃ち合い距離にする
+    want=alliesOf(u).length>=2?460:400;
+    if(c.retreating) want=560;
+  }
   if(u.key==="cota") want=430;                                     // 円盤620の中距離で行き帰りを当てる
   if(u.key==="okzk") want=600;
   if(target){
@@ -11076,7 +11730,13 @@ function cpuScorePoint(u,c,x,y,target,want,s){
     if(koInBush(x,y)) score+=p.bush*0.7;
     // 見える敵がいない時は敵陣へ探しに行く（引いている時は自陣へ）
     if(c.retreating) score+=(u.team===0?(KO_CFG.mapW-x):x)*0.10;
-    else score+=(u.team===0?x:(KO_CFG.mapW-x))*0.15-Math.abs(y-600)*0.05;
+    else if(u.key==="ktha"&&cpuKthaSupportAlly(u)){
+      // 見える敵がいない時も一人で前に出ず、味方の少し後ろ（自陣側）について行く
+      var sup3=cpuKthaSupportAlly(u);
+      var behindX=sup3.x+(u.team===0?-260:260);
+      score-=dist(x,y,behindX,sup3.y)*0.55;
+    }
+    else score+=(u.team===0?x:(KO_CFG.mapW-x))*0.15-Math.abs(y-KO_CFG.mapH/2)*0.05;
   }
   // 水面：渡れるキャラは渡れない敵からの安全地帯として使う
   if(KO_CHARS[u.key].waterWalk&&inAny(x,y,KO_WATER,0)){
@@ -11108,6 +11768,25 @@ function cpuScorePoint(u,c,x,y,target,want,s){
   var gasM=koGasMargin(x,y,3);
   if(gasM<0) score+=gasM*6-900;
   else if(gasM<220) score-=(220-gasM)*2.2;
+  if(u.key==="ktha"){
+    var sup2=cpuKthaSupportAlly(u);
+    if(sup2){
+      var ad2=dist(x,y,sup2.x,sup2.y);
+      // 支援射撃が届く距離（実効射程480）に味方を置く。理想は約300
+      score-=Math.abs(ad2-300)*0.85;
+      if(ad2>440) score-=(ad2-440)*1.5;                                   // 支援が届かないほど離れない
+      if(ad2<=450&&!koLosBlocked(x,y,sup2.x,sup2.y)) score+=175;          // 味方へ撃てる見通し
+      else if(ad2<=560) score-=190;                                       // 壁で味方を支援できない位置は避ける
+      if(cpuKthaAllyNeedsShot(u,sup2)&&ad2<=450) score+=130;              // 今すぐ回復／加速できる位置
+      if(target){
+        var eD=dist(x,y,target.u.x,target.u.y), allyED=dist(sup2.x,sup2.y,target.u.x,target.u.y);
+        // 味方の後ろに立つ：自分が味方より敵に近い（前に出る）位置は強く避ける
+        if(eD<allyED-30) score-=(allyED-30-eD)*1.15;
+        else if(eD>allyED+50&&eD<allyED+420) score+=110;                  // 味方の少し後ろが理想
+        if(eD<340) score-=(340-eD)*1.6;                                   // 敵に近づきすぎない
+      }
+    }
+  }
   score+=cpuPatternScorePoint(u,c,x,y,target,want,s);
   return score;
 }
@@ -11141,6 +11820,7 @@ function cpuChoosePoint(u,c,target,want,s){
     // 敵から見て壁の陰になる点（引く時・リロード中）
     if(c.retreating||u.ammo<1){
       KO_WALLS.forEach(function(w){
+        if(dist(u.x,u.y,w.x+w.w/2,w.y+w.h/2)>1700) return; // 遠い壁は候補にしない（大きいマップでの計算量対策）
         cand.push({x:w.x+w.w/2,y:w.y-95},{x:w.x+w.w/2,y:w.y+w.h+95},
                   {x:w.x-95,y:w.y+w.h/2},{x:w.x+w.w+95,y:w.y+w.h/2});
       });
@@ -11151,8 +11831,21 @@ function cpuChoosePoint(u,c,target,want,s){
     var bx=b.x+b.w/2, by=b.y+b.h/2;
     if(dist(u.x,u.y,bx,by)<1150) cand.push({x:bx,y:by});
   });
-  if(KO_CHARS[u.key].waterWalk) KO_WATER.forEach(function(w){ cand.push({x:w.x+w.w/2,y:w.y+w.h/2}); });
-  cpuPatternCandidates(u,c,target,want).forEach(function(pt){ cand.push(pt); });
+  if(KO_CHARS[u.key].waterWalk) KO_WATER.forEach(function(w){ if(dist(u.x,u.y,w.x+w.w/2,w.y+w.h/2)<1700) cand.push({x:w.x+w.w/2,y:w.y+w.h/2}); });
+  if(KO.gameMode!=="legend"&&KO.gameMode!=="royale") cpuPatternCandidates(u,c,target,want).forEach(function(pt){ cand.push(pt); });
+  if(u.key==="ktha"){
+    var sup4=cpuKthaSupportAlly(u);
+    if(sup4){
+      // 味方の後ろ（敵と反対側）・横の支援位置を候補に入れる
+      var ax=target?target.u.x:(u.team===0?KO_CFG.mapW:0), ay=target?target.u.y:sup4.y;
+      var adx=sup4.x-ax, ady=sup4.y-ay, adl=Math.sqrt(adx*adx+ady*ady)||1;
+      [240,320,400].forEach(function(off){
+        cand.push({x:sup4.x+adx/adl*off,y:sup4.y+ady/adl*off});
+        cand.push({x:sup4.x-ady/adl*off*0.8+adx/adl*180,y:sup4.y+adx/adl*off*0.8+ady/adl*180});
+        cand.push({x:sup4.x+ady/adl*off*0.8+adx/adl*180,y:sup4.y-adx/adl*off*0.8+ady/adl*180});
+      });
+    }
+  }
   var sp=spawnPos(u.team,u.slot,KO.size);
   cand.push({x:sp.x,y:sp.y});
   if(!target){
@@ -11160,8 +11853,19 @@ function cpuChoosePoint(u,c,target,want,s){
     var seen=null, seenT=-1;
     for(var id in c.lastSeen){ var ls=c.lastSeen[id]; if(KO.t-ls.t<7&&ls.t>seenT){ seen=ls; seenT=ls.t; } }
     if(seen) cand.push({x:seen.x,y:seen.y});
-    cand.push({x:1250+(u.team===0?-120:120),y:330+u.slot*270});
-    cand.push({x:u.team===0?1650:850,y:330+u.slot*270});
+    if(KO.gameMode==="royale"){
+      cand.push({x:KO_CFG.mapW/2,y:KO_CFG.mapH/2});
+      var bestCube=null,bcD=1e18;
+      (KO.cubes||[]).forEach(function(cb){ var cd=dist(u.x,u.y,cb.x,cb.y); if(cd<bcD){bcD=cd;bestCube=cb;} });
+      if(bestCube) cand.push({x:bestCube.x,y:bestCube.y});
+    } else if(KO.gameMode==="legend"){
+      var lane=[0,0,1,2,2][u.slot%5];
+      cand.push(koLanePoint(u.team,lane,0.42));
+      cand.push(koLanePoint(u.team,lane,0.55));
+    } else {
+      cand.push({x:KO_CFG.mapW/2+(u.team===0?-170:170),y:467+u.slot*382});
+      cand.push({x:u.team===0?2333:1202,y:467+u.slot*382});
+    }
   }
   var best=null, bestScore=-1e18;
   cand.forEach(function(pt){
@@ -11184,7 +11888,7 @@ function cpuDecideSpecials(u,c,target,s){
   var hyperActive=KO.t<u.hyperUntil, ultReady=u.ult>=KO_CFG.ultMax;
   var gadgetReady=KO.t>=u.gadgetReadyAt;
   var e=target?target.u:null, d=target?target.d:1e9;
-  var allies=alliesOf(u);
+  var allies=alliesOf(u).filter(function(a){ return koIsHero(a); });
   var missingTotal=0, allyLow=false;
   allies.forEach(function(a){ missingTotal+=a.maxHp-a.hp; if(cpuHpFrac(a)<0.55) allyLow=true; });
   function aimAtTarget(distCap){
@@ -11274,13 +11978,16 @@ function cpuDecideSpecials(u,c,target,s){
     cpuAyumuSpecials(u,c,{p:p,hp:hp,hyperReady:hyperReady,hyperActive:hyperActive,
       ultReady:ultReady,gadgetReady:gadgetReady,e:e,d:d});
   } else if(u.key==="ktha"){
+    // サポート判断：味方のHPと交戦状況でカラオケ（回復）⇔集中（加速・火力）を切り替える
+    var supAlly=cpuKthaSupportAlly(u);
+    var allyNear=supAlly&&dist(u.x,u.y,supAlly.x,supAlly.y)<620;
     if(ultReady){
-      if(hyperReady&&(e&&d<760||missingTotal>1200)){ p.hyper=true; p.ult=true; } // 覚醒モード
-      else if(u.mode==="karaoke"&&!allyLow&&missingTotal<1500&&e&&d<840) p.ult=true; // 集中で火力支援
-      else if(u.mode==="focus"&&(missingTotal>1450||allyLow)) p.ult=true;            // カラオケで全体回復
+      if(hyperReady&&(allyLow||missingTotal>1200||(e&&d<760&&allyNear))) { p.hyper=true; p.ult=true; } // 覚醒：回復も加速も両方
+      else if(u.mode==="focus"&&(missingTotal>1000||allyLow)) p.ult=true;             // カラオケへ：全体800回復＋支援射撃で回復
+      else if(u.mode==="karaoke"&&!allyLow&&missingTotal<900&&e&&d<900&&allyNear) p.ult=true; // 集中へ：味方が元気な間は加速・火力支援
     }
-    if(hyperReady&&!p.hyper&&e&&d<620) p.hyper=true;
-    if(gadgetReady&&(koSilenced(u)||(e&&d<580)||(hp<0.72&&e&&d<840))) p.gadget=true;
+    if(hyperReady&&!p.hyper&&e&&d<620&&(allyLow||allyNear)) p.hyper=true;
+    if(gadgetReady&&(koSilenced(u)||(e&&d<620)||(hp<0.78&&e&&d<900))) p.gadget=true; // シールド30は早めに張って支援を続ける
   } else if(u.key==="cota"){
     cpuCotaSpecials(u,c,{p:p,hp:hp,hyperReady:hyperReady,hyperActive:hyperActive,
       ultReady:ultReady,gadgetReady:gadgetReady,e:e,d:d});
@@ -11299,6 +12006,23 @@ function cpuDecideSpecials(u,c,target,s){
       if(cluster>=2||e.ult>=KO_CFG.ultMax*0.85||KO.t<e.hyperUntil||d<330) p.gadget=true; // 信号機でスキル封じ
     }
   }
+  if(u.key==="higashisu"){
+    var nearCount=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&dist(u.x,u.y,x.x,x.y)<=260; }).length;
+    if(ultReady){
+      if(hyperReady&&e&&d<980){ p.hyper=true; p.ult=true; }        // ハイチャ不協和音＋追跡弾
+      else if(nearCount>=1||(hp<0.45&&e&&d<420)) p.ult=true;       // 近づかれたら不協和音で吹き飛ばす
+    }
+    if(hyperReady&&!p.hyper&&e&&d>560&&d<1500) p.hyper=true;       // 射程1.5倍＋追跡で遠距離から
+    if(gadgetReady&&e&&d<1150&&u.ammo>=1&&(koLosBlocked(u.x,u.y,e.x,e.y)||cpuHpFrac(e)<0.55)) p.gadget=true; // 壁貫通追跡で仕留める
+  }
+  if(u.key==="minagawa"){
+    if(ultReady&&e&&d<1250){
+      var clusterM=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=320; }).length;
+      if(clusterM>=2||d<760||hyperReady){ if(hyperReady) p.hyper=true; p.ult=true; aimAtTarget(1200); }
+    }
+    if(hyperReady&&!p.hyper&&e&&d<900) p.hyper=true;
+    if(gadgetReady&&e&&d<1100) p.gadget=true;
+  }
   // 死に際にハイチャーを抱えたまま倒れない
   if(hyperReady&&!p.hyper&&hp<0.3&&e&&d<900&&u.key!=="takahiro"&&u.key!=="cota"&&u.key!=="okzk"&&u.key!=="ayumu") p.hyper=true; // cota／OKZK／ayumuはパターン判断側で切る
 }
@@ -11308,9 +12032,21 @@ function cpuThink(u,dt){
   var c=u.cpu; c.thinkT-=dt; c.strafeT-=dt;
   if(c.strafeT<=0){ c.strafeT=u.key==="ayumu"?0.45+Math.random()*0.6:0.75+Math.random()*0.95; if(Math.random()<0.62) c.strafeDir*=-1; }
   if(c.thinkT>0) return;
-  c.thinkT=u.key==="ayumu"?0.09:(u.key==="koshii"?0.10:0.14);
+  var bigMode=(KO.gameMode==="royale"||KO.gameMode==="legend");
+  c.thinkT=(u.key==="ayumu"?0.09:(u.key==="koshii"?0.10:0.14))*(bigMode?((cpuPatternUnit(u)||u.key==="koshii")?4.5:2):1); // 大きいマップでは思考間隔を伸ばして軽くする
   var s=koStats(u), p=cpuProfile(u);
   cpuTrackEnemies(u,c);
+  if(u.key==="ktha"){ // 味方の速度も覚えて、支援射撃を先読みする
+    if(!c.allyVel) c.allyVel={};
+    alliesOf(u).forEach(function(a){
+      if(a===u) return;
+      var v=c.allyVel[a.id];
+      if(v&&KO.t>v.t){ var dt2=KO.t-v.t;
+        v.vx=v.vx*0.45+((a.x-v.x)/dt2)*0.55; v.vy=v.vy*0.45+((a.y-v.y)/dt2)*0.55;
+        v.x=a.x; v.y=a.y; v.t=KO.t;
+      } else c.allyVel[a.id]={x:a.x,y:a.y,vx:0,vy:0,t:KO.t};
+    });
+  }
   var target=cpuPickTarget(u,c);
   if(cpuPatternUnit(u)) target=cpuPatternTarget(u,c,target);
   c.target=target;
@@ -11476,8 +12212,9 @@ function cpuBankScore(u,c,angle,e,s,sim){
 /* 鏡像法で解けない配置（角ぎりぎりの反射など）は角度を総当たりして探し、局所探索で詰める */
 function cpuBankScan(u,c,e,s){
   var seeds=[];
-  for(var i=0;i<720;i++){
-    var a=i/720*Math.PI*2, sim=cpuBankSim(u,c,a,e,s);
+  var scanN=KO_WALLS.length>40?240:720;
+  for(var i=0;i<scanN;i++){
+    var a=i/scanN*Math.PI*2, sim=cpuBankSim(u,c,a,e,s);
     if(sim.hit&&sim.bounces>=1&&sim.bounces<=3)
       seeds.push({angle:a,score:600+(Math.pow(1.1,sim.bounces)-1)*1800-sim.time*220});
   }
@@ -11500,7 +12237,12 @@ function cpuBankScan(u,c,e,s){
 /* 一番いい反射ショットを探す。敵の到達時刻予測が変われば解き直す */
 function cpuBestBankShot(u,c,e,s){
   if(!e||!isFinite(s.bullet)||s.bullet<=0) return null;
-  var reach=koReach(s), faces=cpuBankFaces(), best=null;
+  var reach=koReach(s), best=null;
+  // 大きいマップ（バトロワ／レジェンダリア）でも計算できるよう、射程近辺の壁面だけを対象にする
+  var faces=cpuBankFaces().filter(function(f){
+    var fx=f.axis==="x"?f.c:(f.lo+f.hi)/2, fy=f.axis==="x"?(f.lo+f.hi)/2:f.c;
+    return dist(u.x,u.y,fx,fy)<reach+900||dist(e.x,e.y,fx,fy)<reach+900;
+  });
   var guessT=clamp(dist(u.x,u.y,e.x,e.y)/s.bullet,0.15,2.4);
   for(var iter=0;iter<2;iter++){
     var pred=cpuPredDamped(c,e,guessT);
@@ -11706,6 +12448,23 @@ function cpuInput(u,dt){
   if(u.isSoldier) return koGasSteer(u,soldierInput(u,dt));
   cpuThink(u,dt);
   var c=u.cpu, input=blankInput(), s=koStats(u), p=cpuProfile(u);
+  if(KO.gameMode==="legend"&&koIsHero(u)){
+    // レーン担当（トップ・ジャングル寄りトップ・ミッド・ボット×2）。敵が見えない間はレーンを押し、瀕死なら泉へ
+    var laneL=[0,0,1,2,2][u.slot%5];
+    var hasNear=c.target&&c.target.d<1500;
+    if(cpuHpFrac(u)<0.28&&!hasNear){ var bp=spawnPos(u.team,2,5); c.tx=bp.x; c.ty=bp.y; }
+    else if(!hasNear){
+      var allyWave=null,awD=1e18;
+      KO.units.forEach(function(a){ if(a.alive&&a.isMinion&&a.team===u.team&&a.lane===laneL){ var dd=dist(u.x,u.y,a.x,a.y); if(dd<awD){awD=dd;allyWave=a;} } });
+      var lp=allyWave?{x:allyWave.x,y:allyWave.y}:koLanePoint(u.team,laneL,0.45);
+      c.tx=lp.x; c.ty=lp.y;
+    }
+  }
+  if(KO.gameMode==="royale"&&koIsHero(u)&&!(c.target&&c.target.d<1100)){
+    var bc=null,bcd=1e18;
+    (KO.cubes||[]).forEach(function(cb){ var cd2=dist(u.x,u.y,cb.x,cb.y); if(cd2<bcd){bcd=cd2;bc=cb;} });
+    if(bc&&bcd<2200){ c.tx=bc.x; c.ty=bc.y; }
+  }
   var dx=c.tx-u.x, dy=c.ty-u.y, d=Math.sqrt(dx*dx+dy*dy);
   if(d>24&&!koRooted(u)){ input.mx=dx/d; input.my=dy/d; }
   if(cpuPatternUnit(u)&&!koRooted(u)) cpuPatternMove(u,c,input);
@@ -11800,17 +12559,20 @@ function cpuInput(u,dt){
         if(enough||held>=(td<430?0.34:0.82)){ input.fire=true; input.aiming=false; c.chargeStart=-1; }
       } else input.fire=true;
     } else if(u.key==="haruki") c.chargeStart=-1;
-    // K-Tha：敵と味方が同じ直線にいる時は貫通で両方に当てる／敵がいない時は味方へ支援射撃
-    if(u.key==="ktha"&&!input.fire&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)){
-      var ally=null, ad=1e18;
-      alliesOf(u).forEach(function(a){
-        if(a===u) return;
-        var dd=dist(u.x,u.y,a.x,a.y);
-        var want=(u.mode==="karaoke"&&a.hp<a.maxHp-480)||(u.mode==="focus"&&KO.t>=a.spdFlatUntil);
-        if(want&&dd<=reach+40&&dd<ad&&!koLosBlocked(u.x,u.y,a.x,a.y)){ ally=a; ad=dd; }
-      });
-      if(ally&&(!inRange||!los)){
-        input.aim=Math.atan2(ally.y-u.y,ally.x-u.x); input.aimDist=ad; input.fire=true;
+    // K-Tha（サポート）：味方への支援射撃（カラオケ回復／集中加速）を敵への射撃より優先する。
+    // ただし敵を1発で倒しきれる時と、敵への弾が味方も貫通して当たる直線の時は敵を撃つ
+    if(u.key==="ktha"&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)&&!u.dash){
+      var ally=cpuKthaSupportAlly(u);
+      if(ally&&cpuKthaAllyNeedsShot(u,ally)){
+        var ad=dist(u.x,u.y,ally.x,ally.y);
+        var enemyKillable=input.fire&&e.hp<=cpuDmgVs(u,e);
+        var pierceBoth=input.fire&&cpuSegDist(ally.x,ally.y,u.x,u.y,e.x,e.y)<80&&ad<td;
+        if(ad<=reach+40&&!koLosBlocked(u.x,u.y,ally.x,ally.y)&&!enemyKillable&&!pierceBoth){
+          var av=c.allyVel&&c.allyVel[ally.id];
+          var leadT=clamp(ad/Math.max(300,s.bullet),0,0.6)*0.9;
+          var apx=ally.x+(av?av.vx*leadT:0), apy=ally.y+(av?av.vy*leadT:0);
+          input.aim=Math.atan2(apy-u.y,apx-u.x); input.aimDist=ad; input.fire=true;
+        }
       }
     }
     }
@@ -11819,16 +12581,30 @@ function cpuInput(u,dt){
     // 見える敵がいない：最後に見た方向を向いて進む
     var seen=null, seenT=-1;
     for(var id in c.lastSeen){ var ls=c.lastSeen[id]; if(KO.t-ls.t<5&&ls.t>seenT){ seen=ls; seenT=ls.t; } }
-    if(seen){ input.aim=Math.atan2(seen.y-u.y,seen.x-u.x); input.aimDist=dist(u.x,u.y,seen.x,seen.y); }
+    if(seen){ input.aim=Math.atan2(seen.y-u.y,seen.x-u.x); input.aimDist=dist(u.x,u.y,seen.x,seen.y);
+      // 索敵射撃：敵が視界にいない場合、最後に見た記憶の位置（速度で外挿）へ通常攻撃で索敵・攻撃する
+      var seenAge=KO.t-seenT, reachS=koReach(s);
+      if(seenAge<4.5&&input.aimDist<=reachS+60&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)&&!u.dash
+         &&KO.t>=(c.searchShotAt||0)&&(s.wallPierce||s.enemyPierce||koInBush(seen.x,seen.y)||u.key==="koshii"||seenAge<1.6)){
+        var sv=c.vel[seen.id]||{vx:0,vy:0};
+        var px2=clamp(seen.x+sv.vx*Math.min(seenAge,1.2),60,KO_CFG.mapW-60);
+        var py2=clamp(seen.y+sv.vy*Math.min(seenAge,1.2),60,KO_CFG.mapH-60);
+        input.aim=Math.atan2(py2-u.y,px2-u.x); input.aimDist=dist(u.x,u.y,px2,py2);
+        input.fire=true; c.searchShotAt=KO.t+1.1;
+      }
+    }
     if(u.key==="ktha"&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)){
-      var reach2=koReach(s), ally2=null, ad2=1e18;
-      alliesOf(u).forEach(function(a){
-        if(a===u) return;
-        var dd=dist(u.x,u.y,a.x,a.y);
-        var want=(u.mode==="karaoke"&&a.hp<a.maxHp-480)||(u.mode==="focus"&&KO.t>=a.spdFlatUntil);
-        if(want&&dd<=reach2+40&&dd<ad2&&!koLosBlocked(u.x,u.y,a.x,a.y)){ ally2=a; ad2=dd; }
-      });
-      if(ally2){ input.aim=Math.atan2(ally2.y-u.y,ally2.x-u.x); input.aimDist=ad2; input.fire=true; }
+      // 見える敵がいない間も、味方へ回復／加速の支援射撃を続ける
+      var reach2=koReach(s), ally2=cpuKthaSupportAlly(u);
+      if(ally2&&cpuKthaAllyNeedsShot(u,ally2)){
+        var ad2=dist(u.x,u.y,ally2.x,ally2.y);
+        if(ad2<=reach2+40&&!koLosBlocked(u.x,u.y,ally2.x,ally2.y)){
+          var av2=c.allyVel&&c.allyVel[ally2.id];
+          var leadT2=clamp(ad2/Math.max(300,s.bullet),0,0.6)*0.9;
+          input.aim=Math.atan2(ally2.y+(av2?av2.vy*leadT2:0)-u.y,ally2.x+(av2?av2.vx*leadT2:0)-u.x);
+          input.aimDist=ad2; input.fire=true;
+        }
+      }
     }
   }
   if(c.pending.hyper){ input.hyper=true; c.pending.hyper=false; }
@@ -11901,6 +12677,11 @@ function stepUnit(u,input,dt){
     }
   } else if(!koRooted(u)){
     var mx=input.mx||0, my=input.my||0, ml=Math.sqrt(mx*mx+my*my);
+    if(u.key==="cota"&&KO.t<u.hyperUntil&&ml>0.05&&!input.fire){
+      if(!u.butterfly){ u.butterfly=true; addFloat(u.x,u.y-92,"蝶状態","#f48fb1"); }
+      if(KO.t-u.lastGhostAt>=0.05){ u.lastGhostAt=KO.t; addGhost(u,0.42); }
+    }
+    if(u.key==="cota"&&u.butterfly&&KO.t>=u.hyperUntil) u.butterfly=false;
     if(ml>0.05){
       if(ml>1){ mx/=ml; my/=ml; ml=1; }
       var sp=koMoveSpeed(u)*ml;
@@ -12001,7 +12782,17 @@ function stepProjectiles(dt){
   KO.projectiles.forEach(function(p){
     if(p.kind==="cota-disc"){ if(!stepDisc(p,dt)) keep.push(p); return; }
     var speed=Math.sqrt(p.vx*p.vx+p.vy*p.vy), remain=speed*dt, dead=false;
+    var pOwner0=unitById(p.ownerId);
+    if(pOwner0&&pOwner0.key==="higashisu"&&KO.t<pOwner0.higaAuraUntil&&dist(p.x,p.y,pOwner0.x,pOwner0.y)<=200) p.poison=true; // 不協和音を通過した弾は毒
     while(remain>0&&!dead){
+      if(p.homing&&p.targetId){
+        var ht=unitById(p.targetId);
+        if(ht&&ht.alive&&ht.team!==p.team){
+          var curA=Math.atan2(p.vy,p.vx), wantA=Math.atan2(ht.y-p.y,ht.x-p.x);
+          var turn=clamp(angDiff(wantA,curA),-p.homing*dt,p.homing*dt);
+          var na=curA+turn; p.vx=Math.cos(na)*speed; p.vy=Math.sin(na)*speed;
+        }
+      }
       var step=Math.min(remain,34), prevX=p.x, prevY=p.y;
       p.x+=p.vx/speed*step; p.y+=p.vy/speed*step; p.travelled+=step; p.rangeLeft-=step; remain-=step;
       if(p.x<0||p.x>KO_CFG.mapW||p.y<0||p.y>KO_CFG.mapH){ dead=true; break; }
@@ -12066,7 +12857,14 @@ function stepProjectiles(dt){
           } else {
             var atk=p.atk;
             if(owner&&owner.key==="koiku"&&p.throughWall) atk*=0.7; // 壁貫通時はダメージ70%
-            applyDamage(owner,e,atk,{koikuHyperDot:p.koikuHyperDot});
+            var dealtH=applyDamage(owner,e,atk,{koikuHyperDot:p.koikuHyperDot});
+            if(p.higa&&owner&&dealtH>0){
+              if(e.alive&&!koInvincible(e)) applySlow(e,20,1); // 相手SPD-20%（1秒）
+              owner.nextShotAt=Math.max(KO.t,owner.nextShotAt-0.9); // 次の3弾まで0.9秒短縮
+              owner.reloadAcc=(owner.reloadAcc||0)+0.4; // リロード+0.4
+              owner.bassistUntil=KO.t+8; // ベーシスト状態8秒（与ダメージ+5%）
+            }
+            if(p.poison&&e.alive&&!koInvincible(e)){ e.dots.push({srcId:p.ownerId,until:KO.t+4,dps:250}); addFloat(e.x,e.y-92,"毒","#69f0ae"); } // 4秒で1000・重複可
             if(p.slowPct&&e.alive&&!koInvincible(e)) applySlow(e,p.slowPct,p.slowDur||2);
             if(p.charm&&e.alive&&!koInvincible(e)){ e.charmUntil=KO.t+8; addFloat(e.x,e.y-92,"魅了","#ff5c8a"); } // OKZK／彼女：8秒魅了
             if(p.hyperSilence&&e.alive&&!koInvincible(e)) e.silenceUntil=Math.max(e.silenceUntil,KO.t+0.5); // ハイチャー中：0.5秒沈黙
@@ -12080,9 +12878,9 @@ function stepProjectiles(dt){
   });
   KO.projectiles=keep;
 }
-function aliveCount(team){ return KO.units.filter(function(u){ return u.team===team&&u.alive&&!u.isGirlfriend&&!u.isSoldier; }).length; }
+function aliveCount(team){ return KO.units.filter(function(u){ return u.team===team&&u.alive&&koIsHero(u); }).length; }
 function teamHpRatio(team){
-  var a=0,b=0; KO.units.forEach(function(u){ if(u.team===team&&!u.isGirlfriend&&!u.isSoldier){ a+=Math.max(0,u.hp); b+=u.maxHp; } });
+  var a=0,b=0; KO.units.forEach(function(u){ if(u.team===team&&koIsHero(u)){ a+=Math.max(0,u.hp); b+=u.maxHp; } });
   return b?a/b:0;
 }
 function endRound(winner,reason){
@@ -12114,8 +12912,74 @@ function nextRoundOrEnd(){
     u.gadgetReadyAt=KO.t+9999;
   });
   KO.projectiles=[]; KO.floats=[]; KO.pendingHits=[]; KO.pendingDiscs=[]; KO.mines=[]; KO.signals=[]; KO.ghosts=[]; KO.effects=[];
+  KO.pendingShots=[]; KO.brokenWalls={}; koRefreshWalls(); // 破壊された壁は次のラウンドで戻る
   KO.phase="count"; KO.phaseT=KO_CFG.countTime;
   koLog("ラウンド"+KO.round+"開始");
+}
+function koNpcInput(u,dt){
+  var input=blankInput(), s=koStats(u), reach=koReach(s);
+  var foes=enemiesOf(u).filter(function(e){ return !e.isStructure||u.isMinion; });
+  if(u.isStructure){
+    var cands=enemiesOf(u).filter(function(e){ return koIsHero(e)||e.isMinion||e.isSoldier||e.isGirlfriend; });
+    cands.sort(function(a,b){
+      var pa=a.isMinion?0:1, pb=b.isMinion?0:1;
+      if(pa!==pb) return pa-pb;
+      return dist(u.x,u.y,a.x,a.y)-dist(u.x,u.y,b.x,b.y);
+    });
+    var t=cands[0];
+    if(t&&dist(u.x,u.y,t.x,t.y)<=reach+t.r){ input.aim=Math.atan2(t.y-u.y,t.x-u.x); input.aimDist=dist(u.x,u.y,t.x,t.y); input.fire=true; }
+    return input;
+  }
+  if(u.isMonster){
+    var near=null,nd=1e18;
+    enemiesOf(u).forEach(function(e){ if(!koIsHero(e)) return; var d=dist(u.x,u.y,e.x,e.y); if(d<nd){nd=d;near=e;} });
+    var aggro=near&&(nd<760||KO.t-u.lastHurtAt<4);
+    var gx=aggro?near.x:u.homeX, gy=aggro?near.y:u.homeY;
+    var gd=dist(u.x,u.y,gx,gy);
+    if(gd>(aggro?reach*0.8:30)){ input.mx=(gx-u.x)/gd; input.my=(gy-u.y)/gd; }
+    if(aggro&&nd<=reach+near.r){ input.aim=Math.atan2(near.y-u.y,near.x-u.x); input.fire=true; }
+    if(!aggro&&gd<60&&u.hp<u.maxHp) u.hp=Math.min(u.maxHp,u.hp+u.maxHp*0.05*dt);
+    return input;
+  }
+  if(u.isMinion){
+    var target=null,td=1e18;
+    enemiesOf(u).forEach(function(e){
+      if(e.isMonster) return;
+      var d=dist(u.x,u.y,e.x,e.y), lim=e.isStructure?1500:640;
+      if(d<lim&&d<td){ td=d; target=e; }
+    });
+    var dest;
+    if(target) dest={x:target.x,y:target.y};
+    else {
+      var pts=koLanePath(u.team,u.lane);
+      dest=pts[Math.min(u.wpIdx+1,pts.length-1)];
+      if(dist(u.x,u.y,dest.x,dest.y)<240&&u.wpIdx<pts.length-2) u.wpIdx++;
+      dest=pts[Math.min(u.wpIdx+1,pts.length-1)];
+    }
+    var dd=dist(u.x,u.y,dest.x,dest.y);
+    if(dd>10&&(!target||td>reach*0.85)){ input.mx=(dest.x-u.x)/dd; input.my=(dest.y-u.y)/dd; }
+    if(target&&td<=reach+target.r){ input.aim=Math.atan2(target.y-u.y,target.x-u.x); input.aimDist=td; input.fire=true; }
+    return input;
+  }
+  return input;
+}
+function koRespawn(u){
+  var p=spawnPos(u.team,u.slot,KO.size);
+  u.x=p.x; u.y=p.y; u.alive=true; koApplyScaling(u); u.hp=u.maxHp; u.shield=0;
+  u.harukiShield=u.key==="haruki"?2000:0;
+  u.ammo=koAmmoMax(u.key); u.reloadAcc=0; u.nextShotAt=0; u.dash=null; u.butterfly=false; u.dots=[];
+  u.silenceUntil=0; u.rootUntil=0; u.slowPct=0; u.slowUntil=0; u.respawnAt=0;
+  u.invulnUntil=KO.t+(KO.gameMode==="loop"?1.5:2);
+  u.flowerPending=!!(KO.flowers&&KO.flowers.some(function(f){ return f.ownerId===u.id; }));
+  u.facing=u.team===0?0:Math.PI;
+  addFloat(u.x,u.y-92,"復活！","#69f0ae"); addSweep(u.x,u.y,170,"#69f0ae",u.facing,0.45);
+  koLog(koName(u.key)+" が復活した");
+}
+function koEndMatch(winner,reason){
+  if(KO.over) return;
+  KO.phase="over"; KO.over=true; KO.winner=winner; KO.reason=reason;
+  KO.banner=winner==null?"引き分け":(winner===KO.myTeam?"勝利！":"敗北…");
+  koLog("試合終了："+reason);
 }
 function stepMatch(dt){
   if(!KO||KO.over) return;
@@ -12123,7 +12987,7 @@ function stepMatch(dt){
   KO.floats=KO.floats.filter(function(f){ return KO.t<f.until; });
   if(KO.phase==="count"){
     KO.phaseT-=dt;
-    KO.banner="ラウンド "+KO.round;
+    KO.banner=KO.gameMode==="knockout"?("ラウンド "+KO.round):KO_MODES[KO.gameMode].name;
     if(KO.phaseT<=0){ KO.phase="fight"; KO.banner=""; }
     return;
   }
@@ -12147,8 +13011,10 @@ function stepMatch(dt){
   KO.units.forEach(function(u){
     if(!u.alive) return;
     var input;
-    if(u.control==="cpu"||u.control==="npc") input=cpuInput(u,dt); // 彼女（NPC）もCPU判断で戦う
-    else if(u.control==="human-guest") input=koGuestInput;
+    if(u.isMinion||u.isStructure||u.isMonster) input=koNpcInput(u,dt);
+    else if(u.disconnected) input=cpuInput(u,dt); // 離脱中はCPUが代わりに操作
+    else if(u.control==="cpu"||u.control==="npc") input=cpuInput(u,dt); // 彼女（NPC）もCPU判断で戦う
+    else if(u.control==="human-guest") input=(KO.guestInputs&&u.participantId&&KO.guestInputs[u.participantId])||koGuestInput;
     else input=koLocalInput;
     stepUnit(u,input,dt);
   });
@@ -12169,7 +13035,76 @@ function stepMatch(dt){
     } else pendD.push(pd);
   });
   KO.pendingDiscs=pendD;
+  // Higashisu連続3弾
+  var pendS=[];
+  (KO.pendingShots||[]).forEach(function(ps){
+    if(KO.t>=ps.at){
+      var su=unitById(ps.unitId);
+      if(su&&su.alive) koSpawnBullet(su,ps.angle,ps.atk,{range:ps.range,width:ps.width,bullet:ps.bullet,wallPierce:ps.wallPierce,enemyPierce:false,hyper:KO.t<su.hyperUntil},
+        {higa:true,homing:ps.homing,targetId:ps.targetId,wallPierce:ps.wallPierce});
+    } else pendS.push(ps);
+  });
+  KO.pendingShots=pendS;
   stepProjectiles(dt);
+  // Higashisuハイチャー不協和音／Minagawa死の領域
+  KO.units.forEach(function(u){
+    if(!u.alive) return;
+    if(u.key==="higashisu"&&KO.t<u.higaAuraUntil){
+      enemiesOf(u).forEach(function(e){
+        if(dist(u.x,u.y,e.x,e.y)<=200+e.r){
+          applyDamage(u,e,1500*dt,{fixed:true,quiet:true});
+          if(e.alive&&!e.isStructure) e.silenceUntil=Math.max(e.silenceUntil,KO.t+0.35);
+        }
+      });
+    }
+    if(u.key==="minagawa"&&u.minaZoneUntil){
+      if(KO.t<u.minaZoneUntil){
+        enemiesOf(u).forEach(function(e){
+          if(dist(u.x,u.y,e.x,e.y)<=260+e.r) applyDamage(u,e,e.maxHp*0.12*dt,{fixed:true,quiet:true});
+        });
+      } else {
+        u.minaZoneUntil=0;
+        enemiesOf(u).forEach(function(e){
+          if(dist(u.x,u.y,e.x,e.y)>260+e.r) return;
+          if(e.isStructure) applyDamage(u,e,e.maxHp*0.20,{fixed:true});
+          else { applyDamage(u,e,1e9,{fixed:true}); addFloat(e.x,e.y-92,"死の領域で即死","#69f0ae"); }
+        });
+        addSweep(u.x,u.y,260,"#69f0ae",u.facing,0.6);
+        koLog("死の領域が閉じた");
+      }
+    }
+  });
+  // バトルロワイヤル：パワーキューブ拾い
+  if(KO.gameMode==="royale"&&KO.cubes.length){
+    KO.cubes=KO.cubes.filter(function(cb){
+      var picker=null;
+      KO.units.forEach(function(u){ if(!picker&&u.alive&&koIsHero(u)&&dist(u.x,u.y,cb.x,cb.y)<=78) picker=u; });
+      if(picker){
+        picker.cubes=(picker.cubes||0)+cb.n; koApplyScaling(picker);
+        addFloat(picker.x,picker.y-104,"パワーキューブ×"+picker.cubes,"#e879f9");
+        koLog(koName(picker.key)+" がパワーキューブを拾った（合計"+picker.cubes+"個）");
+        return false;
+      }
+      return true;
+    });
+  }
+  // 復活（ノックループ3秒／レジェンダリアはレベル依存、建造物・モンスターも）
+  KO.units.forEach(function(u){
+    if(u.alive||!u.respawnAt||KO.t<u.respawnAt) return;
+    if(koIsHero(u)&&(KO.gameMode==="loop"||KO.gameMode==="legend")) koRespawn(u);
+    else if(u.isMonster){ u.alive=true; u.hp=u.maxHp; u.x=u.homeX; u.y=u.homeY; u.respawnAt=0; }
+    else if(u.isStructure&&u.structKind==="inhibitor"){ u.alive=true; u.hp=u.maxHp; u.respawnAt=0; KO.inhibDown[u.team+"-"+u.lane]=false; koLog("インヒビターが復活した"); }
+  });
+  if(KO.gameMode==="legend"){
+    KO.minionTimer-=dt;
+    if(KO.minionTimer<=0){ KO.minionTimer=30; koSpawnWave(); }
+    KO.units.forEach(function(u){
+      if(!u.alive||!koIsHero(u)) return;
+      koGainXp(u,dt*4); // 時間経過の経験値
+      var base=spawnPos(u.team,2,5);
+      if(dist(u.x,u.y,base.x,base.y)<620&&u.hp<u.maxHp) u.hp=Math.min(u.maxHp,u.hp+u.maxHp*0.10*dt); // 泉回復
+    });
+  }
   // 地雷（koshiiガジェット）：敵が半径50以内に入ると1秒点滅して爆発
   if(KO.mines.length){
     var keepMines=[];
@@ -12217,8 +13152,34 @@ function stepMatch(dt){
     }
   }
   // エッジ入力を消費
-  [koLocalInput,koGuestInput].forEach(function(inp){ inp.fire=false; inp.ult=false; inp.gadget=false; inp.hyper=false; inp.autoFire=false; inp.autoUlt=false; });
+  [koLocalInput,koGuestInput].concat(KO.guestInputs?Object.keys(KO.guestInputs).map(function(k){return KO.guestInputs[k];}):[])
+    .forEach(function(inp){ inp.fire=false; inp.ult=false; inp.gadget=false; inp.hyper=false; inp.autoFire=false; inp.autoUlt=false; });
   // 勝敗判定
+  if(KO.gameMode==="loop"){
+    var d0=KO.deaths[0]||0, d1=KO.deaths[1]||0;
+    KO.score=[d1,d0];
+    if(d0>=20||d1>=20) koEndMatch(d0>=20?1:0,"合計デス "+d0+" ― "+d1+"（先に20デスした側の負け）");
+    else if(KO.timer<=0) koEndMatch(d0===d1?null:(d0<d1?0:1),"時間切れ・合計デス "+d0+" ― "+d1);
+    return;
+  }
+  if(KO.gameMode==="royale"){
+    var heroes=KO.units.filter(function(u){ return koIsHero(u)&&u.alive; });
+    if(heroes.length<=1) koEndMatch(heroes.length?heroes[0].team:null,heroes.length?("最後の1人："+koName(heroes[0].key)):"全員倒れた");
+    else if(KO.timer<=0){
+      heroes.sort(function(a,b){ return (b.cubes-a.cubes)||(b.hp-a.hp); });
+      koEndMatch(heroes[0].team,"時間切れ・パワーキューブ"+heroes[0].cubes+"個の"+koName(heroes[0].key)+"が勝利");
+    }
+    return;
+  }
+  if(KO.gameMode==="legend"){
+    if(KO.nexusDown!=null) koEndMatch(1-KO.nexusDown,(KO.nexusDown===0?"青":"赤")+"チームのネクサスが破壊された");
+    else if(KO.timer<=0){
+      var st0=KO.units.filter(function(u){ return u.isStructure&&u.team===1&&!u.alive; }).length;
+      var st1=KO.units.filter(function(u){ return u.isStructure&&u.team===0&&!u.alive; }).length;
+      koEndMatch(st0===st1?null:(st0>st1?0:1),"時間切れ・建造物破壊数 "+st0+" ― "+st1);
+    }
+    return;
+  }
   var a0=aliveCount(0), a1=aliveCount(1);
   if(a0===0&&a1===0) endRound(null,"両チーム全滅");
   else if(a1===0) endRound(0,"相手チーム全滅");
@@ -12234,7 +13195,7 @@ function stepMatch(dt){
 }
 
 /* ---------- 描画 ---------- */
-var koCam={x:1250,y:600,scale:0.5,viewW:2250,viewH:1266};
+var koCam={x:1768,y:849,scale:0.5,viewW:2250,viewH:1266};
 function koMyUnit(state){
   if(!state) return null;
   for(var i=0;i<state.units.length;i++) if(state.units[i].id===state.myId) return state.units[i];
@@ -12243,8 +13204,9 @@ function koMyUnit(state){
 function koSpectatePos(state){
   var me=koMyUnit(state);
   if(me&&me.alive) return me;
-  for(var i=0;i<state.units.length;i++){ var u=state.units[i]; if(u.team===state.myTeam&&u.alive) return u; }
-  return me||{x:1250,y:600};
+  for(var i=0;i<state.units.length;i++){ var u=state.units[i]; if(u.team===state.myTeam&&u.alive&&koIsHero(u)) return u; }
+  for(var j=0;j<state.units.length;j++){ var v=state.units[j]; if(v.alive&&koIsHero(v)) return v; }
+  return me||{x:KO_CFG.mapW/2,y:KO_CFG.mapH/2};
 }
 function koInvisibleDraw(state,u,now){
   if(now<(u.invisUntil||0)) return true;
@@ -12252,13 +13214,14 @@ function koInvisibleDraw(state,u,now){
   return false;
 }
 function koVisibleDraw(state,enemy,now){
+  if(enemy.isStructure) return enemy.alive;
   if(enemy.team===state.myTeam) return enemy.alive;
   if(!enemy.alive) return false;
   if(koInvisibleDraw(state,enemy,now)) return false;
   if(!koInBush(enemy.x,enemy.y)) return true;
   if(now<(enemy.revealedUntil||0)) return true;
   for(var i=0;i<state.units.length;i++){ var a=state.units[i];
-    if(a.team===state.myTeam&&a.alive&&dist(a.x,a.y,enemy.x,enemy.y)<=(a.key==="kochi_bow"?500:KO_CFG.bushRevealDist)) return true; }
+    if(a.team===state.myTeam&&a.alive&&dist(a.x,a.y,enemy.x,enemy.y)<=(a.key==="kochi_bow"||a.key==="higashisu"?500:KO_CFG.bushRevealDist)) return true; }
   return false;
 }
 function drawKo(state,now){
@@ -12286,13 +13249,13 @@ function drawKo(state,now){
   ctx.setTransform(scale,0,0,scale,W/2-camX*scale,H/2-camY*scale);
   function rr(x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
   // 芝生（市松）
-  var TILE=125;
+  var TILE=177; // マップ拡大（縦横約1.414倍）に合わせて市松も拡大
   for(var gy=0;gy*TILE<KO_CFG.mapH;gy++) for(var gx=0;gx*TILE<KO_CFG.mapW;gx++){
     ctx.fillStyle=((gx+gy)%2===0)?"#7cc24a":"#6db33f";
     ctx.fillRect(gx*TILE,gy*TILE,TILE+1,TILE+1);
   }
   ctx.strokeStyle="rgba(255,255,255,.5)"; ctx.lineWidth=5; ctx.setLineDash([26,20]);
-  ctx.beginPath(); ctx.moveTo(1250,0); ctx.lineTo(1250,KO_CFG.mapH); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(KO_CFG.mapW/2,0); ctx.lineTo(KO_CFG.mapW/2,KO_CFG.mapH); ctx.stroke(); ctx.setLineDash([]);
   ctx.strokeStyle="#4e342e"; ctx.lineWidth=14; ctx.strokeRect(0,0,KO_CFG.mapW,KO_CFG.mapH);
   // 水面
   KO_WATER.forEach(function(r){
@@ -12332,8 +13295,55 @@ function drawKo(state,now){
     for(var j=1;j<cols;j++){ ctx.moveTo(r.x+r.w*j/cols,r.y+6); ctx.lineTo(r.x+r.w*j/cols,r.y+r.h-6); }
     ctx.stroke();
   });
+  // 破壊された壁（Higashisuウルト）の瓦礫
+  if(state.brokenWalls) KO_WALLS_ALL.forEach(function(r,i){
+    if(!state.brokenWalls[i]) return;
+    ctx.save(); ctx.globalAlpha=0.5; ctx.fillStyle="#8d8378";
+    rr(r.x,r.y+r.h-26,r.w,26,8); ctx.fill();
+    ctx.fillStyle="#6d6357";
+    for(var di=0;di<Math.max(2,Math.floor(r.w/70));di++){ ctx.beginPath(); ctx.arc(r.x+30+di*66,r.y+r.h-30,15,0,7); ctx.fill(); }
+    ctx.restore();
+  });
+  // レジェンダリア：3レーン
+  if(state.gameMode==="legend"){
+    ctx.save();
+    ctx.strokeStyle="rgba(210,190,150,.75)"; ctx.lineWidth=210; ctx.lineCap="round"; ctx.lineJoin="round";
+    [0,1,2].forEach(function(lane){
+      var pts=koLanePath(0,lane);
+      ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
+      pts.slice(1).forEach(function(pt){ ctx.lineTo(pt.x,pt.y); });
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+  // パワーキューブ
+  (state.cubes||[]).forEach(function(cb){
+    ctx.save(); ctx.translate(cb.x,cb.y); ctx.rotate(Math.PI/4+Math.sin(now*3+cb.x)*0.12);
+    ctx.fillStyle="#ab47bc"; rr(-30,-30,60,60,9); ctx.fill();
+    ctx.strokeStyle="#f3e5f5"; ctx.lineWidth=5; rr(-30,-30,60,60,9); ctx.stroke();
+    ctx.fillStyle="#fff"; ctx.font="bold 34px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.rotate(-Math.PI/4); ctx.fillText(cb.n>1?String(cb.n):"◆",0,2);
+    ctx.restore();
+  });
+  // 不協和音／死の領域
+  state.units.forEach(function(u){
+    if(!u.alive) return;
+    if(u.key==="higashisu"&&now<(u.higaAuraUntil||0)){
+      ctx.save(); ctx.fillStyle="rgba(0,179,155,.18)"; ctx.strokeStyle="rgba(0,179,155,.85)"; ctx.lineWidth=5;
+      ctx.beginPath(); ctx.arc(u.x,u.y,200,0,7); ctx.fill(); ctx.stroke();
+      ctx.font="bold 30px sans-serif"; ctx.textAlign="center"; ctx.fillStyle="#00695c";
+      ctx.fillText("♪不協和音♪",u.x,u.y-216); ctx.restore();
+    }
+    if(u.key==="minagawa"&&now<(u.minaZoneUntil||0)){
+      ctx.save(); ctx.fillStyle=u.minaZoneHyper?"rgba(147,51,234,.28)":"rgba(46,125,50,.30)";
+      ctx.strokeStyle=u.minaZoneHyper?"#e879f9":"#69f0ae"; ctx.lineWidth=6;
+      ctx.beginPath(); ctx.arc(u.x,u.y,260,0,7); ctx.fill(); ctx.stroke();
+      ctx.font="bold 32px sans-serif"; ctx.textAlign="center"; ctx.fillStyle="#1b5e20";
+      ctx.fillText("死の領域 "+Math.ceil(u.minaZoneUntil-now),u.x,u.y-278); ctx.restore();
+    }
+  });
   // スポーン地点
-  [0,1].forEach(function(team){
+  if(state.gameMode!=="legend"&&state.gameMode!=="royale") [0,1].forEach(function(team){
     for(var slot=0;slot<state.size;slot++){
       var p=spawnPos(team,slot,state.size);
       ctx.strokeStyle=team===state.myTeam?"rgba(47,125,225,.65)":"rgba(232,58,48,.65)";
@@ -12784,6 +13794,12 @@ function drawKo(state,now){
     if(now<(u.charmUntil||0)) tags.push("魅了");
     if(u.isGirlfriend) tags.push("彼女");
     if(u.isSoldier) tags.push("兵隊");
+    if(now<(u.bassistUntil||0)) tags.push("♪ベーシスト");
+    if(now<(u.dmgCutUntil||0)) tags.push("ダメージ軽減");
+    if(now<(u.invulnUntil||0)) tags.push("無敵");
+    if(u.disconnected) tags.push("CPU代行中");
+    if(state.gameMode==="royale"&&u.cubes) tags.push("キューブ×"+u.cubes);
+    if(state.gameMode==="legend"&&koIsHero(u)) tags.push("Lv"+(u.level||1));
     if(koInvisibleDraw(state,u,now)) tags.push("透明");
     if((u.dashKind==="takahiro-ult")||(u.dash&&u.dash.kind==="takahiro-ult")) tags.push("軍艦大和・無敵");
     if(own&&inBush) tags.push("草むら");
@@ -12891,21 +13907,52 @@ function koUpdateHud(state,now){
   function icons(team,elId){
     var el=$(elId); if(!el) return;
     var html="";
-    state.units.filter(function(u){return u.team===team;}).forEach(function(u){
+    state.units.filter(function(u){return u.team===team&&koIsHero(u);}).forEach(function(u){
       html+='<span class="ko-ticon'+(team!==state.myTeam?" foe":"")+(u.alive?"":" dead")+(u.id===state.myId?" me":"")+'" style="background:'+koColor(u.key)+'" title="'+koEsc(koName(u.key))+'">'+koEsc(koName(u.key).charAt(0))+'</span>';
     });
     if(el.innerHTML!==html) el.innerHTML=html;
   }
   icons(state.myTeam,"ko-ally-icons");
-  icons(1-state.myTeam,"ko-foe-icons");
+  if(state.gameMode==="royale"){
+    var foeEl=$("ko-foe-icons");
+    if(foeEl) foeEl.innerHTML=state.units.filter(function(u){return u.team!==state.myTeam&&koIsHero(u);}).map(function(u){
+      return '<span class="ko-ticon foe'+(u.alive?"":" dead")+'" style="background:'+koColor(u.key)+'" title="'+koEsc(koName(u.key))+'">'+koEsc(koName(u.key).charAt(0))+'</span>';
+    }).join("");
+  } else icons(1-state.myTeam,"ko-foe-icons");
   function pips(score,elId){
     var el=$(elId); if(!el) return;
     var html=""; for(var i=0;i<KO_CFG.roundsToWin;i++) html+='<i class="'+(i<score?"on":"")+'"></i>';
     if(el.innerHTML!==html) el.innerHTML=html;
   }
-  pips(state.score[state.myTeam],"ko-pips-me");
-  pips(state.score[1-state.myTeam],"ko-pips-foe");
-  $("ko-timer").textContent=state.phase==="count"?("ラウンド"+state.round):fmtClock(state.timer);
+  if(state.gameMode==="knockout"||!state.gameMode){ pips(state.score[state.myTeam],"ko-pips-me"); pips(state.score[1-state.myTeam],"ko-pips-foe"); }
+  else { var pm=$("ko-pips-me"),pf=$("ko-pips-foe"); if(pm)pm.innerHTML=""; if(pf)pf.innerHTML=""; }
+  var timerText;
+  if(state.phase==="count") timerText=state.gameMode==="knockout"?("ラウンド"+state.round):KO_MODES[state.gameMode].name;
+  else if(state.gameMode==="legend") timerText=fmtClock(KO_MODES.legend.roundTime-state.timer);
+  else timerText=fmtClock(state.timer);
+  if(state.gameMode==="loop"&&state.phase==="fight") timerText+="　デス "+(state.deaths?state.deaths[state.myTeam]||0:0)+"-"+(state.deaths?state.deaths[1-state.myTeam]||0:0)+"/20";
+  if(state.gameMode==="royale"&&state.phase==="fight") timerText+="　残り"+state.units.filter(function(u){return u.alive&&koIsHero(u);}).length+"人";
+  $("ko-timer").textContent=timerText;
+  // 試合開始前5秒：ウルト・ガジェット性能のブリーフィング
+  var brief=$("ko-brief");
+  if(brief){
+    var showBrief=state.phase==="count"&&state.round===1;
+    brief.classList.toggle("hidden",!showBrief);
+    if(showBrief){
+      var key=state.units.filter(function(u){return koIsHero(u);}).map(function(u){return u.key;}).join(",");
+      if(brief.getAttribute("data-key")!==key){
+        brief.setAttribute("data-key",key);
+        var seen={},rows="";
+        state.units.filter(function(u){return koIsHero(u);}).forEach(function(u){
+          if(seen[u.key]) return; seen[u.key]=1;
+          rows+='<div class="ko-brief-row"><span class="ko-res-ava" style="background:'+koColor(u.key)+'">'+koEsc(koName(u.key).charAt(0))+'</span><span><strong>'+koEsc(koName(u.key))+'</strong><br>'+koEsc(koUltDesc(u.key))+'<br>'+koEsc(koGadgetDesc(u.key))+'</span></div>';
+        });
+        $("ko-brief-list").innerHTML=rows;
+      }
+      var cd=$("ko-brief-count");
+      if(cd) cd.textContent="開始まで "+Math.max(0,Math.ceil(state.phaseT!=null?state.phaseT:5))+"秒";
+    }
+  }
   var meInGas=!!(me&&me.alive&&state.phase==="fight"&&koInGas(me.x,me.y,state.timer));
   $("ko-timer").style.color=meInGas?"#ff5252":((state.phase==="fight"&&state.timer<=KO_CFG.roundTime-KO_CFG.gasStart)?"#2e7d32":"");
   var banner=$("ko-banner");
@@ -12942,6 +13989,10 @@ function koUpdateHud(state,now){
       else if(me.key==="cota") modeText=(me.ultCharges||0)>0?("蝶ダッシュ残り"+me.ultCharges+"回"):(me.flowerPending?"花あり：ウルトで回収":"");
       else if(me.key==="okzk") modeText=myGf?("彼女 HP"+Math.ceil(myGf.hp)):"彼女なし";
       else if(me.key==="kochi") modeText="兵隊"+state.units.filter(function(u){ return u.isSoldier&&u.ownerId===me.id&&u.alive; }).length+"人";
+      else if(me.key==="higashisu") modeText=now<(me.bassistUntil||0)?"♪ベーシスト "+Math.ceil(me.bassistUntil-now)+"秒":"";
+      else if(me.key==="minagawa") modeText=now<(me.minaZoneUntil||0)?"死の領域展開中":"";
+      if(state.gameMode==="royale") modeText=(modeText?modeText+"　":"")+"キューブ×"+(me.cubes||0);
+      if(state.gameMode==="legend") modeText=(modeText?modeText+"　":"")+"Lv"+(me.level||1);
       modeEl.textContent=modeText;
     }
     var bu=$("ko-btn-ult"), bg=$("ko-btn-gadget"), bh=$("ko-btn-hyper");
@@ -12957,7 +14008,7 @@ function koUpdateHud(state,now){
     }
     if(bg){
       bg.className="ko-cbtn gadget"+(gcd<=0?" ready":" cd");
-      var gName={takahashi:"回復",koshii:"地雷",ayumu:"ATK上昇",ktha:"シールド30",cota:"シールド1000",okzk:"彼女引き寄せ",kochi:"信号機"}[me.key]||"ガジェット";
+      var gName={takahashi:"回復",koshii:"地雷",ayumu:"ATK上昇",ktha:"シールド30",cota:"シールド1000",okzk:"彼女引き寄せ",kochi:"信号機",higashisu:"ATK2倍貫通",minagawa:"チャージ率UP"}[me.key]||"ガジェット";
       var gLbl=gcd>0?(gName+"<span class='cdnum'>"+Math.ceil(gcd)+"</span>"):gName;
       if(bg.innerHTML!==gLbl) bg.innerHTML=gLbl;
     }
@@ -12987,20 +14038,25 @@ function koRenderResult(state){
   koResRenderedKey=key;
   var win=state.winner===state.myTeam;
   var title=$("ko-res-title");
-  title.textContent=win?"勝利！":"敗北…";
+  title.textContent=state.winner==null?"引き分け":(win?"勝利！":"敗北…");
   title.className="ko-result-title"+(win?" win":"");
-  $("ko-res-score").innerHTML='<span class="lbl">ラウンドスコア</span>'+koFmtNum(state.score[state.myTeam])+" ― "+koFmtNum(state.score[1-state.myTeam]); // 数値はkoFmtNumで丸めてから埋め込む（ホスト送信値のHTML注入防止）
-  $("ko-res-detail").textContent=(state.reason&&!/^スコア/.test(state.reason))?state.reason:""; // スコアは上のラウンドスコア表示と重複するので出さない
-  var mains=state.units.filter(function(u){ return !u.isGirlfriend&&!u.isSoldier; });
+  var scoreLbl="ラウンドスコア", scoreTxt=koFmtNum(state.score[state.myTeam])+" ― "+koFmtNum(state.score[1-state.myTeam]);
+  if(state.gameMode==="loop"){ scoreLbl="合計デス（少ない方が勝ち）"; scoreTxt=koFmtNum(state.deaths?state.deaths[state.myTeam]||0:0)+" ― "+koFmtNum(state.deaths?state.deaths[1-state.myTeam]||0:0); }
+  else if(state.gameMode==="royale"){ scoreLbl="バトルロワイヤル"; var meR=koMyUnit(state); scoreTxt="キューブ×"+koFmtNum(meR?meR.cubes||0:0); }
+  else if(state.gameMode==="legend"){ scoreLbl="レジェンダリア"; scoreTxt=win?"ネクサス破壊":"ネクサス陥落"; }
+  $("ko-res-score").innerHTML='<span class="lbl">'+scoreLbl+'</span>'+scoreTxt;
+  $("ko-res-detail").textContent=(state.reason&&!/^スコア/.test(state.reason))?state.reason:"";
+  var mains=state.units.filter(function(u){ return koIsHero(u); });
   function resOf(u){ return u.res||{k:0,d:0,dmg:0,heal:0,taken:0}; }
   var mvpId=null,mvpScore=0;
   mains.forEach(function(u){ var r=resOf(u); var sc=r.k*1500+r.dmg+r.heal*0.8-r.d*800; if(sc>mvpScore){ mvpScore=sc; mvpId=u.id; } });
   var html="";
-  [state.myTeam,1-state.myTeam].forEach(function(team){
+  var teamList=state.gameMode==="royale"?mains.map(function(u){return u.team;}):[state.myTeam,1-state.myTeam];
+  teamList.forEach(function(team){
     var teamWin=state.winner===team;
-    html+='<div><div class="ko-res-team-head"><span>'+(team===state.myTeam?"味方チーム":"相手チーム")+'</span>'
+    html+='<div><div class="ko-res-team-head"><span>'+(state.gameMode==="royale"?(team===state.myTeam?"あなた":"参加者"):(team===state.myTeam?"味方チーム":"相手チーム"))+'</span>'
       +'<span class="'+(teamWin?"win-badge":"lose-badge")+'">'+(teamWin?"WIN":"LOSE")+'</span>'
-      +'<span style="color:var(--muted);font-size:.8rem">'+koFmtNum(state.score[team])+'ラウンド</span></div>';
+      +(state.gameMode==="knockout"||!state.gameMode?'<span style="color:var(--muted);font-size:.8rem">'+koFmtNum(state.score[team])+'ラウンド</span>':"")+'</div>';
     html+='<div class="ko-res-row head"><span>キャラ</span><span>キル</span><span>デス</span><span>与ダメ</span><span>回復量</span><span>被ダメ</span></div>';
     mains.filter(function(u){ return u.team===team; }).forEach(function(u){
       var r=resOf(u);
@@ -13021,7 +14077,100 @@ function koRenderResult(state){
 }
 
 /* ---------- 開始・ループ ---------- */
-function randomChar(){ return KO_CHAR_KEYS[Math.floor(Math.random()*KO_CHAR_KEYS.length)]; }
+function koModeSize(){ return koSel.gameMode==="royale"?8:(koSel.gameMode==="legend"?5:koSel.size); }
+function koCharPool(){ return koSel.gameMode==="legend"?KO_LEGEND_KEYS:KO_CHAR_KEYS; }
+function randomChar(pool){ pool=pool||koCharPool(); return pool[Math.floor(Math.random()*pool.length)]; }
+function koBuildUnits(participants,draftPicks){
+  // participants: [{id,name,char,team,secretCpu,control}]。不足分はCPU。戻り値に自分のid/teamを含む
+  var size=koModeSize(), units=[], used={};
+  participants.forEach(function(pt){ used[pt.team]=(used[pt.team]||0)+1; pt.slot=used[pt.team]-1; });
+  var teams=koSel.gameMode==="royale"?[0,1,2,3,4,5,6,7]:[0,1];
+  var myId=1,myTeam=participants.length?participants[0].team:0;
+  teams.forEach(function(team){
+    var slots=koSel.gameMode==="royale"?1:size;
+    for(var slot=0;slot<slots;slot++){
+      var pt=null;
+      participants.forEach(function(x){ if(x.team===team&&x.slot===slot) pt=x; });
+      var key=(draftPicks&&draftPicks[team+"-"+slot])||(pt?pt.char:randomChar());
+      if(pt&&pt.id==="host"){ myId=units.length+1; myTeam=team; }
+      units.push({team:team,slot:slot,key:key,
+        control:pt?(pt.secretCpu?"cpu":pt.control):"cpu",
+        name:pt?pt.name:"CPU",participantId:pt?pt.id:""});
+    }
+  });
+  return {units:units,myId:myId,myTeam:myTeam,size:size};
+}
+var koDraft=null;
+function koDraftSeq(){
+  var seq=[],size=koModeSize();
+  if(koSel.gameMode==="royale"){ for(var t=0;t<8;t++) seq.push({team:t,slot:0}); return seq; }
+  var counts={0:0,1:0},order=[0,1,1,0,0,1,1,0,0,1];
+  for(var i=0;i<size*2;i++){ var team=order[i%order.length]; seq.push({team:team,slot:counts[team]++}); }
+  return seq;
+}
+function koDraftInfo(){
+  var el=$("ko-draft-info"); if(!el) return;
+  if(!koDraft){ el.textContent=""; return; }
+  var cur=koDraft.seq[koDraft.idx];
+  var lines=koDraft.seq.map(function(sq,i){
+    var k=koDraft.picks[sq.team+"-"+sq.slot];
+    var who=koSel.gameMode==="royale"?("参加者"+(sq.team+1)):(sq.team===0?"味方":"敵")+(sq.slot+1);
+    return (i===koDraft.idx?"▶ ":"") + who+"："+(k?koName(k):"未選択");
+  });
+  el.innerHTML="ガチバ式ピック（交互に選択・重複なし）<br>"+lines.map(koEsc).join("<br>")
+    +(cur?"<br><strong>"+(koDraftWho(cur)==="player"?"あなたの番です。キャラを選んでください":koDraftWho(cur)==="cpu"?"CPUが選択中…":"相手の選択を待っています…")+"</strong>":"");
+}
+function koDraftWho(sq){
+  if(koNet.isHost||koGuest.active||koNet.connected){
+    var pt=null;
+    (koNet.participants||[]).forEach(function(x){ if(x.team===sq.team&&x.slot===sq.slot) pt=x; });
+    return pt?pt.id:"cpu";
+  }
+  return (koSel.gameMode==="royale"?sq.team===0:sq.team===0)?"player":"cpu";
+}
+function koStartDraft(onDone){
+  koDraft={seq:koDraftSeq(),idx:0,picks:{},onDone:onDone||null};
+  // 参加者の配置（スロット）を先に確定
+  if(koNet.participants&&koNet.participants.length){
+    var used={};
+    koNet.participants.forEach(function(pt){ used[pt.team]=(used[pt.team]||0)+1; pt.slot=used[pt.team]-1; });
+  }
+  $("ko-draft").classList.remove("hidden");
+  koDraftInfo(); koRenderCharCards();
+  koDraftCpuStep();
+}
+function koDraftCpuStep(){
+  if(!koDraft) return;
+  var cur=koDraft.seq[koDraft.idx];
+  if(!cur){ koDraftFinish(); return; }
+  if(koDraftWho(cur)!=="cpu"){ koDraftInfo(); return; }
+  setTimeout(function(){
+    if(!koDraft) return;
+    var pool=koCharPool().filter(function(k){ return Object.keys(koDraft.picks).every(function(x){return koDraft.picks[x]!==k;}); });
+    koDraftPick(randomChar(pool.length?pool:koCharPool()),true);
+  },420);
+}
+function koDraftPick(key,fromCpu){
+  if(!koDraft) return false;
+  var cur=koDraft.seq[koDraft.idx]; if(!cur) return false;
+  if(Object.keys(koDraft.picks).some(function(x){return koDraft.picks[x]===key;})) return false;
+  koDraft.picks[cur.team+"-"+cur.slot]=key;
+  // 参加者本人のピックはその人のキャラに反映
+  (koNet.participants||[]).forEach(function(pt){ if(pt.team===cur.team&&pt.slot===cur.slot) pt.char=key; });
+  if(!koNet.connected&&(koSel.gameMode==="royale"?cur.team===0:(cur.team===0&&cur.slot===0))) koSel.char=key;
+  koDraft.idx++;
+  koDraftInfo(); koRenderCharCards(); koRenderPvpInfo();
+  if(koNet.isHost) koBroadcastLobby();
+  if(koDraft.idx>=koDraft.seq.length){ koDraftFinish(); return true; }
+  koDraftCpuStep();
+  return true;
+}
+function koDraftFinish(){
+  var picks=koDraft?koDraft.picks:{}, cb=koDraft?koDraft.onDone:null;
+  koDraft=null;
+  var el=$("ko-draft-info"); if(el) el.textContent="ピック完了！試合を開始します。";
+  if(cb) cb(picks);
+}
 function buildPicks(size,hostChar,guestChar,hostCpu,guestCpu){
   var picks=[[],[]], controls=[[],[]], names=[[],[]];
   for(var team=0;team<2;team++) for(var slot=0;slot<size;slot++){
@@ -13046,11 +14195,13 @@ function koEnterBattle(){
   koShow("view-ko-battle");
   koStartLoop();
 }
-function startCpuMatch(){
+function startCpuMatch(draftPicks){
+  if(koSel.pick==="draft"&&!draftPicks){ koCleanupNet(); koStartDraft(function(picks){ startCpuMatch(picks); }); return; }
   koCleanupNet();
   koSecretCpu=koSecretCodeMatches();
-  var built=buildPicks(koSel.size,koSel.char,null,koSecretCpu,false);
-  createMatch({size:koSel.size,mode:"cpu",myTeam:0,myId:1,picks:built.picks,controls:built.controls,names:built.names});
+  var participants=[{id:"host",name:typeof myName==="function"?myName("あなた"):"あなた",char:koSel.char,team:0,secretCpu:koSecretCpu,control:"human-local"}];
+  var built=koBuildUnits(participants,draftPicks);
+  createMatch({size:built.size,mode:"cpu",gameMode:koSel.gameMode,myTeam:built.myTeam,myId:built.myId,units:built.units,countTime:5,participants:participants});
   koEnterBattle();
 }
 function koStartLoop(){
@@ -13283,46 +14434,104 @@ function koSetupInput(){
 }
 
 /* ---------- フレンドバトル（ホスト権威） ---------- */
-var koNet={peer:null,conn:null,isHost:false,code:"",connected:false,guestChar:null,guestName:"",hostChar:null,hostName:"",size:3,guestSecretCpu:false};
-var koGuest={active:false,cur:null,recvAt:0,disp:{}};
-function koSend(obj){ if(koNet.conn&&koNet.connected){ try{ koNet.conn.send({type:"ko",msg:obj}); }catch(e){} } }
+var koNet={peer:null,conn:null,conns:{},participants:[],isHost:false,code:"",connected:false,
+  guestChar:null,guestName:"",hostChar:null,hostName:"",size:3,guestSecretCpu:false,draftPicks:null};
+var koGuest={active:false,cur:null,recvAt:0,disp:{},myId:0,myTeam:1};
+function koSend(obj,participantId){
+  if(koNet.isHost){
+    if(participantId){ var c=koNet.conns[participantId]; if(c){ try{c.send({type:"ko",msg:obj});}catch(e){} } return; }
+    Object.keys(koNet.conns).forEach(function(id){ try{koNet.conns[id].send({type:"ko",msg:obj});}catch(e){} });
+    return;
+  }
+  if(koNet.conn&&koNet.connected){ try{ koNet.conn.send({type:"ko",msg:obj}); }catch(e){} }
+}
 function koPvpStatus(t){ var el=$("ko-pvp-status"); if(el) el.textContent=t; }
+function koLobbyPayload(){
+  return {k:"ko-lobby",hostName:koNet.hostName,hostChar:koNet.hostChar,size:koNet.size,
+    gameMode:koSel.gameMode,pick:koSel.pick,
+    participants:(koNet.participants||[]).map(function(pt){ return {id:pt.id,name:pt.name,char:pt.char,team:pt.team,slot:pt.slot||0,connected:pt.connected!==false}; }),
+    draft:koDraft?{idx:koDraft.idx,picks:koDraft.picks,seq:koDraft.seq}:null};
+}
+function koBroadcastLobby(){ if(koNet.isHost) koSend(koLobbyPayload()); }
 function koRenderPvpInfo(){
   var el=$("ko-pvp-info"); if(!el) return;
-  el.innerHTML="<p style='margin:4px 0'><strong>ホスト（"+koEsc(koNet.hostName||"ホスト")+"）</strong>："+koEsc(koNet.hostChar?koName(koNet.hostChar):"―")+"</p>"
-    +"<p style='margin:4px 0'><strong>ゲスト（"+koEsc(koNet.guestName||"ゲスト")+"）</strong>："+(koNet.guestChar?koEsc(koName(koNet.guestChar)):"未接続")+"</p>"
-    +"<p style='margin:4px 0' class='small'>"+koNet.size+"対"+koNet.size+"（不足分はCPU）</p>";
+  var modeName=KO_MODES[koSel.gameMode].name;
+  el.innerHTML="<p style='margin:4px 0'><strong>"+koEsc(modeName)+"</strong>／"+(koSel.gameMode==="royale"?"8人":koSel.gameMode==="legend"?"5対5":koNet.size+"対"+koNet.size)+"（不足分はCPU）</p>";
+  var list=$("ko-lobby-list"); if(!list) return;
+  list.innerHTML="";
+  (koNet.participants||[]).forEach(function(pt,i){
+    var row=document.createElement("div"); row.className="ko-lobby-row";
+    var teamLabel=koSel.gameMode==="royale"?("参加順"+(i+1)):(pt.team===0?"味方チーム":"敵チーム");
+    row.innerHTML='<span class="who">'+koEsc(pt.name)+(pt.id==="host"?"（ホスト）":"")+'</span>'
+      +'<span>'+koEsc(koName(pt.char))+'</span><span class="small">'+teamLabel+(pt.connected===false?"・切断中（CPU代行）":"")+'</span>';
+    if(koNet.isHost&&pt.id!=="host"&&koSel.gameMode!=="royale"){
+      [0,1].forEach(function(team){
+        var b=document.createElement("button"); b.type="button"; b.textContent=team===0?"味方へ":"敵へ";
+        if(pt.team===team) b.className="on";
+        b.onclick=function(){ pt.team=team; koRenderPvpInfo(); koBroadcastLobby(); };
+        row.appendChild(b);
+      });
+    }
+    if(koNet.isHost&&koSel.gameMode==="royale"&&i>0){
+      var up=document.createElement("button"); up.type="button"; up.textContent="順番を上げる";
+      up.onclick=function(){
+        var arr=koNet.participants, t=arr[i-1]; arr[i-1]=arr[i]; arr[i]=t;
+        arr.forEach(function(x,j){ x.team=j; });
+        koRenderPvpInfo(); koBroadcastLobby();
+      };
+      row.appendChild(up);
+    }
+    list.appendChild(row);
+  });
+  if(koDraft) koDraftInfo();
 }
 function koCleanupNet(){
   try{ if(koNet.conn) koNet.conn.close(); }catch(e){}
+  Object.keys(koNet.conns||{}).forEach(function(id){ try{koNet.conns[id].close();}catch(e){} });
   try{ if(koNet.peer) koNet.peer.destroy(); }catch(e){}
-  koNet.conn=null; koNet.peer=null; koNet.connected=false; koNet.guestChar=null; koNet.guestSecretCpu=false;
+  koNet.conn=null; koNet.conns={}; koNet.peer=null; koNet.connected=false;
+  koNet.guestChar=null; koNet.guestSecretCpu=false; koNet.participants=[]; koNet.draftPicks=null;
   koGuest.active=false; koGuest.cur=null; koGuest.disp={};
+  koDraft=null;
 }
 function koGenCode(){ var ch="abcdefghjkmnpqrstuvwxyz23456789",s=""; for(var i=0;i<6;i++) s+=ch[Math.floor(Math.random()*ch.length)]; return s; }
 function koValidCode(code){ return code.length>=4&&code.length<=16&&/^[a-z0-9_-]+$/.test(code); }
 function koSetupConn(conn,isHostSide){
+  var participantId=null;
   conn.on("open",function(){
-    koNet.connected=true;
+    if(isHostSide){ koPvpStatus("参加者が接続しました。キャラ選択を待っています…"); }
+    else { koNet.connected=true; koSendHello(); koPvpStatus("接続しました。ホストの応答を待っています…"); }
     var b=$("ko-conn-badge"); if(b){ b.textContent="接続中"; b.className="badge ok"; }
-    if(isHostSide) koPvpStatus("ゲストが接続しました。相手のキャラ選択を待っています…");
-    else { koSendHello(); koPvpStatus("接続しました。ホストの応答を待っています…"); }
   });
   conn.on("data",function(data){
     if(!data||data.type!=="ko") return;
-    if(isHostSide) koHostOnMsg(data.msg||{}); else koGuestOnMsg(data.msg||{});
+    if(isHostSide){
+      var m=data.msg||{};
+      if(m.k==="ko-hello") participantId=koHostHello(conn,m);
+      else koHostOnMsg(m,participantId);
+    } else koGuestOnMsg(data.msg||{});
   });
   function onDisc(){
-    if(!koNet.connected&&!koGuest.active&&!(KO&&KO.mode==="host")) return;
-    koNet.connected=false;
-    var b=$("ko-conn-badge"); if(b){ b.textContent="切断"; b.className="badge ng"; }
     if(isHostSide){
-      koPvpStatus("相手が切断しました。再接続を待つか、退出してください。");
-      var st=$("btn-ko-pvp-start"); if(st) st.disabled=true;
+      if(participantId){
+        var pt=null;
+        koNet.participants.forEach(function(x){ if(x.id===participantId) pt=x; });
+        if(pt){
+          pt.connected=false;
+          if(KO&&KO.mode==="host"){
+            KO.units.forEach(function(u){ if(u.participantId===participantId){ u.disconnected=true; koLog(pt.name+" が離脱したためCPUが代わりに操作します"); } });
+          }
+          koPvpStatus(pt.name+" が切断しました（キャラはCPUが代行。再接続で本人が戻ります）");
+          koRenderPvpInfo(); koBroadcastLobby();
+        }
+        delete koNet.conns[participantId];
+      }
     } else {
-      koPvpStatus("ホストとの接続が切れました。");
+      koNet.connected=false;
+      var b=$("ko-conn-badge"); if(b){ b.textContent="切断"; b.className="badge ng"; }
+      koPvpStatus("ホストとの接続が切れました。同じコードで再参加すると、自分のキャラに戻れます。");
       if(koGuest.active&&koGuest.cur&&!koGuest.cur.over){
-        koGuest.cur.over=true; koGuest.cur.winner=1; koGuest.cur.reason="ホストが切断しました";
+        koGuest.cur.over=true; koGuest.cur.winner=1-koGuest.myTeam; koGuest.cur.reason="ホストが切断しました";
       }
     }
   }
@@ -13331,70 +14540,149 @@ function koSetupConn(conn,isHostSide){
 function koSendHello(){
   koSend({k:"ko-hello",name:typeof myName==="function"?myName("ゲスト"):"ゲスト",char:koSel.char,control:koSel.control,secretCpu:koSecretCodeMatches()});
 }
-function koHostOnMsg(m){
-  if(m.k==="ko-hello"){
-    koNet.guestChar=KO_CHARS[m.char]?m.char:"takahiro";
-    koNet.guestName=m.name||"ゲスト";
-    koNet.guestSecretCpu=!!m.secretCpu;
-    koSend({k:"ko-lobby",hostName:koNet.hostName,hostChar:koNet.hostChar,size:koNet.size});
-    koRenderPvpInfo();
-    koPvpStatus("ゲスト「"+koNet.guestName+"」が参加しました。対戦開始を押してください。");
-    var st=$("btn-ko-pvp-start"); if(st){ st.classList.remove("hidden"); st.disabled=false; }
-    return;
+function koHostHello(conn,m){
+  var name=m.name||"ゲスト";
+  var id="g:"+name;
+  var pt=null;
+  koNet.participants.forEach(function(x){ if(x.id===id) pt=x; });
+  var isReconnect=!!pt;
+  if(!pt){
+    // 配置：人数の少ないチームへ（バトロワは参加順）
+    var team;
+    if(koSel.gameMode==="royale") team=koNet.participants.length;
+    else {
+      var c0=koNet.participants.filter(function(x){return x.team===0;}).length;
+      var c1=koNet.participants.filter(function(x){return x.team===1;}).length;
+      team=c1<c0?1:0;
+      var cap=koModeSize();
+      if(team===0&&c0>=cap) team=1;
+      if(team===1&&c1>=cap) team=0;
+    }
+    pt={id:id,name:name,char:KO_CHARS[m.char]?m.char:"takahiro",team:team,slot:0,secretCpu:!!m.secretCpu,control:"human-guest",connected:true};
+    koNet.participants.push(pt);
+  } else {
+    pt.connected=true; pt.secretCpu=!!m.secretCpu;
+    if(!(KO&&KO.mode==="host")) pt.char=KO_CHARS[m.char]?m.char:pt.char;
   }
+  koNet.conns[id]=conn;
+  koNet.guestChar=pt.char; koNet.guestName=name; koNet.guestSecretCpu=pt.secretCpu;
+  koSend(koLobbyPayload(),id);
+  koBroadcastLobby();
+  koRenderPvpInfo();
+  var st=$("btn-ko-pvp-start"); if(st){ st.classList.remove("hidden"); st.disabled=false; }
+  if(KO&&KO.mode==="host"&&isReconnect){
+    // 離脱していた参加者が戻ってきた：CPU代行から本人操作へ
+    var unit=null;
+    KO.units.forEach(function(u){ if(u.participantId===id){ unit=u; u.disconnected=false; } });
+    if(unit){
+      koSend({k:"ko-start",size:KO.size,myId:unit.id,myTeam:unit.team,gameMode:KO.gameMode,secretCpu:pt.secretCpu},id);
+      koHostSendSnap(id);
+      koLog(name+" が戻ってきたため、本人の操作に戻ります");
+      koPvpStatus(name+" が再接続し、自分のキャラに戻りました。");
+      return id;
+    }
+  }
+  koPvpStatus("「"+name+"」が参加しました。配置を確認して対戦開始を押してください。");
+  return id;
+}
+function koHostOnMsg(m,participantId){
   if(m.k==="ko-input"){
+    if(!participantId) return;
+    if(!KO) return;
+    if(!KO.guestInputs) KO.guestInputs={};
+    var gi=KO.guestInputs[participantId]||(KO.guestInputs[participantId]=blankInput());
     var inp=m.input||{};
-    koGuestInput.mx=clamp(+inp.mx||0,-1,1); koGuestInput.my=clamp(+inp.my||0,-1,1);
-    koGuestInput.aim=(inp.aim==null?null:+inp.aim);
-    koGuestInput.aiming=!!inp.aiming;
-    koGuestInput.ultAiming=!!inp.ultAiming;
-    koGuestInput.gadgetAiming=!!inp.gadgetAiming;
-    koGuestInput.pcAim=!!inp.pcAim;
-    koGuestInput.aimDist=clamp(+inp.aimDist||0,0,2400);
-    if(inp.fire) koGuestInput.fire=true;
-    if(inp.ult) koGuestInput.ult=true;
-    if(inp.autoFire) koGuestInput.autoFire=true;
-    if(inp.autoUlt) koGuestInput.autoUlt=true;
-    if(inp.gadget) koGuestInput.gadget=true;
-    if(inp.hyper) koGuestInput.hyper=true;
+    gi.mx=clamp(+inp.mx||0,-1,1); gi.my=clamp(+inp.my||0,-1,1);
+    gi.aim=(inp.aim==null?null:+inp.aim);
+    gi.aiming=!!inp.aiming; gi.ultAiming=!!inp.ultAiming; gi.gadgetAiming=!!inp.gadgetAiming;
+    gi.pcAim=!!inp.pcAim; gi.aimDist=clamp(+inp.aimDist||0,0,4000);
+    if(inp.fire) gi.fire=true;
+    if(inp.ult) gi.ult=true;
+    if(inp.autoFire) gi.autoFire=true;
+    if(inp.autoUlt) gi.autoUlt=true;
+    if(inp.gadget) gi.gadget=true;
+    if(inp.hyper) gi.hyper=true;
     return;
   }
-  if(m.k==="ko-rematch"){ if(KO&&KO.over&&koNet.guestChar) startHostMatch(); return; }
-  if(m.k==="ko-quit"){ koPvpStatus("相手が退出しました。"); var st2=$("btn-ko-pvp-start"); if(st2) st2.disabled=true; return; }
+  if(m.k==="ko-draft-pick"){
+    if(!koDraft||!participantId) return;
+    var cur=koDraft.seq[koDraft.idx];
+    if(cur&&koDraftWho(cur)===participantId) koDraftPick(m.char,false);
+    return;
+  }
+  if(m.k==="ko-rematch"){ if(KO&&KO.over) startHostMatch(koNet.draftPicks); return; }
+  if(m.k==="ko-quit"){
+    var pt=null;
+    koNet.participants.forEach(function(x){ if(x.id===participantId) pt=x; });
+    if(pt){
+      pt.connected=false;
+      if(KO&&KO.mode==="host") KO.units.forEach(function(u){ if(u.participantId===participantId) u.disconnected=true; });
+      koPvpStatus(pt.name+" が退出しました（キャラはCPUが代行します）。");
+      koRenderPvpInfo(); koBroadcastLobby();
+    }
+    return;
+  }
 }
 function koGuestOnMsg(m){
   if(m.k==="ko-lobby"){
     koNet.hostName=m.hostName||"ホスト"; koNet.hostChar=m.hostChar; koNet.size=m.size||3;
-    koNet.guestChar=koSel.char; koNet.guestName=typeof myName==="function"?myName("ゲスト"):"ゲスト";
-    koRenderPvpInfo();
-    koPvpStatus("接続完了。ホストが対戦を開始するのを待っています…（キャラ変更はそのまま反映されます）");
+    if(m.gameMode&&KO_MODES[m.gameMode]) koSel.gameMode=m.gameMode;
+    if(m.pick) koSel.pick=m.pick;
+    koNet.participants=m.participants||[];
+    if(m.draft){ koDraft={seq:m.draft.seq,idx:m.draft.idx,picks:m.draft.picks,onDone:null}; $("ko-draft").classList.remove("hidden"); }
+    else if(koDraft&&!koGuest.active){ /* ピック完了後は開始待ち */ }
+    koSyncModeUi(); koRenderPvpInfo(); koDraftInfo();
+    koPvpStatus("接続完了。ホストが対戦を開始するのを待っています…（配置はロビーで確認できます）");
     return;
   }
   if(m.k==="ko-start"){
     KO=null;
     koSecretCpu=!!m.secretCpu;
+    if(m.gameMode) koApplyModeMap(m.gameMode);
     koGuest.active=true; koGuest.cur=null; koGuest.disp={};
-    koGuest.myId=m.myId; koGuest.size=m.size;
+    koGuest.myId=m.myId; koGuest.myTeam=m.myTeam!=null?m.myTeam:1; koGuest.size=m.size;
     koEnterBattle();
     return;
   }
   if(m.k==="ko-snap"){
+    if(m.gameMode&&m.gameMode!==KO_GAME_MODE) koApplyModeMap(m.gameMode);
+    if(m.brokenWalls) koRefreshWalls(m.brokenWalls);
     koGuest.cur=m; koGuest.recvAt=performance.now();
     var lg=$("ko-log"); if(lg&&m.log) lg.textContent=m.log.join("\n");
     return;
   }
   if(m.k==="ko-hostquit"){
     if(koGuest.active&&koGuest.cur&&!koGuest.cur.over){
-      koGuest.cur.over=true; koGuest.cur.winner=1; koGuest.cur.reason="ホストが退出しました";
+      koGuest.cur.over=true; koGuest.cur.winner=1-koGuest.myTeam; koGuest.cur.reason="ホストが退出しました";
     }
     return;
   }
 }
-function startHostMatch(){
+function startHostMatch(draftPicks){
+  if(koSel.pick==="draft"&&!draftPicks){
+    koStartDraft(function(picks){ koNet.draftPicks=picks; startHostMatch(picks); });
+    koBroadcastLobby();
+    return;
+  }
   koSecretCpu=koSecretCodeMatches();
-  var built=buildPicks(koNet.size,koNet.hostChar||koSel.char,koNet.guestChar,koSecretCpu,koNet.guestSecretCpu);
-  createMatch({size:koNet.size,mode:"host",myTeam:0,myId:1,picks:built.picks,controls:built.controls,names:built.names});
-  koSend({k:"ko-start",size:koNet.size,myId:koNet.size+1,secretCpu:koNet.guestSecretCpu});
+  // ホスト参加者を更新
+  var host=koNet.participants.filter(function(x){return x.id==="host";})[0];
+  if(!host){
+    host={id:"host",name:koNet.hostName||"ホスト",char:koSel.char,team:0,slot:0,secretCpu:koSecretCpu,control:"human-local",connected:true};
+    koNet.participants.unshift(host);
+  }
+  host.char=koSel.char; host.secretCpu=koSecretCpu; host.control="human-local"; host.connected=true;
+  if(koSel.gameMode==="royale") koNet.participants.forEach(function(x,i){ x.team=i; });
+  var built=koBuildUnits(koNet.participants,draftPicks);
+  createMatch({size:built.size,mode:"host",gameMode:koSel.gameMode,myTeam:built.myTeam,myId:built.myId,
+    units:built.units,countTime:5,participants:koNet.participants});
+  KO.guestInputs={};
+  koNet.participants.forEach(function(pt){
+    if(pt.id==="host") return;
+    var unit=null;
+    KO.units.forEach(function(u){ if(u.participantId===pt.id) unit=u; });
+    if(unit) koSend({k:"ko-start",size:KO.size,myId:unit.id,myTeam:unit.team,gameMode:KO.gameMode,secretCpu:pt.secretCpu},pt.id);
+  });
   koEnterBattle();
   koHostSendSnap();
 }
@@ -13408,19 +14696,34 @@ function koUnitSnap(u){
     awakenUntil:u.awakenUntil,phaseUntil:u.phaseUntil,slowUntil:u.slowUntil,
     butterfly:!!u.butterfly,ultCharges:u.ultCharges||0,flowerPending:!!u.flowerPending,
     charmUntil:u.charmUntil||0,isGirlfriend:!!u.isGirlfriend,isSoldier:!!u.isSoldier,ownerId:u.ownerId||0,invisUntil:u.invisUntil||0,dashKind:u.dash?u.dash.kind:null,
+    level:u.level||1,cubes:u.cubes||0,bassistUntil:u.bassistUntil||0,higaAuraUntil:u.higaAuraUntil||0,
+    minaZoneUntil:u.minaZoneUntil||0,minaZoneHyper:!!u.minaZoneHyper,invulnUntil:u.invulnUntil||0,dmgCutUntil:u.dmgCutUntil||0,
+    isMinion:!!u.isMinion,isStructure:!!u.isStructure,isMonster:!!u.isMonster,structKind:u.structKind||"",lane:u.lane||0,
+    respawnAt:u.respawnAt||0,disconnected:!!u.disconnected,
     res:u.res?{k:u.res.k,d:u.res.d,dmg:Math.round(u.res.dmg),heal:Math.round(u.res.heal),taken:Math.round(u.res.taken)}:{k:0,d:0,dmg:0,heal:0,taken:0}};
 }
-function koHostSendSnap(){
+function koHostSendSnap(onlyParticipantId){
   if(!KO||KO.mode!=="host") return;
-  koSend({k:"ko-snap",t:KO.t,phase:KO.phase,round:KO.round,score:KO.score.slice(),timer:KO.timer,gas:koGasProgress(KO.timer),
+  var base={k:"ko-snap",t:KO.t,phase:KO.phase,phaseT:KO.phaseT,round:KO.round,score:KO.score.slice(),timer:KO.timer,
+    gas:koGasProgress(KO.timer),gameMode:KO.gameMode,deaths:KO.deaths,
     banner:KO.banner,over:KO.over,winner:KO.winner,reason:KO.reason,size:KO.size,
     units:KO.units.map(koUnitSnap),
     projectiles:KO.projectiles.map(function(p){ return {id:p.id,x:Math.round(p.x),y:Math.round(p.y),team:p.team,kind:p.kind,bounces:p.bounces||0,ownerId:p.ownerId||0,phase:p.phase||null}; }),
     flowers:KO.flowers.map(function(f){ return {x:Math.round(f.x),y:Math.round(f.y),team:f.team,ownerId:f.ownerId}; }),
+    cubes:(KO.cubes||[]).map(function(c){ return {x:Math.round(c.x),y:Math.round(c.y),n:c.n}; }),
+    brokenWalls:KO.brokenWalls||{},
     mines:KO.mines.map(function(m){ return {x:Math.round(m.x),y:Math.round(m.y),team:m.team,triggerAt:m.triggerAt}; }),
     signals:(KO.signals||[]).map(function(sg){ return {x:Math.round(sg.x),y:Math.round(sg.y),team:sg.team,until:sg.until}; }),
     ghosts:KO.ghosts.slice(-30),effects:KO.effects.slice(-16),
-    floats:KO.floats.slice(-14),log:koLogLines.slice(0,8)});
+    floats:KO.floats.slice(-14),log:koLogLines.slice(0,8)};
+  Object.keys(koNet.conns).forEach(function(pid){
+    if(onlyParticipantId&&pid!==onlyParticipantId) return;
+    var unit=null;
+    KO.units.forEach(function(u){ if(u.participantId===pid) unit=u; });
+    var msg={}; for(var k in base) msg[k]=base[k];
+    msg.myId=unit?unit.id:0; msg.myTeam=unit?unit.team:1;
+    koSend(msg,pid);
+  });
 }
 function koSendGuestInput(){
   if(!koGuest.active||koSecretCpu) return;
@@ -13443,33 +14746,34 @@ function koGuestRenderState(){
     else { d.x+=(u.x-d.x)*0.42; d.y+=(u.y-d.y)*0.42; }
   });
   Object.keys(koGuest.disp).forEach(function(id){ if(!seen[id]) delete koGuest.disp[id]; });
-  return {mode:"guest",size:s.size,myTeam:1,myId:koGuest.myId,phase:s.phase,round:s.round,
-    score:s.score,timer:s.timer,gas:(typeof s.gas==="number"?s.gas:koGasProgress(s.timer)),banner:s.banner,over:s.over,winner:s.winner,reason:s.reason,now:now,
+  return {mode:"guest",gameMode:s.gameMode||"knockout",size:s.size,myTeam:s.myTeam!=null?s.myTeam:koGuest.myTeam,
+    myId:s.myId||koGuest.myId,phase:s.phase,phaseT:Math.max(0,(s.phaseT||0)-(now-s.t)),round:s.round,
+    score:s.score,deaths:s.deaths||{},timer:s.timer,gas:(typeof s.gas==="number"?s.gas:koGasProgress(s.timer)),
+    banner:s.banner,over:s.over,winner:s.winner,reason:s.reason,now:now,brokenWalls:s.brokenWalls||{},
     units:s.units.map(function(u){
       var c={}; for(var k in u) c[k]=u[k];
       var d=koGuest.disp[u.id]; if(d){ c.x=d.x; c.y=d.y; }
       return c;
     }),
-    projectiles:s.projectiles||[],floats:s.floats||[],mines:s.mines||[],signals:s.signals||[],ghosts:s.ghosts||[],effects:s.effects||[],flowers:s.flowers||[]};
+    projectiles:s.projectiles||[],floats:s.floats||[],mines:s.mines||[],signals:s.signals||[],
+    ghosts:s.ghosts||[],effects:s.effects||[],flowers:s.flowers||[],cubes:s.cubes||[]};
 }
 function koCreateRoom(){
   if(typeof Peer==="undefined"){ koPvpStatus("通信ライブラリ（PeerJS）を読み込めませんでした。ページを再読み込みしてください。"); return; }
   koCleanupNet();
   var inp=$("ko-host-code"), code=(inp?inp.value.trim().toLowerCase():"")||koGenCode();
   if(!koValidCode(code)){ koPvpStatus("ルームコードは4〜16文字の半角英数字（-と_も可）で入力してください。"); return; }
-  koNet.isHost=true; koNet.code=code; koNet.size=koSel.size;
+  koNet.isHost=true; koNet.code=code; koNet.size=koSel.size; koNet.connected=true;
   koNet.hostChar=koSel.char; koNet.guestChar=null;
   koNet.hostName=typeof myName==="function"?myName("ホスト"):"ホスト";
+  koNet.participants=[{id:"host",name:koNet.hostName,char:koSel.char,team:0,slot:0,secretCpu:koSecretCodeMatches(),control:"human-local",connected:true}];
   $("ko-room-code").textContent=code;
   $("ko-pvp-room").classList.remove("hidden");
-  var st=$("btn-ko-pvp-start"); st.classList.remove("hidden"); st.disabled=true;
+  var st=$("btn-ko-pvp-start"); st.classList.remove("hidden"); st.disabled=false;
   koRenderPvpInfo();
-  koPvpStatus("ルームを作成しました。このコードを相手に伝えてください。");
+  koPvpStatus("ルームを作成しました。このコードを相手に伝えてください（参加者はロビーで配置変更できます）。");
   koNet.peer=new Peer("tegaki-knockout-"+code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
-  koNet.peer.on("connection",function(conn){
-    if(koNet.conn){ try{conn.close();}catch(e){} return; }
-    koNet.conn=conn; koSetupConn(conn,true);
-  });
+  koNet.peer.on("connection",function(conn){ koSetupConn(conn,true); });
   koNet.peer.on("error",function(err){ koPvpStatus("接続エラー（"+err.type+"）。コードが使用中の場合は別のコードにしてください。"); });
 }
 function koJoinRoom(){
@@ -13501,10 +14805,29 @@ function koLeaveBattle(toSetup){
 }
 
 /* ---------- 設定画面・配線 ---------- */
+var KO_MODE_DESC={
+  knockout:"相手チーム全滅で1ラウンド、2ラウンド先取（1ラウンド2分・毒ガスあり）。",
+  loop:"ノックループ：死んだら3秒で復活。どちらかのチームが合計20デスしたら終了（試合3分・毒ガスなし・マップは真平で障害物・水面・草むらなし）。3分経過時はデスの少ない側の勝ち。",
+  royale:"バトルロワイヤル：8人全員敵同士、最後の1人が勝ち（3分・毒ガスあり）。マップは正方形で面積は通常の9倍。パワーキューブを拾うとHP・ATK・DFDが1個で+10%（10個で2倍）。倒した敵はキューブを落とす。",
+  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）参照の5対5。3レーン・タワー・インヒビター・ネクサス・川・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。"
+};
+function koSyncModeUi(){
+  document.querySelectorAll("[data-komode]").forEach(function(x){ x.classList.toggle("on",x.getAttribute("data-komode")===koSel.gameMode); });
+  document.querySelectorAll("[data-kopick]").forEach(function(x){ x.classList.toggle("on",x.getAttribute("data-kopick")===koSel.pick); });
+  var desc=$("ko-mode-desc"); if(desc) desc.textContent=KO_MODE_DESC[koSel.gameMode]||"";
+  var sizeSeg=$("ko-size-seg"), sizeHead=$("ko-size-head");
+  var hideSize=koSel.gameMode==="royale"||koSel.gameMode==="legend";
+  if(sizeSeg) sizeSeg.classList.toggle("hidden",hideSize);
+  if(sizeHead) sizeHead.classList.toggle("hidden",hideSize);
+  var draftEl=$("ko-draft");
+  if(draftEl) draftEl.classList.toggle("hidden",koSel.pick!=="draft"&&!koDraft);
+  if(koCharPool().indexOf(koSel.char)<0) koSel.char="takahiro";
+  koRenderCharCards();
+}
 function koRenderCharCards(){
   var grid=$("ko-char-grid"); if(!grid) return;
   grid.innerHTML="";
-  KO_CHAR_KEYS.forEach(function(k){
+  koCharPool().forEach(function(k){
     var c=KO_CHARS[k];
     var b=document.createElement("button");
     b.type="button"; b.className="ko-char-card"+(koSel.char===k?" on":"");
@@ -13515,9 +14838,24 @@ function koRenderCharCards(){
       +'<span><span class="ko-char-name">'+koEsc(koName(k))+'</span><br><span class="ko-char-role">'+c.role+'</span></span></span>'
       +'<span class="ko-char-stats">HP'+c.hp+'／ATK'+atk+'／SPD'+spd+'／DFD'+c.dfd+'<br>射程'+rng+'／射幅'+c.width+'／リロード'+(c.reloadLabel||('率'+c.reload))+'／攻撃速度'+(c.atkSpdLabel||c.atkSpd)+'／弾速'+(c.bulletLabel||(isFinite(c.bullet)?c.bullet:"∞"))+(c.chargeLabel?'<br>チャージ率'+c.chargeLabel:'')+'</span>'
 ;
+    var drafted=koDraft&&Object.keys(koDraft.picks).some(function(x){return koDraft.picks[x]===k;});
+    if(drafted){ b.disabled=true; b.style.opacity="0.45"; }
     b.onclick=function(){
+      if(koDraft){
+        var cur=koDraft.seq[koDraft.idx];
+        if(cur){
+          var who=koDraftWho(cur);
+          if(who==="player"||who==="host"){ koDraftPick(k,false); return; }
+          if(koGuest.active||(koNet.connected&&!koNet.isHost)){ koSend({k:"ko-draft-pick",char:k}); return; }
+          return;
+        }
+      }
       koSel.char=k; koRenderCharCards();
-      if(koNet.isHost){ koNet.hostChar=k; koRenderPvpInfo(); }
+      if(koNet.isHost){
+        koNet.hostChar=k;
+        koNet.participants.forEach(function(pt){ if(pt.id==="host") pt.char=k; });
+        koRenderPvpInfo(); koBroadcastLobby();
+      }
       else if(koNet.connected) koSendHello();
     };
     grid.appendChild(b);
@@ -13530,9 +14868,30 @@ function koInit(){
     b.onclick=function(){
       koSel.size=+b.getAttribute("data-kosize");
       document.querySelectorAll("[data-kosize]").forEach(function(x){ x.classList.toggle("on",x===b); });
-      if(koNet.isHost){ koNet.size=koSel.size; koRenderPvpInfo(); }
+      if(koNet.isHost){ koNet.size=koSel.size; koRenderPvpInfo(); koBroadcastLobby(); }
     };
   });
+  document.querySelectorAll("[data-komode]").forEach(function(b){
+    b.onclick=function(){
+      koSel.gameMode=b.getAttribute("data-komode");
+      koSyncModeUi();
+      if(koNet.isHost){ koNet.size=koSel.size; koRenderPvpInfo(); koBroadcastLobby(); }
+    };
+  });
+  document.querySelectorAll("[data-kopick]").forEach(function(b){
+    b.onclick=function(){
+      koSel.pick=b.getAttribute("data-kopick");
+      koSyncModeUi();
+      if(koNet.isHost) koBroadcastLobby();
+    };
+  });
+  var draftBtn=$("btn-ko-draft-start");
+  if(draftBtn) draftBtn.onclick=function(){
+    if(koNet.isHost){ startHostMatch(); return; }
+    if(koNet.connected){ koPvpStatus("ガチバ式ピックはホストが開始します。"); return; }
+    koCleanupNet();
+    koStartDraft(function(picks){ startCpuMatch(picks); });
+  };
   document.querySelectorAll("[data-kocontrol]").forEach(function(b){
     b.onclick=function(){
       koSel.control=b.getAttribute("data-kocontrol");
@@ -13542,26 +14901,26 @@ function koInit(){
         :"PC：WASDで移動し、常にマウスポインターの方向へエイムします。クリックでその方向へ通常攻撃（harukiは長押しで溜めて離して発射）、スペースで射程内の一番近い敵にオートエイム通常攻撃。Eキーを押している間はガジェットをマウスポインターの方向または場所へエイムし、離すと発動します。Rキーを押している間はスキル（ウルト）をマウスポインターの方向または場所へエイムし、離すと発動します（突進系はマウス位置までの距離、takahashiはマウス位置へテレポート）。Fキーでハイチャーです。Qのオートエイムウルトと右クリックのウルトも使えます。cotaはRでマウスポインターの場所へ蝶ダッシュします（花があるラウンドの初回は花の場所へ飛んで回収します）。";
     };
   });
-  koRenderCharCards();
+  koSyncModeUi();
   var secretEl=$("ko-secret-code");
   if(secretEl) secretEl.addEventListener("input",function(){
     koUpdateSecretNote();
     if(koNet.connected&&!koNet.isHost) koSendHello(); // ゲストの秘密コード状態をホストへ同期
   });
   koUpdateSecretNote();
-  $("btn-ko-cpu").onclick=startCpuMatch;
+  $("btn-ko-cpu").onclick=function(){ startCpuMatch(); };
   $("btn-ko-setup-back").onclick=function(){ koCleanupNet(); koShow("view-home"); };
   $("btn-ko-create").onclick=koCreateRoom;
   $("btn-ko-join").onclick=koJoinRoom;
-  $("btn-ko-pvp-start").onclick=function(){ if(koNet.isHost&&koNet.guestChar) startHostMatch(); };
+  $("btn-ko-pvp-start").onclick=function(){ if(koNet.isHost) startHostMatch(koNet.draftPicks); };
   $("btn-ko-pvp-leave").onclick=function(){
     koCleanupNet(); $("ko-pvp-room").classList.add("hidden"); koPvpStatus("退出しました。");
   };
   $("btn-ko-quit").onclick=function(){ koLeaveBattle(true); };
   $("btn-ko-rematch").onclick=function(){
     if(koGuest.active){ koSend({k:"ko-rematch"}); var rb=$("btn-ko-rematch"); rb.disabled=true; rb.textContent="再戦リクエスト済み"; $("ko-res-detail").textContent="ホストに再戦をリクエストしました。ホストが再戦を始めると新しい試合が始まります。"; return; }
-    if(KO&&KO.mode==="host"){ if(koNet.guestChar) startHostMatch(); return; }
-    startCpuMatch();
+    if(KO&&KO.mode==="host"){ startHostMatch(koNet.draftPicks); return; }
+    startCpuMatch(koSel.pick==="draft"?{}:null);
   };
   $("btn-ko-res-setup").onclick=function(){ koLeaveBattle(true); };
   $("btn-ko-res-home").onclick=function(){ koLeaveBattle(false); };
@@ -13570,14 +14929,18 @@ function koInit(){
 koInit();
 
 /* テスト用フック */
-window.KO_TEST={version:1,cfg:KO_CFG,chars:KO_CHARS,walls:KO_WALLS,water:KO_WATER,bushes:KO_BUSHES,
+window.KO_TEST={version:2,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
+  get walls(){ return KO_WALLS; }, get water(){ return KO_WATER; }, get bushes(){ return KO_BUSHES; },
+  get net(){ return koNet; }, get draft(){ return koDraft; },
   get state(){ return KO; }, get guest(){ return koGuest; }, get sel(){ return koSel; }, get secretCpu(){ return koSecretCpu; },
   startCpu:function(opts){
     opts=opts||{};
     if(opts.size) koSel.size=opts.size;
     if(opts.char) koSel.char=opts.char;
     if(opts.control) koSel.control=opts.control;
-    startCpuMatch();
+    if(opts.gameMode) koSel.gameMode=opts.gameMode;
+    if(opts.pick) koSel.pick=opts.pick;
+    startCpuMatch(opts.draftPicks||(koSel.pick==="draft"?{}:null));
     return KO;
   },
   createMatch:createMatch, step:stepMatch,
