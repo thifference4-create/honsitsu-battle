@@ -1390,7 +1390,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月20日（最新）</p>
+      <p class="update-date">2026年12月21日（最新）</p>
+      <ul class="update-list">
+        <li><strong>レジェンダリア：水面を全部なくしました</strong>：レジェンダリアのマップから水面（移動制限のある水の地形）を全部なくしました。川は左上から右下への対角の地形として見た目だけ残り、誰でも歩いて渡れます（水面を渡れるキャラの制限はレジェンダリアでは関係ありません）。他のモードの水面は従来どおりです。</li>
+        <li><strong>レジェンダリア：タワーを固定し、HPを2倍にしました</strong>：すべてのタワー（各レーンの外側・内側・インヒビタータワーとネクサスタワー2基、計11基）が配置位置に固定され、ノックバック・吹き飛ばし・押し合いで動かなくなりました。タワーのHPは26000→52000（2倍）になりました。インヒビターとネクサスのHPは変わりません。</li>
+        <li><strong>レジェンダリア：LoLのマップを調べて壁を実装しました</strong>：リーグ・オブ・レジェンドのサモナーズリフトの配置（正方形マップ、青陣営は左下・赤陣営は右上、トップは左辺→上辺、ボットは下辺→右辺、ミッドは対角線、川は左上→右下の対角でバロンピットが上側・ドラゴンピットが下側、ジャングルは川とレーンで4分割）に沿って、固定配置の壁を実装しました。ジャングルではバフキャンプを囲む壁・レーンとジャングルの境界壁・狭い入口（チョークポイント）、川沿いにはバロン／ドラゴンピットの壁（川側に開口）、基地は弧状の壁で囲まれ、レーンの出入口は開いたまま、弧の途中には自陣だけ通れるゲート（青／赤で色分け表示）があります。草むらもレーン沿い・川沿い・ピット脇などに固定配置しました。壁は移動と弾を遮ります（壁貫通キャラ・スキルは従来どおり。基地の弧状壁とゲートはHigashisuのウルトでも壊れません）。ミニオンとCPUは壁を回り込む経路探索で移動するので、壁で詰まることはありません。ミニマップにも壁とゲートが表示されます。フレンドバトルでも同じマップです。</li>
+        <li><strong>レジェンダリア：Kochiの影の兵士は最大6体まで</strong>：レジェンダリアでは、Kochiのウルトで出せる影の兵士（盾兵・弓兵・剣兵・暗報者）が、ウルトを繰り返すたびに増えていき、生存中最大6体までになりました。ハイチャーウルトで4人呼ぶ時も合計6体が上限です。上限に達している時はウルトを消費しません。他のモードのKochiは従来どおりです。</li>
+      </ul>
+      <p class="update-date">2026年12月20日</p>
       <ul class="update-list">
         <li><strong>バトルロワイヤル／レジェンダリア：ミニマップを追加</strong>：画面右上に小さなマップが表示されるようになりました。自分は金色（白い輪）、味方は青、敵は赤で表示され、敵は本画面で見えている敵だけが表示されます（草むらや透明で見えていない敵は出ません）。バトルロワイヤルでは毒ガスの範囲（安全地帯の外側が緑）とパワーキューブ（紫のひし形）も表示されます。レジェンダリアでは3レーン・川・タワー（四角）・インヒビターとネクサス（ひし形、壊れた建造物は灰色の×）・ミニオン（小さい点）・バフ／ドラゴン／バロンも表示されます。白い枠は今画面に映っている範囲です。フレンドバトルでも同じように表示されます。</li>
         <li><strong>ノックアウト：koshiiの6弾をバースト射撃に変更</strong>：koshiiの通常攻撃は、6弾が同時に出るのではなく、連続した6弾（0.08秒間隔のバースト射撃）になりました。1弾あたりのダメージ1/5（合計は従来の1.2倍相当）や、各弾が壁で反射して射程+250・与ダメージ+10%（累積可）になる点は変わりません。</li>
@@ -8746,7 +8753,7 @@ var KO_CHARS={
   okzk_gf:{role:"彼女（NPC）",hp:5600,atk:1700,spd:1100,dfd:1000,range:1000,width:2000,reload:1.25,atkSpd:1080,bullet:1200,gadgetCd:9999,charge:0,chargeLabel:"なし",
     desc:"OKZKのウルトで召喚される彼女（NPC）。射程1000／射幅2000。"},
   kochi:{role:"コントローラー",hp:6600,atk:2300,spd:1250,dfd:1200,range:950,width:1700,reload:1.25,atkSpd:1200,bullet:1600,gadgetCd:20,waterWalk:true,charge:2.5,chargeLabel:"2.5",
-    desc:"水面を渡れる。ウルト（非エイム型）：盾兵・弓兵・剣兵・暗報者のうちランダムに一体を身近に呼ぶ（CPU操作・アイコンは通常より30%小さい）。盾兵は通常攻撃できないが盾を向けた方向から来る長方形判定の攻撃をすべて無効化して弾を打ち消し、Kochiのダメージの60%を身代わりする。弓兵は壁を貫通し半径500以内の草むらが見える。剣兵は半円状攻撃（射程1350・半径202.5・中心角135度）で当たった相手を10ノックバックする。暗報者は半円状攻撃で半径200以内に敵がいない時透明になる。ハイチャー中は通常攻撃でダメージを与えると0.5秒間透明になり、ウルトで兵隊を4人とも呼び出す。ガジェット（20秒）：信号機を設置し、その半径300以内の敵は5秒間スキル（ウルト）を使うことができない。"},
+    desc:"水面を渡れる。ウルト（非エイム型）：盾兵・弓兵・剣兵・暗報者のうちランダムに一体を身近に呼ぶ（CPU操作・アイコンは通常より30%小さい）。盾兵は通常攻撃できないが盾を向けた方向から来る長方形判定の攻撃をすべて無効化して弾を打ち消し、Kochiのダメージの60%を身代わりする。弓兵は壁を貫通し半径500以内の草むらが見える。剣兵は半円状攻撃（射程1350・半径202.5・中心角135度）で当たった相手を10ノックバックする。暗報者は半円状攻撃で半径200以内に敵がいない時透明になる。ハイチャー中は通常攻撃でダメージを与えると0.5秒間透明になり、ウルトで兵隊を4人とも呼び出す。ガジェット（20秒）：信号機を設置し、その半径300以内の敵は5秒間スキル（ウルト）を使うことができない。レジェンダリアでは影の兵士はウルトを繰り返すと増えていき、最大6体まで（上限時はウルトを消費しない）。"},
   kochi_shield:{role:"盾兵（NPC）",hp:6000,atk:0,spd:900,dfd:10000,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,
     desc:"Kochiのウルトで呼ばれる盾兵（NPC）。通常攻撃はできないが、盾を向けた方向から来る射程が長方形の攻撃をすべて無効化し弾を打ち消す。Kochiのダメージの60%を身代わりする。"},
   kochi_bow:{role:"弓兵（NPC）",hp:4800,atk:2000,spd:500,dfd:1000,range:2500,width:1000,reload:1,atkSpd:800,bullet:2000,gadgetCd:9999,charge:0,chargeLabel:"なし",wallPierceOnly:true,
@@ -8766,7 +8773,7 @@ var KO_CHARS={
   lg_minion_melee:{role:"近接ミニオン",hp:1800,atk:420,spd:820,dfd:600,range:260,width:900,reload:1,atkSpd:900,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,desc:"レーンを進む近接ミニオン。"},
   lg_minion_caster:{role:"遠隔ミニオン",hp:1300,atk:520,spd:820,dfd:400,range:780,width:900,reload:1,atkSpd:850,bullet:1200,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"レーンを進む遠隔ミニオン。"},
   lg_minion_siege:{role:"砲撃ミニオン",hp:4200,atk:900,spd:760,dfd:900,range:980,width:1100,reload:1,atkSpd:550,bullet:1000,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"建造物に強い砲撃ミニオン。"},
-  lg_tower:{role:"タワー",hp:26000,atk:1500,spd:0,dfd:1600,range:1150,width:1600,reload:1,atkSpd:750,bullet:1700,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"レーンを守るタワー。"},
+  lg_tower:{role:"タワー",hp:52000,atk:1500,spd:0,dfd:1600,range:1150,width:1600,reload:1,atkSpd:750,bullet:1700,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"レーンを守るタワー（HP52000・固定で動かない）。"},
   lg_inhibitor:{role:"インヒビター",hp:18000,atk:0,spd:0,dfd:1200,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,desc:"破壊されると相手にスーパーミニオンが出る。"},
   lg_nexus:{role:"ネクサス",hp:32000,atk:0,spd:0,dfd:1400,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,desc:"破壊で勝利。"},
   lg_buff:{role:"バフモンスター",hp:9000,atk:800,spd:700,dfd:900,range:420,width:1000,reload:1,atkSpd:800,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,desc:"倒すとバフと経験値を得る。"},
@@ -8869,22 +8876,63 @@ function koApplyModeMap(mode){
     bush.push({x:m.mapW/2-430,y:m.mapH/2-430,w:860,h:860});
     KO_WALLS_ALL=walls; KO_WATER=water; KO_BUSHES=bush;
   } else if(KO_GAME_MODE==="legend"){
-    // LoLサモナーズリフト参照：正方形、川は対角線、ジャングルに壁・草むら
-    var rnd2=koSeeded(777), walls2=[],water2=[],bush2=[];
-    for(var t=0;t<=12;t++){ var cx=650+t*(7700/12), cy=8350-t*(7700/12); water2.push({x:cx-330,y:cy-330,w:660,h:660}); }
-    for(var a=0;a<34;a++){
-      var x=900+rnd2()*7200,y=900+rnd2()*7200;
-      if(Math.abs(x+y-9000)<760) continue; // 川
-      if(Math.abs(x-y)<620) continue; // ミッドレーン
-      if(x<1500||x>7500||y<1500||y>7500) continue; // サイドレーン沿い
-      walls2.push({x:x,y:y,w:220+rnd2()*380,h:180+rnd2()*320});
-    }
-    for(var b=0;b<26;b++){
-      var bx=1000+rnd2()*7000,by=1000+rnd2()*7000;
-      if(Math.abs(bx-by)<520) continue;
-      bush2.push({x:bx,y:by,w:300+rnd2()*360,h:240+rnd2()*300});
-    }
-    KO_WALLS_ALL=walls2; KO_WATER=water2; KO_BUSHES=bush2;
+    /* LoLサモナーズリフト参照の固定マップ（9000×9000、青=左下・赤=右上）。
+       トップ=左辺→上辺、ボット=下辺→右辺、ミッド=対角線、川=左上→右下の対角（歩ける地形で水面判定なし）。
+       壁は青陣営側を定義し、対角線（xとyの入れ替え）で赤側へ反転する（レーンはそのまま、陣営が入れ替わる）。
+       ジャングルは川とレーンで4分割され、キャンプを囲む壁・レーン境界壁・狭い入口（チョーク）を作る。
+       基地は弧状の壁で囲み、レーンの出入口は開けて、弧の途中には自陣だけ通れるゲート（gateTeam）を置く。
+       バロンピットは川の上側、ドラゴンピットは下側で、どちらも川側に開口する。壁は移動と弾を遮る。 */
+    var W2=function(x,y,w,h,gate,base){ var r={x:x,y:y,w:w,h:h}; if(gate!=null) r.gateTeam=gate; if(base) r.base=true; return r; };
+    var blueWalls=[
+      // トップ側ジャングル：トップレーン東側の境界壁（入口は外側タワー付近 y3300〜4100）
+      W2(1250,1700,180,1600), W2(1250,4100,180,1300),
+      // 上辺レーン南側の境界壁（角と川側に入口）
+      W2(2300,1250,1600,180),
+      // 青バフ（2400,5600）を囲む壁（東向き開口）
+      W2(2000,5120,800,160), W2(2000,5920,600,160), W2(2000,5280,160,640),
+      // ウルフ付近のL字壁（バフとミッドの間のチョーク）
+      W2(3300,4300,650,180), W2(3300,4480,180,620),
+      // ミッドレーン北側の境界壁
+      W2(2900,4850,600,180),
+      // ボット側ジャングル：赤バフ（3400,7000）を囲む壁（北向き開口）
+      W2(2950,7480,900,180), W2(2950,6680,180,800), W2(3670,6680,180,800),
+      // クルーグ付近の壁（基地東側）
+      W2(2620,7720,180,280),
+      // ボットレーン北側の境界壁
+      W2(4300,7500,650,180),
+      // ラプター付近の壁（ミッド南側）
+      W2(4300,5900,650,180), W2(4770,6080,180,620),
+      // 基地の弧状壁（レーン出入口は開口、弧の途中に青だけ通れるゲート2つ）
+      W2(180,6550,380,180,null,true), W2(960,6550,220,180,null,true),
+      W2(1180,6550,320,180,0,true),
+      W2(1500,6730,180,240,null,true),
+      W2(2220,6970,180,480,null,true),
+      W2(2220,7450,180,440,0,true),
+      W2(2220,8590,180,230,null,true)
+    ];
+    var pitWalls=[
+      // バロンピット（3060,3060）：川側（南東）に開口
+      W2(2400,2380,1320,180), W2(2400,2560,180,820), W2(3540,2560,180,460), W2(2400,3380,500,180),
+      // ドラゴンピット（5940,5940）：川側（北西）に開口
+      W2(5280,6440,1320,180), W2(6420,5620,180,820), W2(5280,5980,180,460), W2(6100,5440,500,180)
+    ];
+    var walls2=blueWalls.slice();
+    blueWalls.forEach(function(w){ walls2.push(W2(w.y,w.x,w.h,w.w,w.gateTeam!=null?1-w.gateTeam:null,w.base)); });
+    walls2=walls2.concat(pitWalls);
+    var blueBush=[
+      {x:150,y:2500,w:240,h:650},{x:150,y:4400,w:240,h:650},       // トップレーンの草むら
+      {x:2500,y:8610,w:650,h:240},{x:4400,y:8610,w:650,h:240},     // ボットレーンの草むら
+      {x:1150,y:3450,w:500,h:400},                                  // トップ外側タワー付近（トライブッシュ）
+      {x:3950,y:7000,w:500,h:500},                                  // ボット側ジャングル入口
+      {x:3600,y:4700,w:600,h:400},                                  // ミッド脇の川ブッシュ
+      {x:2900,y:5300,w:500,h:400},                                  // 青バフ開口の草むら
+      {x:4950,y:5450,w:500,h:400},                                  // ドラゴンピット脇
+      {x:3550,y:3150,w:500,h:400},                                  // バロンピット脇
+      {x:4500,y:6400,w:500,h:400}                                   // ボット側ジャングル
+    ];
+    var bush2=blueBush.slice();
+    blueBush.forEach(function(r){ bush2.push({x:r.y,y:r.x,w:r.h,h:r.w}); });
+    KO_WALLS_ALL=walls2; KO_WATER=[]; KO_BUSHES=bush2; // 水面は全部なし（川は歩ける地形として描画のみ）
   }
   KO_WALLS=KO_WALLS_ALL.slice();
   if(typeof KO_BANK_FACES!=="undefined") KO_BANK_FACES=null;
@@ -8897,6 +8945,16 @@ function koRefreshWalls(brokenOverride){
 function inRect(x,y,r,pad){ pad=pad||0; return x>=r.x-pad&&x<=r.x+r.w+pad&&y>=r.y-pad&&y<=r.y+r.h+pad; }
 function inAny(x,y,list,pad){ for(var i=0;i<list.length;i++) if(inRect(x,y,list[i],pad)) return true; return false; }
 function koInBush(x,y){ return inAny(x,y,KO_BUSHES,0); }
+/* 壁判定：レジェンダリアの基地ゲート（gateTeam）は自陣だけ通れる（移動・弾・見通しとも）。
+   team未指定の場合はゲートも壁として扱う。 */
+function koWallAt(x,y,pad,team){
+  pad=pad||0;
+  for(var i=0;i<KO_WALLS.length;i++){ var w=KO_WALLS[i];
+    if(w.gateTeam!=null&&team!=null&&w.gateTeam===team) continue;
+    if(x>=w.x-pad&&x<=w.x+w.w+pad&&y>=w.y-pad&&y<=w.y+w.h+pad) return true;
+  }
+  return false;
+}
 function koBlocked(x,y,u){
   var r=KO_CFG.unitR*0.72;
   if(x<r||x>KO_CFG.mapW-r||y<r||y>KO_CFG.mapH-r) return true;
@@ -8905,16 +8963,83 @@ function koBlocked(x,y,u){
   if(u&&u.butterfly) return false; // cota蝶状態（ダッシュ／ハイチャー自動蝶）は壁貫通
   var wallPierce=u&&(u.key==="takahiro"&&u.yamatoUntil>KO.t&&u.hyperUntil>KO.t);
   // 障害物の中にいる場合は脱出できるよう移動を許可する（ayumuの効果終了時など）
-  var inside=u&&(inAny(u.x,u.y,KO_WALLS,r)||inAny(u.x,u.y,KO_WATER,r));
+  var inside=u&&(koWallAt(u.x,u.y,r,u.team)||inAny(u.x,u.y,KO_WATER,r));
   if(inside) return false;
-  if(!wallPierce&&inAny(x,y,KO_WALLS,r)) return true;
+  if(!wallPierce&&koWallAt(x,y,r,u?u.team:null)) return true;
   if(!(u&&KO_CHARS[u.key].waterWalk)&&inAny(x,y,KO_WATER,r)) return true;
   return false;
 }
-function koLosBlocked(x1,y1,x2,y2){
+function koLosBlocked(x1,y1,x2,y2,team){
   var d=dist(x1,y1,x2,y2), steps=Math.max(1,Math.floor(d/36));
-  for(var i=1;i<steps;i++){ var t=i/steps; if(inAny(x1+(x2-x1)*t,y1+(y2-y1)*t,KO_WALLS,4)) return true; }
+  for(var i=1;i<steps;i++){ var t=i/steps; if(koWallAt(x1+(x2-x1)*t,y1+(y2-y1)*t,4,team)) return true; }
   return false;
+}
+/* レジェンダリアの経路探索：壁で直線が塞がれている時、格子BFSで回り道の方向を返す（CPU・ミニオン・モンスター用）。
+   目的地セルごとの距離場をキャッシュする。自陣ゲートは通れるものとして扱う。 */
+function koNavDir(u,tx,ty){
+  if(!KO||KO.gameMode!=="legend") return null;
+  var CS=180,N=Math.ceil(KO_CFG.mapW/CS);
+  var tcx=clamp(Math.floor(tx/CS),0,N-1), tcy=clamp(Math.floor(ty/CS),0,N-1);
+  var ucx=clamp(Math.floor(u.x/CS),0,N-1), ucy=clamp(Math.floor(u.y/CS),0,N-1);
+  if(ucx===tcx&&ucy===tcy) return null;
+  KO._nav=KO._nav||{};
+  var key=u.team+":"+tcx+":"+tcy, field=KO._nav[key];
+  if(!field){
+    if(Object.keys(KO._nav).length>14) KO._nav={};
+    field=new Array(N*N).fill(-1);
+    var q=[tcx+tcy*N]; field[tcx+tcy*N]=0;
+    for(var qi=0;qi<q.length;qi++){
+      var cur=q[qi], cx=cur%N, cy=Math.floor(cur/N);
+      var dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+      for(var di=0;di<4;di++){
+        var nx=cx+dirs[di][0], ny=cy+dirs[di][1];
+        if(nx<0||ny<0||nx>=N||ny>=N||field[nx+ny*N]>=0) continue;
+        if(koWallAt(nx*CS+CS/2,ny*CS+CS/2,34,u.team)) continue;
+        field[nx+ny*N]=field[cur]+1; q.push(nx+ny*N);
+      }
+    }
+    KO._nav[key]=field;
+  }
+  var curD=field[ucx+ucy*N];
+  if(curD<0){
+    // 自分が壁際セルにいる場合は、到達可能な隣セルへ寄せる
+    var bestA=null,bestAD=1e18;
+    [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(dd){
+      var nx=ucx+dd[0],ny=ucy+dd[1];
+      if(nx<0||ny<0||nx>=N||ny>=N) return;
+      var fd=field[nx+ny*N];
+      if(fd>=0&&fd<bestAD){ bestAD=fd; bestA={x:nx*CS+CS/2,y:ny*CS+CS/2}; }
+    });
+    if(!bestA) return null;
+    var adx=bestA.x-u.x, ady=bestA.y-u.y, adl=Math.sqrt(adx*adx+ady*ady)||1;
+    return {x:adx/adl,y:ady/adl};
+  }
+  if(curD===0) return null;
+  var best=null,bestD=curD;
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(dd){
+    var nx=ucx+dd[0],ny=ucy+dd[1];
+    if(nx<0||ny<0||nx>=N||ny>=N) return;
+    var fd=field[nx+ny*N];
+    if(fd>=0&&fd<bestD){ bestD=fd; best={x:nx*CS+CS/2,y:ny*CS+CS/2}; }
+  });
+  if(!best) return null;
+  var dx=best.x-u.x, dy=best.y-u.y, dl=Math.sqrt(dx*dx+dy*dy)||1;
+  return {x:dx/dl,y:dy/dl};
+}
+/* NPC（ミニオン・モンスター）が壁に当たったら横へ滑って回り込む */
+function koSteerAround(u,input){
+  if(!(input.mx||input.my)) return input;
+  var probe=150;
+  if(!koBlocked(u.x+input.mx*probe,u.y+input.my*probe,u)) return input;
+  var base=Math.atan2(input.my,input.mx), best=null,bestScore=-1e18;
+  [0.7,-0.7,1.4,-1.4,2.1,-2.1].forEach(function(off){
+    var a=base+off, mx=Math.cos(a), my=Math.sin(a);
+    if(koBlocked(u.x+mx*probe,u.y+my*probe,u)) return;
+    var sc=mx*input.mx+my*input.my;
+    if(sc>bestScore){ bestScore=sc; best={x:mx,y:my}; }
+  });
+  if(best){ input.mx=best.x; input.my=best.y; }
+  return input;
 }
 /* 毒ガス：開始30秒後から外側より侵食し、2分ちょうど（timer=0）で全面侵食。
    安全地帯はマップの縦横に比例して縮み、中心で閉じる（侵食量は横:縦＝mapW:mapH）。 */
@@ -9050,6 +9175,7 @@ function koAddNpcUnit(key,team,x,y,opts){
   var u=makeUnit(KO.uidC++*1000+KO.units.length+7,team,opts.slot||0,key,"npc",opts.name||koName(key));
   u.x=x; u.y=y; u.homeX=x; u.homeY=y; u.facing=team===0?-Math.PI/4:Math.PI*0.75;
   u.isMinion=!!opts.isMinion; u.isStructure=!!opts.isStructure; u.isMonster=!!opts.isMonster;
+  u.fixed=!!opts.isStructure; // タワー等の建造物は固定（移動・ノックバック・押し合いで動かない）
   u.structKind=opts.structKind||""; u.lane=opts.lane||0;
   if(u.isStructure) u.r=opts.r||120;
   if(u.isMinion) u.r=34;
@@ -9459,9 +9585,9 @@ function meleeHit(u,angle,s){
       var d=dist(u.x,u.y,e.x,e.y);
       if(d>ca.r+e.r*0.82) return;
       if(d>e.r*0.5&&angleDiff(Math.atan2(e.y-u.y,e.x-u.x),angle)>ca.arc/2) return;
-      if(!s.wallPierce&&koLosBlocked(u.x,u.y,e.x,e.y)) return;
+      if(!s.wallPierce&&koLosBlocked(u.x,u.y,e.x,e.y,u.team)) return;
       applyDamage(u,e,s.atk,{}); hit++;
-      if(u.key==="kochi_sword"&&e.alive&&!koInvincible(e)){ // 剣兵：ダメージを与えた相手を10ノックバック
+      if(u.key==="kochi_sword"&&e.alive&&!e.isStructure&&!koInvincible(e)){ // 剣兵：ダメージを与えた相手を10ノックバック（建造物は固定）
         var kd=dist(u.x,u.y,e.x,e.y)||1, kx=(e.x-u.x)/kd, ky=(e.y-u.y)/kd;
         var nx2=clamp(e.x+kx*10,40,KO_CFG.mapW-40), ny2=clamp(e.y+ky*10,40,KO_CFG.mapH-40);
         if(!koBlocked(nx2,e.y,e)) e.x=nx2;
@@ -9477,7 +9603,7 @@ function meleeHit(u,angle,s){
     var dx=e.x-u.x, dy=e.y-u.y;
     var lon=dx*fx+dy*fy, lat=Math.abs(-dx*fy+dy*fx);
     if(lon<-e.r*0.5||lon>L+e.r*0.82||lat>halfW+e.r*0.82) return;
-    if(!s.wallPierce&&koLosBlocked(u.x,u.y,e.x,e.y)) return;
+    if(!s.wallPierce&&koLosBlocked(u.x,u.y,e.x,e.y,u.team)) return;
     // 盾兵：盾を向けた方向から来る長方形判定の攻撃はすべて無効化する
     if(e.key==="kochi_shield"&&Math.cos(e.facing)*(u.x-e.x)+Math.sin(e.facing)*(u.y-e.y)>0){
       addFloat(e.x,e.y-92,"無効化","#90caf9"); return;
@@ -9575,8 +9701,16 @@ function startDash(u,tx,ty,speed,kind,wallPierce,opts){
     bounce:!!(opts&&opts.bounce),hyper:!!(opts&&opts.hyper),remain:d,dx:d>0.01?(tx-u.x)/d:Math.cos(u.facing),dy:d>0.01?(ty-u.y)/d:Math.sin(u.facing)};
   if(d<4){ var dsh=u.dash; u.dash=null; dashArrive(u,kind,dsh); }
 }
-/* Kochiの兵隊を身近に呼ぶ（CPU操作・アイコンは通常より30%小さい） */
+/* Kochiの影の兵士の現在数（生存中） */
+function koSoldierCount(u){
+  var n=0;
+  KO.units.forEach(function(sol){ if(sol.isSoldier&&sol.ownerId===u.id&&sol.alive) n++; });
+  return n;
+}
+/* Kochiの兵隊を身近に呼ぶ（CPU操作・アイコンは通常より30%小さい）。
+   レジェンダリアでは影の兵士は最大6体まで（ウルトを繰り返すと増えていく）。 */
 function summonSoldier(u,key){
+  if(KO.gameMode==="legend"&&koSoldierCount(u)>=6) return null;
   var sol=makeUnit(KO.uidC++*1000+u.id,u.team,u.slot,key,"npc",koName(key));
   sol.isSoldier=true; sol.ownerId=u.id; sol.r=KO_CFG.unitR*0.7;
   var placed=false;
@@ -9657,6 +9791,10 @@ function tryUlt(u,input){
   var cotaFlowerFree=u.key==="cota"&&u.flowerPending&&(KO.flowers||[]).some(function(f){ return f.ownerId===u.id; });
   var cotaCharges=u.key==="cota"&&u.ultCharges>0;
   if(!cotaFlowerFree&&!cotaCharges&&u.ult<KO_CFG.ultMax) return false;
+  if(u.key==="kochi"&&KO.gameMode==="legend"&&koSoldierCount(u)>=6){
+    if(KO.t>(u._capFloatAt||0)){ u._capFloatAt=KO.t+2; addFloat(u.x,u.y-92,"影の兵士は最大6体","#90a4ae"); }
+    return false; // 上限時はウルトを消費しない
+  }
   var hyper=KO.t<u.hyperUntil;
   if(u.key==="cota"&&!cotaFlowerFree){
     if(u.ultCharges<=0){ u.ultCharges=3; } // 1回のチャージで3回まで
@@ -9730,6 +9868,7 @@ function tryUlt(u,input){
     enemiesOf(u).forEach(function(e){
       var ed=dist(u.x,u.y,e.x,e.y);
       if(ed>200+e.r) return;
+      if(e.isStructure) return; // 建造物は固定で吹き飛ばない
       blown.push(e);
       e.dash=null;
       var ux=ed>0.01?(e.x-u.x)/ed:Math.cos(u.facing), uy=ed>0.01?(e.y-u.y)/ed:Math.sin(u.facing);
@@ -9855,7 +9994,7 @@ function tryUlt(u,input){
       // 半径200に2500ダメージ＋壁破壊（そのラウンド中）＋範囲外へノックバック＋自身4秒ダメージ50%軽減
       var brokenN=0;
       KO_WALLS_ALL.forEach(function(w,i){
-        if(KO.brokenWalls[i]) return;
+        if(KO.brokenWalls[i]||w.base) return; // 基地の弧状壁とゲートは壊れない
         var cx=clamp(u.x,w.x,w.x+w.w), cy=clamp(u.y,w.y,w.y+w.h);
         if(dist(u.x,u.y,cx,cy)<=200){ KO.brokenWalls[i]=true; brokenN++; }
       });
@@ -9885,14 +10024,17 @@ function tryUlt(u,input){
     startDash(u,clamp(mtx,50,KO_CFG.mapW-50),clamp(mty,50,KO_CFG.mapH-50),hyper?1000:650,"minagawa-ult",true,{hyper:hyper});
   } else if(u.key==="kochi"){
     if(hyper){
-      // ハイチャウルト：兵隊を4人とも呼び出す
-      KO_SOLDIER_KEYS.forEach(function(k){ summonSoldier(u,k); });
-      koLog("Kochiのハイチャウルト！ 兵隊を4人とも呼び出した！");
+      // ハイチャウルト：兵隊を4人とも呼び出す（レジェンダリアでは上限6体まで）
+      var keys=KO_SOLDIER_KEYS.slice();
+      for(var ki=keys.length-1;ki>0;ki--){ var kj=Math.floor(Math.random()*(ki+1)), kt=keys[ki]; keys[ki]=keys[kj]; keys[kj]=kt; }
+      var summoned=0;
+      keys.forEach(function(k){ if(summonSoldier(u,k)) summoned++; });
+      koLog("Kochiのハイチャウルト！ 兵隊を"+summoned+"人呼び出した！"+(KO.gameMode==="legend"?"（影の兵士 "+koSoldierCount(u)+"／6体）":""));
       addFloat(u.x,u.y-92,"兵隊全員集合！","#90a4ae");
     } else {
       var pick=KO_SOLDIER_KEYS[Math.floor(Math.random()*KO_SOLDIER_KEYS.length)];
       summonSoldier(u,pick);
-      koLog("Kochiのウルト！ "+koName(pick)+"を呼び出した！");
+      koLog("Kochiのウルト！ "+koName(pick)+"を呼び出した！"+(KO.gameMode==="legend"?"（影の兵士 "+koSoldierCount(u)+"／6体）":""));
     }
     addSweep(u.x,u.y,240,"#90a4ae",u.facing,0.5);
   }
@@ -12504,6 +12646,14 @@ function cpuInput(u,dt){
     var px=-input.my*c.strafeDir, py=input.mx*c.strafeDir;
     if(px||py){ input.mx=px; input.my=py; }
   }
+  // レジェンダリア：目的地まで壁で塞がれていたら経路探索で回り込む（ジャングル・基地ゲート対応）
+  if(KO.gameMode==="legend"&&koIsHero(u)&&!koRooted(u)){
+    var navD=dist(u.x,u.y,c.tx,c.ty);
+    if(navD>300&&koLosBlocked(u.x,u.y,c.tx,c.ty,u.team)){
+      var nd4=koNavDir(u,c.tx,c.ty);
+      if(nd4){ input.mx=nd4.x; input.my=nd4.y; }
+    }
+  }
   // 弾・突進・地雷の回避を優先（少しだけ元の移動も残す）
   var dodge=koRooted(u)?null:(u.key==="ayumu"?cpuAyumuEvasion(u,c,input):cpuDodgeDir(u,c));
   if(dodge){
@@ -12646,13 +12796,13 @@ function stepUnit(u,input,dt){
       while(moved<remainStep&&!hitEnemy){
         var sub=Math.min(remainStep-moved,14);
         var bx=u.x+dsh.dx*sub, by=u.y+dsh.dy*sub;
-        var hitX=bx<44||bx>KO_CFG.mapW-44||inAny(bx,u.y,KO_WALLS,KO_CFG.unitR*0.5);
-        var hitY=by<44||by>KO_CFG.mapH-44||inAny(u.x,by,KO_WALLS,KO_CFG.unitR*0.5);
+        var hitX=bx<44||bx>KO_CFG.mapW-44||koWallAt(bx,u.y,KO_CFG.unitR*0.5,u.team);
+        var hitY=by<44||by>KO_CFG.mapH-44||koWallAt(u.x,by,KO_CFG.unitR*0.5,u.team);
         if(hitX) dsh.dx=-dsh.dx;
         if(hitY) dsh.dy=-dsh.dy;
         if(hitX||hitY){
           bx=u.x+dsh.dx*sub; by=u.y+dsh.dy*sub;
-          if(bx<44||bx>KO_CFG.mapW-44||by<44||by>KO_CFG.mapH-44||inAny(bx,by,KO_WALLS,KO_CFG.unitR*0.5)){ bx=u.x; by=u.y; }
+          if(bx<44||bx>KO_CFG.mapW-44||by<44||by>KO_CFG.mapH-44||koWallAt(bx,by,KO_CFG.unitR*0.5,u.team)){ bx=u.x; by=u.y; }
           addFloat(u.x,u.y-80,"バウンド！","#90caf9");
         }
         u.x=clamp(bx,40,KO_CFG.mapW-40); u.y=clamp(by,40,KO_CFG.mapH-40);
@@ -12666,7 +12816,7 @@ function stepUnit(u,input,dt){
     else if(d<=Math.max(step,2)){ u.x=dsh.tx; u.y=dsh.ty; u.dash=null; dashArrive(u,dsh.kind,dsh); }
     else {
       var nx=u.x+dx/d*step, ny=u.y+dy/d*step;
-      var wallHit=!dsh.wallPierce&&inAny(nx,ny,KO_WALLS,KO_CFG.unitR*0.5);
+      var wallHit=!dsh.wallPierce&&koWallAt(nx,ny,KO_CFG.unitR*0.5,u.team);
       if(wallHit){ u.dash=null; dashArrive(u,dsh.kind,dsh); }
       else { u.x=clamp(nx,40,KO_CFG.mapW-40); u.y=clamp(ny,40,KO_CFG.mapH-40); u.facing=Math.atan2(dy,dx); }
     }
@@ -12753,7 +12903,7 @@ function stepDisc(p,dt){
       if(d<=stepLen){ p.x=p.tipX; p.y=p.tipY; p.phase="back"; }
       else {
         var nx=p.x+dx/d*stepLen, ny=p.y+dy/d*stepLen;
-        if(inAny(nx,ny,KO_WALLS,10)){ p.phase="back"; } // 壁に当たったらその時点で戻る
+        if(koWallAt(nx,ny,10,p.team)){ p.phase="back"; } // 壁に当たったらその時点で戻る（自陣ゲートは通過）
         else { p.x=nx; p.y=ny; }
       }
     } else {
@@ -12799,14 +12949,14 @@ function stepProjectiles(dt){
       var step=Math.min(remain,34), prevX=p.x, prevY=p.y;
       p.x+=p.vx/speed*step; p.y+=p.vy/speed*step; p.travelled+=step; p.rangeLeft-=step; remain-=step;
       if(p.x<0||p.x>KO_CFG.mapW||p.y<0||p.y>KO_CFG.mapH){ dead=true; break; }
-      if(inAny(p.x,p.y,KO_WALLS,6)){
+      if(koWallAt(p.x,p.y,6,p.team)){
         if(p.reflect){ // koshii：壁で反射し、射程+250・与ダメージ+10%（累積可）
-          var hitX=inAny(p.x,prevY,KO_WALLS,6), hitY=inAny(prevX,p.y,KO_WALLS,6);
+          var hitX=koWallAt(p.x,prevY,6,p.team), hitY=koWallAt(prevX,p.y,6,p.team);
           if(hitX&&!hitY) p.vx=-p.vx;
           else if(hitY&&!hitX) p.vy=-p.vy;
           else { p.vx=-p.vx; p.vy=-p.vy; }
           p.x=prevX+p.vx/speed*step; p.y=prevY+p.vy/speed*step;
-          if(inAny(p.x,p.y,KO_WALLS,6)){ p.x=prevX; p.y=prevY; }
+          if(koWallAt(p.x,p.y,6,p.team)){ p.x=prevX; p.y=prevY; }
           p.bounces=(p.bounces||0)+1; p.rangeLeft+=250; p.atk*=1.1;
           addFloat(p.x,p.y-40,"反射!","#ce93d8");
         } else if(p.wallPierce){
@@ -12940,9 +13090,10 @@ function koNpcInput(u,dt){
     var gx=aggro?near.x:u.homeX, gy=aggro?near.y:u.homeY;
     var gd=dist(u.x,u.y,gx,gy);
     if(gd>(aggro?reach*0.8:30)){ input.mx=(gx-u.x)/gd; input.my=(gy-u.y)/gd; }
+    if(!aggro&&gd>260&&koLosBlocked(u.x,u.y,gx,gy,u.team)){ var nd2=koNavDir(u,gx,gy); if(nd2){ input.mx=nd2.x; input.my=nd2.y; } }
     if(aggro&&nd<=reach+near.r){ input.aim=Math.atan2(near.y-u.y,near.x-u.x); input.fire=true; }
     if(!aggro&&gd<60&&u.hp<u.maxHp) u.hp=Math.min(u.maxHp,u.hp+u.maxHp*0.05*dt);
-    return input;
+    return koSteerAround(u,input);
   }
   if(u.isMinion){
     var target=null,td=1e18;
@@ -12961,8 +13112,12 @@ function koNpcInput(u,dt){
     }
     var dd=dist(u.x,u.y,dest.x,dest.y);
     if(dd>10&&(!target||td>reach*0.85)){ input.mx=(dest.x-u.x)/dd; input.my=(dest.y-u.y)/dd; }
+    // 壁で直線が塞がれていたら経路探索で回り込む（レーン進行・建造物攻撃時。敵ヒーロー追跡は滑り回避のみ）
+    if(dd>260&&(!target||target.isStructure)&&koLosBlocked(u.x,u.y,dest.x,dest.y,u.team)){
+      var nd3=koNavDir(u,dest.x,dest.y); if(nd3){ input.mx=nd3.x; input.my=nd3.y; }
+    }
     if(target&&td<=reach+target.r){ input.aim=Math.atan2(target.y-u.y,target.x-u.x); input.aimDist=td; input.fire=true; }
-    return input;
+    return koSteerAround(u,input);
   }
   return input;
 }
@@ -13153,10 +13308,14 @@ function stepMatch(dt){
     if(!a.alive||!b.alive||a.dash||b.dash) continue;
     var dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy), min=a.r+b.r-8;
     if(d>0.01&&d<min){ var push=(min-d)/2, ux=dx/d, uy=dy/d;
-      if(!koBlocked(a.x-ux*push,a.y-uy*push,a)){ a.x-=ux*push; a.y-=uy*push; }
-      if(!koBlocked(b.x+ux*push,b.y+uy*push,b)){ b.x+=ux*push; b.y+=uy*push; }
+      var aFixed=!!a.fixed, bFixed=!!b.fixed; // 建造物は固定で、相手側だけがずれる
+      if(!aFixed&&!koBlocked(a.x-ux*push*(bFixed?2:1),a.y-uy*push*(bFixed?2:1),a)){ a.x-=ux*push*(bFixed?2:1); a.y-=uy*push*(bFixed?2:1); }
+      if(!bFixed&&!koBlocked(b.x+ux*push*(aFixed?2:1),b.y+uy*push*(aFixed?2:1),b)){ b.x+=ux*push*(aFixed?2:1); b.y+=uy*push*(aFixed?2:1); }
     }
   }
+  // 建造物は配置位置に固定（念のため毎フレーム戻す）。レジェンダリアでは倒れた影の兵士・ミニオンを掃除する（ユニットが溜まって重くならないように）
+  KO.units.forEach(function(u){ if(u.fixed){ u.x=u.homeX; u.y=u.homeY; u.dash=null; } });
+  if(KO.gameMode==="legend") KO.units=KO.units.filter(function(u){ return !((u.isSoldier||u.isMinion)&&!u.alive); });
   // エッジ入力を消費
   [koLocalInput,koGuestInput].concat(KO.guestInputs?Object.keys(KO.guestInputs).map(function(k){return KO.guestInputs[k];}):[])
     .forEach(function(inp){ inp.fire=false; inp.ult=false; inp.gadget=false; inp.hyper=false; inp.autoFire=false; inp.autoUlt=false; });
@@ -13260,9 +13419,27 @@ function drawKo(state,now){
     ctx.fillStyle=((gx+gy)%2===0)?"#7cc24a":"#6db33f";
     ctx.fillRect(gx*TILE,gy*TILE,TILE+1,TILE+1);
   }
-  ctx.strokeStyle="rgba(255,255,255,.5)"; ctx.lineWidth=5; ctx.setLineDash([26,20]);
-  ctx.beginPath(); ctx.moveTo(KO_CFG.mapW/2,0); ctx.lineTo(KO_CFG.mapW/2,KO_CFG.mapH); ctx.stroke(); ctx.setLineDash([]);
+  if(state.gameMode!=="legend"){
+    ctx.strokeStyle="rgba(255,255,255,.5)"; ctx.lineWidth=5; ctx.setLineDash([26,20]);
+    ctx.beginPath(); ctx.moveTo(KO_CFG.mapW/2,0); ctx.lineTo(KO_CFG.mapW/2,KO_CFG.mapH); ctx.stroke(); ctx.setLineDash([]);
+  }
   ctx.strokeStyle="#4e342e"; ctx.lineWidth=14; ctx.strokeRect(0,0,KO_CFG.mapW,KO_CFG.mapH);
+  // レジェンダリア：川（左上→右下の対角。歩ける地形で水面判定はなく、誰でも渡れる）と3レーンを壁・草むらの下に描く
+  if(state.gameMode==="legend"){
+    ctx.save();
+    ctx.strokeStyle="rgba(64,145,170,.55)"; ctx.lineWidth=760; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(-200,-200); ctx.lineTo(KO_CFG.mapW+200,KO_CFG.mapH+200); ctx.stroke();
+    ctx.strokeStyle="rgba(140,205,225,.35)"; ctx.lineWidth=520;
+    ctx.beginPath(); ctx.moveTo(-200,-200); ctx.lineTo(KO_CFG.mapW+200,KO_CFG.mapH+200); ctx.stroke();
+    ctx.strokeStyle="rgba(210,190,150,.75)"; ctx.lineWidth=210; ctx.lineJoin="round";
+    [0,1,2].forEach(function(lane){
+      var pts=koLanePath(0,lane);
+      ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
+      pts.slice(1).forEach(function(pt){ ctx.lineTo(pt.x,pt.y); });
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
   // 水面
   KO_WATER.forEach(function(r){
     var g=ctx.createLinearGradient(r.x,r.y,r.x,r.y+r.h);
@@ -13287,8 +13464,20 @@ function drawKo(state,now){
     }
     ctx.strokeStyle="rgba(27,94,32,.8)"; ctx.lineWidth=4; rr(r.x,r.y,r.w,r.h,30); ctx.stroke();
   });
-  // 壁
+  // 壁（基地ゲートは自陣色の半透明で表示。自陣だけ通れる）
   KO_WALLS.forEach(function(r){
+    if(r.gateTeam!=null){
+      var mine=r.gateTeam===state.myTeam;
+      ctx.save();
+      ctx.fillStyle=mine?"rgba(66,165,245,.40)":"rgba(239,83,80,.40)";
+      rr(r.x,r.y,r.w,r.h,12); ctx.fill();
+      ctx.strokeStyle=mine?"#1565c0":"#b71c1c"; ctx.lineWidth=6; rr(r.x,r.y,r.w,r.h,12); ctx.stroke();
+      ctx.fillStyle=mine?"#0d47a1":"#7f0000";
+      ctx.font="bold 44px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText(mine?"ゲート":"敵ゲート",r.x+r.w/2,r.y+r.h/2+2);
+      ctx.restore();
+      return;
+    }
     ctx.fillStyle="rgba(0,0,0,.25)"; rr(r.x+7,r.y+10,r.w,r.h,12); ctx.fill();
     var g2=ctx.createLinearGradient(r.x,r.y,r.x,r.y+r.h);
     g2.addColorStop(0,"#b0a89c"); g2.addColorStop(1,"#7d7466");
@@ -13310,18 +13499,6 @@ function drawKo(state,now){
     for(var di=0;di<Math.max(2,Math.floor(r.w/70));di++){ ctx.beginPath(); ctx.arc(r.x+30+di*66,r.y+r.h-30,15,0,7); ctx.fill(); }
     ctx.restore();
   });
-  // レジェンダリア：3レーン
-  if(state.gameMode==="legend"){
-    ctx.save();
-    ctx.strokeStyle="rgba(210,190,150,.75)"; ctx.lineWidth=210; ctx.lineCap="round"; ctx.lineJoin="round";
-    [0,1,2].forEach(function(lane){
-      var pts=koLanePath(0,lane);
-      ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
-      pts.slice(1).forEach(function(pt){ ctx.lineTo(pt.x,pt.y); });
-      ctx.stroke();
-    });
-    ctx.restore();
-  }
   // パワーキューブ
   (state.cubes||[]).forEach(function(cb){
     ctx.save(); ctx.translate(cb.x,cb.y); ctx.rotate(Math.PI/4+Math.sin(now*3+cb.x)*0.12);
@@ -13891,9 +14068,11 @@ function koDrawMinimap(ctx,state,now,W,H,dpr,camX,camY,viewW,viewH){
   ctx.fillStyle="rgba(0,0,0,.35)"; rr2(x0+3*dpr,y0+4*dpr,mm,mm,10*dpr); ctx.fill();
   rr2(x0,y0,mm,mm,10*dpr); ctx.clip();
   ctx.fillStyle="rgba(38,77,32,.88)"; ctx.fillRect(x0,y0,mm,mm);
-  // レジェンダリア：レーン
+  // レジェンダリア：川（歩ける地形）とレーン
   if(state.gameMode==="legend"){
-    ctx.strokeStyle="rgba(210,190,150,.55)"; ctx.lineWidth=Math.max(2*dpr,210*sx); ctx.lineCap="round"; ctx.lineJoin="round";
+    ctx.strokeStyle="rgba(64,145,170,.65)"; ctx.lineWidth=Math.max(3*dpr,760*sx); ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(mx(-200),my(-200)); ctx.lineTo(mx(KO_CFG.mapW+200),my(KO_CFG.mapH+200)); ctx.stroke();
+    ctx.strokeStyle="rgba(210,190,150,.55)"; ctx.lineWidth=Math.max(2*dpr,210*sx); ctx.lineJoin="round";
     [0,1,2].forEach(function(lane){
       var pts=koLanePath(0,lane);
       ctx.beginPath(); ctx.moveTo(mx(pts[0].x),my(pts[0].y));
@@ -13906,8 +14085,10 @@ function koDrawMinimap(ctx,state,now,W,H,dpr,camX,camY,viewW,viewH){
   KO_WATER.forEach(function(r){ ctx.fillRect(mx(r.x),my(r.y),Math.max(1.5*dpr,r.w*sx),Math.max(1.5*dpr,r.h*sy)); });
   ctx.fillStyle="rgba(20,70,26,.75)";
   KO_BUSHES.forEach(function(r){ ctx.fillRect(mx(r.x),my(r.y),Math.max(1.5*dpr,r.w*sx),Math.max(1.5*dpr,r.h*sy)); });
-  ctx.fillStyle="rgba(200,192,178,.55)";
-  KO_WALLS.forEach(function(r){ ctx.fillRect(mx(r.x),my(r.y),Math.max(1.5*dpr,r.w*sx),Math.max(1.5*dpr,r.h*sy)); });
+  KO_WALLS.forEach(function(r){
+    ctx.fillStyle=r.gateTeam!=null?(r.gateTeam===state.myTeam?"rgba(66,165,245,.95)":"rgba(239,83,80,.95)"):"rgba(215,208,195,.85)";
+    ctx.fillRect(mx(r.x),my(r.y),Math.max(1.5*dpr,r.w*sx),Math.max(1.5*dpr,r.h*sy));
+  });
   // バトロワ：毒ガス（安全地帯の外側を緑に）
   if(state.gameMode==="royale"){
     var gasP=(typeof state.gas==="number")?state.gas:koGasProgress(state.timer);
@@ -14942,7 +15123,7 @@ var KO_MODE_DESC={
   knockout:"相手チーム全滅で1ラウンド、2ラウンド先取（1ラウンド2分・毒ガスあり）。",
   loop:"ノックループ：死んだら3秒で復活。どちらかのチームが合計20デスしたら終了（試合3分・毒ガスなし・マップは真平で障害物・水面・草むらなし）。3分経過時はデスの少ない側の勝ち。",
   royale:"バトルロワイヤル：8人全員敵同士、最後の1人が勝ち（3分・毒ガスあり）。マップは正方形で面積は通常の9倍。パワーキューブを拾うとHP・ATK・DFDが1個で+10%（10個で2倍）。倒した敵はキューブを落とす。画面右上にミニマップ（自分・見えている敵・毒ガス範囲・パワーキューブ）が表示されます。",
-  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）参照の5対5。3レーン・タワー・インヒビター・ネクサス・川・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。画面右上にミニマップ（自分・味方・見えている敵・タワー・ネクサス・ミニオン）が表示されます。"
+  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）のサモナーズリフト参照の5対5。3レーン・タワー（HP52000・固定）・インヒビター・ネクサス・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。水面はなく、川は誰でも歩いて渡れます。ジャングルにはキャンプを囲む壁と狭い入口、バロン／ドラゴンピットの壁、基地を囲む弧状の壁と自陣だけ通れるゲートがあります（壁は移動と弾を遮ります）。Kochiの影の兵士は最大6体まで増えます。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。画面右上にミニマップ（壁・ゲート・自分・味方・見えている敵・タワー・ネクサス・ミニオン）が表示されます。"
 };
 function koSyncModeUi(){
   document.querySelectorAll("[data-komode]").forEach(function(x){ x.classList.toggle("on",x.getAttribute("data-komode")===koSel.gameMode); });
