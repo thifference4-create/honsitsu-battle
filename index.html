@@ -616,7 +616,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .ko-cbtn.ready{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 16px rgba(255,213,79,.9)}
   .ko-cbtn.cd{filter:grayscale(.7);opacity:.55}
   .ko-cbtn .cdnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
-  @media (max-width:640px){ .ko-stick{width:104px;height:104px;bottom:12px} .ko-stick.left{left:10px} .ko-stick.right{right:10px} .ko-btns{right:126px;bottom:10px;gap:8px} .ko-cbtn{width:54px;height:54px;font-size:.66rem;line-height:1.15;padding:2px} .ko-gauges{width:min(330px,72%);bottom:auto;top:8px} .ko-topbar{flex-wrap:nowrap;gap:5px} .ko-ticon{width:25px;height:25px;font-size:.72rem;border-width:2px} .ko-score{padding:3px 9px;gap:5px;font-size:.9rem} #btn-ko-quit{padding:5px 9px;min-height:2rem} }
+  @media (max-width:640px){ .ko-stick{width:104px;height:104px;bottom:12px} .ko-stick.left{left:10px} .ko-stick.right{right:10px} .ko-btns{right:126px;bottom:10px;gap:8px} .ko-cbtn{width:54px;height:54px;font-size:.66rem;line-height:1.15;padding:2px} .ko-gauges{left:8px;transform:none;width:min(235px,56%);bottom:auto;top:8px} .ko-gauge-row{font-size:.64rem;gap:5px} .ko-gauge-row .lbl{min-width:2.9em} #ko-atkcd-num{min-width:4.4em} .ko-topbar{flex-wrap:nowrap;gap:5px} .ko-ticon{width:25px;height:25px;font-size:.72rem;border-width:2px} .ko-score{padding:3px 9px;gap:5px;font-size:.9rem} #btn-ko-quit{padding:5px 9px;min-height:2rem} }
   @media (orientation:portrait) and (max-width:640px){ .ko-btns{right:12px;bottom:136px} }
   .ko-result{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:rgba(10,12,28,.55);padding:14px}
   .ko-result-box{background:var(--panel);color:var(--ink);border:3px solid #ffd54f;border-radius:14px;padding:16px 18px;text-align:center;max-width:640px;width:100%;max-height:100%;overflow-y:auto;box-shadow:0 12px 34px rgba(0,0,0,.45)}
@@ -1392,6 +1392,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月20日（最新）</p>
       <ul class="update-list">
+        <li><strong>バトルロワイヤル／レジェンダリア：ミニマップを追加</strong>：画面右上に小さなマップが表示されるようになりました。自分は金色（白い輪）、味方は青、敵は赤で表示され、敵は本画面で見えている敵だけが表示されます（草むらや透明で見えていない敵は出ません）。バトルロワイヤルでは毒ガスの範囲（安全地帯の外側が緑）とパワーキューブ（紫のひし形）も表示されます。レジェンダリアでは3レーン・川・タワー（四角）・インヒビターとネクサス（ひし形、壊れた建造物は灰色の×）・ミニオン（小さい点）・バフ／ドラゴン／バロンも表示されます。白い枠は今画面に映っている範囲です。フレンドバトルでも同じように表示されます。</li>
+        <li><strong>ノックアウト：koshiiの6弾をバースト射撃に変更</strong>：koshiiの通常攻撃は、6弾が同時に出るのではなく、連続した6弾（0.08秒間隔のバースト射撃）になりました。1弾あたりのダメージ1/5（合計は従来の1.2倍相当）や、各弾が壁で反射して射程+250・与ダメージ+10%（累積可）になる点は変わりません。</li>
+        <li><strong>ノックアウト：HigashisuのATKを変更</strong>：HigashisuのATKが3100→2400になりました（連続3弾の1弾あたりはATKの1/3で800相当）。他のステータスやウルト・ガジェットは変わりません。</li>
         <li><strong>ノックアウト：新キャラHigashisu（スナイパー・特殊）を追加</strong>：HP6700／ATK3100／SPD1050／DFD1800／射程1250／射幅1050／チャージ率1.7／攻撃速度600／弾速1800。特殊として半径500以内の草むらが見えます（草むら内の敵が見えます）。通常攻撃は連続した3弾で、1弾あたりのダメージは1/3です。命中すると相手のSPDが1秒間20%低下し、自身の次の3弾が打てるまでの時間が0.9秒短縮され、リロードが0.4増えます。ダメージを与えることに成功すると8秒間ベーシスト状態になり、与ダメージ+5%になります（キャラの上に表示）。ウルトは半径200以内に不協和音を響かせて2500ダメージを与え、範囲内の壁をそのラウンド中破壊し（通行・弾通過可能、次のラウンドで戻ります）、敵を範囲外までノックバックし、自身は4秒間ダメージを50%軽減します。ハイチャー中の通常攻撃は射程1.5倍で敵を追跡（ホーミング）します。ハイチャーウルトはハイチャー中（7秒）、半径200以内に不協和音を発信し続け、中の敵は毎秒1500ダメージを受けて沈黙になり、不協和音を通過した自分の弾は命中した敵に4秒かけて1000の毒ダメージを与えます（重複可）。ガジェット（非エイム型・クールタイム20秒）は2秒間ATK2.0倍になり、次の攻撃は3弾とも壁を貫通して少しだけ敵を追跡します。CPUもHigashisuを使い、草むら・壁の陰からの狙撃、近づかれた時のウルト吹き飛ばし、ハイチャー＋不協和音の立ち回りをします。</li>
         <li><strong>ノックアウト：新モード「ノックループ」を追加（1対1・2対2・3対3）</strong>：死んだら3秒で自陣スポーンに復活します（復活直後は短い無敵）。どちらかのチームが合計20デスしたら終了で、試合時間は3分、毒ガスなしです。マップは通常ノックアウトと同サイズで真平、障害物・水面・草むらはありません。3分経過時はデスの少ない側の勝ち、同数なら引き分けです。画面上に両チームのデス数が表示されます。</li>
         <li><strong>ノックアウト：新モード「バトルロワイヤル」を追加（8人）</strong>：8人全員敵同士で、最後の1人が勝ちです。試合時間3分、毒ガスあり（3分で全体を覆います）。マップは正方形で面積は通常の9倍、壁・草むら・水面があります。マップに落ちているパワーキューブを拾うとHP・ATK・DFDが1個で+10%上がり、10個で2倍になります。倒した敵は持っていたキューブをその場に落とします。時間切れ時はキューブの多い人（同数ならHPの多い人）の勝ちです。CPU戦は自分以外CPU、フレンドバトルでは参加者＋CPUで8人になります。</li>
@@ -8731,7 +8734,7 @@ var KO_CHARS={
   takahashi:{role:"アタッカー",hp:7500,atk:2000,atkMax:3100,spd:1150,spdMax:1300,dfd:1700,range:900,rangeMax:1200,width:1300,reload:1.25,atkSpd:1000,bullet:1000,gadgetCd:15,waterWalk:true,charge:2.5,chargeLabel:"命中で両ゲージ+2.5／毎秒+1",
     desc:"水面を渡れる。弾速1000。1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージ+1。ウルト（エイム型・半径200以内）：ステージが1つ上がり、エイム位置へ残影を残してテレポート。ステージ1〜6で1段ごとにATK+220・SPD+30・射程+60。ハイチャー中は通常攻撃の射幅2倍＋命中で相手SPD-40%（2秒）、ウルトでステージ+3。ガジェット（15秒）：HP1500回復。"},
   koshii:{role:"スナイパー",hp:7200,atk:2300,spd:1050,dfd:1300,range:1380,width:1200,reload:1,atkSpd:1050,bullet:1000,gadgetCd:9,charge:1.25,chargeLabel:"1.25",
-    desc:"射程1380。1回の攻撃で6弾を発射し、1弾あたりのダメージは1/5（合計は従来の1.2倍相当）。弾が壁に当たると反射し、射程+250・与ダメージ+10%（累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程5倍（1380→6900、実効1104→5520）＋攻撃速度2倍（1050→2100）、ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。"},
+    desc:"射程1380。通常攻撃は連続した6弾のバースト射撃で、1弾あたりのダメージは1/5（合計は従来の1.2倍相当）。弾が壁に当たると反射し、射程+250・与ダメージ+10%（累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程5倍（1380→6900、実効1104→5520）＋攻撃速度2倍（1050→2100）、ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。"},
   ayumu:{role:"サポート",hp:6200,atk:1300,spd:2150,dfd:1000,range:900,width:1100,reload:1.3,atkSpd:1300,bullet:1250,gadgetCd:15,waterWalk:true,charge:1.5,chargeHyper:2.5,chargeLabel:"ウルト1.5／ハイチャ2.5",
     desc:"水面を渡れる。移動時に残影を残し（草むらの中では敵から見えない）、ダメージを与えると1.5秒間SPD+450。ウルト（非エイム型）：自分と半径200以内の味方のSPD+20%（4秒）、自身はさらにSPD+400。その後、自身は2秒前の位置・HP・リロードに戻る。ハイチャー中は通常攻撃で相手SPD-20%（2秒）、ウルトで6秒間あらゆる障害物を無視して移動でき、通常攻撃が壁を貫通する。ガジェット（15秒）：4秒かけてATK+30%まで上昇（合計8秒持続）。"},
   ktha:{role:"サポート",hp:8200,atk:1700,spd:1200,dfd:1600,range:600,width:1600,reload:1,atkSpd:4400,bullet:1000,gadgetCd:15,pierce:true,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒）",
@@ -8752,7 +8755,7 @@ var KO_CHARS={
     desc:"Kochiのウルトで呼ばれる剣兵（NPC）。半円状攻撃（射程1350で半径202.5・中心角135度、takahiro《大和魂モード》の通常攻撃と同じ攻撃範囲）。相手にダメージを与えた時、相手を10ノックバックする。"},
   kochi_spy:{role:"暗報者（NPC）",hp:5000,atk:4000,spd:2600,dfd:0,range:1000,width:1000,reload:1,atkSpd:700,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,
     desc:"Kochiのウルトで呼ばれる暗報者（NPC）。半円状攻撃（射程1000で半径150・円周角100度）。半径200以内に敵がいない時、透明状態になる。"},
-  higashisu:{role:"スナイパー・特殊",hp:6700,atk:3100,spd:1050,dfd:1800,range:1250,width:1050,reload:1.25,atkSpd:600,bullet:1800,gadgetCd:20,charge:1.7,chargeLabel:"1.7",
+  higashisu:{role:"スナイパー・特殊",hp:6700,atk:2400,spd:1050,dfd:1800,range:1250,width:1050,reload:1.25,atkSpd:600,bullet:1800,gadgetCd:20,charge:1.7,chargeLabel:"1.7",
     ultDesc:"半径200以内に不協和音を響かせ2500ダメージ。範囲内の壁をそのラウンド中破壊し、敵を範囲外までノックバック。自身は4秒間ダメージ50%軽減。ハイチャー中は半径200の不協和音を発信し続け、入った敵は毎秒1500ダメージ＋沈黙。不協和音を通過した自分の弾は4秒かけて1000の毒ダメージ（重複可）。",
     gadgetDesc:"2秒間ATK2.0倍。次の攻撃（3弾とも）は壁を貫通し、少しだけ敵を追跡する。",
     desc:"特殊：半径500以内の草むらが見える（草むら内の敵が見える）。通常攻撃は連続した3弾で、1弾あたりのダメージは1/3。当たると相手のSPD-20%（1秒）、自身の次の3弾が打てるまでの時間が0.9秒短縮され、リロードが0.4増える。ダメージを与えることに成功するとベーシスト状態（8秒、与ダメージ+5%）に入る。ウルト：半径200以内に不協和音を響かせ2500ダメージ、範囲内の壁をそのラウンド中破壊し、敵を範囲外までノックバック、自身は4秒間ダメージ50%軽減。ハイチャー中は通常攻撃の射程1.5倍＋敵を追跡し、ウルトは半径200の不協和音を発信し続けて入った敵に毎秒1500ダメージ＋沈黙、不協和音を通過した弾は4秒かけて1000の毒ダメージ（重複可）。ガジェット（20秒・非エイム型）：2秒間ATK2.0倍、次の攻撃（3弾とも）は壁貫通＋少しだけ敵を追跡。"},
@@ -9537,10 +9540,10 @@ function tryFire(u,input){
     return true;
   }
   if(u.key==="koshii"){
-    // 1回の攻撃で6弾、1弾あたりダメージ1/5（合計1.2倍相当）。各弾が壁反射する
+    // 連続した6弾（バースト射撃・0.08秒間隔）、1弾あたりダメージ1/5（合計1.2倍相当）。各弾が壁反射する
     for(var bi=0;bi<6;bi++){
-      var ba=angle+(bi-2.5)*0.045;
-      koSpawnBullet(u,ba,s.atk/5,s,{});
+      KO.pendingShots.push({at:KO.t+bi*0.08,unitId:u.id,angle:angle,atk:s.atk/5,range:s.range,width:s.width,bullet:s.bullet,
+        wallPierce:false,kind:"koshii"});
     }
     return true;
   }
@@ -13035,13 +13038,16 @@ function stepMatch(dt){
     } else pendD.push(pd);
   });
   KO.pendingDiscs=pendD;
-  // Higashisu連続3弾
+  // 連続弾（Higashisu3弾／koshii6弾バースト）
   var pendS=[];
   (KO.pendingShots||[]).forEach(function(ps){
     if(KO.t>=ps.at){
       var su=unitById(ps.unitId);
-      if(su&&su.alive) koSpawnBullet(su,ps.angle,ps.atk,{range:ps.range,width:ps.width,bullet:ps.bullet,wallPierce:ps.wallPierce,enemyPierce:false,hyper:KO.t<su.hyperUntil},
-        {higa:true,homing:ps.homing,targetId:ps.targetId,wallPierce:ps.wallPierce});
+      if(su&&su.alive){
+        su.revealedUntil=KO.t+KO_CFG.revealTime;
+        koSpawnBullet(su,ps.angle,ps.atk,{range:ps.range,width:ps.width,bullet:ps.bullet,wallPierce:ps.wallPierce,enemyPierce:false,hyper:KO.t<su.hyperUntil},
+          {higa:ps.kind!=="koshii",homing:ps.homing||0,targetId:ps.targetId||0,wallPierce:ps.wallPierce});
+      }
     } else pendS.push(ps);
   });
   KO.pendingShots=pendS;
@@ -13862,7 +13868,134 @@ function drawKo(state,now){
     ctx.fillStyle=f.color; ctx.fillText(f.text,f.x,f.y-age*64);
     ctx.restore();
   });
+  // ミニマップ（バトルロワイヤル／レジェンダリアのみ、画面右上）
+  if(state.gameMode==="royale"||state.gameMode==="legend")
+    koDrawMinimap(ctx,state,now,W,H,dpr,camX,camY,viewW,viewH);
   ctx.setTransform(1,0,0,1,0,0);
+}
+/* ミニマップ：自分（金）・味方（青）・見えている敵（赤）を表示。
+   バトロワは毒ガス範囲とパワーキューブ、レジェンダリアはタワー・ネクサス・ミニオン・中立モンスターも表示。
+   敵は本画面で見えている敵だけ（草むら・透明の敵は出ない）。 */
+function koDrawMinimap(ctx,state,now,W,H,dpr,camX,camY,viewW,viewH){
+  var cssW=W/dpr, cssH=H/dpr;
+  var mmCss=clamp(Math.min(cssW,cssH)*0.30,96,190);
+  var mm=mmCss*dpr, margin=10*dpr;
+  var x0=W-margin-mm, y0=margin;
+  var sx=mm/KO_CFG.mapW, sy=mm/KO_CFG.mapH;
+  function mx(x){ return x0+x*sx; }
+  function my(y){ return y0+y*sy; }
+  function rr2(x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  ctx.save();
+  ctx.setTransform(1,0,0,1,0,0);
+  // 影と背景
+  ctx.fillStyle="rgba(0,0,0,.35)"; rr2(x0+3*dpr,y0+4*dpr,mm,mm,10*dpr); ctx.fill();
+  rr2(x0,y0,mm,mm,10*dpr); ctx.clip();
+  ctx.fillStyle="rgba(38,77,32,.88)"; ctx.fillRect(x0,y0,mm,mm);
+  // レジェンダリア：レーン
+  if(state.gameMode==="legend"){
+    ctx.strokeStyle="rgba(210,190,150,.55)"; ctx.lineWidth=Math.max(2*dpr,210*sx); ctx.lineCap="round"; ctx.lineJoin="round";
+    [0,1,2].forEach(function(lane){
+      var pts=koLanePath(0,lane);
+      ctx.beginPath(); ctx.moveTo(mx(pts[0].x),my(pts[0].y));
+      pts.slice(1).forEach(function(pt){ ctx.lineTo(mx(pt.x),my(pt.y)); });
+      ctx.stroke();
+    });
+  }
+  // 水面・草むら・壁
+  ctx.fillStyle="rgba(41,182,246,.55)";
+  KO_WATER.forEach(function(r){ ctx.fillRect(mx(r.x),my(r.y),Math.max(1.5*dpr,r.w*sx),Math.max(1.5*dpr,r.h*sy)); });
+  ctx.fillStyle="rgba(20,70,26,.75)";
+  KO_BUSHES.forEach(function(r){ ctx.fillRect(mx(r.x),my(r.y),Math.max(1.5*dpr,r.w*sx),Math.max(1.5*dpr,r.h*sy)); });
+  ctx.fillStyle="rgba(200,192,178,.55)";
+  KO_WALLS.forEach(function(r){ ctx.fillRect(mx(r.x),my(r.y),Math.max(1.5*dpr,r.w*sx),Math.max(1.5*dpr,r.h*sy)); });
+  // バトロワ：毒ガス（安全地帯の外側を緑に）
+  if(state.gameMode==="royale"){
+    var gasP=(typeof state.gas==="number")?state.gas:koGasProgress(state.timer);
+    if(gasP>0){
+      var giX=gasP*KO_CFG.mapW/2, giY=gasP*KO_CFG.mapH/2;
+      ctx.fillStyle="rgba(46,160,67,.50)";
+      ctx.fillRect(x0,y0,mm,giY*sy);
+      ctx.fillRect(x0,y0+mm-giY*sy,mm,giY*sy);
+      ctx.fillRect(x0,y0+giY*sy,giX*sx,mm-giY*sy*2);
+      ctx.fillRect(x0+mm-giX*sx,y0+giY*sy,giX*sx,mm-giY*sy*2);
+      ctx.strokeStyle="rgba(105,240,174,.95)"; ctx.lineWidth=2*dpr;
+      ctx.strokeRect(mx(giX),my(giY),(KO_CFG.mapW-giX*2)*sx,(KO_CFG.mapH-giY*2)*sy);
+    }
+    // パワーキューブ
+    (state.cubes||[]).forEach(function(cb){
+      var cx=mx(cb.x), cy=my(cb.y), cr=(cb.n>1?5:3.6)*dpr;
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(Math.PI/4);
+      ctx.fillStyle="#ce93d8"; ctx.fillRect(-cr,-cr,cr*2,cr*2);
+      ctx.strokeStyle="#f3e5f5"; ctx.lineWidth=1.2*dpr; ctx.strokeRect(-cr,-cr,cr*2,cr*2);
+      ctx.restore();
+    });
+  }
+  // 現在の表示範囲
+  ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=1.4*dpr;
+  ctx.strokeRect(mx(camX-viewW/2),my(camY-viewH/2),viewW*sx,viewH*sy);
+  var allyCol="#42a5f5", foeCol="#ef5350";
+  // レジェンダリア：建造物（壊れたものは灰色の×）と中立モンスター
+  if(state.gameMode==="legend"){
+    state.units.forEach(function(u){
+      if(u.isStructure){
+        var cx=mx(u.x), cy=my(u.y);
+        var sz=(u.structKind==="nexus"?11:(u.structKind==="inhibitor"?8.5:7.5))*dpr;
+        if(u.alive){
+          ctx.fillStyle=u.team===state.myTeam?allyCol:foeCol;
+          if(u.structKind==="inhibitor"||u.structKind==="nexus"){
+            ctx.save(); ctx.translate(cx,cy); ctx.rotate(Math.PI/4);
+            ctx.fillRect(-sz/2,-sz/2,sz,sz);
+            ctx.strokeStyle="#fff"; ctx.lineWidth=1.4*dpr; ctx.strokeRect(-sz/2,-sz/2,sz,sz);
+            ctx.restore();
+          } else {
+            ctx.fillRect(cx-sz/2,cy-sz/2,sz,sz);
+            ctx.strokeStyle="#fff"; ctx.lineWidth=1.4*dpr; ctx.strokeRect(cx-sz/2,cy-sz/2,sz,sz);
+          }
+        } else {
+          ctx.strokeStyle="rgba(220,220,220,.65)"; ctx.lineWidth=1.6*dpr; ctx.lineCap="round";
+          ctx.beginPath();
+          ctx.moveTo(cx-sz/2,cy-sz/2); ctx.lineTo(cx+sz/2,cy+sz/2);
+          ctx.moveTo(cx+sz/2,cy-sz/2); ctx.lineTo(cx-sz/2,cy+sz/2);
+          ctx.stroke(); ctx.lineCap="butt";
+        }
+      } else if(u.isMonster&&u.alive){
+        var mxp=mx(u.x), myp=my(u.y), mr=(u.structKind==="buff"?3.4:5)*dpr;
+        ctx.save(); ctx.translate(mxp,myp); ctx.rotate(Math.PI/4);
+        ctx.fillStyle=u.structKind==="dragon"?"#ff7043":(u.structKind==="baron"?"#ba68c8":"#ffd54f");
+        ctx.fillRect(-mr,-mr,mr*2,mr*2);
+        ctx.strokeStyle="rgba(0,0,0,.55)"; ctx.lineWidth=1.1*dpr; ctx.strokeRect(-mr,-mr,mr*2,mr*2);
+        ctx.restore();
+      }
+    });
+  }
+  // ミニオン・兵隊・彼女（敵は見えているものだけ）
+  state.units.forEach(function(u){
+    if(!u.alive||u.isStructure||u.isMonster||koIsHero(u)) return;
+    if(u.team!==state.myTeam&&!koVisibleDraw(state,u,now)) return;
+    ctx.fillStyle=u.team===state.myTeam?"#90caf9":"#ef9a9a";
+    ctx.beginPath(); ctx.arc(mx(u.x),my(u.y),2.3*dpr,0,7); ctx.fill();
+  });
+  // ヒーロー（敵は見えているものだけ）。自分は金＋白い輪、味方は青、敵は赤
+  state.units.forEach(function(u){
+    if(!u.alive||!koIsHero(u)) return;
+    var isMe=u.id===state.myId;
+    if(!isMe&&u.team!==state.myTeam&&!koVisibleDraw(state,u,now)) return;
+    var cx=mx(u.x), cy=my(u.y), r=(isMe?6.8:5.4)*dpr;
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,7);
+    ctx.fillStyle=isMe?"#ffd54f":(u.team===state.myTeam?allyCol:foeCol);
+    ctx.fill();
+    ctx.strokeStyle=isMe?"#fff":"rgba(0,0,0,.6)"; ctx.lineWidth=(isMe?2.2:1.4)*dpr; ctx.stroke();
+    ctx.fillStyle=isMe?"#4e342e":"#fff";
+    ctx.font="bold "+Math.round((isMe?8.5:7.5)*dpr)+"px sans-serif";
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText(koName(u.key).charAt(0),cx,cy+0.5*dpr);
+  });
+  ctx.restore();
+  // 枠
+  ctx.save(); ctx.setTransform(1,0,0,1,0,0);
+  ctx.strokeStyle="rgba(255,255,255,.8)"; ctx.lineWidth=2*dpr;
+  rr2(x0,y0,mm,mm,10*dpr); ctx.stroke();
+  ctx.restore();
 }
 
 /* 次の通常攻撃を打てるまでの割合（0〜1）と表示ラベル。
@@ -14808,8 +14941,8 @@ function koLeaveBattle(toSetup){
 var KO_MODE_DESC={
   knockout:"相手チーム全滅で1ラウンド、2ラウンド先取（1ラウンド2分・毒ガスあり）。",
   loop:"ノックループ：死んだら3秒で復活。どちらかのチームが合計20デスしたら終了（試合3分・毒ガスなし・マップは真平で障害物・水面・草むらなし）。3分経過時はデスの少ない側の勝ち。",
-  royale:"バトルロワイヤル：8人全員敵同士、最後の1人が勝ち（3分・毒ガスあり）。マップは正方形で面積は通常の9倍。パワーキューブを拾うとHP・ATK・DFDが1個で+10%（10個で2倍）。倒した敵はキューブを落とす。",
-  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）参照の5対5。3レーン・タワー・インヒビター・ネクサス・川・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。"
+  royale:"バトルロワイヤル：8人全員敵同士、最後の1人が勝ち（3分・毒ガスあり）。マップは正方形で面積は通常の9倍。パワーキューブを拾うとHP・ATK・DFDが1個で+10%（10個で2倍）。倒した敵はキューブを落とす。画面右上にミニマップ（自分・見えている敵・毒ガス範囲・パワーキューブ）が表示されます。",
+  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）参照の5対5。3レーン・タワー・インヒビター・ネクサス・川・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。画面右上にミニマップ（自分・味方・見えている敵・タワー・ネクサス・ミニオン）が表示されます。"
 };
 function koSyncModeUi(){
   document.querySelectorAll("[data-komode]").forEach(function(x){ x.classList.toggle("on",x.getAttribute("data-komode")===koSel.gameMode); });
