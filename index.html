@@ -642,6 +642,33 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .ko-res-controls{position:sticky;bottom:-16px;background:var(--panel);padding:10px 0 2px;margin-top:10px}
   @media (max-width:560px){ .ko-result{padding:8px} .ko-result-box{padding:10px} .ko-result-title{font-size:1.4rem} .ko-res-score{font-size:1.3rem} .ko-res-teams{gap:8px;margin-top:6px} .ko-res-row{grid-template-columns:minmax(0,1.35fr) repeat(5,minmax(0,.66fr));padding:3px 5px;margin-bottom:3px} .ko-res-num{font-size:.76rem} .ko-res-name{font-size:.78rem} .ko-res-ava{width:24px;height:24px} .ko-res-note{font-size:.62rem;margin-top:6px} .ko-res-controls{display:grid;grid-template-columns:1fr 1.35fr 1.15fr;gap:6px;bottom:-10px;padding-top:8px} .ko-res-controls button{padding:10px 4px;font-size:.82rem;white-space:nowrap} }
   .ko-log{margin-top:8px}
+  /* レジェンダリア：右上の設定ボタンと、試合を止めずに見るレベル・リザルト盤 */
+  #btn-ko-legend-board{padding:6px 12px;white-space:nowrap}
+  #btn-ko-legend-board[aria-expanded="true"]{background:var(--accent);color:#fff}
+  .ko-legend-board{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:9;width:min(660px,calc(100% - 16px));max-height:calc(100% - 16px);overflow-y:auto;background:var(--panel);color:var(--ink);border:3px solid #ffd54f;border-radius:14px;padding:12px 14px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+  .ko-legend-board-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .ko-legend-board-head strong{font-size:1.05rem}
+  .ko-legend-board-close{flex:0 0 auto;border:none;background:var(--chip);color:var(--ink);width:36px;height:36px;min-height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;line-height:1}
+  .ko-legend-board-note{font-size:.72rem;color:var(--muted);margin:2px 0 8px;line-height:1.5}
+  .ko-lv-badge{display:inline-block;background:#232946;color:#ffd54f;border-radius:999px;padding:0 8px;font-size:.72rem;font-weight:900;vertical-align:1px;margin-left:6px;white-space:nowrap}
+  .ko-res-row.dead-row{opacity:.55}
+  @media (max-width:640px){
+    #btn-ko-legend-board{padding:4px 6px;min-height:2rem;font-size:.8rem;flex:0 0 auto}
+    .ko-legend-board{padding:10px}
+    /* スマホ幅でも5対5のアイコン＋タイマー＋設定＋退出が1行に収まるよう詰める */
+    .ko-topbar{gap:4px}
+    .ko-team-icons{gap:1px}
+    .ko-ticon{width:17px;height:17px;font-size:.6rem;border-width:1.5px}
+    .ko-score{padding:2px 7px;gap:4px;font-size:.82rem;white-space:nowrap;flex:0 0 auto}
+    #btn-ko-quit{padding:4px 6px;min-height:2rem;font-size:.8rem;flex:0 0 auto;white-space:nowrap}
+    /* スマホ幅でもキャラ名とLvバッジが見えるよう、盤面の行だけ折り返し可にする */
+    .ko-legend-board .ko-res-row{grid-template-columns:minmax(0,1.55fr) repeat(5,minmax(0,.55fr));gap:2px;padding:4px 5px}
+    .ko-legend-board .ko-res-ava{width:22px;height:22px;font-size:.7rem}
+    .ko-legend-board .ko-res-name{white-space:normal;overflow:visible;font-size:.74rem;line-height:1.3}
+    .ko-legend-board .ko-res-player{white-space:normal;overflow:visible;font-size:.6rem}
+    .ko-legend-board .ko-lv-badge{margin-left:3px;padding:0 5px;font-size:.64rem}
+    .ko-legend-board .ko-res-num{font-size:.74rem}
+  }
   .ko-brief{position:absolute;inset:0;z-index:7;display:flex;align-items:flex-start;justify-content:center;background:rgba(10,12,28,.45);padding:10px;pointer-events:none}
   .ko-brief-box{background:rgba(18,20,38,.88);color:#fff;border:2px solid #ffd54f;border-radius:12px;padding:10px 14px;max-width:680px;width:100%;max-height:92%;overflow-y:auto}
   .ko-brief-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}
@@ -1291,6 +1318,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <span class="ko-team-icons" id="ko-ally-icons"></span>
         <span class="ko-score"><span class="ko-pips" id="ko-pips-me"></span><span id="ko-timer">2:00</span><span class="ko-pips foe" id="ko-pips-foe"></span></span>
         <span class="ko-team-icons" id="ko-foe-icons"></span>
+        <button class="ghost hidden" id="btn-ko-legend-board" type="button" aria-expanded="false" aria-controls="ko-legend-board" title="全員のレベルとリザルトを確認（PCはPキーでも開閉）">⚙ 設定</button>
         <button class="ghost" id="btn-ko-quit" type="button">退出</button>
       </div>
       <div class="ko-wrap" id="ko-wrap">
@@ -1316,6 +1344,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <button class="ko-cbtn ult" id="ko-btn-ult" type="button">ウルト</button>
         </div>
         <div class="ko-stick right" id="ko-stick-aim"><span class="stick-lbl">通常攻撃</span><span class="knob" id="ko-knob-aim"></span></div>
+        <div class="ko-legend-board hidden" id="ko-legend-board" role="dialog" aria-label="全員のレベルとリザルト">
+          <div class="ko-legend-board-head"><strong>レベル・リザルト</strong><button class="ko-legend-board-close" id="btn-ko-legend-board-close" type="button" aria-label="閉じる">×</button></div>
+          <p class="ko-legend-board-note">試合は止まらずに進んでいます（数値は自動で更新されます）。右上の「⚙ 設定」ボタン、PC版はPキーでも開閉できます。</p>
+          <div class="ko-res-teams" id="ko-legend-board-teams" style="margin-top:0"></div>
+          <p class="ko-res-note">与ダメージにはシールドへのダメージを含み、彼女・兵隊の与ダメージとキルは召喚したキャラに含みます（キル・デスはメインキャラのみ）。回復量は自然回復を除くスキル・ガジェット等の回復です。★MVPは現時点のキル・与ダメージ・回復量・デスから算出します。</p>
+        </div>
         <div class="ko-result hidden" id="ko-result">
           <div class="ko-result-box">
             <div class="ko-result-title" id="ko-res-title">勝利！</div>
@@ -1392,6 +1426,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月21日（最新）</p>
       <ul class="update-list">
+        <li><strong>レジェンダリア：試合中に右上の設定から全員のレベル・リザルトを確認できるようにしました</strong>：レジェンダリアの試合中、画面右上の「⚙ 設定」ボタンを押すと、味方チーム・相手チーム全員（5対5）のレベル（Lv）と戦績（キル・デス・与ダメージ・回復量・被ダメージ、自分のキャラには金枠、現時点の★MVP付き）が表示されるようになりました。開いている間も試合は止まらずに進み、数値は自動で更新されます。もう一度設定ボタンを押すか、盤面右上の×で閉じられます。PC版ではPキーでも開閉できます。フレンドバトル（ホスト／ゲストとも）でも同じように確認できます。</li>
+        <li><strong>ノックアウト：PC版はスペースキーでオートエイム通常攻撃（全モード共通に統一）</strong>：PCでキーボードを使う場合、スペースキーを押すと、射程内の一番近い見えている敵へオートエイムして通常攻撃するようになりました。ノックアウト／ノックループ／バトルロワイヤル／レジェンダリアの全モード共通で、操作の選択（スマホ／PC）によらずキーボードのスペースキーで効きます（秘密コードの観戦中は除きます）。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。スペースキーを押し続けると、撃てる間隔で連続してオートエイム射撃します。フレンドバトル（ゲスト側）でも同じです。</li>
+        <li><strong>レジェンダリア：与ダメージによるチャージを調整（キャラへは1/2、キャラ以外へは1/7）</strong>：レジェンダリアでは、ダメージを与えた時のウルトゲージ・ハイチャーゲージの増加が、相手がキャラ（メインキャラ）の場合は従来の2分の1、ミニオン・建造物（タワー・インヒビター・ネクサス）・ジャングルモンスター（バフ・ドラゴン・バロン）・彼女・影の兵士などキャラ以外へのダメージの場合は従来の7分の1になりました。takahashiの「1発命中で両ゲージ+2.5」にも同じ倍率がかかります（キャラへは+1.25、キャラ以外へは約+0.36）。時間制チャージ（takahashi・K-Thaの毎秒+1）、dragon1の被ダメージによるチャージ、ガジェット等ダメージ以外によるチャージは変わりません。他モードのチャージも従来どおりです。</li>
         <li><strong>レジェンダリア：水面を全部なくしました</strong>：レジェンダリアのマップから水面（移動制限のある水の地形）を全部なくしました。川は左上から右下への対角の地形として見た目だけ残り、誰でも歩いて渡れます（水面を渡れるキャラの制限はレジェンダリアでは関係ありません）。他のモードの水面は従来どおりです。</li>
         <li><strong>レジェンダリア：タワーを固定し、HPを2倍にしました</strong>：すべてのタワー（各レーンの外側・内側・インヒビタータワーとネクサスタワー2基、計11基）が配置位置に固定され、ノックバック・吹き飛ばし・押し合いで動かなくなりました。タワーのHPは26000→52000（2倍）になりました。インヒビターとネクサスのHPは変わりません。</li>
         <li><strong>レジェンダリア：LoLのマップを調べて壁を実装しました</strong>：リーグ・オブ・レジェンドのサモナーズリフトの配置（正方形マップ、青陣営は左下・赤陣営は右上、トップは左辺→上辺、ボットは下辺→右辺、ミッドは対角線、川は左上→右下の対角でバロンピットが上側・ドラゴンピットが下側、ジャングルは川とレーンで4分割）に沿って、固定配置の壁を実装しました。ジャングルではバフキャンプを囲む壁・レーンとジャングルの境界壁・狭い入口（チョークポイント）、川沿いにはバロン／ドラゴンピットの壁（川側に開口）、基地は弧状の壁で囲まれ、レーンの出入口は開いたまま、弧の途中には自陣だけ通れるゲート（青／赤で色分け表示）があります。草むらもレーン沿い・川沿い・ピット脇などに固定配置しました。壁は移動と弾を遮ります（壁貫通キャラ・スキルは従来どおり。基地の弧状壁とゲートはHigashisuのウルトでも壊れません）。ミニオンとCPUは壁を回り込む経路探索で移動するので、壁で詰まることはありません。ミニマップにも壁とゲートが表示されます。フレンドバトルでも同じマップです。</li>
@@ -9381,11 +9418,15 @@ function koRooted(u){ return KO.t<u.rootUntil; }
 
 /* ---------- ダメージ・回復 ---------- */
 function addFloat(x,y,text,color){ KO.floats.push({x:x,y:y,text:text,color:color,born:KO.t,until:KO.t+0.9}); if(KO.floats.length>24) KO.floats.shift(); }
-function chargeGauges(src,dmg){
+function chargeGauges(src,dmg,target){
   if(!src||dmg<=0) return;
-  if(src.key==="takahashi"){ // 1発当てると両ゲージ+2.5（ダメージ量によらない）
-    src.ult=clamp(src.ult+2.5,0,KO_CFG.ultMax);
-    src.hyperGauge=clamp(src.hyperGauge+2.5,0,KO_CFG.hyperMax);
+  // レジェンダリア：与ダメージによるチャージは、キャラ（メインキャラ）へは1/2、
+  // キャラ以外（ミニオン・建造物・ジャングルモンスター・彼女・兵隊など）へは1/7
+  var mult=1;
+  if(KO&&KO.gameMode==="legend"&&target) mult=koIsHero(target)?1/2:1/7;
+  if(src.key==="takahashi"){ // 1発当てると両ゲージ+2.5（ダメージ量によらない。レジェンダリアの倍率もかかる）
+    src.ult=clamp(src.ult+2.5*mult,0,KO_CFG.ultMax);
+    src.hyperGauge=clamp(src.hyperGauge+2.5*mult,0,KO_CFG.hyperMax);
     return;
   }
   if(src.key==="ktha") return; // チャージ率なし（時間制のみ）
@@ -9393,7 +9434,7 @@ function chargeGauges(src,dmg){
   // ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率
   var c=KO_CHARS[src.key], rateUlt=(c.charge!=null?c.charge:1);
   var rateHyper=(c.chargeHyper!=null?c.chargeHyper:rateUlt);
-  var gain=dmg/Math.max(1,koStats(src).atk*0.8);
+  var gain=dmg/Math.max(1,koStats(src).atk*0.8)*mult;
   if(KO.t<src.chargeBuffUntil) gain*=1.25; // minagawaガジェット
   src.ult=clamp(src.ult+gain*rateUlt,0,KO_CFG.ultMax);
   src.hyperGauge=clamp(src.hyperGauge+gain*rateHyper,0,KO_CFG.hyperMax);
@@ -9452,7 +9493,7 @@ function applyDamage(src,target,raw,opts){
     }
   }
   if(src&&src.team!==target.team&&!opts.shoulder){
-    chargeGauges(src,dealt);
+    chargeGauges(src,dealt,target);
     if(src.key==="kochi"&&KO.t<src.hyperUntil&&dealt>0) src.invisUntil=KO.t+0.5; // ハイチャー：通常攻撃でダメージを与えたら0.5秒間透明
     if(src.key==="haruki"&&KO.t<src.hyperUntil) healUnit(src,dealt*0.3);
     if(src.key==="cota"&&KO.t<src.cotaLifestealUntil&&src.alive) healUnit(src,dealt*0.5); // ハイチャウルト到達後1.5秒：与ダメージの50%回復
@@ -14241,7 +14282,7 @@ function koUpdateHud(state,now){
   if(state.gameMode==="knockout"||!state.gameMode){ pips(state.score[state.myTeam],"ko-pips-me"); pips(state.score[1-state.myTeam],"ko-pips-foe"); }
   else { var pm=$("ko-pips-me"),pf=$("ko-pips-foe"); if(pm)pm.innerHTML=""; if(pf)pf.innerHTML=""; }
   var timerText;
-  if(state.phase==="count") timerText=state.gameMode==="knockout"?("ラウンド"+state.round):KO_MODES[state.gameMode].name;
+  if(state.phase==="count") timerText=state.gameMode==="knockout"?("ラウンド"+state.round):(state.gameMode==="legend"?"5対5":(state.gameMode==="royale"?"8人":KO_MODES[state.gameMode].name));
   else if(state.gameMode==="legend") timerText=fmtClock(KO_MODES.legend.roundTime-state.timer);
   else timerText=fmtClock(state.timer);
   if(state.gameMode==="loop"&&state.phase==="fight") timerText+="　デス "+(state.deaths?state.deaths[state.myTeam]||0:0)+"-"+(state.deaths?state.deaths[1-state.myTeam]||0:0)+"/20";
@@ -14340,7 +14381,63 @@ function koUpdateHud(state,now){
         (me.ult>=KO_CFG.ultMax?"ウルトが使えます！":"相手チーム全滅でラウンド勝利。草むらに隠れて奇襲しよう。")))))));
     }
   }
+  var boardBtn=$("btn-ko-legend-board");
+  if(boardBtn) boardBtn.classList.toggle("hidden",state.gameMode!=="legend"||!!state.over);
+  if(koLegendBoardOpen) koRenderLegendBoard(state,false);
   if(state.over) koRenderResult(state);
+}
+
+/* ---------- レジェンダリア：試合中のレベル・リザルト盤（右上の設定／Pキー） ----------
+   開いている間も試合は止まらない。koUpdateHudから約0.4秒ごとに再描画する。 */
+var koLegendBoardOpen=false, koLegendBoardLastRender=-99;
+function koCurrentState(){ return koGuest.active?koGuestRenderState():KO; }
+function koLegendBoardAvailable(state){
+  return !!state&&state.gameMode==="legend"&&!state.over&&!$("view-ko-battle").classList.contains("hidden");
+}
+function koSetLegendBoard(open){
+  var state=koCurrentState();
+  koLegendBoardOpen=!!open&&koLegendBoardAvailable(state);
+  var board=$("ko-legend-board"), btn=$("btn-ko-legend-board");
+  if(board) board.classList.toggle("hidden",!koLegendBoardOpen);
+  if(btn) btn.setAttribute("aria-expanded",koLegendBoardOpen?"true":"false");
+  if(koLegendBoardOpen) koRenderLegendBoard(state,true);
+}
+function koToggleLegendBoard(){ koSetLegendBoard(!koLegendBoardOpen); }
+function koRenderLegendBoard(state,force){
+  if(!koLegendBoardOpen) return;
+  if(!koLegendBoardAvailable(state)){ koSetLegendBoard(false); return; }
+  var now=(state.t!=null?state.t:(state.now||0));
+  if(!force&&now-koLegendBoardLastRender<0.4) return;
+  koLegendBoardLastRender=now;
+  var mains=state.units.filter(function(u){ return koIsHero(u); });
+  function resOf(u){ return u.res||{k:0,d:0,dmg:0,heal:0,taken:0}; }
+  var mvpId=null,mvpScore=0;
+  mains.forEach(function(u){ var r=resOf(u); var sc=r.k*1500+r.dmg+r.heal*0.8-r.d*800; if(sc>mvpScore){ mvpScore=sc; mvpId=u.id; } });
+  var html="";
+  [state.myTeam,1-state.myTeam].forEach(function(team){
+    var heroes=mains.filter(function(u){ return u.team===team; });
+    var lvSum=heroes.reduce(function(a,u){ return a+(u.level||1); },0);
+    var kSum=heroes.reduce(function(a,u){ return a+resOf(u).k; },0);
+    html+='<div><div class="ko-res-team-head"><span>'+(team===state.myTeam?"味方チーム":"相手チーム")+'</span>'
+      +'<span style="color:var(--muted);font-size:.8rem">平均Lv '+(heroes.length?(lvSum/heroes.length).toFixed(1):"―")+'・合計'+koFmtNum(kSum)+'キル</span></div>';
+    html+='<div class="ko-res-row head"><span>キャラ（レベル）</span><span>キル</span><span>デス</span><span>与ダメ</span><span>回復量</span><span>被ダメ</span></div>';
+    heroes.forEach(function(u){
+      var r=resOf(u);
+      var playerName=(u.name&&u.name!==koName(u.key))?u.name:"";
+      if(u.id===state.myId&&playerName!=="あなた") playerName=playerName?playerName+"（あなた）":"あなた";
+      var status=u.alive?("HP "+koFmtNum(Math.max(0,Math.ceil(u.hp)))+"/"+koFmtNum(u.maxHp))
+        :("復活まで "+Math.max(0,Math.ceil((u.respawnAt||now)-now))+"秒");
+      var sub='<span class="ko-res-player">'+(u.id===mvpId?'<span class="ko-res-mvp">★MVP</span> ':"")
+        +koEsc(playerName?playerName+"・":"")+koEsc(status)+'</span>';
+      html+='<div class="ko-res-row'+(u.id===state.myId?" me":"")+(u.alive?"":" dead-row")+'">'
+        +'<span class="ko-res-who"><span class="ko-res-ava" style="background:'+koColor(u.key)+'">'+koEsc(koName(u.key).charAt(0))+'</span>'
+        +'<span class="ko-res-name">'+koEsc(koName(u.key))+'<span class="ko-lv-badge">Lv'+(u.level||1)+'</span>'+sub+'</span></span>'
+        +'<span class="ko-res-num">'+koFmtNum(r.k)+'</span><span class="ko-res-num">'+koFmtNum(r.d)+'</span>'
+        +'<span class="ko-res-num">'+koFmtNum(r.dmg)+'</span><span class="ko-res-num">'+koFmtNum(r.heal)+'</span><span class="ko-res-num">'+koFmtNum(r.taken)+'</span></div>';
+    });
+    html+="</div>";
+  });
+  $("ko-legend-board-teams").innerHTML=html;
 }
 
 /* ---------- リザルト画面 ---------- */
@@ -14504,6 +14601,9 @@ function koApplyControlUi(){
 function koEnterBattle(){
   koLocalInput=blankInput(); koGuestInput=blankInput();
   koResRenderedKey=null;
+  koLegendBoardOpen=false; koLegendBoardLastRender=-99;
+  $("ko-legend-board").classList.add("hidden");
+  $("btn-ko-legend-board").setAttribute("aria-expanded","false");
   $("ko-result").classList.add("hidden");
   koApplyControlUi();
   koShow("view-ko-battle");
@@ -14711,10 +14811,23 @@ function koSetupInput(){
   window.addEventListener("keydown",function(ev){
     var k=(ev.key||"").toLowerCase();
     koKeys[k]=true;
-    if(koSecretCpu||koSel.control!=="pc") return;
     if($("view-ko-battle").classList.contains("hidden")) return;
-    if(k===" "){ koLocalInput.autoFire=true; koLocalInput.fire=true; koMarkEdge(); } // スペース：オートエイム通常攻撃
-    else if(k==="q"){ koLocalInput.autoUlt=true; koLocalInput.ult=true; koMarkEdge(); } // Q：オートエイムウルト
+    var tag=ev.target&&ev.target.tagName;
+    if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(ev.target&&ev.target.isContentEditable)) return;
+    var curState=koCurrentState();
+    // Pキー：レジェンダリアのレベル・リザルト盤を開閉（試合は止まらない。観戦中・操作選択によらず効く）
+    if((k==="p"||ev.code==="KeyP")&&!ev.repeat&&koLegendBoardAvailable(curState)){
+      ev.preventDefault(); koToggleLegendBoard(); return;
+    }
+    // スペースキー：オートエイム通常攻撃（全モード共通。操作選択によらずキーボードで効く。押し続けで連続射撃）
+    if(k===" "||k==="spacebar"||ev.code==="Space"){
+      if(curState&&curState.over) return; // 試合終了後はリザルト画面のボタン操作を優先
+      ev.preventDefault();
+      if(!koSecretCpu){ koLocalInput.autoFire=true; koLocalInput.fire=true; koMarkEdge(); }
+      return;
+    }
+    if(koSecretCpu||koSel.control!=="pc") return;
+    if(k==="q"){ koLocalInput.autoUlt=true; koLocalInput.ult=true; koMarkEdge(); } // Q：オートエイムウルト
     else if(k==="e"){ if(!ev.repeat){ koPollPcInput(); koLocalInput.gadgetAiming=true; koMarkEdge(); } } // E長押し：ガジェットをマウス方向・場所へエイム
     else if(k==="r"){ if(!ev.repeat){ koPollPcInput(); koLocalInput.ultAiming=true; koMarkEdge(); } } // R長押し：スキル（ウルト）をマウス方向・場所へエイム
     else if(k==="f"){ if(!ev.repeat){ koLocalInput.hyper=true; koMarkEdge(); } } // F：ハイチャー
@@ -15109,6 +15222,8 @@ function koJoinRoom(){
   koNet.peer.on("error",function(err){ koPvpStatus(err.type==="peer-unavailable"?"そのコードのルームが見つかりませんでした。":"接続エラー（"+err.type+"）"); });
 }
 function koLeaveBattle(toSetup){
+  koLegendBoardOpen=false;
+  var lb=$("ko-legend-board"); if(lb) lb.classList.add("hidden");
   if(koGuest.active) koSend({k:"ko-quit"});
   else if(KO&&KO.mode==="host") koSend({k:"ko-hostquit"});
   koCleanupNet();
@@ -15123,7 +15238,7 @@ var KO_MODE_DESC={
   knockout:"相手チーム全滅で1ラウンド、2ラウンド先取（1ラウンド2分・毒ガスあり）。",
   loop:"ノックループ：死んだら3秒で復活。どちらかのチームが合計20デスしたら終了（試合3分・毒ガスなし・マップは真平で障害物・水面・草むらなし）。3分経過時はデスの少ない側の勝ち。",
   royale:"バトルロワイヤル：8人全員敵同士、最後の1人が勝ち（3分・毒ガスあり）。マップは正方形で面積は通常の9倍。パワーキューブを拾うとHP・ATK・DFDが1個で+10%（10個で2倍）。倒した敵はキューブを落とす。画面右上にミニマップ（自分・見えている敵・毒ガス範囲・パワーキューブ）が表示されます。",
-  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）のサモナーズリフト参照の5対5。3レーン・タワー（HP52000・固定）・インヒビター・ネクサス・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。水面はなく、川は誰でも歩いて渡れます。ジャングルにはキャンプを囲む壁と狭い入口、バロン／ドラゴンピットの壁、基地を囲む弧状の壁と自陣だけ通れるゲートがあります（壁は移動と弾を遮ります）。Kochiの影の兵士は最大6体まで増えます。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。画面右上にミニマップ（壁・ゲート・自分・味方・見えている敵・タワー・ネクサス・ミニオン）が表示されます。"
+  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）のサモナーズリフト参照の5対5。3レーン・タワー（HP52000・固定）・インヒビター・ネクサス・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。水面はなく、川は誰でも歩いて渡れます。ジャングルにはキャンプを囲む壁と狭い入口、バロン／ドラゴンピットの壁、基地を囲む弧状の壁と自陣だけ通れるゲートがあります（壁は移動と弾を遮ります）。Kochiの影の兵士は最大6体まで増えます。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。画面右上にミニマップ（壁・ゲート・自分・味方・見えている敵・タワー・ネクサス・ミニオン）が表示されます。試合中は右上の「⚙ 設定」ボタン（PC版はPキーでも可）で、試合を止めずに全員のレベルとリザルト（キル／デス／与ダメージ／回復量／被ダメージ）を確認できます。与ダメージによるチャージは、キャラへは1/2、ミニオン・建造物・ジャングルモンスターなどキャラ以外へは1/7です。"
 };
 function koSyncModeUi(){
   document.querySelectorAll("[data-komode]").forEach(function(x){ x.classList.toggle("on",x.getAttribute("data-komode")===koSel.gameMode); });
@@ -15212,7 +15327,7 @@ function koInit(){
       document.querySelectorAll("[data-kocontrol]").forEach(function(x){ x.classList.toggle("on",x===b); });
       $("ko-control-note").textContent=koSel.control==="touch"
         ?"スマホ：左スティックで移動、右スティックを倒して離すとその方向へ通常攻撃、タップだけなら射程内の一番近い敵にオートエイムします。ウルトボタンはタップで一番近い敵にオートエイム、ドラッグして離すとその方向へエイムして発射します（koikuの沈黙弾などのエイム型ウルト対応。突進系はドラッグ量で距離調整）。ハイチャー・ガジェットはボタンで発動します。cotaのウルトはドラッグした方向・距離の場所へ蝶ダッシュします（花があるラウンドの初回は花の場所へ飛んで回収します）。"
-        :"PC：WASDで移動し、常にマウスポインターの方向へエイムします。クリックでその方向へ通常攻撃（harukiは長押しで溜めて離して発射）、スペースで射程内の一番近い敵にオートエイム通常攻撃。Eキーを押している間はガジェットをマウスポインターの方向または場所へエイムし、離すと発動します。Rキーを押している間はスキル（ウルト）をマウスポインターの方向または場所へエイムし、離すと発動します（突進系はマウス位置までの距離、takahashiはマウス位置へテレポート）。Fキーでハイチャーです。Qのオートエイムウルトと右クリックのウルトも使えます。cotaはRでマウスポインターの場所へ蝶ダッシュします（花があるラウンドの初回は花の場所へ飛んで回収します）。";
+        :"PC：WASDで移動し、常にマウスポインターの方向へエイムします。クリックでその方向へ通常攻撃（harukiは長押しで溜めて離して発射）。Eキーを押している間はガジェットをマウスポインターの方向または場所へエイムし、離すと発動します。Rキーを押している間はスキル（ウルト）をマウスポインターの方向または場所へエイムし、離すと発動します（突進系はマウス位置までの距離、takahashiはマウス位置へテレポート）。Fキーでハイチャーです。スペースキーでオートエイム通常攻撃（全モード共通、押し続けで連続射撃）、レジェンダリアではPキーで全員のレベル・リザルト盤を開閉できます。Qのオートエイムウルトと右クリックのウルトも使えます。cotaはRでマウスポインターの場所へ蝶ダッシュします（花があるラウンドの初回は花の場所へ飛んで回収します）。";
     };
   });
   koSyncModeUi();
@@ -15231,6 +15346,8 @@ function koInit(){
     koCleanupNet(); $("ko-pvp-room").classList.add("hidden"); koPvpStatus("退出しました。");
   };
   $("btn-ko-quit").onclick=function(){ koLeaveBattle(true); };
+  $("btn-ko-legend-board").onclick=function(ev){ koToggleLegendBoard(); ev.currentTarget.blur(); };
+  $("btn-ko-legend-board-close").onclick=function(ev){ koSetLegendBoard(false); ev.currentTarget.blur(); };
   $("btn-ko-rematch").onclick=function(){
     if(koGuest.active){ koSend({k:"ko-rematch"}); var rb=$("btn-ko-rematch"); rb.disabled=true; rb.textContent="再戦リクエスト済み"; $("ko-res-detail").textContent="ホストに再戦をリクエストしました。ホストが再戦を始めると新しい試合が始まります。"; return; }
     if(KO&&KO.mode==="host"){ startHostMatch(koNet.draftPicks); return; }
@@ -15261,8 +15378,9 @@ window.KO_TEST={version:2,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
   setInput:function(inp){ for(var k in inp) koLocalInput[k]=inp[k]; },
   pause:function(v){ koPaused=!!v; },
   stats:koStats, visibleTo:koVisibleTo, blocked:koBlocked, autoAim:autoAimTarget, resolveAim:resolveAim,
-  fire:tryFire, ult:tryUlt, gadget:tryGadget, hyper:tryHyper, damage:applyDamage, rectHalfWidth:rectHalfWidth, cpuInput:cpuInput,
+  fire:tryFire, charge:chargeGauges, ult:tryUlt, gadget:tryGadget, hyper:tryHyper, damage:applyDamage, rectHalfWidth:rectHalfWidth, cpuInput:cpuInput,
   circleAttack:circleAttack, reach:koReach, meleeHit:meleeHit, summonSoldier:summonSoldier, invisible:koInvisible, invincible:koInvincible,
+  legendBoard:{toggle:koToggleLegendBoard,set:koSetLegendBoard,render:koRenderLegendBoard,get open(){ return koLegendBoardOpen; }},
   gasProgress:koGasProgress, gasInset:koGasInset, inGas:koInGas, gasMargin:koGasMargin, gasSteer:koGasSteer, attackCooldown:koAttackCooldown, renderResult:koRenderResult, resOf:koResOf};
 })();
 </script>
