@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックアウト：takahashi CPUがガジェット回復を早めに使う</strong>：takahashiのCPUが、HP78%未満（敵が距離1000未満にいる時はHP88%未満）で回復ガジェットを使うようになりました。抱えたまま倒れることが減ります。キャラの数値バランスは変更していません。</li>
         <li><strong>Sohara：CPUが敵弾を早めに避けるようになりました</strong>：SoharaのCPUは、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになりました。近距離のタンクとして前に出ながら、被弾を減らして味方の盾を続けます。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii：CPUが敵弾を早めに避けるようになりました</strong>：koshiiのCPUは、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになりました。壁反射の狙撃位置を保ちながら被弾を減らします。キャラの数値バランスは変わりません。</li>
         <li><strong>cota：CPUが敵弾を早めに避けるようになりました</strong>：cotaのCPUは、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになりました。円盤を投げた直後の無防備な時間を、立ち位置だけでなく回避でも守ります。キャラの数値バランスは変わりません。</li>
@@ -12565,7 +12566,7 @@ function cpuDecideSpecials(u,c,target,s){
       }
     }
     if(hyperReady&&!p.hyper&&e&&d<koReach(s)+240&&((u.stage||1)>=4||cpuHpFrac(e)<0.55)) p.hyper=true;
-    if(gadgetReady&&(hp<0.62||(hp<0.74&&e&&d<900))) p.gadget=true;
+    if(gadgetReady&&(hp<0.78||(hp<0.88&&e&&d<1000))) p.gadget=true;
   } else if(u.key==="koshii"){
     if(ultReady){
       if(hyperReady&&e&&d<250){ p.hyper=true; p.ult=true; }        // ハイチャ吹き飛ばし固定3000
