@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月21日（最新）</p>
       <ul class="update-list">
+        <li><strong>OKZK：CPUが少し遠めの間合いから撃つようになりました</strong>：OKZKと彼女のCPUは、敵との距離をこれまでより少し広く取って（射程内を保ちながら）魅了と集中砲火を行うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku：CPUがウルト（沈黙）を抱え込まなくなりました</strong>：koikuのCPUは、ウルトの沈黙を射程内（距離900未満）で使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックループ：CPUがデス数と人数差を見て戦うようになりました</strong>：終盤に勝っている／負けているの判定をHP割合ではなく合計デス数で行い、味方の復活待ちで人数不利の時は早めに引いて回復し、人数有利の時は復活される前に押し込むようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>全体：ゲームの重さを大幅に軽減しました（高速化）</strong>：レジェンダリアのフォグ暗幕（本画面・ミニマップ）は毎フレーム作り直さず短い間隔で更新して使い回すようにし、格子も少し粗くしました。壁・草むら・水面の判定は近くのものだけを見る索引方式に、壁の向こうが見えるかの見通し判定は点の総当たりから線分と壁の交差判定に替え、視界判定の結果は同じ瞬間の中で使い回します。描画も画面の外にある地形・壁・草むら・キャラ・弾などを描かないようにしました。見た目・視界半径・キャラやCPUの数値・ルールは変わりません（暗幕の更新が最大で約0.1秒遅れる程度です）。</li>
@@ -11017,7 +11018,7 @@ function cpuPatternDesired(u,s,target,c){
   }
   var pair=cpuPairInfo(u);
   if(c.pattern==="summon") want=620;
-  else if(c.pattern==="solo-charm") want=605;             // 召喚チャージを溜めるため当てられる距離を保つ
+  else if(c.pattern==="solo-charm") want=700;             // 召喚チャージを溜めるため当てられる距離を保つ
   else if(c.pattern==="revive-anchor") want=1010;
   else if(c.pattern==="trade-front") want=475;
   else if(c.pattern==="preserve") want=830;
@@ -11025,9 +11026,9 @@ function cpuPatternDesired(u,s,target,c){
   else if(c.pattern==="bond-repair") want=650;
   else if(c.pattern==="hyper-silence") want=555;
   else if(c.pattern==="retreat-pair") want=860;
-  else if(c.pattern==="charm-focus") want=575;
-  else if(c.pattern==="charm-open") want=600;
-  else want=u.isGirlfriend?555:600;
+  else if(c.pattern==="charm-focus") want=680;
+  else if(c.pattern==="charm-open") want=700;
+  else want=u.isGirlfriend?650:700;
   if(c.pairRole==="front") want-=55;
   if(c.pairRole==="back") want+=95;
   if(e&&(e.key==="dragon1"||KO.t<e.yamatoUntil)&&c.pairRole!=="anchor") want+=125;
