@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>koshii：CPUがウルトの自衛シールドを早めに張り、草むらや壁の陰に寄りすぎず射線を保つようになりました</strong>：koshiiのCPUは、敵が近づいた時やHPが減った時にウルトの自衛シールドを早めに張り、草むらや壁の陰に寄りすぎず射線を保って狙撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックアウト：takahashi CPUが弾を避けて少し遠めの間合いを保つ</strong>：takahashiのCPUは、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになり、射程の少し遠めの間合いを保つようになりました。キャラの数値バランスは変更していません。</li>
         <li><strong>haruki：CPUが敵の弾を早めに避けるようになりました</strong>：harukiのCPUは、飛んでくる弾への反応と回避の間隔が改善され、シールドと後ろ跳び全回復を活かして長く生き残るようになりました。キャラの数値バランスは変わりません。</li>
         <li>K-Tha CPU：弾を避けて味方の少し後ろから支援する（ノックループ128試合で勝率26.6%→43.8%）</li>
@@ -10483,7 +10484,7 @@ var KO_CPU_PROFILE={
   koiku:   {desired:760,retreat:0.34,bush:80,ally:0,strafe:200,aimErr:0.026,lead:0.85,cover:40},
   dragon1: {desired:150,retreat:0.16,bush:120,ally:0,strafe:90,aimErr:0.010,lead:0,cover:30},
   takahashi:{desired:580,retreat:0.30,bush:60,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
-  koshii:  {desired:850,retreat:0.34,bush:130,ally:0,strafe:170,aimErr:0.004,lead:1,cover:140},
+  koshii:  {desired:850,retreat:0.34,bush:80,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90},
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:340,aimErr:0.008,lead:0.98,cover:90},
   ktha:    {desired:460,retreat:0.38,bush:70,ally:300,strafe:150,aimErr:0.015,lead:0.85,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:115,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95},
@@ -12575,7 +12576,7 @@ function cpuDecideSpecials(u,c,target,s){
   } else if(u.key==="koshii"){
     if(ultReady){
       if(hyperReady&&e&&d<250){ p.hyper=true; p.ult=true; }        // ハイチャ吹き飛ばし固定3000
-      else if((e&&d<275)||koSilenced(u)||(hp<0.42&&e&&d<640)) p.ult=true; // 自衛シールド
+      else if((e&&d<360)||koSilenced(u)||(hp<0.55&&e&&d<800)) p.ult=true; // 自衛シールド
     }
     if(hyperReady&&!p.hyper&&e&&d>520) p.hyper=true;               // 射程5倍（実効5520）＋攻撃速度2倍で遠距離狙撃
     if(gadgetReady){
