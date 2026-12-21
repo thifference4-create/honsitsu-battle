@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>ayumu：CPUが巻き戻しウルトを早めに使うようになりました</strong>：ayumuのCPUは、2秒前へ戻るウルトの価値を採点して使う判断の基準を下げ、回復・弾の戻り・味方への速度バフが得られる場面で抱え込まずに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>K-Tha：CPUが味方を早めに回復するようになりました</strong>：K-ThaのCPUは、味方のHPが少し減った段階で回復の支援射撃を行い、味方の不足HPが増えたら早めにカラオケ（全体回復）へ切り替えるようになりました。キャラの数値バランスは変わりません。</li>
       </ul>
       <p class="update-date">2026年12月21日</p>
@@ -11895,7 +11896,7 @@ function cpuAyumuSpecials(u,c,ctx){
       (p.hyper||hyperLeft>3.4||info.value>240);
     var escapeUse=c.retreating&&e&&d<580&&info.snap&&
       (info.gain>0||dist(info.snap.x,info.snap.y,e.x,e.y)>d+190)&&info.snapMinD>360;
-    var threshold=640;
+    var threshold=480;
     if(ultHeld>4.5) threshold=500;                              // 温存しすぎるとチャージが溢れる
     if(c.finishMode||KO.timer<42) threshold=Math.min(threshold,430);
     if(emergency||diveEnd||allyUse||phaseUse||escapeUse||info.value>=threshold)
