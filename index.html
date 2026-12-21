@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月21日（最新）</p>
       <ul class="update-list">
+        <li><strong>レジェンダリア：CPUが状況に応じてミニオンよりもキャラキルを優先するようになりました</strong>：倒しきれる敵キャラが射程・追撃圏にいる、敵が低HP、人数有利、ウルトやハイチャーが使える、敵がタワーの射程外にいる（または味方ミニオンがタワーの攻撃を受けている）などの状況では、CPUはミニオン処理を後回しにして敵キャラを狙い、間合いを詰めて追撃し、攻撃系のウルトも惜しまず使ってキルを狙います。cota・OKZK＋彼女・ayumuのパターンCPUやKochiの影の兵士も同じ判断をします。逆に、自分が低HPの時、人数不利の時、味方ミニオンがいない敵タワーの射程内へ入らなければならない時は、無理に追わずミニオン処理やレーン防衛に戻ります。味方ミニオンが受けていない敵タワーの射程内には立ち位置の採点でも入りにくくなりました（倒しきれる時だけ短く入ります）。キャラの数値バランスや他モードのCPUは変わりません。</li>
         <li><strong>レジェンダリア：視界外（フォグ・オブ・ウォー）を黒に近く暗くしました</strong>：味方の視界が届いていない場所は、画面上でもミニマップでも黒に近い暗幕で覆われるようになりました。地形・壁・草むら・タワーなどの建造物はうっすら見える程度で、視界内は従来通り明るく表示され、視界の縁ではなめらかに暗くなります。壁の向こう側や、近づいていない草むらの中も暗くなります。敵キャラ・ミニオン・モンスターが視界内だけ表示される点や、視界半径（キャラ1400・ミニオン900・建造物1600・兵士と彼女1100）などの判定は変わりません。</li>
         <li><strong>ノックアウト：Cota（cota）のウルト（蝶ダッシュ）の射程を1050に変更</strong>：蝶ダッシュの射程が2500→1050になりました（実効距離は射程×80%で2000→840）。エイム表示・スマホのドラッグ量・PCのマウス指定・オートエイムの対象範囲もすべて実効840以内になり、射程を超える場所を指定しても840の位置までしか飛びません。CPUも射程1050（実効840）に合わせて、逃げ・攻め・倒しきりの着地点を実効840以内の候補から選ぶようになりました（遠くの水面・草むら・壁際・味方の場所へは飛びません）。通常攻撃（円盤・射程620）や蝶の移動速度（600/秒、ハイチャー中500/秒）は変わりません。</li>
         <li><strong>ノックアウト：Soharaのガジェット突進速度を500/秒に変更</strong>：ガジェットの突進速度が300/秒→500/秒になりました（0.7秒間はそのまま、突進距離は210→350）。</li>
@@ -10445,6 +10446,103 @@ function cpuKthaAllyNeedsShot(u,a){
   }
   return false;
 }
+/* レジェンダリア：状況に応じてミニオン処理よりキャラキルを優先する判断。
+   倒しきれる／低HPの敵キャラが射程・追撃圏にいる、人数有利、ウルト・ハイチャーが
+   使える、敵がタワーの射程外（または味方ミニオンがタワーの攻撃を受けている）時は
+   敵キャラへ大きな加点し、ミニオン・建造物・モンスターへは減点して後回しにする。
+   逆に自分が低HP、人数不利、味方ミニオンなしで敵タワーの射程内へ入る必要がある時は
+   加点を打ち消して無理に追わない（ミニオン処理・レーン防衛に戻る）。他モードでは0。 */
+function cpuLegendTowerAt(u,x,y,team){
+  var best=null,bd=1e18;
+  KO.units.forEach(function(a){
+    if(!a.alive||a.team!==team||a.key!=="lg_tower") return;
+    var d=dist(x,y,a.x,a.y);
+    if(d<bd){ bd=d; best=a; }
+  });
+  if(!best) return {tower:null,d:1e18,inRange:false,allyMinions:0};
+  var reach=koReach(koStats(best))+60; // タワー実効射程920＋余白
+  var allyMinions=0;
+  if(team!==u.team){
+    KO.units.forEach(function(a){
+      if(a.alive&&a.team===u.team&&a.isMinion&&dist(a.x,a.y,best.x,best.y)<=reach+a.r) allyMinions++;
+    });
+  }
+  return {tower:best,d:bd,inRange:bd<=reach,allyMinions:allyMinions};
+}
+function cpuLegendHeroOpp(u,e,d){
+  var s=koStats(u), reach=koReach(s);
+  var dmg=cpuDmgVs(u,e), ammo=Math.max(1,u.ammo);
+  var killableNow=e.hp<=dmg*ammo;
+  var killableSoon=(e.hp<=dmg*(ammo+2)&&cpuHpFrac(e)<=0.6)||cpuHpFrac(e)<=0.35; // 満タンの相手は「倒しきれそう」に数えない
+  var lowHp=cpuHpFrac(e)<=0.45;
+  var inReach=d<=reach+60, chaseRange=d<=reach+650;
+  var opp=0;
+  if(killableNow&&inReach) opp=520;
+  else if(killableNow&&chaseRange) opp=430;
+  else if(killableSoon&&chaseRange) opp=340;
+  else if(lowHp&&chaseRange) opp=260;
+  else if(inReach) opp=150;
+  else if(chaseRange) opp=70;
+  if(opp<=0) return 0;
+  if(cpuHpFrac(e)<=0.25) opp+=140;
+  else if(cpuHpFrac(e)<=0.4) opp+=80;
+  if(u.ult>=KO_CFG.ultMax) opp+=110;                 // ウルトで仕留められる
+  if(u.hyperGauge>=KO_CFG.hyperMax||KO.t<u.hyperUntil) opp+=90;
+  if(u.ammo>=2) opp+=30;
+  if(KO.t<e.slowUntil||koRooted(e)||koSilenced(e)) opp+=70; // 逃げにくい
+  var spdDiff=s.spd-koStats(e).spd;
+  if(spdDiff>=150) opp+=50;                          // 追いつける
+  else if(spdDiff<=-200&&!inReach&&KO.t>=e.slowUntil&&!koRooted(e)) opp-=90; // 逃げ切られる
+  // その敵の周りの人数（見えている敵だけ数える）
+  var allyNear=0,foeNear=0;
+  alliesOf(u).forEach(function(a){ if(koIsHero(a)&&dist(a.x,a.y,e.x,e.y)<1700) allyNear++; });
+  enemiesOf(u).forEach(function(x){ if(koIsHero(x)&&koVisibleTo(x,u.team)&&dist(x.x,x.y,e.x,e.y)<1700) foeNear++; });
+  var numbers=allyNear-foeNear;
+  if(numbers>=2) opp+=150;
+  else if(numbers===1) opp+=90;
+  else if(numbers===-1) opp-=170;
+  else if(numbers<=-2) opp-=300;
+  if((u.level||1)>=(e.level||1)+2) opp+=60;
+  else if((e.level||1)>=(u.level||1)+2&&numbers<=0) opp-=120; // 育った敵へ一人で突っ込まない
+  var twE=cpuLegendTowerAt(u,e.x,e.y,1-u.team);
+  if(!twE.inRange) opp+=70;                          // タワーの射程外で戦える
+  else if(twE.allyMinions>=2) opp+=30;               // 味方ミニオンがタワーを受けている間は入れる
+  else if(twE.allyMinions===1) opp-=120;
+  else{
+    opp-=340;                                        // 味方ミニオンなしのタワー下へは無理に入らない
+    if(killableNow&&inReach&&cpuHpFrac(u)>0.6) opp+=180; // 1発で倒しきれる時だけ短く入る
+  }
+  var twA=cpuLegendTowerAt(u,e.x,e.y,u.team);
+  if(twA.inRange) opp+=60;                           // 自陣タワーのそばの敵は落としやすい
+  var myHp=cpuHpFrac(u);
+  if(myHp<0.35) opp-=260;
+  else if(myHp<0.5&&!killableNow) opp-=110;
+  if(u.ammo<1&&u.ult<KO_CFG.ultMax) opp-=120;
+  return opp;
+}
+function cpuLegendTargetAdjust(u,e,d){
+  if(!KO||KO.gameMode!=="legend"||(!koIsHero(u)&&!u.isGirlfriend)) return 0;
+  if(koIsHero(e)||e.isGirlfriend) return cpuLegendHeroOpp(u,e,d);
+  if(e.isMinion||e.isStructure||e.isMonster||e.isSoldier){
+    // キル機会がある間は、ミニオン処理・建造物・モンスターを後回しにする
+    if(e.isStructure&&e.hp<=cpuDmgVs(u,e)*Math.max(1,u.ammo)) return 0; // 建造物を倒しきれる時は止めない
+    if(e.isMonster&&e.hp<=cpuDmgVs(u,e)*2) return -60;                  // ドラゴン／バロンの取り切りはほぼ止めない
+    var bestOpp;
+    if(u._lgBestOppAt===KO.t) bestOpp=u._lgBestOpp;
+    else{
+      bestOpp=0;
+      enemiesOf(u).forEach(function(x){
+        if(!(koIsHero(x)||x.isGirlfriend)||!koVisibleTo(x,u.team)) return;
+        var opp=cpuLegendHeroOpp(u,x,dist(u.x,u.y,x.x,x.y));
+        if(opp>bestOpp) bestOpp=opp;
+      });
+      u._lgBestOpp=bestOpp; u._lgBestOppAt=KO.t;
+    }
+    if(bestOpp>=260) return -Math.min(620,bestOpp*0.9);
+    if(bestOpp>=150) return -180;
+  }
+  return 0;
+}
 /* 狙う敵の選択：近い・倒しきれる・射程内・見通せる・危険な相手を優先し、味方と集中砲火する */
 function cpuPickTarget(u,c){
   var s=koStats(u), reach=koReach(s), best=null, bestScore=-1e18;
@@ -10474,6 +10572,7 @@ function cpuPickTarget(u,c){
     if(e.key==="dragon1"&&cpuHpFrac(e)>0.5) score-=70;             // 硬いタンクは後回し
     alliesOf(u).forEach(function(a){ if(a!==u&&a.cpu&&a.cpu.targetId===e.id) score+=65; });
     if(KO.gameMode==="legend"&&koIsHero(e)&&(e.level||1)>=(u.level||1)+2) score+=300; // レベル差が開いた敵は仲間と集団で倒す
+    score+=cpuLegendTargetAdjust(u,e,d);                   // レジェンダリア：状況に応じてミニオンよりキャラキル優先
     if(u.key==="ktha"){
       var sup=cpuKthaSupportAlly(u);
       if(sup){
@@ -10642,6 +10741,7 @@ function cpuDiscSim(u,c,angle,hyper,targetId){
       if(d<=hitR&&!set[e.id]){
         set[e.id]=1; hits++;
         var w=(targetId===e.id?1.22:1)*(e.isGirlfriend?1.08:1);
+        if(KO.gameMode==="legend"&&(c.legendKillOpp||0)>=340) w*=(koIsHero(e)||e.isGirlfriend)?1.6:0.35; // キル機会では円盤もキャラへ寄せる
         var dmg=cpuDmgVs(u,e);
         score+=(phase==="out"?105:128)*w+dmg*0.045*w;
         if(hitOut[e.id]&&hitBack[e.id]) score+=95*w;      // 行きと戻りの両当て
@@ -10712,6 +10812,7 @@ function cpuPatternTarget(u,c,target){
     if(KO.t<e.hyperUntil) score+=70;
     if(e.ult>=KO_CFG.ultMax) score+=45;
     if(e.isGirlfriend) score+=55;
+    score+=cpuLegendTargetAdjust(u,e,d);                  // レジェンダリア：状況に応じてミニオンよりキャラキル優先
     if(target&&target.u.id===e.id) score+=55;             // 狙いをコロコロ変えない
     if(u.key==="cota"){
       var dmg=cpuDmgVs(u,e);
@@ -11404,6 +11505,7 @@ function cpuAyumuTarget(u,c,target){
       if(a.cpu&&a.cpu.targetId===e.id) score+=70;           // 味方と集中砲火
       if(dist(a.x,a.y,e.x,e.y)<430) score+=120;            // 味方に詰めている敵を剥がす
     });
+    score+=cpuLegendTargetAdjust(u,e,d);                  // レジェンダリア：状況に応じてミニオンよりキャラキル優先
     if(target&&target.u.id===e.id) score+=55;
     if(c.targetId===e.id) score+=60;
     if(score>bestScore){ bestScore=score; best={u:e,d:d}; }
@@ -12080,6 +12182,8 @@ function cpuDesiredDist(u,s,target,c){
   else if(KO.timer<95&&teamHpRatio(u.team)<=teamHpRatio(1-u.team)+0.04)
     want-=clamp(95-KO.timer,0,95)*3.1;                            // 時間切れ前に決着をつけに行く
   if(c.finishMode&&!s.melee) want=Math.min(want,430);             // 決着モードは近距離で撃ち合う
+  if(KO.gameMode==="legend"&&(c.legendKillOpp||0)>=340&&target&&(koIsHero(target.u)||target.u.isGirlfriend)&&!c.retreating)
+    want=Math.min(want,Math.max(koReach(s)*0.72,want-170));       // キル機会では間合いを詰めて追撃する
   return clamp(want,110,1500);
 }
 /* 候補点の採点：間合い・見通し・草むら・壁の陰・水面・味方・地雷・端の圧迫 */
@@ -12175,10 +12279,35 @@ function cpuScorePoint(u,c,x,y,target,want,s){
       }
     }
   }
+  if(c._lgTowers){
+    for(var ti=0;ti<c._lgTowers.length;ti++){
+      var tw=c._lgTowers[ti], twD=dist(x,y,tw.x,tw.y);
+      if(twD<tw.reach&&tw.covered===0){
+        var twPen=260+(tw.reach-twD)*0.9;                  // 味方ミニオンなしでタワー射程内に入らない
+        if((c.legendKillOpp||0)>=520) twPen*=0.35;         // 倒しきれる時だけ短く入る
+        else if((c.legendKillOpp||0)>=340) twPen*=0.6;
+        if(cpuHpFrac(u)<0.5) twPen*=1.4;
+        score-=twPen;
+      } else if(twD<tw.reach&&tw.covered===1){
+        score-=90;                                         // 味方ミニオン1体ではすぐ自分へタワーが向く
+      }
+    }
+  }
   score+=cpuPatternScorePoint(u,c,x,y,target,want,s);
   return score;
 }
 function cpuChoosePoint(u,c,target,want,s){
+  // レジェンダリア：味方ミニオンが受けていない敵タワーの射程内は危険地帯として採点する
+  c._lgTowers=null;
+  if(KO.gameMode==="legend"&&koIsHero(u)){
+    c._lgTowers=[];
+    KO.units.forEach(function(a){
+      if(!a.alive||a.team===u.team||a.key!=="lg_tower") return;
+      var twReach=koReach(koStats(a))+60, covered=0;
+      KO.units.forEach(function(m){ if(m.alive&&m.team===u.team&&m.isMinion&&dist(m.x,m.y,a.x,a.y)<=twReach+m.r) covered++; });
+      c._lgTowers.push({x:a.x,y:a.y,reach:twReach,covered:covered});
+    });
+  }
   var cand=[{x:u.x,y:u.y}];
   var baseAng=c.strafeDir>0?0.4:-0.4;
   [190,400,680].forEach(function(r){
@@ -12276,6 +12405,7 @@ function cpuDecideSpecials(u,c,target,s){
   var hyperActive=KO.t<u.hyperUntil, ultReady=u.ult>=KO_CFG.ultMax;
   var gadgetReady=KO.t>=u.gadgetReadyAt;
   var e=target?target.u:null, d=target?target.d:1e9;
+  var lgKill=KO.gameMode==="legend"&&e&&(koIsHero(e)||e.isGirlfriend)&&(c.legendKillOpp||0)>=430; // キル機会では攻撃系ウルトを惜しまない
   var allies=alliesOf(u).filter(function(a){ return koIsHero(a); });
   var missingTotal=0, allyLow=false;
   allies.forEach(function(a){ missingTotal+=a.maxHp-a.hp; if(cpuHpFrac(a)<0.55) allyLow=true; });
@@ -12291,7 +12421,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(ultReady&&e&&d<1060){
       var clustered=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=460; }).length>=2;
       var tanky=e.key==="dragon1"&&cpuHpFrac(e)>0.65&&!hyperReady;
-      if(!tanky&&(e.hp<2800||clustered||hyperReady||(hp>0.42&&d<920))){
+      if(!tanky&&(e.hp<2800||clustered||hyperReady||lgKill||(hp>0.42&&d<920))){
         if(hyperReady) p.hyper=true;                               // ハイチャー大和魂で突っ込む
         p.ult=true; aimAtTarget(1080);
         if(gadgetReady&&hp<0.78) p.gadget=true;                    // 突進前にシールド
@@ -12312,7 +12442,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(ultReady&&e&&d<940){
       var valuable=e.ult>=KO_CFG.ultMax*0.8||KO.t<e.hyperUntil||KO.t<e.yamatoUntil
         ||((e.key==="dragon1"||e.key==="takahiro")&&d<720)||e.ammo>=2;
-      if(valuable||d<760){
+      if(valuable||d<760||lgKill){
         if(hyperReady) p.hyper=true;                               // ハイチャ沈黙は拘束付き
         p.ult=true; aimAtTarget(960);
       }
@@ -12322,7 +12452,7 @@ function cpuDecideSpecials(u,c,target,s){
   } else if(u.key==="dragon1"){
     if(ultReady&&e&&d<860){
       var cluster2=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=380; }).length>=2;
-      if(cluster2||e.hp<3600||hyperReady||d<520){
+      if(cluster2||e.hp<3600||hyperReady||lgKill||d<520){
         if(hyperReady) p.hyper=true;                               // ハイチャ突進＋周囲沈黙
         p.ult=true; aimAtTarget(1000);
       }
@@ -12424,7 +12554,7 @@ function cpuDecideSpecials(u,c,target,s){
   if(u.key==="minagawa"){
     if(ultReady&&e&&d<1250){
       var clusterM=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=320; }).length;
-      if(clusterM>=2||d<760||hyperReady){ if(hyperReady) p.hyper=true; p.ult=true; aimAtTarget(1200); }
+      if(clusterM>=2||d<760||hyperReady||lgKill){ if(hyperReady) p.hyper=true; p.ult=true; aimAtTarget(1200); }
     }
     if(hyperReady&&!p.hyper&&e&&d<900) p.hyper=true;
     if(gadgetReady&&e&&d<1100) p.gadget=true;
@@ -12456,6 +12586,9 @@ function cpuThink(u,dt){
   var target=cpuPickTarget(u,c);
   if(cpuPatternUnit(u)) target=cpuPatternTarget(u,c,target);
   c.target=target;
+  // レジェンダリア：今の狙い先へのキル機会の大きさ（追撃・引き際・立ち位置・ウルト判断で使う）
+  c.legendKillOpp=(KO.gameMode==="legend"&&target&&(koIsHero(target.u)||target.u.isGirlfriend))
+    ?cpuLegendHeroOpp(u,target.u,target.d):0;
   // 引き際：HPが減ったら壁の陰・草むら・水面へ引いて自然回復。ただし倒しきれる時は押し切る
   var hp=cpuHpFrac(u);
   var canFinish=target&&((target.u.hp<=cpuDmgVs(u,target.u)*Math.max(1,u.ammo)&&target.d<=koReach(s)+60)
@@ -12480,6 +12613,7 @@ function cpuThink(u,dt){
   if(timer<34&&ahead&&hp<0.62&&!canFinish) c.retreating=true;      // 勝ってる終盤は無理しない
   c.finishMode=timer<45&&!ahead;
   if(c.finishMode) c.retreating=false;
+  if(c.legendKillOpp>=430&&hp>0.26) c.retreating=false; // 倒しきれる敵がいる間は引かずに仕留める（自分が瀕死の時は除く）
   if(cpuPatternUnit(u)) cpuUpdatePattern(u,c,target);
   var want=cpuDesiredDist(u,s,target,c);
   cpuChoosePoint(u,c,target,want,s);
@@ -12755,6 +12889,9 @@ function soldierInput(u,dt){
     if(!koVisibleTo(e,u.team)) return;
     var dd=dist(u.x,u.y,e.x,e.y);
     var score=dd-(e.hp<=cpuDmgVs(u,e)?260:0);
+    if(KO.gameMode==="legend"&&dd<1300&&(koIsHero(e)||e.isGirlfriend))
+      score-=(cpuHpFrac(e)<=0.45||e.hp<=cpuDmgVs(u,e)*2)?420:200; // 兵士もミニオンよりキャラを狙う
+    if(KO.gameMode==="legend"&&e.isMinion) score+=160;
     if(score<td){ td=score; target=e; }
   });
   var tDist=target?dist(u.x,u.y,target.x,target.y):1e18;
@@ -12858,7 +12995,7 @@ function cpuInput(u,dt){
     // ミニマップ活用：各レーンの危険度（味方タワー付近の見えている敵・タワーHP）を見て、
     // 危ないレーンへ防衛に向かう。アサシンはモンスター狩りを優先し、レベル差の大きい敵は集団で狙う。
     var laneL=[0,0,1,2,2][u.slot%5];
-    var hasNear=c.target&&c.target.d<1500;
+    var hasNear=c.target&&(c.target.d<1500||((koIsHero(c.target.u)||c.target.u.isGirlfriend)&&(c.legendKillOpp||0)>=260)); // キル機会ではレーン移動より追撃を優先
     if(cpuHpFrac(u)<0.28&&!hasNear){ var bp=spawnPos(u.team,2,5); c.tx=bp.x; c.ty=bp.y; }
     else if(!hasNear){
       var danger=[0,0,0], dangerPt=[null,null,null];
@@ -15904,7 +16041,7 @@ var KO_MODE_DESC={
   knockout:"相手チーム全滅で1ラウンド、2ラウンド先取（1ラウンド2分・毒ガスあり）。",
   loop:"ノックループ：死んだら3秒で復活。どちらかのチームが合計20デスしたら終了（試合3分・毒ガスなし・マップは真平で障害物・水面・草むらなし）。3分経過時はデスの少ない側の勝ち。",
   royale:"バトルロワイヤル：8人全員敵同士、最後の1人が勝ち（3分・毒ガスあり）。マップは正方形で面積は通常の9倍。パワーキューブを拾うとHP・ATK・DFDが1個で+10%（10個で2倍）。倒した敵はキューブを落とす。画面右上にミニマップ（自分・見えている敵・毒ガス範囲・パワーキューブ）が表示されます。",
-  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）のサモナーズリフト参照の5対5。3レーン・タワー（HP52000・固定）・インヒビター・ネクサス・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。水面はなく、川は誰でも歩いて渡れます。ジャングルにはキャンプを囲む壁と狭い入口、バロン／ドラゴンピットの壁、基地を囲む弧状の壁と自陣だけ通れるゲートがあります（壁は移動と弾を遮ります）。Kochiの影の兵士は最大6体まで増えます。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。画面右上にミニマップ（壁・ゲート・自分・味方・見えている敵・タワー・ネクサス・ミニオン）が表示されます。試合中は右上の「⚙ 設定」ボタン（PC版はPキーでも可）で、試合を止めずに全員のレベルとリザルト（キル／デス／与ダメージ／回復量／被ダメージ）を確認できます。与ダメージによるチャージは、キャラへは1/2、ミニオン・建造物・ジャングルモンスターなどキャラ以外へは1/7です。フォグ・オブ・ウォーがあり、味方全員の視界（キャラ半径1400など、壁で遮られます）を共有して、敵は視界内だけ見えます。視界外は画面もミニマップも黒に近く暗くなり、地形や建造物がうっすら見える程度です。キル・タワー破壊・ドラゴン／バロン討伐は画面上部にスクロール表示されます。モンスター（アイコン「怪」）はHPとATK1.5倍・攻撃速度2倍・円形状攻撃です。"
+  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）のサモナーズリフト参照の5対5。3レーン・タワー（HP52000・固定）・インヒビター・ネクサス・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。水面はなく、川は誰でも歩いて渡れます。ジャングルにはキャンプを囲む壁と狭い入口、バロン／ドラゴンピットの壁、基地を囲む弧状の壁と自陣だけ通れるゲートがあります（壁は移動と弾を遮ります）。Kochiの影の兵士は最大6体まで増えます。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。画面右上にミニマップ（壁・ゲート・自分・味方・見えている敵・タワー・ネクサス・ミニオン）が表示されます。試合中は右上の「⚙ 設定」ボタン（PC版はPキーでも可）で、試合を止めずに全員のレベルとリザルト（キル／デス／与ダメージ／回復量／被ダメージ）を確認できます。与ダメージによるチャージは、キャラへは1/2、ミニオン・建造物・ジャングルモンスターなどキャラ以外へは1/7です。フォグ・オブ・ウォーがあり、味方全員の視界（キャラ半径1400など、壁で遮られます）を共有して、敵は視界内だけ見えます。視界外は画面もミニマップも黒に近く暗くなり、地形や建造物がうっすら見える程度です。キル・タワー破壊・ドラゴン／バロン討伐は画面上部にスクロール表示されます。モンスター（アイコン「怪」）はHPとATK1.5倍・攻撃速度2倍・円形状攻撃です。CPUは、倒しきれる敵キャラが射程・追撃圏にいる、低HP、人数有利、ウルトが使える、タワーの射程外などの状況ではミニオン処理よりキャラキルを優先し、タワー下や不利・低HPの時は無理に追いません。"
 };
 function koSyncModeUi(){
   document.querySelectorAll("[data-komode]").forEach(function(x){ x.classList.toggle("on",x.getAttribute("data-komode")===koSel.gameMode); });
