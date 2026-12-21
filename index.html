@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>Sohara：CPUが敵弾を早めに避けるようになりました</strong>：SoharaのCPUは、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになりました。近距離のタンクとして前に出ながら、被弾を減らして味方の盾を続けます。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii：CPUが敵弾を早めに避けるようになりました</strong>：koshiiのCPUは、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになりました。壁反射の狙撃位置を保ちながら被弾を減らします。キャラの数値バランスは変わりません。</li>
         <li><strong>cota：CPUが敵弾を早めに避けるようになりました</strong>：cotaのCPUは、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになりました。円盤を投げた直後の無防備な時間を、立ち位置だけでなく回避でも守ります。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu：CPUが巻き戻しウルトを早めに使うようになりました</strong>：ayumuのCPUは、2秒前へ戻るウルトの価値を採点して使う判断の基準を下げ、回復・弾の戻り・味方への速度バフが得られる場面で抱え込まずに使うようになりました。キャラの数値バランスは変わりません。</li>
@@ -12924,7 +12925,7 @@ function cpuBestBankShot(u,c,e,s){
 function cpuDodgeDir(u,c){
   if(KO.t<c.dodgeUntil) return {x:c.dodgeX,y:c.dodgeY};
   if(KO.t<(c.dodgeReadyAt||0)) return null;
-  var react=u.key==="cota"?0.68:(cpuIsPair(u)?0.42:(u.key==="ayumu"?0.58:(u.key==="haruki"?0.46:(u.key==="dragon1"?0.25:(u.key==="takahiro"?0.31:(u.key==="koshii"?0.58:0.38))))));
+  var react=u.key==="cota"?0.68:(cpuIsPair(u)?0.42:(u.key==="ayumu"?0.58:(u.key==="haruki"?0.46:(u.key==="dragon1"?0.25:(u.key==="takahiro"?0.31:(u.key==="koshii"?0.58:(u.key==="sohara"?0.68:0.38)))))));
   for(var i=0;i<KO.projectiles.length;i++){
     var pr=KO.projectiles[i];
     if(pr.team===u.team) continue;
@@ -12939,7 +12940,7 @@ function cpuDodgeDir(u,c){
       if((u.x-cx)*px+(u.y-cy)*py<0){ px=-px; py=-py; }
       var chosen=cpuDodgeChoice(u,c,px,py); px=chosen.x; py=chosen.y;
       c.dodgeX=px; c.dodgeY=py; c.dodgeUntil=KO.t+0.27;
-      c.dodgeReadyAt=KO.t+(u.key==="cota"?0.40:(u.key==="ayumu"?0.36:(u.key==="koshii"?0.45:(cpuIsPair(u)?0.8:0.95))));
+      c.dodgeReadyAt=KO.t+(u.key==="cota"?0.40:(u.key==="ayumu"?0.36:(u.key==="koshii"?0.45:(u.key==="sohara"?0.40:(cpuIsPair(u)?0.8:0.95)))));
       return {x:px,y:py};
     }
   }
