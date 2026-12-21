@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月21日（最新）</p>
       <ul class="update-list">
+        <li><strong>レジェンダリア：視界外（フォグ・オブ・ウォー）を黒に近く暗くしました</strong>：味方の視界が届いていない場所は、画面上でもミニマップでも黒に近い暗幕で覆われるようになりました。地形・壁・草むら・タワーなどの建造物はうっすら見える程度で、視界内は従来通り明るく表示され、視界の縁ではなめらかに暗くなります。壁の向こう側や、近づいていない草むらの中も暗くなります。敵キャラ・ミニオン・モンスターが視界内だけ表示される点や、視界半径（キャラ1400・ミニオン900・建造物1600・兵士と彼女1100）などの判定は変わりません。</li>
         <li><strong>ノックアウト：Cota（cota）のウルト（蝶ダッシュ）の射程を1050に変更</strong>：蝶ダッシュの射程が2500→1050になりました（実効距離は射程×80%で2000→840）。エイム表示・スマホのドラッグ量・PCのマウス指定・オートエイムの対象範囲もすべて実効840以内になり、射程を超える場所を指定しても840の位置までしか飛びません。CPUも射程1050（実効840）に合わせて、逃げ・攻め・倒しきりの着地点を実効840以内の候補から選ぶようになりました（遠くの水面・草むら・壁際・味方の場所へは飛びません）。通常攻撃（円盤・射程620）や蝶の移動速度（600/秒、ハイチャー中500/秒）は変わりません。</li>
         <li><strong>ノックアウト：Soharaのガジェット突進速度を500/秒に変更</strong>：ガジェットの突進速度が300/秒→500/秒になりました（0.7秒間はそのまま、突進距離は210→350）。</li>
         <li><strong>新キャラSoharaを追加（通常モード）</strong>：HP130／ATK110／回避100／DFD150／チャージ1.7のタンク・コントローラー。スキル《大原》は敵全員を1ターン沈黙させATK-20%（1ターン、回避判定あり）。ハイチャー中は通常ダメージ+20%。ハイチャウルは敵全員のATK-30%・DFD-20%（2ターン）。スキル後チャージは+1（未指定のため設定）。ガジェットは手書きに記載がなかったため、自己シールド25（クールタイム3）を設定しました。キャラ選択・CPU・塔・対人戦のすべてで使えます。</li>
@@ -13793,6 +13794,74 @@ function koVisibleDraw(state,enemy,now){
     if(a.team===state.myTeam&&a.alive&&dist(a.x,a.y,enemy.x,enemy.y)<=(a.key==="kochi_bow"||a.key==="higashisu"?500:KO_CFG.bushRevealDist)) return true; }
   return false;
 }
+/* レジェンダリアのフォグ描画：視界外を黒に近い暗幕で覆う（地形・建造物はうっすら見える）。
+   判定は敵の表示判定（koFogVisible）と同じく、味方全員の視界半径・壁の遮蔽・草むらルールを使う。
+   格子状にサンプリングして小さいキャンバスに描き、拡大時の補間で境界をぼかす。 */
+var koFogCanvases={};
+function koFogSources(state,left,top,right,bottom){
+  var src=[];
+  state.units.forEach(function(u){
+    if(!u.alive||u.team!==state.myTeam) return;
+    var r=koSightRadius(u);
+    var cx=clamp(u.x,left,right), cy=clamp(u.y,top,bottom);
+    if(dist(u.x,u.y,cx,cy)>r) return;
+    src.push({x:u.x,y:u.y,r:r,bushR:(u.key==="kochi_bow"||u.key==="higashisu")?500:260,inBush:koInBush(u.x,u.y)});
+  });
+  return src;
+}
+function koSegHitsRect(x1,y1,x2,y2,r,pad){
+  var minX=r.x-pad,maxX=r.x+r.w+pad,minY=r.y-pad,maxY=r.y+r.h+pad;
+  var dx=x2-x1,dy=y2-y1,t0=0,t1=1,t,ta,tb;
+  if(Math.abs(dx)<1e-9){ if(x1<minX||x1>maxX) return false; }
+  else{ ta=(minX-x1)/dx; tb=(maxX-x1)/dx; if(ta>tb){ t=ta; ta=tb; tb=t; } t0=Math.max(t0,ta); t1=Math.min(t1,tb); if(t0>t1) return false; }
+  if(Math.abs(dy)<1e-9){ if(y1<minY||y1>maxY) return false; }
+  else{ ta=(minY-y1)/dy; tb=(maxY-y1)/dy; if(ta>tb){ t=ta; ta=tb; tb=t; } t0=Math.max(t0,ta); t1=Math.min(t1,tb); if(t0>t1) return false; }
+  return t1>0.004&&t0<0.996;
+}
+function koRenderFog(state,key,left,top,cell,cols,rows){
+  var cv=koFogCanvases[key];
+  if(!cv){ cv=document.createElement("canvas"); koFogCanvases[key]=cv; }
+  if(cv.width!==cols||cv.height!==rows){ cv.width=cols; cv.height=rows; }
+  var fctx=cv.getContext("2d");
+  var img=fctx.createImageData(cols,rows), data=img.data;
+  var src=koFogSources(state,left,top,left+cols*cell,top+rows*cell);
+  var walls=KO_WALLS.concat(state.tempWalls||[]);
+  var team=state.myTeam;
+  var strength=new Float32Array(cols*rows), bushGrid=new Uint8Array(cols*rows);
+  for(var bj=0;bj<rows;bj++) for(var bi=0;bi<cols;bi++)
+    bushGrid[bj*cols+bi]=koInBush(left+(bi+0.5)*cell,top+(bj+0.5)*cell)?1:0;
+  // 味方ごとに視界円の範囲だけを計算し、明るさの最大値を取る
+  src.forEach(function(a){
+    var i0=Math.max(0,Math.floor((a.x-a.r-left)/cell)), i1=Math.min(cols-1,Math.floor((a.x+a.r-left)/cell));
+    var j0=Math.max(0,Math.floor((a.y-a.r-top)/cell)), j1=Math.min(rows-1,Math.floor((a.y+a.r-top)/cell));
+    for(var j=j0;j<=j1;j++) for(var i=i0;i<=i1;i++){
+      var idx=j*cols+i;
+      if(strength[idx]>=1) continue;
+      var x=left+(i+0.5)*cell, y=top+(j+0.5)*cell;
+      var dx=x-a.x,dy=y-a.y,d2=dx*dx+dy*dy;
+      if(d2>a.r*a.r) continue;
+      var d=Math.sqrt(d2);
+      var s=clamp((a.r-d)/(a.r*0.10),0,1); // 視界の縁10%でなめらかに暗くなる
+      if(s<=strength[idx]) continue;
+      if(bushGrid[idx]&&!(d<=a.bushR||a.inBush)) continue;
+      var blocked=false;
+      for(var k=0;k<walls.length;k++){ var w=walls[k];
+        if(w.gateTeam!=null&&w.gateTeam===team) continue;
+        if(x>=w.x-4&&x<=w.x+w.w+4&&y>=w.y-4&&y<=w.y+w.h+4) continue; // 見ている壁そのものは見える
+        if(a.x>=w.x-4&&a.x<=w.x+w.w+4&&a.y>=w.y-4&&a.y<=w.y+w.h+4) continue;
+        if(koSegHitsRect(a.x,a.y,x,y,w,4)){ blocked=true; break; }
+      }
+      if(!blocked) strength[idx]=s;
+    }
+  });
+  for(var n=0;n<cols*rows;n++){
+    var o=n*4;
+    data[o]=2; data[o+1]=4; data[o+2]=10;
+    data[o+3]=Math.round(255*0.84*(1-strength[n])); // 視界外は黒に近く、地形がうっすら見える程度
+  }
+  fctx.putImageData(img,0,0);
+  return cv;
+}
 /* ハイチャー時のアイコン文字（手書き設計指定） */
 var KO_HYPER_LABEL={takahiro:"たか",koiku:"残",dragon1:"Dra",haruki:"ハ",koshii:"コシ",minagawa:"ヒ",cota:"コタ",ryo:"リョ",higashisu:"Hi",ktha:"K",kochi:"兵",okzk:"OK",okzk_gf:"OK",ayumu:"あ",sohara:"S"};
 function koDrawHeart(ctx,x,y,size,color){
@@ -14623,6 +14692,15 @@ function drawKo(state,now){
     ctx.beginPath(); ctx.arc(p.x,p.y,p.kind==="koiku-ult"?17:13,0,7); ctx.fill();
     ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(p.x-4,p.y-4,5,0,7); ctx.fill();
   });
+  // レジェンダリア：視界外を黒に近い暗幕で覆う（地形・建造物はうっすら見え、敵は従来通り非表示）
+  if(state.gameMode==="legend"){
+    var fogCell=56, fogLeft=camX-viewW/2-fogCell, fogTop=camY-viewH/2-fogCell;
+    var fogCols=Math.ceil((viewW+fogCell*2)/fogCell), fogRows=Math.ceil((viewH+fogCell*2)/fogCell);
+    var fogCv=koRenderFog(state,"main",fogLeft,fogTop,fogCell,fogCols,fogRows);
+    ctx.save(); ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(fogCv,fogLeft,fogTop,fogCols*fogCell,fogRows*fogCell);
+    ctx.restore();
+  }
   // 浮遊テキスト
   (state.floats||[]).forEach(function(f){
     var age=now-f.born; if(age<0||age>0.9) return;
@@ -14696,6 +14774,14 @@ function koDrawMinimap(ctx,state,now,W,H,dpr,camX,camY,viewW,viewH){
     ctx.fillStyle=r.gateTeam!=null?(r.gateTeam===state.myTeam?"rgba(66,165,245,.95)":"rgba(239,83,80,.95)"):"rgba(215,208,195,.85)";
     ctx.fillRect(mx(r.x),my(r.y),Math.max(1.5*dpr,r.w*sx),Math.max(1.5*dpr,r.h*sy));
   });
+  // レジェンダリア：ミニマップも視界外を黒に近く暗くする（建造物・ユニットの点はこの後に明るく表示）
+  if(state.gameMode==="legend"){
+    var mmCols=52, mmCell=KO_CFG.mapW/mmCols, mmRows=Math.ceil(KO_CFG.mapH/mmCell);
+    var mmFog=koRenderFog(state,"minimap",0,0,mmCell,mmCols,mmRows);
+    ctx.save(); ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(mmFog,x0,y0,mm,mm);
+    ctx.restore();
+  }
   // バトロワ：毒ガス（安全地帯の外側を緑に）
   if(state.gameMode==="royale"){
     var gasP=(typeof state.gas==="number")?state.gas:koGasProgress(state.timer);
@@ -15818,7 +15904,7 @@ var KO_MODE_DESC={
   knockout:"相手チーム全滅で1ラウンド、2ラウンド先取（1ラウンド2分・毒ガスあり）。",
   loop:"ノックループ：死んだら3秒で復活。どちらかのチームが合計20デスしたら終了（試合3分・毒ガスなし・マップは真平で障害物・水面・草むらなし）。3分経過時はデスの少ない側の勝ち。",
   royale:"バトルロワイヤル：8人全員敵同士、最後の1人が勝ち（3分・毒ガスあり）。マップは正方形で面積は通常の9倍。パワーキューブを拾うとHP・ATK・DFDが1個で+10%（10個で2倍）。倒した敵はキューブを落とす。画面右上にミニマップ（自分・見えている敵・毒ガス範囲・パワーキューブ）が表示されます。",
-  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）のサモナーズリフト参照の5対5。3レーン・タワー（HP52000・固定）・インヒビター・ネクサス・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。水面はなく、川は誰でも歩いて渡れます。ジャングルにはキャンプを囲む壁と狭い入口、バロン／ドラゴンピットの壁、基地を囲む弧状の壁と自陣だけ通れるゲートがあります（壁は移動と弾を遮ります）。Kochiの影の兵士は最大6体まで増えます。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。画面右上にミニマップ（壁・ゲート・自分・味方・見えている敵・タワー・ネクサス・ミニオン）が表示されます。試合中は右上の「⚙ 設定」ボタン（PC版はPキーでも可）で、試合を止めずに全員のレベルとリザルト（キル／デス／与ダメージ／回復量／被ダメージ）を確認できます。与ダメージによるチャージは、キャラへは1/2、ミニオン・建造物・ジャングルモンスターなどキャラ以外へは1/7です。フォグ・オブ・ウォーがあり、味方全員の視界（キャラ半径1400など、壁で遮られます）を共有して、敵は視界内だけ見えます（ミニマップも同様、建造物は常に表示）。キル・タワー破壊・ドラゴン／バロン討伐は画面上部にスクロール表示されます。モンスター（アイコン「怪」）はHPとATK1.5倍・攻撃速度2倍・円形状攻撃です。"
+  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）のサモナーズリフト参照の5対5。3レーン・タワー（HP52000・固定）・インヒビター・ネクサス・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。水面はなく、川は誰でも歩いて渡れます。ジャングルにはキャンプを囲む壁と狭い入口、バロン／ドラゴンピットの壁、基地を囲む弧状の壁と自陣だけ通れるゲートがあります（壁は移動と弾を遮ります）。Kochiの影の兵士は最大6体まで増えます。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。画面右上にミニマップ（壁・ゲート・自分・味方・見えている敵・タワー・ネクサス・ミニオン）が表示されます。試合中は右上の「⚙ 設定」ボタン（PC版はPキーでも可）で、試合を止めずに全員のレベルとリザルト（キル／デス／与ダメージ／回復量／被ダメージ）を確認できます。与ダメージによるチャージは、キャラへは1/2、ミニオン・建造物・ジャングルモンスターなどキャラ以外へは1/7です。フォグ・オブ・ウォーがあり、味方全員の視界（キャラ半径1400など、壁で遮られます）を共有して、敵は視界内だけ見えます。視界外は画面もミニマップも黒に近く暗くなり、地形や建造物がうっすら見える程度です。キル・タワー破壊・ドラゴン／バロン討伐は画面上部にスクロール表示されます。モンスター（アイコン「怪」）はHPとATK1.5倍・攻撃速度2倍・円形状攻撃です。"
 };
 function koSyncModeUi(){
   document.querySelectorAll("[data-komode]").forEach(function(x){ x.classList.toggle("on",x.getAttribute("data-komode")===koSel.gameMode); });
