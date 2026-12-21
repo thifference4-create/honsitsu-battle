@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li>OKZK CPU：弾を避けて少し近めから撃つ（ノックループ128試合で勝率28.9%→45.3%）</li>
         <li><strong>koiku：CPUが弾を避けて距離を取り、ガジェットも惜しまなくなりました</strong>：koikuのCPUは、飛んでくる弾を早めに避け、少し遠めの間合いを保ち、ウルトチャージのガジェットを敵が近いうちに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックアウト：takahashi CPUがガジェット回復を早めに使う</strong>：takahashiのCPUが、HP78%未満（敵が距離1000未満にいる時はHP88%未満）で回復ガジェットを使うようになりました。抱えたまま倒れることが減ります。キャラの数値バランスは変更していません。</li>
         <li><strong>Sohara：CPUが敵弾を早めに避けるようになりました</strong>：SoharaのCPUは、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになりました。近距離のタンクとして前に出ながら、被弾を減らして味方の盾を続けます。キャラの数値バランスは変わりません。</li>
@@ -11037,8 +11038,8 @@ function cpuPatternDesired(u,s,target,c){
   else if(c.pattern==="bond-repair") want=650;
   else if(c.pattern==="hyper-silence") want=555;
   else if(c.pattern==="retreat-pair") want=860;
-  else if(c.pattern==="charm-focus") want=680;
-  else if(c.pattern==="charm-open") want=700;
+  else if(c.pattern==="charm-focus") want=620;
+  else if(c.pattern==="charm-open") want=640;
   else want=u.isGirlfriend?650:700;
   if(c.pairRole==="front") want-=55;
   if(c.pairRole==="back") want+=95;
@@ -12927,7 +12928,7 @@ function cpuBestBankShot(u,c,e,s){
 function cpuDodgeDir(u,c){
   if(KO.t<c.dodgeUntil) return {x:c.dodgeX,y:c.dodgeY};
   if(KO.t<(c.dodgeReadyAt||0)) return null;
-  var react=(u.key==="cota"||u.key==="koiku")?0.68:(cpuIsPair(u)?0.42:(u.key==="ayumu"?0.58:(u.key==="haruki"?0.46:(u.key==="dragon1"?0.25:(u.key==="takahiro"?0.31:(u.key==="koshii"?0.58:(u.key==="sohara"?0.68:0.38)))))));
+  var react=(u.key==="cota"||u.key==="koiku")?0.68:(cpuIsPair(u)?0.68:(u.key==="ayumu"?0.58:(u.key==="haruki"?0.46:(u.key==="dragon1"?0.25:(u.key==="takahiro"?0.31:(u.key==="koshii"?0.58:(u.key==="sohara"?0.68:0.38)))))));
   for(var i=0;i<KO.projectiles.length;i++){
     var pr=KO.projectiles[i];
     if(pr.team===u.team) continue;
@@ -12942,7 +12943,7 @@ function cpuDodgeDir(u,c){
       if((u.x-cx)*px+(u.y-cy)*py<0){ px=-px; py=-py; }
       var chosen=cpuDodgeChoice(u,c,px,py); px=chosen.x; py=chosen.y;
       c.dodgeX=px; c.dodgeY=py; c.dodgeUntil=KO.t+0.27;
-      c.dodgeReadyAt=KO.t+((u.key==="cota"||u.key==="koiku")?0.40:(u.key==="ayumu"?0.36:(u.key==="koshii"?0.45:(u.key==="sohara"?0.40:(cpuIsPair(u)?0.8:0.95)))));
+      c.dodgeReadyAt=KO.t+((u.key==="cota"||u.key==="koiku")?0.40:(u.key==="ayumu"?0.36:(u.key==="koshii"?0.45:(u.key==="sohara"?0.40:(cpuIsPair(u)?0.40:0.95)))));
       return {x:px,y:py};
     }
   }
