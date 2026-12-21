@@ -1424,7 +1424,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月21日（最新）</p>
+      <p class="update-date">2026年12月22日（最新）</p>
+      <ul class="update-list">
+        <li><strong>K-Tha：CPUが味方を早めに回復するようになりました</strong>：K-ThaのCPUは、味方のHPが少し減った段階で回復の支援射撃を行い、味方の不足HPが増えたら早めにカラオケ（全体回復）へ切り替えるようになりました。キャラの数値バランスは変わりません。</li>
+      </ul>
+      <p class="update-date">2026年12月21日</p>
       <ul class="update-list">
         <li><strong>haruki：CPUが粘り強く戦うようになりました</strong>：harukiのCPUは、専用シールドと後ろ跳び全回復を活かして、これまでよりHPが減ってから引くようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>OKZK：CPUが少し遠めの間合いから撃つようになりました</strong>：OKZKと彼女のCPUは、敵との距離をこれまでより少し広く取って（射程内を保ちながら）魅了と集中砲火を行うようになりました。キャラの数値バランスは変わりません。</li>
@@ -10514,7 +10518,7 @@ function cpuKthaSupportAlly(u){
 function cpuKthaAllyNeedsShot(u,a){
   if(!a) return false;
   var awaken=KO.t<u.awakenUntil;
-  if((u.mode==="karaoke"||awaken)&&a.maxHp-a.hp>=450) return true;
+  if((u.mode==="karaoke"||awaken)&&a.maxHp-a.hp>=180) return true;
   if((u.mode==="focus"||awaken)&&KO.t>=a.spdFlatUntil){
     // 集中の加速は、交戦中・追撃中・離脱中の味方にだけ撃つ（無駄撃ち防止）
     var foeNear=enemiesOf(u).some(function(e){ return koVisibleTo(e,u.team)&&dist(a.x,a.y,e.x,e.y)<900; });
@@ -12579,7 +12583,7 @@ function cpuDecideSpecials(u,c,target,s){
     var allyNear=supAlly&&dist(u.x,u.y,supAlly.x,supAlly.y)<620;
     if(ultReady){
       if(hyperReady&&(allyLow||missingTotal>1200||(e&&d<760&&allyNear))) { p.hyper=true; p.ult=true; } // 覚醒：回復も加速も両方
-      else if(u.mode==="focus"&&(missingTotal>1000||allyLow)) p.ult=true;             // カラオケへ：全体800回復＋支援射撃で回復
+      else if(u.mode==="focus"&&(missingTotal>550||allyLow)) p.ult=true;             // カラオケへ：全体800回復＋支援射撃で回復
       else if(u.mode==="karaoke"&&!allyLow&&missingTotal<900&&e&&d<900&&allyNear) p.ult=true; // 集中へ：味方が元気な間は加速・火力支援
     }
     if(hyperReady&&!p.hyper&&e&&d<620&&(allyLow||allyNear)) p.hyper=true;
