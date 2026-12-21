@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月21日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックアウト：Cota（cota）のウルト（蝶ダッシュ）の射程を1050に変更</strong>：蝶ダッシュの射程が2500→1050になりました（実効距離は射程×80%で2000→840）。エイム表示・スマホのドラッグ量・PCのマウス指定・オートエイムの対象範囲もすべて実効840以内になり、射程を超える場所を指定しても840の位置までしか飛びません。CPUも射程1050（実効840）に合わせて、逃げ・攻め・倒しきりの着地点を実効840以内の候補から選ぶようになりました（遠くの水面・草むら・壁際・味方の場所へは飛びません）。通常攻撃（円盤・射程620）や蝶の移動速度（600/秒、ハイチャー中500/秒）は変わりません。</li>
         <li><strong>ノックアウト：Soharaのガジェット突進速度を500/秒に変更</strong>：ガジェットの突進速度が300/秒→500/秒になりました（0.7秒間はそのまま、突進距離は210→350）。</li>
         <li><strong>新キャラSoharaを追加（通常モード）</strong>：HP130／ATK110／回避100／DFD150／チャージ1.7のタンク・コントローラー。スキル《大原》は敵全員を1ターン沈黙させATK-20%（1ターン、回避判定あり）。ハイチャー中は通常ダメージ+20%。ハイチャウルは敵全員のATK-30%・DFD-20%（2ターン）。スキル後チャージは+1（未指定のため設定）。ガジェットは手書きに記載がなかったため、自己シールド25（クールタイム3）を設定しました。キャラ選択・CPU・塔・対人戦のすべてで使えます。</li>
         <li><strong>キャッスルガーディング：Soharaを追加（コスト3）</strong>：射程はcotaと同様の範囲攻撃（半径110、タワーへは40%ダメージ）。スキルは半径110の敵全員（タワー含む）を2秒沈黙＋ATK-20%（2秒）、ハイチャー中は通常ダメージ+20%に加えスキルがATK-30%・DFD-20%（4秒）になります（通常モードの効果をキャスガ換算）。ガジェットは自己シールド25。デッキ（15キャラから選択）に入れられ、CPUのデッキにも入ります。</li>
@@ -8860,7 +8861,7 @@ var KO_CHARS={
   ktha:{role:"サポート",hp:8200,atk:1700,spd:1200,dfd:1600,range:600,width:1600,reload:1,atkSpd:4400,bullet:1000,gadgetCd:15,pierce:true,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒）",
     desc:"通常攻撃は敵と壁を貫通し、攻撃速度4400（2倍）。ATK1700。味方に当たるとカラオケモードではHP500回復、集中モードではSPD+500（2秒）。チャージは時間制でウルト5秒・ハイチャ20秒で満タン。ウルトでカラオケ⇔集中を切替え、カラオケ切替時は味方全員800回復、集中切替時は味方全員ATK+10%（4秒）。カラオケ中は自分のダメージ+5%、集中中は味方全員のダメージ+10%。ハイチャー中は通常攻撃ダメージ+10%、ウルトで6秒間《覚醒モード》（両モード同時）。ガジェット（15秒・常時発動型）：シールド30。"},
   cota:{role:"コントローラー",hp:6500,atk:1200,spd:1300,dfd:1500,range:620,width:3000,reload:1,reloadLabel:"1（円盤が戻るまで撃てない）",atkSpd:9999,atkSpdLabel:"∞",bullet:1000,bulletLabel:"特殊（距離で変化）",gadgetCd:10,waterWalk:true,disc:true,ammoMax:1,charge:1.25,chargeLabel:"1.25",
-    desc:"水面を渡れる。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってくる（壁に当たるとその時点で戻る）。円盤の速さは、攻撃開始時に射程+10の場所をL（表示されない）とし、自身とLとの距離をB、Cotaとの距離をAとして（B−A）^(5/6)×10と変化し、遠いほど遅くなる。敵には行きと戻りでそれぞれ1回ずつ、発射した瞬間のATKでダメージを与える。円盤が戻るとすぐに撃てる。死ぬと円盤も消える。通常攻撃中でもスキル・ガジェットが使える。ウルト（エイム・ポイント型、壁貫通）：試合開始時はウルトが半分（2.5）チャージされた状態で始まり、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛ぶ（オートエイムは一番近い敵の場所）。蝶の間は600/秒で壁を貫通して移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできない。当たった敵に1500ダメージ。到達後は1秒間ATK1.5倍＋失ったHPの10%回復。使い始めるとウルトチャージは0になる。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げる。ハイチャー中のウルトは蝶の移動速度が従来の1/3（500/秒）になり、到達後1.5秒間、与えたダメージの50%を回復する。ハイチャーによる自動蝶の移動速度も従来の1/3（500/秒）。ガジェット（10秒）：シールド1000。特殊スキル：倒されるとその場所に花を1つ残し、花は3秒後に爆発して半径260以内の敵に固定1500ダメージを与える（花へのダッシュ回収はなし）。"},
+    desc:"水面を渡れる。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってくる（壁に当たるとその時点で戻る）。円盤の速さは、攻撃開始時に射程+10の場所をL（表示されない）とし、自身とLとの距離をB、Cotaとの距離をAとして（B−A）^(5/6)×10と変化し、遠いほど遅くなる。敵には行きと戻りでそれぞれ1回ずつ、発射した瞬間のATKでダメージを与える。円盤が戻るとすぐに撃てる。死ぬと円盤も消える。通常攻撃中でもスキル・ガジェットが使える。ウルト（エイム・ポイント型、壁貫通、射程1050・実効840）：試合開始時はウルトが半分（2.5）チャージされた状態で始まり、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛ぶ（オートエイムは一番近い敵の場所）。蝶の間は600/秒で壁を貫通して移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできない。当たった敵に1500ダメージ。到達後は1秒間ATK1.5倍＋失ったHPの10%回復。使い始めるとウルトチャージは0になる。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げる。ハイチャー中のウルトは蝶の移動速度が従来の1/3（500/秒）になり、到達後1.5秒間、与えたダメージの50%を回復する。ハイチャーによる自動蝶の移動速度も従来の1/3（500/秒）。ガジェット（10秒）：シールド1000。特殊スキル：倒されるとその場所に花を1つ残し、花は3秒後に爆発して半径260以内の敵に固定1500ダメージを与える（花へのダッシュ回収はなし）。"},
   okzk:{role:"アタッカー",hp:5600,atk:1850,spd:1050,dfd:1000,range:1000,width:2200,reload:1.25,atkSpd:1100,bullet:1200,gadgetCd:18,charge:1.25,chargeLabel:"1.25",
     desc:"射程1000／射幅2200（+10%）／SPD1050（+5%）。通常攻撃を受けた敵は8秒間魅了状態になり、自分（と彼女）は魅了状態の敵へのダメージ+20%。ウルト（非エイム型）：彼女を隣に召喚する（永久・1人だけ・NPCが自動で戦う。ラウンドをまたいで残り、試合終了時に消える。倒された場合は再召喚が必要）。彼女がいる時に使うと、自分と彼女の失ったHPの30%をそれぞれ回復し、リロードを全回復する。彼女はHP5600／ATK1700／SPD1155／DFD1000／射程1000／射幅2200／攻撃速度1080／弾速1200で、通常攻撃で敵を8秒魅了し、魅了状態の敵へのダメージ+20%。OKZKと彼女の距離が1250未満の間、二人のATKは共に25%上昇する。彼女がいる時に倒されると、彼女が身代わりに死に、自分は彼女がいた場所にHP50%で復活する。ハイチャー中は自分あるいは彼女の通常攻撃が当たった敵が0.5秒沈黙し、ウルトで自分と彼女のSPDが2倍になる（ハイチャー中）。ガジェット（18秒）：SPD15%上昇（4秒）。彼女がいる場合は彼女を自分の近くへ引き寄せ、半径100以内の敵を2秒沈黙させる。"},
   okzk_gf:{role:"彼女（NPC）",hp:5600,atk:1700,spd:1155,dfd:1000,range:1000,width:2200,reload:1.25,atkSpd:1080,bullet:1200,gadgetCd:9999,charge:0,chargeLabel:"なし",
@@ -8904,7 +8905,7 @@ var KO_ULT_AIM={
   koiku:{range:1200,width:1000},
   dragon1:{range:1250,width:1000},
   takahashi:{range:250,width:400}, // 実効射程250×80%＝半径200以内のテレポート
-  cota:{range:2500,width:1000}, // ポイント型：エイムした場所へ蝶ダッシュ（ドラッグ量の換算用に実効2000）
+  cota:{range:1050,width:1000}, // ポイント型：エイムした場所へ蝶ダッシュ（射程1050・実効1050×80%＝840）
   sohara:{range:1250,width:500} // ポイント型：半径1000以内（実効1250×80%）の場所を指定
 };
 function koUltRange(key){ return KO_ULT_AIM[key]?KO_ULT_AIM[key].range*0.8:2300; }
@@ -8917,7 +8918,7 @@ var KO_ULT_DESC={
  koshii:"ウルト（常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし＋SPD+25%（4秒）＋状態異常解除。ハイチャー中は吹き飛ばした敵に固定3000。",
  ayumu:"ウルト：自分と半径200以内の味方SPD+20%（4秒）、自身は2秒前のHP・リロードへ巻き戻る（位置は戻らない）。ハイチャー中は6秒間障害物無視＋壁貫通射撃。",
  ktha:"ウルト：カラオケ⇔集中を切替。カラオケ切替で味方全員800回復、集中切替で味方全員ATK+10%（4秒）。ハイチャー中は6秒《覚醒モード》。",
- cota:"ウルト：エイムした場所へ蝶ダッシュ（3回まで・試合開始時は半分チャージ済み）。当たった敵に1500ダメージ、到達後1秒ATK2倍＋失ったHP10%回復。倒されると花を残し、3秒後に爆発して半径260の敵に固定1500ダメージ。",
+ cota:"ウルト：射程1050（実効840）以内のエイムした場所へ蝶ダッシュ（3回まで・試合開始時は半分チャージ済み）。当たった敵に1500ダメージ、到達後1秒ATK2倍＋失ったHP10%回復。倒されると花を残し、3秒後に爆発して半径260の敵に固定1500ダメージ。",
  okzk:"ウルト：彼女を召喚。彼女がいる時は二人とも失ったHP30%回復＋リロード全回復。ハイチャー中は二人ともSPD2倍。",
  kochi:"ウルト：盾兵・弓兵・剣兵・暗報者のランダム1体を召喚（ハイチャー中は4人全員＋命中で0.5秒透明）。",
  higashisu:"ウルト：半径200に不協和音2500ダメージ＋壁破壊＋範囲外へノックバック＋自身4秒ダメージ50%軽減。ハイチャー中は不協和音を発信し続け毎秒1500＋沈黙、通過した弾に4秒1000毒。",
@@ -10151,6 +10152,8 @@ function tryUlt(u,input){
       var dd3=resolved.auto?600:(input.aimDist>0?input.aimDist:600);
       tx3=u.x+Math.cos(angle)*dd3; ty3=u.y+Math.sin(angle)*dd3;
     }
+    var cd3=dist(u.x,u.y,tx3,ty3); // 射程1050（実効840）を超える場所へは飛べない（PCのマウス指定・CPUの着地点も同じ）
+    if(cd3>ultRange){ tx3=u.x+(tx3-u.x)/cd3*ultRange; ty3=u.y+(ty3-u.y)/cd3*ultRange; }
     tx3=clamp(tx3,50,KO_CFG.mapW-50); ty3=clamp(ty3,50,KO_CFG.mapH-50);
     u.facing=Math.atan2(ty3-u.y,tx3-u.x);
     u.butterfly=true; u.lastGhostAt=0;
@@ -11001,11 +11004,14 @@ function cpuCotaDest(u,c,e,mode){
   if(mode==="finish"&&e){
     var pred=cpuPredDamped(c,e,0.3);
     var dx=pred.x-u.x, dy=pred.y-u.y, dl=Math.sqrt(dx*dx+dy*dy)||1;
-    return {x:clamp(pred.x+dx/dl*70,55,KO_CFG.mapW-55),
-            y:clamp(pred.y+dy/dl*70,55,KO_CFG.mapH-55)};
+    var fx=pred.x+dx/dl*70, fy=pred.y+dy/dl*70;
+    var fd=dist(u.x,u.y,fx,fy), fMax=koUltRange("cota"); // 射程1050・実効840まで
+    if(fd>fMax){ fx=u.x+(fx-u.x)/fd*fMax; fy=u.y+(fy-u.y)/fd*fMax; }
+    return {x:clamp(fx,55,KO_CFG.mapW-55),
+            y:clamp(fy,55,KO_CFG.mapH-55)};
   }
   var cand=[];
-  [540,720,900].forEach(function(r){
+  [420,600,800].forEach(function(r){ // 射程1050（実効840）以内の着地点候補
     for(var i=0;i<16;i++){
       var a=i*Math.PI/8+c.strafeDir*0.2;
       cand.push({x:u.x+Math.cos(a)*r,y:u.y+Math.sin(a)*r});
@@ -11033,6 +11039,7 @@ function cpuCotaDest(u,c,e,mode){
     var x=clamp(pt.x,60,KO_CFG.mapW-60), y=clamp(pt.y,60,KO_CFG.mapH-60);
     if(inAny(x,y,KO_WALLS,24)) return;                    // 壁の中には降りない（水面は可）
     var travel=dist(u.x,u.y,x,y);
+    if(travel>koUltRange("cota")) return; // 射程1050（実効840）を超える場所（遠い水面・草むら・壁際・味方・スポーン）には飛べない
     if(travel<190&&mode==="escape") return;
     var score=-travel*0.07-cpuThreatAt(u,x,y)*1.25+cpuCoverBonus(u,x,y)*1.1;
     var foes=cpuVisibleEnemies(u), minD=1e9;
@@ -11058,7 +11065,9 @@ function cpuCotaDest(u,c,e,mode){
     }
     if(score>bestScore){ bestScore=score; best={x:x,y:y}; }
   });
-  return best||{x:sp.x,y:sp.y};
+  if(best) return best;
+  var sd=dist(u.x,u.y,sp.x,sp.y), sMax=koUltRange("cota"); // 候補がなければ自陣方向へ射程いっぱい
+  return sd>sMax?{x:u.x+(sp.x-u.x)/sd*sMax,y:u.y+(sp.y-u.y)/sd*sMax}:{x:sp.x,y:sp.y};
 }
 function cpuAimPoint(p,u,dest){
   p.aim=Math.atan2(dest.y-u.y,dest.x-u.x);
@@ -11104,7 +11113,7 @@ function cpuCotaSpecials(u,c,ctx){
       p.ult=true; cpuAimPoint(p,u,cpuCotaDest(u,c,e,"escape"));
       return;
     }
-    if(d<960&&e.hp<=butterflyDmg&&(charges>=2||hp>0.45||ctx.hyperActive)){
+    if(d<840&&e.hp<=butterflyDmg&&(charges>=2||hp>0.45||ctx.hyperActive)){
       if(ctx.hyperReady&&e.hp>butterflyDmg*0.72) p.hyper=true;
       p.ult=true; cpuAimPoint(p,u,cpuCotaDest(u,c,e,"finish"));
       return;
@@ -14214,8 +14223,8 @@ function drawKo(state,now){
     if(aimIn.ultAiming&&me.key==="cota"){
       var flw=null;
       if(me.flowerPending)(state.flowers||[]).forEach(function(f){ if(f.ownerId===me.id) flw=f; });
-      var cpx=flw?flw.x:me.x+ax*clamp(aimIn.aimDist||600,0,2000);
-      var cpy=flw?flw.y:me.y+ay*clamp(aimIn.aimDist||600,0,2000);
+      var cpx=flw?flw.x:me.x+ax*clamp(aimIn.aimDist||600,0,koUltRange("cota")); // 射程1050・実効840
+      var cpy=flw?flw.y:me.y+ay*clamp(aimIn.aimDist||600,0,koUltRange("cota"));
       ctx.strokeStyle="rgba(255,213,79,.8)"; ctx.lineWidth=4; ctx.setLineDash([16,12]);
       ctx.beginPath(); ctx.moveTo(me.x,me.y); ctx.lineTo(cpx,cpy); ctx.stroke(); ctx.setLineDash([]);
       aimMarker(cpx,cpy,flw?"#f48fb1":"#ffd54f");
