@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月21日（最新）</p>
       <ul class="update-list">
+        <li><strong>haruki：CPUが粘り強く戦うようになりました</strong>：harukiのCPUは、専用シールドと後ろ跳び全回復を活かして、これまでよりHPが減ってから引くようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>OKZK：CPUが少し遠めの間合いから撃つようになりました</strong>：OKZKと彼女のCPUは、敵との距離をこれまでより少し広く取って（射程内を保ちながら）魅了と集中砲火を行うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku：CPUがウルト（沈黙）を抱え込まなくなりました</strong>：koikuのCPUは、ウルトの沈黙を射程内（距離900未満）で使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックループ：CPUがデス数と人数差を見て戦うようになりました</strong>：終盤に勝っている／負けているの判定をHP割合ではなく合計デス数で行い、味方の復活待ちで人数不利の時は早めに引いて回復し、人数有利の時は復活される前に押し込むようになりました。キャラの数値バランスは変わりません。</li>
@@ -10464,7 +10465,7 @@ var KO_CPU_PROFILE={
   // desired: 基本の間合い / retreat: 引き際のHP割合 / bush: 草むら好み / ally: 味方との理想距離(0=自由)
   // strafe: 横移動の大きさ / aimErr: エイム誤差(rad) / lead: 先読みの強さ / cover: 壁の陰の好み
   takahiro:{desired:820,retreat:0.30,bush:70,ally:0,strafe:150,aimErr:0.030,lead:0.85,cover:60},
-  haruki:  {desired:800,retreat:0.42,bush:90,ally:520,strafe:230,aimErr:0.011,lead:0.95,cover:130},
+  haruki:  {desired:800,retreat:0.28,bush:90,ally:520,strafe:230,aimErr:0.011,lead:0.95,cover:130},
   koiku:   {desired:680,retreat:0.34,bush:80,ally:0,strafe:200,aimErr:0.026,lead:0.85,cover:40},
   dragon1: {desired:150,retreat:0.16,bush:120,ally:0,strafe:90,aimErr:0.010,lead:0,cover:30},
   takahashi:{desired:580,retreat:0.30,bush:60,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
