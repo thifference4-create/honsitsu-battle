@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月21日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックループ：CPUがデス数と人数差を見て戦うようになりました</strong>：終盤に勝っている／負けているの判定をHP割合ではなく合計デス数で行い、味方の復活待ちで人数不利の時は早めに引いて回復し、人数有利の時は復活される前に押し込むようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>全体：ゲームの重さを大幅に軽減しました（高速化）</strong>：レジェンダリアのフォグ暗幕（本画面・ミニマップ）は毎フレーム作り直さず短い間隔で更新して使い回すようにし、格子も少し粗くしました。壁・草むら・水面の判定は近くのものだけを見る索引方式に、壁の向こうが見えるかの見通し判定は点の総当たりから線分と壁の交差判定に替え、視界判定の結果は同じ瞬間の中で使い回します。描画も画面の外にある地形・壁・草むら・キャラ・弾などを描かないようにしました。見た目・視界半径・キャラやCPUの数値・ルールは変わりません（暗幕の更新が最大で約0.1秒遅れる程度です）。</li>
         <li><strong>レジェンダリア：CPUが状況に応じてミニオンよりもキャラキルを優先するようになりました</strong>：倒しきれる敵キャラが射程・追撃圏にいる、敵が低HP、人数有利、ウルトやハイチャーが使える、敵がタワーの射程外にいる（または味方ミニオンがタワーの攻撃を受けている）などの状況では、CPUはミニオン処理を後回しにして敵キャラを狙い、間合いを詰めて追撃し、攻撃系のウルトも惜しまず使ってキルを狙います。cota・OKZK＋彼女・ayumuのパターンCPUやKochiの影の兵士も同じ判断をします。逆に、自分が低HPの時、人数不利の時、味方ミニオンがいない敵タワーの射程内へ入らなければならない時は、無理に追わずミニオン処理やレーン防衛に戻ります。味方ミニオンが受けていない敵タワーの射程内には立ち位置の採点でも入りにくくなりました（倒しきれる時だけ短く入ります）。キャラの数値バランスや他モードのCPUは変わりません。</li>
         <li><strong>レジェンダリア：視界外（フォグ・オブ・ウォー）を黒に近く暗くしました</strong>：味方の視界が届いていない場所は、画面上でもミニマップでも黒に近い暗幕で覆われるようになりました。地形・壁・草むら・タワーなどの建造物はうっすら見える程度で、視界内は従来通り明るく表示され、視界の縁ではなめらかに暗くなります。壁の向こう側や、近づいていない草むらの中も暗くなります。敵キャラ・ミニオン・モンスターが視界内だけ表示される点や、視界半径（キャラ1400・ミニオン900・建造物1600・兵士と彼女1100）などの判定は変わりません。</li>
@@ -12251,7 +12252,9 @@ function cpuDesiredDist(u,s,target,c){
   if(aliveA<aliveE) want+=130;                                     // 人数不利は慎重に
   if(aliveA>aliveE&&!s.melee) want-=60;                            // 人数有利は押し込む
   if(c.retreating) want+=520;
-  else if(KO.timer<95&&teamHpRatio(u.team)<=teamHpRatio(1-u.team)+0.04)
+  else if(KO.timer<95&&(KO.gameMode==="loop"
+      ? (KO.deaths[u.team]||0)>=(KO.deaths[1-u.team]||0)           // ノックループは合計デスで負け／同点の時に詰める
+      : teamHpRatio(u.team)<=teamHpRatio(1-u.team)+0.04))
     want-=clamp(95-KO.timer,0,95)*3.1;                            // 時間切れ前に決着をつけに行く
   if(c.finishMode&&!s.melee) want=Math.min(want,430);             // 決着モードは近距離で撃ち合う
   if(KO.gameMode==="legend"&&(c.legendKillOpp||0)>=340&&target&&(koIsHero(target.u)||target.u.isGirlfriend)&&!c.retreating)
@@ -12665,7 +12668,9 @@ function cpuThink(u,dt){
   var hp=cpuHpFrac(u);
   var canFinish=target&&((target.u.hp<=cpuDmgVs(u,target.u)*Math.max(1,u.ammo)&&target.d<=koReach(s)+60)
     ||(u.key==="koshii"&&target.u.hp<=cpuDmgVs(u,target.u)*1.21&&target.d<=koReach(s)+650)); // koshiiは2回反射+21%の倒しきりも数える
-  var timer=KO.timer, ahead=teamHpRatio(u.team)>teamHpRatio(1-u.team)+0.04;
+  var timer=KO.timer, ahead=KO.gameMode==="loop"
+    ? (KO.deaths[u.team]||0)<(KO.deaths[1-u.team]||0)              // ノックループは合計デスの少なさで勝敗を判定
+    : teamHpRatio(u.team)>teamHpRatio(1-u.team)+0.04;
   var retreatAt=p.retreat, exitAt=0.64;
   if(u.key==="cota"){ retreatAt=cpuCotaCharges(u)>0?0.30:0.38; exitAt=0.58; } // 蝶の逃げがある分粘れる
   if(u.key==="okzk"){ retreatAt=girlfriendOf(u)?0.29:0.38; exitAt=0.60; }     // 身代わり復活がある分少し粘れる
@@ -12676,6 +12681,12 @@ function cpuThink(u,dt){
     retreatAt=cpuAyumuPhaseLeft(u)>0?0.26:
       (u.ult>=KO_CFG.ultMax?(ayumuTeam?0.30:0.34):(ayumuTeam?0.38:0.43));
     exitAt=ayumuTeam?0.60:0.66;
+  }
+  if(KO.gameMode==="loop"){
+    // 復活待ちによる人数差を引き際に反映する
+    var heroA=alliesOf(u).filter(koIsHero).length, heroE=enemiesOf(u).filter(koIsHero).length;
+    if(heroA<heroE) retreatAt+=0.20;      // 人数不利：早めに引いて自然回復し、死なない
+    else if(heroA>heroE) retreatAt-=0.12; // 人数有利：復活される前に押し込む
   }
   if(c.retreating){
     if(hp>exitAt||canFinish||(timer<55&&!ahead)) c.retreating=false;
