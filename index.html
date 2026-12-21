@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>haruki：CPUが敵の弾を早めに避けるようになりました</strong>：harukiのCPUは、飛んでくる弾への反応と回避の間隔が改善され、シールドと後ろ跳び全回復を活かして長く生き残るようになりました。キャラの数値バランスは変わりません。</li>
         <li>K-Tha CPU：弾を避けて味方の少し後ろから支援する（ノックループ128試合で勝率26.6%→43.8%）</li>
         <li>OKZK CPU：弾を避けて少し近めから撃つ（ノックループ128試合で勝率28.9%→45.3%）</li>
         <li><strong>koiku：CPUが弾を避けて距離を取り、ガジェットも惜しまなくなりました</strong>：koikuのCPUは、飛んでくる弾を早めに避け、少し遠めの間合いを保ち、ウルトチャージのガジェットを敵が近いうちに使うようになりました。キャラの数値バランスは変わりません。</li>
@@ -12929,7 +12930,7 @@ function cpuBestBankShot(u,c,e,s){
 function cpuDodgeDir(u,c){
   if(KO.t<c.dodgeUntil) return {x:c.dodgeX,y:c.dodgeY};
   if(KO.t<(c.dodgeReadyAt||0)) return null;
-  var react=(u.key==="cota"||u.key==="koiku"||u.key==="ktha")?0.68:(cpuIsPair(u)?0.68:(u.key==="ayumu"?0.58:(u.key==="haruki"?0.46:(u.key==="dragon1"?0.25:(u.key==="takahiro"?0.31:(u.key==="koshii"?0.58:(u.key==="sohara"?0.68:0.38)))))));
+  var react=(u.key==="cota"||u.key==="koiku"||u.key==="ktha")?0.68:(cpuIsPair(u)?0.68:(u.key==="ayumu"?0.58:(u.key==="haruki"?0.68:(u.key==="dragon1"?0.25:(u.key==="takahiro"?0.31:(u.key==="koshii"?0.58:(u.key==="sohara"?0.68:0.38)))))));
   for(var i=0;i<KO.projectiles.length;i++){
     var pr=KO.projectiles[i];
     if(pr.team===u.team) continue;
@@ -12944,7 +12945,7 @@ function cpuDodgeDir(u,c){
       if((u.x-cx)*px+(u.y-cy)*py<0){ px=-px; py=-py; }
       var chosen=cpuDodgeChoice(u,c,px,py); px=chosen.x; py=chosen.y;
       c.dodgeX=px; c.dodgeY=py; c.dodgeUntil=KO.t+0.27;
-      c.dodgeReadyAt=KO.t+((u.key==="cota"||u.key==="koiku"||u.key==="ktha")?0.40:(u.key==="ayumu"?0.36:(u.key==="koshii"?0.45:(u.key==="sohara"?0.40:(cpuIsPair(u)?0.40:0.95)))));
+      c.dodgeReadyAt=KO.t+((u.key==="cota"||u.key==="koiku"||u.key==="ktha")?0.40:(u.key==="haruki"?0.40:(u.key==="ayumu"?0.36:(u.key==="koshii"?0.45:(u.key==="sohara"?0.40:(cpuIsPair(u)?0.40:0.95))))));
       return {x:px,y:py};
     }
   }
