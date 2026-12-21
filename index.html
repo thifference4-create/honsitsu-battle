@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月21日（最新）</p>
       <ul class="update-list">
+        <li><strong>全体：ゲームの重さを大幅に軽減しました（高速化）</strong>：レジェンダリアのフォグ暗幕（本画面・ミニマップ）は毎フレーム作り直さず短い間隔で更新して使い回すようにし、格子も少し粗くしました。壁・草むら・水面の判定は近くのものだけを見る索引方式に、壁の向こうが見えるかの見通し判定は点の総当たりから線分と壁の交差判定に替え、視界判定の結果は同じ瞬間の中で使い回します。描画も画面の外にある地形・壁・草むら・キャラ・弾などを描かないようにしました。見た目・視界半径・キャラやCPUの数値・ルールは変わりません（暗幕の更新が最大で約0.1秒遅れる程度です）。</li>
         <li><strong>レジェンダリア：CPUが状況に応じてミニオンよりもキャラキルを優先するようになりました</strong>：倒しきれる敵キャラが射程・追撃圏にいる、敵が低HP、人数有利、ウルトやハイチャーが使える、敵がタワーの射程外にいる（または味方ミニオンがタワーの攻撃を受けている）などの状況では、CPUはミニオン処理を後回しにして敵キャラを狙い、間合いを詰めて追撃し、攻撃系のウルトも惜しまず使ってキルを狙います。cota・OKZK＋彼女・ayumuのパターンCPUやKochiの影の兵士も同じ判断をします。逆に、自分が低HPの時、人数不利の時、味方ミニオンがいない敵タワーの射程内へ入らなければならない時は、無理に追わずミニオン処理やレーン防衛に戻ります。味方ミニオンが受けていない敵タワーの射程内には立ち位置の採点でも入りにくくなりました（倒しきれる時だけ短く入ります）。キャラの数値バランスや他モードのCPUは変わりません。</li>
         <li><strong>レジェンダリア：視界外（フォグ・オブ・ウォー）を黒に近く暗くしました</strong>：味方の視界が届いていない場所は、画面上でもミニマップでも黒に近い暗幕で覆われるようになりました。地形・壁・草むら・タワーなどの建造物はうっすら見える程度で、視界内は従来通り明るく表示され、視界の縁ではなめらかに暗くなります。壁の向こう側や、近づいていない草むらの中も暗くなります。敵キャラ・ミニオン・モンスターが視界内だけ表示される点や、視界半径（キャラ1400・ミニオン900・建造物1600・兵士と彼女1100）などの判定は変わりません。</li>
         <li><strong>ノックアウト：Cota（cota）のウルト（蝶ダッシュ）の射程を1050に変更</strong>：蝶ダッシュの射程が2500→1050になりました（実効距離は射程×80%で2000→840）。エイム表示・スマホのドラッグ量・PCのマウス指定・オートエイムの対象範囲もすべて実効840以内になり、射程を超える場所を指定しても840の位置までしか飛びません。CPUも射程1050（実効840）に合わせて、逃げ・攻め・倒しきりの着地点を実効840以内の候補から選ぶようになりました（遠くの水面・草むら・壁際・味方の場所へは飛びません）。通常攻撃（円盤・射程620）や蝶の移動速度（600/秒、ハイチャー中500/秒）は変わりません。</li>
@@ -9064,16 +9065,66 @@ function koRefreshWalls(brokenOverride){
   if(typeof KO_BANK_FACES!=="undefined") KO_BANK_FACES=null;
 }
 function inRect(x,y,r,pad){ pad=pad||0; return x>=r.x-pad&&x<=r.x+r.w+pad&&y>=r.y-pad&&y<=r.y+r.h+pad; }
-function inAny(x,y,list,pad){ for(var i=0;i<list.length;i++) if(inRect(x,y,list[i],pad)) return true; return false; }
+/* 矩形リスト（壁・草むら・水面）の空間グリッド索引。リストが差し替わると自動で作り直す。
+   全件走査だとレジェンダリア（壁54枚）で毎フレーム数万回になるため、近くの矩形だけを見る。 */
+var koGridCache=(typeof WeakMap!=="undefined")?new WeakMap():null;
+function koRectGrid(list){
+  if(!koGridCache||!list||list.length<12) return null;
+  var g=koGridCache.get(list);
+  if(g) return g;
+  var cell=512, map={};
+  for(var i=0;i<list.length;i++){ var r=list[i];
+    var cx0=Math.floor(r.x/cell), cx1=Math.floor((r.x+r.w)/cell);
+    var cy0=Math.floor(r.y/cell), cy1=Math.floor((r.y+r.h)/cell);
+    for(var cy=cy0;cy<=cy1;cy++) for(var cx=cx0;cx<=cx1;cx++){
+      var k=cx+cy*4096;
+      if(!map[k]) map[k]=[];
+      map[k].push(i);
+    }
+  }
+  g={cell:cell,map:map};
+  koGridCache.set(list,g);
+  return g;
+}
+function koRectsAt(list,x,y,pad,team){
+  pad=pad||0;
+  var g=koRectGrid(list);
+  if(!g){
+    for(var i=0;i<list.length;i++){ var r=list[i];
+      if(team!=null&&r.gateTeam!=null&&r.gateTeam===team) continue;
+      if(x>=r.x-pad&&x<=r.x+r.w+pad&&y>=r.y-pad&&y<=r.y+r.h+pad) return true;
+    }
+    return false;
+  }
+  var cx0=Math.floor((x-pad)/g.cell), cx1=Math.floor((x+pad)/g.cell);
+  var cy0=Math.floor((y-pad)/g.cell), cy1=Math.floor((y+pad)/g.cell);
+  for(var cy=cy0;cy<=cy1;cy++) for(var cx=cx0;cx<=cx1;cx++){
+    var idxs=g.map[cx+cy*4096];
+    if(!idxs) continue;
+    for(var j=0;j<idxs.length;j++){ var w=list[idxs[j]];
+      if(team!=null&&w.gateTeam!=null&&w.gateTeam===team) continue;
+      if(x>=w.x-pad&&x<=w.x+w.w+pad&&y>=w.y-pad&&y<=w.y+w.h+pad) return true;
+    }
+  }
+  return false;
+}
+function inAny(x,y,list,pad){ return koRectsAt(list,x,y,pad,null); }
 function koInBush(x,y){ return inAny(x,y,KO_BUSHES,0); }
+/* 線分と矩形（pad分膨らませたもの）の交差判定。見通し・フォグの壁遮蔽で使う。 */
+function koSegHitsRect(x1,y1,x2,y2,r,pad){
+  var minX=r.x-pad,maxX=r.x+r.w+pad,minY=r.y-pad,maxY=r.y+r.h+pad;
+  var dx=x2-x1,dy=y2-y1,t0=0,t1=1,t,ta,tb;
+  if(Math.abs(dx)<1e-9){ if(x1<minX||x1>maxX) return false; }
+  else{ ta=(minX-x1)/dx; tb=(maxX-x1)/dx; if(ta>tb){ t=ta; ta=tb; tb=t; } t0=Math.max(t0,ta); t1=Math.min(t1,tb); if(t0>t1) return false; }
+  if(Math.abs(dy)<1e-9){ if(y1<minY||y1>maxY) return false; }
+  else{ ta=(minY-y1)/dy; tb=(maxY-y1)/dy; if(ta>tb){ t=ta; ta=tb; tb=t; } t0=Math.max(t0,ta); t1=Math.min(t1,tb); if(t0>t1) return false; }
+  return t1>0.004&&t0<0.996;
+}
 /* 壁判定：レジェンダリアの基地ゲート（gateTeam）は自陣だけ通れる（移動・弾・見通しとも）。
    team未指定の場合はゲートも壁として扱う。 */
 function koWallAt(x,y,pad,team){
   pad=pad||0;
-  for(var i=0;i<KO_WALLS.length;i++){ var w=KO_WALLS[i];
-    if(w.gateTeam!=null&&team!=null&&w.gateTeam===team) continue;
-    if(x>=w.x-pad&&x<=w.x+w.w+pad&&y>=w.y-pad&&y<=w.y+w.h+pad) return true;
-  }
+  if(koRectsAt(KO_WALLS,x,y,pad,team)) return true;
   if(KO&&KO.tempWalls) for(var j=0;j<KO.tempWalls.length;j++){ var tw=KO.tempWalls[j];
     if(x>=tw.x-pad&&x<=tw.x+tw.w+pad&&y>=tw.y-pad&&y<=tw.y+tw.h+pad) return true;
   }
@@ -9114,8 +9165,17 @@ function koBlocked(x,y,u){
   return false;
 }
 function koLosBlocked(x1,y1,x2,y2,team){
-  var d=dist(x1,y1,x2,y2), steps=Math.max(1,Math.floor(d/36));
-  for(var i=1;i<steps;i++){ var t=i/steps; if(koWallAt(x1+(x2-x1)*t,y1+(y2-y1)*t,4,team)) return true; }
+  // 線分と壁矩形の交差で判定（旧：36刻みの点サンプリング×全壁走査は重すぎた）
+  var minX=Math.min(x1,x2)-4,maxX=Math.max(x1,x2)+4,minY=Math.min(y1,y2)-4,maxY=Math.max(y1,y2)+4;
+  for(var i=0;i<KO_WALLS.length;i++){ var w=KO_WALLS[i];
+    if(team!=null&&w.gateTeam!=null&&w.gateTeam===team) continue;
+    if(w.x>maxX||w.x+w.w<minX||w.y>maxY||w.y+w.h<minY) continue;
+    if(koSegHitsRect(x1,y1,x2,y2,w,4)) return true;
+  }
+  if(KO&&KO.tempWalls) for(var j=0;j<KO.tempWalls.length;j++){ var tw=KO.tempWalls[j];
+    if(tw.x>maxX||tw.x+tw.w<minX||tw.y>maxY||tw.y+tw.h<minY) continue;
+    if(koSegHitsRect(x1,y1,x2,y2,tw,4)) return true;
+  }
   return false;
 }
 /* レジェンダリアの経路探索：壁で直線が塞がれている時、格子BFSで回り道の方向を返す（CPU・ミニオン・モンスター用）。
@@ -9437,15 +9497,27 @@ function koSightRadius(a){
 }
 function koFogVisible(units,enemy,team){
   if(enemy.isStructure) return true;
+  // 同じティック内では結果をキャッシュ（CPU・描画・ミニマップから何度も呼ばれるため）
+  var cache=null,ckey=null;
+  if(KO&&units===KO.units){
+    if(KO._fogVisT!==KO.t){ KO._fogVisT=KO.t; KO._fogVis={}; }
+    cache=KO._fogVis; ckey=enemy.id+":"+team;
+    if(ckey in cache) return cache[ckey];
+  }
+  var inBush=koInBush(enemy.x,enemy.y), seen=false;
   for(var i=0;i<units.length;i++){ var a=units[i];
     if(!a.alive||a.team!==team) continue;
-    var d=dist(a.x,a.y,enemy.x,enemy.y);
-    if(d>koSightRadius(a)+enemy.r) continue;
-    if(koInBush(enemy.x,enemy.y)&&!(d<=(a.key==="kochi_bow"||a.key==="higashisu"?500:260)||koInBush(a.x,a.y))) continue;
+    var r=koSightRadius(a)+enemy.r;
+    var dx=enemy.x-a.x; if(dx>r||dx<-r) continue;
+    var dy=enemy.y-a.y; if(dy>r||dy<-r) continue;
+    var d=Math.sqrt(dx*dx+dy*dy);
+    if(d>r) continue;
+    if(inBush&&!(d<=(a.key==="kochi_bow"||a.key==="higashisu"?500:260)||koInBush(a.x,a.y))) continue;
     if(koLosBlocked(a.x,a.y,enemy.x,enemy.y,team)) continue;
-    return true;
+    seen=true; break;
   }
-  return false;
+  if(cache) cache[ckey]=seen;
+  return seen;
 }
 function koVisibleTo(enemy,team){
   if(!enemy.alive) return false;
@@ -13934,70 +14006,90 @@ function koVisibleDraw(state,enemy,now){
 /* レジェンダリアのフォグ描画：視界外を黒に近い暗幕で覆う（地形・建造物はうっすら見える）。
    判定は敵の表示判定（koFogVisible）と同じく、味方全員の視界半径・壁の遮蔽・草むらルールを使う。
    格子状にサンプリングして小さいキャンバスに描き、拡大時の補間で境界をぼかす。 */
-var koFogCanvases={};
+var koFogCache={};
 function koFogSources(state,left,top,right,bottom){
   var src=[];
   state.units.forEach(function(u){
     if(!u.alive||u.team!==state.myTeam) return;
     var r=koSightRadius(u);
     var cx=clamp(u.x,left,right), cy=clamp(u.y,top,bottom);
-    if(dist(u.x,u.y,cx,cy)>r) return;
+    var dx=u.x-cx, dy=u.y-cy;
+    if(dx*dx+dy*dy>r*r) return;
     src.push({x:u.x,y:u.y,r:r,bushR:(u.key==="kochi_bow"||u.key==="higashisu")?500:260,inBush:koInBush(u.x,u.y)});
   });
+  src.sort(function(a,b){ return b.r-a.r; }); // 大きい視界から塗ると小さい視界の計算を省略できる
   return src;
 }
-function koSegHitsRect(x1,y1,x2,y2,r,pad){
-  var minX=r.x-pad,maxX=r.x+r.w+pad,minY=r.y-pad,maxY=r.y+r.h+pad;
-  var dx=x2-x1,dy=y2-y1,t0=0,t1=1,t,ta,tb;
-  if(Math.abs(dx)<1e-9){ if(x1<minX||x1>maxX) return false; }
-  else{ ta=(minX-x1)/dx; tb=(maxX-x1)/dx; if(ta>tb){ t=ta; ta=tb; tb=t; } t0=Math.max(t0,ta); t1=Math.min(t1,tb); if(t0>t1) return false; }
-  if(Math.abs(dy)<1e-9){ if(y1<minY||y1>maxY) return false; }
-  else{ ta=(minY-y1)/dy; tb=(maxY-y1)/dy; if(ta>tb){ t=ta; ta=tb; tb=t; } t0=Math.max(t0,ta); t1=Math.min(t1,tb); if(t0>t1) return false; }
-  return t1>0.004&&t0<0.996;
-}
-function koRenderFog(state,key,left,top,cell,cols,rows){
-  var cv=koFogCanvases[key];
-  if(!cv){ cv=document.createElement("canvas"); koFogCanvases[key]=cv; }
-  if(cv.width!==cols||cv.height!==rows){ cv.width=cols; cv.height=rows; }
+/* 暗幕は毎フレーム作り直さず、intervalMsごとに更新して使い回す（見た目はほぼ同じで大幅に軽い）。
+   戻り値は {cv,left,top,cell,cols,rows} で、描画位置はキャッシュした原点を使う。 */
+function koRenderFog(state,key,left,top,cell,cols,rows,intervalMs){
+  var e=koFogCache[key];
+  var nowMs=(typeof performance!=="undefined"&&performance.now)?performance.now():Date.now();
+  if(e&&e.cv&&e.team===state.myTeam&&e.cell===cell&&e.cols===cols&&e.rows===rows
+     &&Math.abs(e.left-left)<=cell*1.6&&Math.abs(e.top-top)<=cell*1.6
+     &&nowMs-e.at<intervalMs&&!(state.t<e.gameT-0.5)) return e;
+  if(!e){ e={cv:document.createElement("canvas")}; koFogCache[key]=e; }
+  var cv=e.cv;
+  if(cv.width!==cols||cv.height!==rows){ cv.width=cols; cv.height=rows; e.img=null; }
   var fctx=cv.getContext("2d");
-  var img=fctx.createImageData(cols,rows), data=img.data;
+  if(!e.img||e.img.width!==cols||e.img.height!==rows){
+    e.img=fctx.createImageData(cols,rows);
+    e.strength=new Float32Array(cols*rows);
+    e.bushGrid=new Uint8Array(cols*rows);
+  }
+  var img=e.img, data=img.data, strength=e.strength, bushGrid=e.bushGrid;
+  strength.fill(0);
   var src=koFogSources(state,left,top,left+cols*cell,top+rows*cell);
-  var walls=KO_WALLS.concat(state.tempWalls||[]);
+  var walls=state.tempWalls&&state.tempWalls.length?KO_WALLS.concat(state.tempWalls):KO_WALLS;
   var team=state.myTeam;
-  var strength=new Float32Array(cols*rows), bushGrid=new Uint8Array(cols*rows);
   for(var bj=0;bj<rows;bj++) for(var bi=0;bi<cols;bi++)
     bushGrid[bj*cols+bi]=koInBush(left+(bi+0.5)*cell,top+(bj+0.5)*cell)?1:0;
   // 味方ごとに視界円の範囲だけを計算し、明るさの最大値を取る
   src.forEach(function(a){
+    // この視界円と交わる壁だけに絞る（全壁との交差判定を避ける）
+    var near=[];
+    for(var wi=0;wi<walls.length;wi++){ var ww=walls[wi];
+      if(ww.gateTeam!=null&&ww.gateTeam===team) continue;
+      if(ww.x>a.x+a.r||ww.x+ww.w<a.x-a.r||ww.y>a.y+a.r||ww.y+ww.h<a.y-a.r) continue;
+      if(a.x>=ww.x-4&&a.x<=ww.x+ww.w+4&&a.y>=ww.y-4&&a.y<=ww.y+ww.h+4) continue;
+      near.push(ww);
+    }
     var i0=Math.max(0,Math.floor((a.x-a.r-left)/cell)), i1=Math.min(cols-1,Math.floor((a.x+a.r-left)/cell));
     var j0=Math.max(0,Math.floor((a.y-a.r-top)/cell)), j1=Math.min(rows-1,Math.floor((a.y+a.r-top)/cell));
-    for(var j=j0;j<=j1;j++) for(var i=i0;i<=i1;i++){
-      var idx=j*cols+i;
-      if(strength[idx]>=1) continue;
-      var x=left+(i+0.5)*cell, y=top+(j+0.5)*cell;
-      var dx=x-a.x,dy=y-a.y,d2=dx*dx+dy*dy;
-      if(d2>a.r*a.r) continue;
-      var d=Math.sqrt(d2);
-      var s=clamp((a.r-d)/(a.r*0.10),0,1); // 視界の縁10%でなめらかに暗くなる
-      if(s<=strength[idx]) continue;
-      if(bushGrid[idx]&&!(d<=a.bushR||a.inBush)) continue;
-      var blocked=false;
-      for(var k=0;k<walls.length;k++){ var w=walls[k];
-        if(w.gateTeam!=null&&w.gateTeam===team) continue;
-        if(x>=w.x-4&&x<=w.x+w.w+4&&y>=w.y-4&&y<=w.y+w.h+4) continue; // 見ている壁そのものは見える
-        if(a.x>=w.x-4&&a.x<=w.x+w.w+4&&a.y>=w.y-4&&a.y<=w.y+w.h+4) continue;
-        if(koSegHitsRect(a.x,a.y,x,y,w,4)){ blocked=true; break; }
+    var r2=a.r*a.r;
+    for(var j=j0;j<=j1;j++){
+      var y=top+(j+0.5)*cell, dy=y-a.y, dy2=dy*dy;
+      if(dy2>r2) continue;
+      for(var i=i0;i<=i1;i++){
+        var idx=j*cols+i, cur=strength[idx];
+        if(cur>=1) continue;
+        var x=left+(i+0.5)*cell, dx=x-a.x, d2=dx*dx+dy2;
+        if(d2>r2) continue;
+        // 明るさが現在の値を上回る距離でなければ平方根も壁判定もしない
+        var lim=a.r*(1-0.10*cur);
+        if(d2>=lim*lim) continue;
+        var d=Math.sqrt(d2);
+        var s=clamp((a.r-d)/(a.r*0.10),0,1); // 視界の縁10%でなめらかに暗くなる
+        if(s<=cur) continue;
+        if(bushGrid[idx]&&!(d<=a.bushR||a.inBush)) continue;
+        var blocked=false;
+        for(var k=0;k<near.length;k++){ var w=near[k];
+          if(x>=w.x-4&&x<=w.x+w.w+4&&y>=w.y-4&&y<=w.y+w.h+4) continue; // 見ている壁そのものは見える
+          if(koSegHitsRect(a.x,a.y,x,y,w,4)){ blocked=true; break; }
+        }
+        if(!blocked) strength[idx]=s;
       }
-      if(!blocked) strength[idx]=s;
     }
   });
   for(var n=0;n<cols*rows;n++){
     var o=n*4;
     data[o]=2; data[o+1]=4; data[o+2]=10;
-    data[o+3]=Math.round(255*0.84*(1-strength[n])); // 視界外は黒に近く、地形がうっすら見える程度
+    data[o+3]=Math.round(214*(1-strength[n])); // 視界外は黒に近く、地形がうっすら見える程度
   }
   fctx.putImageData(img,0,0);
-  return cv;
+  e.left=left; e.top=top; e.cell=cell; e.cols=cols; e.rows=rows;
+  e.team=team; e.at=nowMs; e.gameT=state.t||0;
+  return e;
 }
 /* ハイチャー時のアイコン文字（手書き設計指定） */
 var KO_HYPER_LABEL={takahiro:"たか",koiku:"残",dragon1:"Dra",haruki:"ハ",koshii:"コシ",minagawa:"ヒ",cota:"コタ",ryo:"リョ",higashisu:"Hi",ktha:"K",kochi:"兵",okzk:"OK",okzk_gf:"OK",ayumu:"あ",sohara:"S"};
@@ -14046,9 +14138,15 @@ function drawKo(state,now){
   ctx.fillStyle="#3e6b2f"; ctx.fillRect(0,0,W,H);
   ctx.setTransform(scale,0,0,scale,W/2-camX*scale,H/2-camY*scale);
   function rr(x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  // 画面外カリング：表示範囲（＋余白）の外は描かない（大きなマップで全域を描くと重い）
+  var vL=camX-viewW/2, vR=camX+viewW/2, vT=camY-viewH/2, vB=camY+viewH/2;
+  function rectInView(r,m){ m=m||0; return r.x+r.w>=vL-m&&r.x<=vR+m&&r.y+r.h>=vT-m&&r.y<=vB+m; }
+  function ptInView(x,y,m){ m=m||0; return x>=vL-m&&x<=vR+m&&y>=vT-m&&y<=vB+m; }
   // 芝生（市松）
   var TILE=177; // マップ拡大（縦横約1.414倍）に合わせて市松も拡大
-  for(var gy=0;gy*TILE<KO_CFG.mapH;gy++) for(var gx=0;gx*TILE<KO_CFG.mapW;gx++){
+  var gy0=Math.max(0,Math.floor(vT/TILE)), gy1=Math.min(Math.ceil(KO_CFG.mapH/TILE)-1,Math.floor(vB/TILE));
+  var gx0=Math.max(0,Math.floor(vL/TILE)), gx1=Math.min(Math.ceil(KO_CFG.mapW/TILE)-1,Math.floor(vR/TILE));
+  for(var gy=gy0;gy<=gy1;gy++) for(var gx=gx0;gx<=gx1;gx++){
     ctx.fillStyle=((gx+gy)%2===0)?"#7cc24a":"#6db33f";
     ctx.fillRect(gx*TILE,gy*TILE,TILE+1,TILE+1);
   }
@@ -14075,6 +14173,7 @@ function drawKo(state,now){
   }
   // 水面
   KO_WATER.forEach(function(r){
+    if(!rectInView(r,40)) return;
     var g=ctx.createLinearGradient(r.x,r.y,r.x,r.y+r.h);
     g.addColorStop(0,"#29b6f6"); g.addColorStop(1,"#0277bd");
     ctx.fillStyle=g; rr(r.x,r.y,r.w,r.h,26); ctx.fill();
@@ -14085,6 +14184,7 @@ function drawKo(state,now){
   });
   // 草むら
   KO_BUSHES.forEach(function(r){
+    if(!rectInView(r,40)) return;
     ctx.fillStyle="#2e7d32"; rr(r.x,r.y,r.w,r.h,30); ctx.fill();
     ctx.fillStyle="#388e3c";
     var seed=Math.floor(r.x*7+r.y*13);
@@ -14099,6 +14199,7 @@ function drawKo(state,now){
   });
   // 壁（基地ゲートは自陣色の半透明で表示。自陣だけ通れる）
   KO_WALLS.forEach(function(r){
+    if(!rectInView(r,60)) return;
     if(r.gateTeam!=null){
       var mine=r.gateTeam===state.myTeam;
       ctx.save();
@@ -14125,7 +14226,7 @@ function drawKo(state,now){
   });
   // 破壊された壁（Higashisuウルト）の瓦礫
   if(state.brokenWalls) KO_WALLS_ALL.forEach(function(r,i){
-    if(!state.brokenWalls[i]) return;
+    if(!state.brokenWalls[i]||!rectInView(r,60)) return;
     ctx.save(); ctx.globalAlpha=0.5; ctx.fillStyle="#8d8378";
     rr(r.x,r.y+r.h-26,r.w,26,8); ctx.fill();
     ctx.fillStyle="#6d6357";
@@ -14134,7 +14235,7 @@ function drawKo(state,now){
   });
   // Soharaウルト：黒く染まる予告円と隆起した黒い壁
   (state.soharaZones||[]).forEach(function(z){
-    if(z.phase!=="warn") return;
+    if(z.phase!=="warn"||!ptInView(z.x,z.y,420)) return;
     ctx.save();
     ctx.fillStyle="rgba(10,10,14,.62)";
     ctx.beginPath(); ctx.arc(z.x,z.y,250,0,7); ctx.fill();
@@ -14150,6 +14251,7 @@ function drawKo(state,now){
     ctx.restore();
   });
   (state.tempWalls||[]).forEach(function(w){
+    if(!rectInView(w,60)) return;
     ctx.save();
     ctx.fillStyle="rgba(0,0,0,.35)"; rr(w.x+6,w.y+8,w.w,w.h,8); ctx.fill();
     ctx.fillStyle="#141419"; rr(w.x,w.y,w.w,w.h,8); ctx.fill();
@@ -14166,6 +14268,7 @@ function drawKo(state,now){
   });
   // パワーキューブ
   (state.cubes||[]).forEach(function(cb){
+    if(!ptInView(cb.x,cb.y,90)) return;
     ctx.save(); ctx.translate(cb.x,cb.y); ctx.rotate(Math.PI/4+Math.sin(now*3+cb.x)*0.12);
     ctx.fillStyle="#ab47bc"; rr(-30,-30,60,60,9); ctx.fill();
     ctx.strokeStyle="#f3e5f5"; ctx.lineWidth=5; rr(-30,-30,60,60,9); ctx.stroke();
@@ -14175,7 +14278,7 @@ function drawKo(state,now){
   });
   // 不協和音／死の領域
   state.units.forEach(function(u){
-    if(!u.alive) return;
+    if(!u.alive||!ptInView(u.x,u.y,420)) return;
     if(u.key==="higashisu"&&now<(u.higaAuraUntil||0)){
       ctx.save(); ctx.fillStyle="rgba(0,179,155,.18)"; ctx.strokeStyle="rgba(0,179,155,.85)"; ctx.lineWidth=5;
       ctx.beginPath(); ctx.arc(u.x,u.y,200,0,7); ctx.fill(); ctx.stroke();
@@ -14229,7 +14332,9 @@ function drawKo(state,now){
     ctx.fillRect(KO_CFG.mapW-giX,giY,giX,KO_CFG.mapH-giY*2);             // 右
     // 霧の泡（決定的な配置でゆっくり膨らむ）
     ctx.fillStyle="rgba(105,240,174,.20)";
-    for(var gy2=80;gy2<KO_CFG.mapH;gy2+=150) for(var gx2=80;gx2<KO_CFG.mapW;gx2+=150){
+    var bubY0=Math.max(80,Math.floor(vT/150)*150+80), bubY1=Math.min(KO_CFG.mapH,vB+150);
+    var bubX0=Math.max(80,Math.floor(vL/150)*150+80), bubX1=Math.min(KO_CFG.mapW,vR+150);
+    for(var gy2=bubY0;gy2<bubY1;gy2+=150) for(var gx2=bubX0;gx2<bubX1;gx2+=150){
       if(gx2>=giX&&gx2<=KO_CFG.mapW-giX&&gy2>=giY&&gy2<=KO_CFG.mapH-giY) continue; // 安全地帯には描かない
       var seed2=Math.sin(gx2*12.9898+gy2*78.233)*43758.5453;
       var frac=seed2-Math.floor(seed2);
@@ -14251,7 +14356,7 @@ function drawKo(state,now){
   // 残影（ayumu移動時・takahashiテレポート時など）
   (state.ghosts||[]).forEach(function(g){
     var age=now-g.born, life=Math.max(0.01,g.until-g.born);
-    if(age<0||age>life) return;
+    if(age<0||age>life||!ptInView(g.x,g.y,160)) return;
     // ayumuの残影は草むらの中では敵から見えない（本体が隠れている間は描画しない。自分・味方には見える）
     if(g.key==="ayumu"&&g.team!==state.myTeam&&koInBush(g.x,g.y)){
       var owner=null;
@@ -14277,6 +14382,7 @@ function drawKo(state,now){
   });
   // cotaの花（倒された場所に残り、3秒後に爆発して半径260の敵に固定1500ダメージ）
   (state.flowers||[]).forEach(function(fl){
+    if(!ptInView(fl.x,fl.y,360)) return;
     ctx.save();
     var pulse=1+0.12*Math.sin(now*5);
     ctx.strokeStyle="#2e7d32"; ctx.lineWidth=5; ctx.lineCap="round";
@@ -14305,7 +14411,7 @@ function drawKo(state,now){
   });
   // OKZKと彼女：距離1250未満でATK+25%が付いている間、絆のラインを表示
   state.units.forEach(function(u){
-    if(u.key!=="okzk"||!u.alive) return;
+    if(u.key!=="okzk"||!u.alive||!ptInView(u.x,u.y,1400)) return;
     state.units.forEach(function(g){
       if(!g.isGirlfriend||g.ownerId!==u.id||!g.alive) return;
       if(dist(u.x,u.y,g.x,g.y)>=1250) return;
@@ -14317,6 +14423,7 @@ function drawKo(state,now){
   });
   // 信号機（Kochiガジェット）：半径300以内の敵はスキル不可（5秒）
   (state.signals||[]).forEach(function(sg){
+    if(!ptInView(sg.x,sg.y,420)) return;
     ctx.save();
     var left=Math.max(0,sg.until-now);
     ctx.fillStyle=sg.team===state.myTeam?"rgba(255,213,79,.13)":"rgba(255,82,82,.13)";
@@ -14343,6 +14450,7 @@ function drawKo(state,now){
   });
   // 地雷（koshiiガジェット）。点滅中は爆発範囲（半径200）を表示
   (state.mines||[]).forEach(function(m){
+    if(!ptInView(m.x,m.y,320)) return;
     var blinking=m.triggerAt&&now<m.triggerAt;
     ctx.save();
     if(blinking){
@@ -14362,7 +14470,7 @@ function drawKo(state,now){
   // 円形範囲攻撃のスイープエフェクト（攻撃範囲を横に払う演出）
   (state.effects||[]).forEach(function(fx){
     var age=now-fx.born, life=Math.max(0.01,fx.until-fx.born), pr=age/life;
-    if(pr<0||pr>1) return;
+    if(pr<0||pr>1||!ptInView(fx.x,fx.y,(fx.r||0)+80)) return;
     ctx.save();
     var rr2=fx.r*(0.3+0.7*pr);
     if(fx.arc){
@@ -14533,6 +14641,7 @@ function drawKo(state,now){
   }
   // ユニット
   state.units.forEach(function(u){
+    if(!ptInView(u.x,u.y,340)) return;
     if(!koVisibleDraw(state,u,now)) return;
     var own=u.team===state.myTeam;
     var inBush=koInBush(u.x,u.y);
@@ -14771,6 +14880,7 @@ function drawKo(state,now){
   });
   // 弾
   (state.projectiles||[]).forEach(function(p){
+    if(!ptInView(p.x,p.y,200)) return;
     var own=p.team===state.myTeam;
     if(p.kind==="cota-disc"){
       ctx.save();
@@ -14831,16 +14941,18 @@ function drawKo(state,now){
   });
   // レジェンダリア：視界外を黒に近い暗幕で覆う（地形・建造物はうっすら見え、敵は従来通り非表示）
   if(state.gameMode==="legend"){
-    var fogCell=56, fogLeft=camX-viewW/2-fogCell, fogTop=camY-viewH/2-fogCell;
-    var fogCols=Math.ceil((viewW+fogCell*2)/fogCell), fogRows=Math.ceil((viewH+fogCell*2)/fogCell);
-    var fogCv=koRenderFog(state,"main",fogLeft,fogTop,fogCell,fogCols,fogRows);
+    var fogCell=72;
+    var fogLeft=Math.floor((camX-viewW/2)/fogCell)*fogCell-fogCell;
+    var fogTop=Math.floor((camY-viewH/2)/fogCell)*fogCell-fogCell;
+    var fogCols=Math.ceil((viewW+fogCell*3)/fogCell), fogRows=Math.ceil((viewH+fogCell*3)/fogCell);
+    var fog=koRenderFog(state,"main",fogLeft,fogTop,fogCell,fogCols,fogRows,90);
     ctx.save(); ctx.imageSmoothingEnabled=true;
-    ctx.drawImage(fogCv,fogLeft,fogTop,fogCols*fogCell,fogRows*fogCell);
+    ctx.drawImage(fog.cv,fog.left,fog.top,fog.cols*fog.cell,fog.rows*fog.cell);
     ctx.restore();
   }
   // 浮遊テキスト
   (state.floats||[]).forEach(function(f){
-    var age=now-f.born; if(age<0||age>0.9) return;
+    var age=now-f.born; if(age<0||age>0.9||!ptInView(f.x,f.y,220)) return;
     ctx.save(); ctx.globalAlpha=1-age/0.9;
     ctx.font="bold 38px sans-serif"; ctx.textAlign="center";
     ctx.lineWidth=7; ctx.strokeStyle="rgba(0,0,0,.65)";
@@ -14913,10 +15025,10 @@ function koDrawMinimap(ctx,state,now,W,H,dpr,camX,camY,viewW,viewH){
   });
   // レジェンダリア：ミニマップも視界外を黒に近く暗くする（建造物・ユニットの点はこの後に明るく表示）
   if(state.gameMode==="legend"){
-    var mmCols=52, mmCell=KO_CFG.mapW/mmCols, mmRows=Math.ceil(KO_CFG.mapH/mmCell);
-    var mmFog=koRenderFog(state,"minimap",0,0,mmCell,mmCols,mmRows);
+    var mmCols=40, mmCell=KO_CFG.mapW/mmCols, mmRows=Math.ceil(KO_CFG.mapH/mmCell);
+    var mmFog=koRenderFog(state,"minimap",0,0,mmCell,mmCols,mmRows,200);
     ctx.save(); ctx.imageSmoothingEnabled=true;
-    ctx.drawImage(mmFog,x0,y0,mm,mm);
+    ctx.drawImage(mmFog.cv,x0,y0,mm,mm);
     ctx.restore();
   }
   // バトロワ：毒ガス（安全地帯の外側を緑に）
