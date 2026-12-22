@@ -682,7 +682,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   #ko-mode-num{color:#ffd54f;white-space:nowrap}
   .ko-cbtn .sublbl{display:block;font-size:.62rem;line-height:1.1;opacity:.95}
 </style>
-<script>const ICE={config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}};</script>
 </head>
 <body>
 <main>
@@ -1430,6 +1429,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>全体：CPU同士の連携が強くなりました</strong>：味方がハイチャーを使っている間、もう一方のCPUも間合いを詰めて一緒に押し込むようになりました。ハイチャー中の味方を孤立させず、2人で圧をかけます。キャラの数値バランスは変わりません。</li>
         <li><strong>沈黙中は移動もできなくなりました</strong>：ノックアウト系で沈黙中は、常時発動型のウルト／ガジェットのみ発動でき、それ以外は通常攻撃・スキル・ハイチャーはもちろん移動もできなくなりました。常時発動型はkoshiiのウルト、harukiとK-Thaのガジェットです。帰還も沈黙中は開始できず、詠唱中なら中断します。CPUも沈黙中は動かず、常時発動型だけを使う判断をします。フレンドバトルでも同じです。</li>
         <li><strong>takahiro：ウルトの沈黙が1.5秒になり、継続ダメージはなくなりました</strong>：takahiroのウルト突進が当たった敵への沈黙が2秒から1.5秒になり、3秒で合計600の継続ダメージはなくなりました。突進先の固定2000・周囲の固定1000ダメージはそのままです。</li>
         <li><strong>koiku：ATKと弾速が上がり、ウルトに固定ダメージが付きました</strong>：koikuのATKが2000から2100、弾速が1100から1200になりました。あわせて、ウルト（4秒沈黙。ハイチャー中は拘束も追加）は対象の敵に4秒間で合計1000の固定ダメージ（毎秒250の継続ダメージ）も与えるようになりました。</li>
@@ -4375,7 +4375,7 @@ function attachHostPeerHandlers(){
       }
       net.code=genCode(); $("room-code").textContent=net.code;
       try{net.peer.destroy();}catch(e){}
-      net.peer=new Peer("tegaki-battle-"+net.code,ICE);
+      net.peer=new Peer("tegaki-battle-"+net.code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
       attachHostPeerHandlers();
       return;
     }
@@ -4403,7 +4403,7 @@ function createRoom(){
   $("lobby-msg").textContent="このコードを相手に伝えてください。相手が参加するとロビーに表示されます。";
   showLobbyError("");
   show("view-lobby"); renderLobbyHost();
-  net.peer=new Peer("tegaki-battle-"+net.code,ICE);
+  net.peer=new Peer("tegaki-battle-"+net.code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
   attachHostPeerHandlers();
 }
 function wireHostPeer(){
@@ -4428,7 +4428,7 @@ function joinRoom(){
   $("lobby-msg").textContent="ホストに接続しています…";
   showLobbyError("");
   show("view-lobby"); renderLobbyGuestWaiting();
-  net.peer=new Peer(undefined,ICE);
+  net.peer=new Peer(undefined, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
   net.peer.on("open",function(){
     var conn=net.peer.connect("tegaki-battle-"+code,{reliable:true});
     net.conn=conn; setupConn(conn,false);
@@ -8785,7 +8785,7 @@ function cgCreateRoom(){
   $("cg-pvp-room").classList.remove("hidden");
   cgRenderPvpDecks();
   cgPvpStatus("ルームを作成しました。このコードを相手に伝えてください。");
-  cgNet.peer=new Peer("tegaki-castle-"+code,ICE);
+  cgNet.peer=new Peer("tegaki-castle-"+code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
   cgNet.peer.on("connection",function(conn){ cgSetupConn(conn,true); });
   cgNet.peer.on("error",function(err){ cgPvpStatus("接続エラー（"+err.type+"）。コードが使用中の場合は別のコードにしてください。"); });
 }
@@ -8798,7 +8798,7 @@ function cgJoinRoom(){
   $("cg-room-code").textContent=code;
   $("cg-pvp-room").classList.remove("hidden");
   cgPvpStatus("ホストに接続しています…");
-  cgNet.peer=new Peer(undefined,ICE);
+  cgNet.peer=new Peer(undefined, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
   cgNet.peer.on("open",function(){
     var conn=cgNet.peer.connect("tegaki-castle-"+code,{reliable:true});
     cgNet.conn=conn; cgSetupConn(conn,false);
@@ -12360,6 +12360,7 @@ function cpuDesiredDist(u,s,target,c){
   }
   if(u.ammo<1&&!(u.key==="cota"&&u.discsOut>0)) want+=280;          // 弾切れは下がってリロード（cotaの円盤飛行中は除く）
   else if(u.ammo<2&&!s.melee&&u.key!=="cota") want+=90;
+  if(alliesOf(u).some(function(a){ return a!==u&&KO.t<a.hyperUntil; })) want-=180; // 連携：味方がハイチャー中は一緒に押し込む
   var aliveA=alliesOf(u).length, aliveE=enemiesOf(u).length;
   if(aliveA<aliveE) want+=130;                                     // 人数不利は慎重に
   if(aliveA>aliveE&&!s.melee) want-=60;                            // 人数有利は押し込む
@@ -16472,7 +16473,7 @@ function koCreateRoom(){
   var st=$("btn-ko-pvp-start"); st.classList.remove("hidden"); st.disabled=false;
   koRenderPvpInfo();
   koPvpStatus("ルームを作成しました。このコードを相手に伝えてください（参加者はロビーで配置変更できます）。");
-  koNet.peer=new Peer("tegaki-knockout-"+code,ICE);
+  koNet.peer=new Peer("tegaki-knockout-"+code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
   koNet.peer.on("connection",function(conn){ koSetupConn(conn,true); });
   koNet.peer.on("error",function(err){ koPvpStatus("接続エラー（"+err.type+"）。コードが使用中の場合は別のコードにしてください。"); });
 }
@@ -16486,7 +16487,7 @@ function koJoinRoom(){
   $("ko-pvp-room").classList.remove("hidden");
   $("btn-ko-pvp-start").classList.add("hidden");
   koPvpStatus("ホストに接続しています…");
-  koNet.peer=new Peer(undefined,ICE);
+  koNet.peer=new Peer(undefined, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
   koNet.peer.on("open",function(){
     var conn=koNet.peer.connect("tegaki-knockout-"+code,{reliable:true});
     koNet.conn=conn; koSetupConn(conn,false);
