@@ -1429,6 +1429,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>全体：CPUが自分の役割に応じて狙う敵の順序をつけるようになりました</strong>：ノックアウト系のCPUは、自分の能力（役割）に応じて撃破すべき対象に順序をつけるようになりました。アサシン（takahiro・cota・minagawa）はHPの低い敵を、スナイパー（koshii・higashisu）は射程内で倒し切れる敵を、タンク（dragon1・sohara）とサポート（haruki・ayumu・K-Tha）は味方を狙う敵を、コントローラー（koiku・kochi）はウルト・ハイチャーが溜まった危険な敵を、範囲攻撃持ちは固まった敵を優先して狙います。キャラの数値バランスは変わりません。</li>
         <li><strong>全体：CPU同士の連携が強くなりました</strong>：味方がハイチャーを使っている間、もう一方のCPUも間合いを詰めて一緒に押し込むようになりました。ハイチャー中の味方を孤立させず、2人で圧をかけます。キャラの数値バランスは変わりません。</li>
         <li><strong>沈黙中は移動もできなくなりました</strong>：ノックアウト系で沈黙中は、常時発動型のウルト／ガジェットのみ発動でき、それ以外は通常攻撃・スキル・ハイチャーはもちろん移動もできなくなりました。常時発動型はkoshiiのウルト、harukiとK-Thaのガジェットです。帰還も沈黙中は開始できず、詠唱中なら中断します。CPUも沈黙中は動かず、常時発動型だけを使う判断をします。フレンドバトルでも同じです。</li>
         <li><strong>takahiro：ウルトの沈黙が1.5秒になり、継続ダメージはなくなりました</strong>：takahiroのウルト突進が当たった敵への沈黙が2秒から1.5秒になり、3秒で合計600の継続ダメージはなくなりました。突進先の固定2000・周囲の固定1000ダメージはそのままです。</li>
@@ -10767,6 +10768,49 @@ function cpuPickTarget(u,c){
         var lane=cpuSegDist(sup.x,sup.y,u.x,u.y,e.x,e.y);
         var beyond=dist(u.x,u.y,e.x,e.y)>dist(u.x,u.y,sup.x,sup.y);
         if(beyond&&lane<95) score+=230;
+      }
+    }
+    if(koIsHero(e)){
+      // 自分の役割に応じて撃破すべき対象に順序をつける（両チーム対称）
+      var role=(KO_CHARS[u.key]||{}).role||"";
+      var eFrac=cpuHpFrac(e);
+      if(u.key==="takahiro"||u.key==="cota"||u.key==="minagawa"){
+        // アサシン（cotaは表記上コントローラーだがアサシンのイメージで扱う）：HPの低い敵を仕留める
+        score+=(1-eFrac)*258;
+        if(e.hp<=cpuDmgVs(u,e)*Math.max(1,u.ammo)) score+=121;
+        if(eFrac<0.35) score+=99;
+      } else if(role.indexOf("スナイパー")===0){
+        // スナイパー：射程内で倒し切れる敵を優先し、射程外は後回し
+        if(d<=reach+40){
+          score+=(1-eFrac)*209;
+          if(e.hp<=cpuDmgVs(u,e)*Math.max(1,u.ammo)) score+=143;
+        } else score-=Math.min(88,(d-reach)*0.099);
+      } else if(role==="タンク"){
+        // タンク：近い敵と、味方を狙う敵・味方の近くの敵を止める
+        if(d<620) score+=(620-d)*0.25;
+        alliesOf(u).forEach(function(a){
+          if(a===u||!koIsHero(a)) return;
+          var ad=dist(a.x,a.y,e.x,e.y);
+          if(ad<760) score+=(760-ad)*0.28;
+        });
+      } else if(role==="サポート"){
+        // サポート：味方を攻撃している敵を優先（味方が低HPほど強く）
+        alliesOf(u).forEach(function(a){
+          if(a===u||!koIsHero(a)) return;
+          var ad=dist(a.x,a.y,e.x,e.y);
+          if(ad<820) score+=(820-ad)*(cpuHpFrac(a)<0.5?0.33:0.17);
+        });
+      } else if(role==="コントローラー"){
+        // コントローラー：ウルト・ハイチャーが溜まった危険な敵を妨害対象に優先
+        if(e.ult>=KO_CFG.ultMax) score+=143;
+        if((e.hyperGauge||0)>=KO_CFG.hyperMax*0.8) score+=110;
+        if(KO.t<e.hyperUntil) score+=88;
+      }
+      if(u.key==="dragon1"||u.key==="higashisu"||u.key==="cota"||u.key==="sohara"||u.key==="kochi"){
+        // 範囲攻撃持ち：固まっている敵を優先
+        enemiesOf(u).forEach(function(x){
+          if(x!==e&&koIsHero(x)&&koVisibleTo(x,u.team)&&dist(e.x,e.y,x.x,x.y)<=520) score+=82;
+        });
       }
     }
     if(c.targetId===e.id) score+=70;                               // 狙いをコロコロ変えない
