@@ -1429,6 +1429,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>koiku：CPUが壁越しの無駄撃ちをしなくなりました</strong>：koikuのCPUは、壁を貫通してダメージが70%になる通常攻撃を、敵のHPが低い時とハイチャー中の時だけ撃つようになりました。それ以外は弾を温存して、見通しの良い位置で撃ちます。キャラの数値バランスは変わりません。</li>
         <li><strong>全体：CPUが自分の役割に応じて狙う敵の順序をつけるようになりました</strong>：ノックアウト系のCPUは、自分の能力（役割）に応じて撃破すべき対象に順序をつけるようになりました。アサシン（takahiro・cota・minagawa）はHPの低い敵を、スナイパー（koshii・higashisu）は射程内で倒し切れる敵を、タンク（dragon1・sohara）とサポート（haruki・ayumu・K-Tha）は味方を狙う敵を、コントローラー（koiku・kochi）はウルト・ハイチャーが溜まった危険な敵を、範囲攻撃持ちは固まった敵を優先して狙います。キャラの数値バランスは変わりません。</li>
         <li><strong>全体：CPU同士の連携が強くなりました</strong>：味方がハイチャーを使っている間、もう一方のCPUも間合いを詰めて一緒に押し込むようになりました。ハイチャー中の味方を孤立させず、2人で圧をかけます。キャラの数値バランスは変わりません。</li>
         <li><strong>沈黙中は移動もできなくなりました</strong>：ノックアウト系で沈黙中は、常時発動型のウルト／ガジェットのみ発動でき、それ以外は通常攻撃・スキル・ハイチャーはもちろん移動もできなくなりました。常時発動型はkoshiiのウルト、harukiとK-Thaのガジェットです。帰還も沈黙中は開始できず、詠唱中なら中断します。CPUも沈黙中は動かず、常時発動型だけを使う判断をします。フレンドバトルでも同じです。</li>
@@ -13497,7 +13498,7 @@ function cpuInput(u,dt){
     var inRange=td<=reach+(s.melee?e.r:55);
     var los=s.wallPierce||!koLosBlocked(u.x,u.y,e.x,e.y);
     var canFire=inRange&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)&&!u.dash;
-    if(canFire&&!los&&u.key==="koiku"){
+    if(canFire&&u.key==="koiku"&&koLosBlocked(u.x,u.y,e.x,e.y)){
       // 壁貫通はダメージ70%：倒しきれる時・ハイチャー継続ダメージ時だけ撃つ
       canFire=cpuHpFrac(e)<0.42||KO.t<u.hyperUntil;
     }
