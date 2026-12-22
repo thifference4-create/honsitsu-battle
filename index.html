@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>haruki：CPUが味方と少し離れて弾を避けるようになりました</strong>：harukiのCPUは、通常マップ（壁・草むら・水面・毒ガスあり）で味方と少し離れた位置を取り、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになりました。味方と一緒に集中砲火を受けにくくなり、シールドと後ろ跳び全回復を活かして長く生き残ります。キャラの数値バランスは変わりません。</li>
         <li><strong>okzk：CPUの横移動が大きくなりました</strong>：okzkのCPUは、通常マップ（壁・草むら・水面・毒ガスあり）で敵と撃ち合う時に横へ大きく動きながら戦うようになり、弾を避けながら魅了を当てやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii：CPUが早めに引いて生き残るようになりました</strong>：koshiiのCPUは、通常マップ（壁・草むら・水面・毒ガスあり）でHPが減ったらこれまでより早めに引いて自然回復し、壁反射の狙撃位置を保ちながら倒されにくくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックアウト：Soharaのウルトの黒い壁を250×250に変更</strong>：ウルト〈常に大原ってせつがいて…〉で隆起する黒い壁が囲む空間が200×200→250×250になりました（厚さ40・各辺HP3000・6秒はそのまま）。ハイチャーウルトで壁に囲まれた敵への毎秒600ダメージも250×250の範囲に合わせて広がります。</li>
@@ -10487,7 +10488,7 @@ var KO_CPU_PROFILE={
   // desired: 基本の間合い / retreat: 引き際のHP割合 / bush: 草むら好み / ally: 味方との理想距離(0=自由)
   // strafe: 横移動の大きさ / aimErr: エイム誤差(rad) / lead: 先読みの強さ / cover: 壁の陰の好み
   takahiro:{desired:820,retreat:0.30,bush:70,ally:0,strafe:150,aimErr:0.030,lead:0.85,cover:60},
-  haruki:  {desired:800,retreat:0.28,bush:90,ally:520,strafe:230,aimErr:0.011,lead:0.95,cover:130},
+  haruki:  {desired:800,retreat:0.28,bush:90,ally:750,strafe:230,aimErr:0.011,lead:0.95,cover:130},
   koiku:   {desired:760,retreat:0.44,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:40},
   dragon1: {desired:150,retreat:0.16,bush:120,ally:0,strafe:90,aimErr:0.010,lead:0,cover:30},
   takahashi:{desired:580,retreat:0.30,bush:60,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
@@ -12939,7 +12940,7 @@ function cpuBestBankShot(u,c,e,s){
 function cpuDodgeDir(u,c){
   if(KO.t<c.dodgeUntil) return {x:c.dodgeX,y:c.dodgeY};
   if(KO.t<(c.dodgeReadyAt||0)) return null;
-  var react=(u.key==="cota"||u.key==="koiku"||u.key==="ktha"||u.key==="takahashi")?0.68:(cpuIsPair(u)?0.68:(u.key==="ayumu"?0.58:(u.key==="haruki"?0.68:(u.key==="dragon1"?0.25:(u.key==="takahiro"?0.31:(u.key==="koshii"?0.58:(u.key==="sohara"?0.68:0.38)))))));
+  var react=(u.key==="cota"||u.key==="koiku"||u.key==="ktha"||u.key==="takahashi")?0.68:(cpuIsPair(u)?0.68:(u.key==="ayumu"?0.58:(u.key==="haruki"?0.55:(u.key==="dragon1"?0.25:(u.key==="takahiro"?0.31:(u.key==="koshii"?0.58:(u.key==="sohara"?0.68:0.38)))))));
   for(var i=0;i<KO.projectiles.length;i++){
     var pr=KO.projectiles[i];
     if(pr.team===u.team) continue;
@@ -12954,7 +12955,7 @@ function cpuDodgeDir(u,c){
       if((u.x-cx)*px+(u.y-cy)*py<0){ px=-px; py=-py; }
       var chosen=cpuDodgeChoice(u,c,px,py); px=chosen.x; py=chosen.y;
       c.dodgeX=px; c.dodgeY=py; c.dodgeUntil=KO.t+0.27;
-      c.dodgeReadyAt=KO.t+((u.key==="cota"||u.key==="koiku"||u.key==="ktha"||u.key==="takahashi")?0.40:(u.key==="haruki"?0.40:(u.key==="ayumu"?0.36:(u.key==="koshii"?0.45:(u.key==="sohara"?0.40:(cpuIsPair(u)?0.40:0.95))))));
+      c.dodgeReadyAt=KO.t+((u.key==="cota"||u.key==="koiku"||u.key==="ktha"||u.key==="takahashi")?0.40:(u.key==="haruki"?0.32:(u.key==="ayumu"?0.36:(u.key==="koshii"?0.45:(u.key==="sohara"?0.40:(cpuIsPair(u)?0.40:0.95))))));
       return {x:px,y:py};
     }
   }
