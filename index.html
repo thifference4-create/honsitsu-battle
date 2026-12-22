@@ -613,6 +613,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .ko-cbtn.ult{background:rgba(255,179,0,.55)}
   .ko-cbtn.gadget{background:rgba(22,194,74,.5)}
   .ko-cbtn.hyper{background:rgba(147,51,234,.55)}
+  .ko-cbtn.recall{background:rgba(0,150,136,.55)}
+  .ko-cbtn.recall.channeling{background:rgba(38,198,218,.75)}
   .ko-cbtn.ready{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 16px rgba(255,213,79,.9)}
   .ko-cbtn.cd{filter:grayscale(.7);opacity:.55}
   .ko-cbtn .cdnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
@@ -1229,7 +1231,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <section id="view-ko-setup" class="hidden">
     <div class="panel">
       <h2>ノックアウト</h2>
-      <p class="small">ブロスタ風のトップダウン・リアルタイム対戦です。自分で1キャラを操作して、相手チームを全滅させたら1ラウンド獲得。2ラウンド先取で勝利です（復活なし、1ラウンド2分）。開始から30秒経過するとマップの外側から毒ガスが内側へ侵食し始め、安全地帯は縦横とも縮んでいき、2分ちょうどでマップ全体が毒ガスに覆われます。毒ガスの中では毎秒最大HPの15%のダメージを受けます（シールドでは防げず、自然回復も止まります）。マップは賞金稼ぎ「言い訳厳禁」を参考にした左右対称マップ（3536×1697、面積は従来の2倍）で、壁は移動と弾を遮り、草むらの中は敵から見えません。水面はkoiku・takahashi・ayumu・cota・Kochiだけ渡れます。画面は横持ちがおすすめです。試合が終わるとリザルト画面で勝敗・ラウンドスコアと、各キャラのキル数・デス数・与ダメージ・回復量・被ダメージ（全ラウンド通算）を確認でき、再戦・キャラ選択・ホームへのボタンも出ます（フレンドバトルでは両者に表示されます）。</p>
+      <p class="small">ブロスタ風のトップダウン・リアルタイム対戦です。自分で1キャラを操作して、相手チームを全滅させたら1ラウンド獲得。2ラウンド先取で勝利です（復活なし、1ラウンド2分）。開始から30秒経過するとマップの外側から毒ガスが内側へ侵食し始め、安全地帯は縦横とも縮んでいき、2分ちょうどでマップ全体が毒ガスに覆われます。毒ガスの中では毎秒最大HPの15%のダメージを受けます（シールドでは防げず、自然回復も止まります）。マップは賞金稼ぎ「言い訳厳禁」を参考にした左右対称マップ（3536×1697、面積は従来の2倍）で、壁は移動と弾を遮り、草むらの中は敵から見えません（ただし攻撃すると2秒間だけ草むらの中でも姿を現します）。水面はkoiku・takahashi・ayumu・cota・Kochiだけ渡れます。画面は横持ちがおすすめです。試合が終わるとリザルト画面で勝敗・ラウンドスコアと、各キャラのキル数・デス数・与ダメージ・回復量・被ダメージ（全ラウンド通算）を確認でき、再戦・キャラ選択・ホームへのボタンも出ます（フレンドバトルでは両者に表示されます）。</p>
       <h3 style="margin-top:12px">モード</h3>
       <div class="ko-seg" id="ko-mode-seg">
         <button type="button" data-komode="knockout" class="on">ノックアウト</button>
@@ -1307,7 +1309,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程判定は長方形で、縦＝射程×80%、横＝射幅×5%です（エイム表示も長方形）。ただし円形状攻撃（dragon1の通常攻撃と、takahiro《大和魂モード》の通常攻撃）は扇形で、半径＝射程×15%、円周角＝射程×10%（上限180度）です。dragon1は射程1800なので半径270・円周角180度（上限）で、ハイチャー中は射程3倍（5400）で半径810・円周角180度（半円）になります。takahiroの大和魂は射程1150なので半径172.5・円周角115度で、ハイチャー中の大和魂は射程2700で半径405・円周角180度（半円）になります。エイム表示も扇形で、攻撃時は範囲を横に払うエフェクトが出ます。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。画面下のゲージ欄の「次の攻撃」ゲージは、次の通常攻撃を打てるまでの時間（攻撃速度のクールダウンと、弾0の時のリロード残り）を表し、満タンで「攻撃OK」になります（cotaは円盤が戻るまでの目安です）。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
       <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiroが1.7、haruki・dragon1が1、koikuがウルト1.1／ハイチャ1.4、koshiiが1.25、ayumuがウルト1.5／ハイチャ2.5。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。dragon1はさらに、2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1されます（累積ダメージで判定し、2000未満の端数は持ち越します。シールドで受けた分と毒ガスのダメージも数えます）。ハイチャーは7秒持続します。ガジェットは使用回数制限なしのクールタイム制で、常時発動型（haruki）は行動不能状態でも発動できます。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの13%です（攻撃しても止まりません）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒400回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン、PCのスペースとQ）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
       <p class="small">takahiroのウルト突進は速度700/秒で、突進中は軍艦大和に変身して無敵になります。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走します。《大和魂モード》は突進が終わったあと10秒間発動し、通常攻撃は半円攻撃（射程1350で半径202.5・円周角135度、ハイチャー中は射程2700で半径405・円周角180度）の2連射で、ダメージを2回与えます。Kochiのウルトでは兵隊（盾兵・弓兵・剣兵・暗報者）が呼ばれ、ガジェットの信号機の半径300以内では敵はスキル（ウルト）を使えません。koshiiを操作する時は視野が通常の1.2倍になります。</p>
-      <p class="small">新キャラのチャージはキャラごとに違います。takahashiは1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージが+1されます（ウルトはステージ上昇＋半径200以内のエイム位置へテレポート）。koshiiは射程1380（実効1104、ハイチャー中は射程5倍の6900・実効5520＋攻撃速度2倍の2400）・チャージ率1.25で、弾は壁で反射して射程+250・与ダメージ+10%（累積可）になります。koshiiのCPUは鏡像法で1〜3回反射の角度を計算し、敵の移動先読み・反射ごとの射程延長とダメージ上昇・倒しきれるかどうかまで採点して、壁の向こうや角の敵を反射で狙います。ayumuはチャージ率がウルト1.5・ハイチャ2.5です。K-Thaは与ダメージではチャージせず、ウルトは5秒・ハイチャーは20秒で時間経過により満タンになります（通常攻撃は敵を貫通し、味方に当たるとモードに応じた効果。ウルトでカラオケ⇔集中を切り替え、現在のモードは画面に表示されます）。「常時発動型」（harukiのガジェット、koshiiのウルト、K-Thaのガジェット）は沈黙・拘束などの行動不能状態でも発動できます。</p>
+      <p class="small">新キャラのチャージはキャラごとに違います。takahashiは1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージが+1されます（ウルトはステージ上昇＋半径200以内のエイム位置へテレポート）。koshiiは射程1380（実効1104、ハイチャー中は射程5倍の6900・実効5520＋攻撃速度2倍の2400）・弾速1150・チャージ率1.25で、弾は壁で反射して射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）になります。koshiiのCPUは鏡像法で1〜3回反射の角度を計算し、敵の移動先読み・反射ごとの射程延長とダメージ上昇・倒しきれるかどうかまで採点して、壁の向こうや角の敵を反射で狙います。ayumuはチャージ率がウルト1.5・ハイチャ2.5です。K-Thaは与ダメージではチャージせず、ウルトは5秒・ハイチャーは20秒で時間経過により満タンになります（通常攻撃は敵を貫通し、味方に当たるとモードに応じた効果。ウルトでカラオケ⇔集中を切り替え、現在のモードは画面に表示されます）。「常時発動型」（harukiのガジェット、koshiiのウルト、K-Thaのガジェット）は沈黙・拘束などの行動不能状態でも発動できます。</p>
     </div>
   </section>
 
@@ -1339,6 +1341,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         </div>
         <div class="ko-stick left" id="ko-stick-move"><span class="stick-lbl">移動</span><span class="knob" id="ko-knob-move"></span></div>
         <div class="ko-btns" id="ko-btns">
+          <button class="ko-cbtn recall hidden" id="ko-btn-recall" type="button" title="帰還：8秒間詠唱すると自陣の泉へ戻る（移動・攻撃・被ダメージで中断）">帰還</button>
           <button class="ko-cbtn hyper" id="ko-btn-hyper" type="button">ハイチャー</button>
           <button class="ko-cbtn gadget" id="ko-btn-gadget" type="button">ガジェット</button>
           <button class="ko-cbtn ult" id="ko-btn-ult" type="button">ウルト</button>
@@ -1426,12 +1429,20 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>レジェンダリア：タワーが強くなりました</strong>：レジェンダリアの全タワーの射程が1000になり、タワーの攻撃ダメージに対象の最大HPの15%が追加されるようになりました。タワーダイブはより危険になります。</li>
+        <li><strong>koshii：ATKが2760になりました</strong>：koshiiのATKが2300から2760（1.2倍）になりました。6弾バーストの1弾あたりも552相当になり、壁反射のダメージも上がります。</li>
+        <li><strong>cota：射程の最先端で当てるとダメージ1.2倍になりました</strong>：cotaの通常攻撃の円盤が、射程の最先端付近（射程の90%以上）で敵に当たると、ダメージが1.2倍になるようになりました。往路・復路どちらでも適用されます。ハイチャー中の2枚目の円盤にも適用されます。</li>
+        <li><strong>レジェンダリア：帰還ボタンが付きました</strong>：レジェンダリアにLoL式の帰還（リコール）が付きました。帰還ボタン（PCはBキー）で8秒間詠唱すると自陣の泉へ戻り、泉ではHPが急速回復します。詠唱中に移動・攻撃・スキルを使うかダメージを受けると中断します。クールダウンはありません。CPUもHPが減ると安全な場所で帰還して回復するようになりました。</li>
+        <li><strong>cota：円盤の速度式のLが射程+20になりました</strong>：cotaの円盤の速度式 (B−A)^(5/6)×10 のL（攻撃開始時に射程+10の場所、表示されません）が、射程+20の場所になりました。CPUの円盤予測も新しいLに合わせています。他の数値・仕様は変わりません。</li>
+        <li><strong>全体：攻撃すると草むらでも2秒間姿を現すようになりました</strong>：攻撃したあと草むらの中でも敵から見える時間が1.2秒から2秒になりました。ダメージを受けた時の0.6秒表示はそのままです。他の数値・仕様は変わりません。</li>
+        <li><strong>ayumu：通常攻撃を扇状2発同時発射に戻しました</strong>：ayumuの通常攻撃は、元の扇状に2発同時発射する方式に戻りました（±0.035rad、1弾あたり60%ダメージで合計120%相当）。他の数値・仕様は変わりません。</li>
+        <li><strong>koshii：弾速が1150になり、壁反射で弾速も上がるようになりました</strong>：koshiiの通常攻撃の弾速が1000から1150に上がりました。さらに、弾が壁で反射するごとに残り射程+250・与ダメージ+10%に加えて、その弾の弾速も×130%になるようになりました（反射ごとに累積します）。反射狙撃が速く届くようになります。</li>
         <li><strong>haruki：CPUが味方と少し離れて弾を避けるようになりました</strong>：harukiのCPUは、通常マップ（壁・草むら・水面・毒ガスあり）で味方と少し離れた位置を取り、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになりました。味方と一緒に集中砲火を受けにくくなり、シールドと後ろ跳び全回復を活かして長く生き残ります。キャラの数値バランスは変わりません。</li>
         <li><strong>okzk：CPUの横移動が大きくなりました</strong>：okzkのCPUは、通常マップ（壁・草むら・水面・毒ガスあり）で敵と撃ち合う時に横へ大きく動きながら戦うようになり、弾を避けながら魅了を当てやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii：CPUが早めに引いて生き残るようになりました</strong>：koshiiのCPUは、通常マップ（壁・草むら・水面・毒ガスあり）でHPが減ったらこれまでより早めに引いて自然回復し、壁反射の狙撃位置を保ちながら倒されにくくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックアウト：Soharaのウルトの黒い壁を250×250に変更</strong>：ウルト〈常に大原ってせつがいて…〉で隆起する黒い壁が囲む空間が200×200→250×250になりました（厚さ40・各辺HP3000・6秒はそのまま）。ハイチャーウルトで壁に囲まれた敵への毎秒600ダメージも250×250の範囲に合わせて広がります。</li>
         <li><strong>Sohara：CPUが敵に張り付いて追うようになりました</strong>：SoharaのCPUは、味方の位置に引っ張られて離れることがなくなり、射程300の至近距離まで詰めて敵に張り付き続けるようになりました。キャラの数値バランスは変わりません。</li>
-        <li><strong>koshii：CPUの狙撃の先読みが正確になりました</strong>：koshiiのCPUは、弾速1000の弾が届くまでの敵の移動をより正確に先読みして狙うようになりました。キャラの数値バランスは変わりません。</li>
+        <li><strong>koshii：CPUの狙撃の先読みが正確になりました</strong>：koshiiのCPUは、弾速1150の弾が届くまでの敵の移動をより正確に先読みして狙うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku：CPUのエイムが正確になり、早めに引くようになりました</strong>：koikuのCPUは、通常攻撃の狙いが正確になり、HPが減ったら早めに引いて自然回復するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu：CPUが早めに引いて生き残るようになりました</strong>：ayumuのCPUは、ウルト（自分と半径200以内の味方のSPD+20%を4秒、自分はさらにSPD+400。HPとリロードだけ2秒前に戻り、位置は戻りません）やハイチャー中の障害物無視の保険がない時はこれまでより早めに引いて自然回復し、倒されにくくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii：CPUがウルトの自衛シールドを早めに張り、草むらや壁の陰に寄りすぎず射線を保つようになりました</strong>：koshiiのCPUは、敵が近づいた時やHPが減った時にウルトの自衛シールドを早めに張り、草むらや壁の陰に寄りすぎず射線を保って狙撃するようになりました。キャラの数値バランスは変わりません。</li>
@@ -1550,7 +1561,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <li><strong>ノックアウト：射程判定を長方形に変更（全キャラ）</strong>：通常攻撃・近接攻撃・ウルトのエイム判定が、従来の扇形（射幅×20%）から長方形になりました。縦＝射程×80%、横＝射幅×5%で、エイム表示も長方形です。既存のtakahiro・haruki・koiku・dragon1を含め全キャラに適用されます（takahashiのウルトのテレポート範囲は半径200の円のままです）。</li>
         <li><strong>ノックアウト：キャラを4人追加（takahashi・koshii・ayumu・K-Tha）</strong>：キャラ選択・CPU・フレンドバトル（ホスト／ゲストとも）で使えるようになりました。既存のtakahiro・haruki・koiku・dragon1と他モードは従来どおりです。水面を渡れるのはkoikuに加えてtakahashiとayumuになりました。「常時発動型」は沈黙・拘束などの行動不能状態でも発動できる、という意味で実装しています。</li>
         <li><strong>ノックアウト：takahashi（アタッカー）</strong>：HP7500／ATK2000〜3100／SPD1150〜1300／DFD1700／射程900〜1200／射幅1300／攻撃速度1000／弾速800。水面を渡れ、1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージが+1されます。ウルトはエイム型（半径200以内）で、ステージが1つ上がり、エイムした位置へ残影を残してテレポートします。ステージは1〜6で、1段ごとにATK+220・SPD+30・射程+60されます（ラウンドごとにステージ1へ戻ります）。ハイチャー中は通常攻撃の射幅が2倍になり、当たった相手は2秒間SPD-40%し、ウルトではステージが3つ上がります。ガジェット（15秒）はHP1500回復です。</li>
-        <li><strong>ノックアウト：koshii（スナイパー）</strong>：HP7200／ATK2300／SPD1050／DFD1300／射程1150／射幅1200／チャージ率1.25／攻撃速度1050／弾速1000。弾は壁に当たると反射し、その弾の射程が250増加して与ダメージが10%上昇します（累積可）。ウルトは固定型（エイム不可）・常時発動型で、自分にシールド4800をつけ、半径200以内の敵を200吹き飛ばし、自分のSPDを4秒間25%上昇させ、自分の状態異常をすべて解除します。ハイチャー中は通常攻撃の射程が2倍になり、ウルトで吹き飛ばした敵は固定3000ダメージを受けます。ガジェット（9秒）は今いる場所に地雷を設置し（複数設置可）、敵が地雷の半径50以内に入ると1秒点滅したあと爆発して、半径200以内の敵全員に固定1500ダメージを与え、SPDを3秒間40%低下させます。</li>
+        <li><strong>ノックアウト：koshii（スナイパー）</strong>：HP7200／ATK2300／SPD1050／DFD1300／射程1150／射幅1200／チャージ率1.25／攻撃速度1050／弾速1150。弾は壁に当たると反射し、その弾の射程が250増加して与ダメージが10%上昇します（累積可）。ウルトは固定型（エイム不可）・常時発動型で、自分にシールド4800をつけ、半径200以内の敵を200吹き飛ばし、自分のSPDを4秒間25%上昇させ、自分の状態異常をすべて解除します。ハイチャー中は通常攻撃の射程が2倍になり、ウルトで吹き飛ばした敵は固定3000ダメージを受けます。ガジェット（9秒）は今いる場所に地雷を設置し（複数設置可）、敵が地雷の半径50以内に入ると1秒点滅したあと爆発して、半径200以内の敵全員に固定1500ダメージを与え、SPDを3秒間40%低下させます。</li>
         <li><strong>ノックアウト：ayumu（サポート）</strong>：HP6200／ATK1300／SPD2150／DFD1000／射程900／射幅1100／チャージ率ウルト1.5・ハイチャ2.5／攻撃速度1300／弾速1250。水面を渡れ、移動時に残影を残し、相手にダメージを与えると1.5秒間SPD+450します。ウルトは非エイム型で、自分と半径200以内の味方のSPDが4秒間20%上昇し、さらに自身のSPDが+400します。効果付与後、自身は2秒前の位置に戻り、リロードとHPも2秒前の状況に戻ります。ハイチャー中は通常攻撃で相手のSPDを2秒間20%低下させ、ウルトでは6秒間、移動であらゆる障害物を無視できるようになり、通常攻撃が壁を貫通するようになります。ガジェット（15秒）は4秒かけてATKが30%上昇するまで上がり、合計8秒持続します。</li>
         <li><strong>ノックアウト：K-Tha（サポート）</strong>：HP8200／ATK1800／SPD1200／DFD1600／射程600／射幅1600／攻撃速度2200／弾速1000。通常攻撃は敵を貫通し、味方に当たるとカラオケモードでは味方がHP500回復し、集中モードでは味方のSPDが2秒間500上がります。チャージ率はなく、ウルトは5秒・ハイチャーは20秒で時間経過により満タンになります。ウルトはキャスガモード参照でカラオケ⇔集中を切り替え、カラオケモードへの切替時は味方全員を800回復し、集中モードへの切替時は味方全員のATKが4秒間10%上昇します。カラオケモード中は自分のダメージ+5%、集中モード中は味方全員のダメージ+10%です（現在のモードはゲージ横・ウルトボタン・キャラの上に表示されます）。ハイチャー中は通常攻撃のダメージが10%上昇し、ウルトでは6秒間《覚醒モード》になってカラオケと集中の両方の効果を同時に得ます。ガジェット（15秒・常時発動型）は自分にシールド30をつけます。</li>
       </ul>
@@ -8867,11 +8878,15 @@ var KO_CFG={
   ammoMax:3, reloadBase:1.25,
   shieldDecay:100,       // シールド減衰/秒
   regenDelay:3, regenPct:0.13, // 被弾3秒後から毎秒最大HPの13%回復
-  revealTime:1.2,        // 攻撃したあと草むらでも見える時間
+  revealTime:2,          // 攻撃したあと草むらでも姿を現す時間（2秒だけ）
   bushRevealDist:260,    // 草むらの中の敵が見える近さ
   unitR:42,
   yamatoDur:10,          // takahiro大和魂モードの持続（ウルト突進後）
-  harukiChargeTime:1.2   // harukiがエイムでATK最大になるまでの時間
+  harukiChargeTime:1.2,  // harukiがエイムでATK最大になるまでの時間
+  recallTime:8,          // レジェンダリア：帰還（リコール）の詠唱時間（LoL参照・8秒）
+  fountainR:620,         // レジェンダリア：泉（自陣スポーン中心）の回復半径
+  fountainHealPct:0.25,  // レジェンダリア：泉では毎秒最大HPの25%回復（LoLの泉回復参照）
+  legendTowerBonusPct:0.15 // レジェンダリア：タワーの攻撃ダメージに対象の最大HPの15%を追加する
 };
 var KO_CHARS={
   takahiro:{role:"アサシン",hp:7500,atk:1600,spd:1050,dfd:1000,range:1150,width:1400,reload:1.25,atkSpd:650,bullet:2400,gadgetCd:15,charge:1.7,chargeLabel:"1.7",
@@ -8884,14 +8899,14 @@ var KO_CHARS={
     desc:"HPが減るほどATK上昇（最大4000）。2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1される（累積ダメージで判定し、2000未満の端数は持ち越す。シールドで受けた分と毒ガスのダメージも数える）。通常攻撃は半円攻撃（円形状攻撃：射程1800で半径＝射程×15%＝270、円周角＝射程×10%＝180度（上限）。即時判定で、攻撃範囲を横に払うエフェクトが出る）。ハイチャー中は射程3倍（5400）で半径810・円周角180度（半円）になる。ウルト：射程0〜1000をエイムで調整して突進し、半径350以内の敵に固定2500ダメージ＋SPD10%減少（4秒）。ガジェット（20秒）：残りHPに応じて半径500以内の敵のSPDを10〜70%減少（4秒）。"},
   takahashi:{role:"アタッカー",hp:7500,atk:2000,atkMax:3100,spd:1150,spdMax:1300,dfd:1700,range:900,rangeMax:1200,width:1300,reload:1.25,atkSpd:1000,bullet:1000,gadgetCd:15,waterWalk:true,charge:2.5,chargeLabel:"命中で両ゲージ+2.5／毎秒+1",
     desc:"水面を渡れる。弾速1000。1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージ+1。ウルト（エイム型・半径200以内）：ステージが1つ上がり、エイム位置へ残影を残してテレポート。ステージ1〜6で1段ごとにATK+220・SPD+30・射程+60。ハイチャー中は通常攻撃の射幅2倍＋命中で相手SPD-40%（2秒）、ウルトでステージ+3。ガジェット（15秒）：HP1500回復。"},
-  koshii:{role:"スナイパー",hp:7200,atk:2300,spd:1050,dfd:1300,range:1380,width:1200,reload:1,atkSpd:1200,bullet:1000,gadgetCd:9,charge:1.25,chargeLabel:"1.25",
-    desc:"射程1380。通常攻撃は連続した6弾のバースト射撃で、1弾あたりのダメージは1/5（合計は従来の1.2倍相当）。弾が壁に当たると反射し、射程+250・与ダメージ+10%（累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程5倍（1380→6900、実効1104→5520）＋攻撃速度2倍（1200→2400）、ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。"},
+  koshii:{role:"スナイパー",hp:7200,atk:2760,spd:1050,dfd:1300,range:1380,width:1200,reload:1,atkSpd:1200,bullet:1150,gadgetCd:9,charge:1.25,chargeLabel:"1.25",
+    desc:"射程1380／弾速1150。通常攻撃は連続した6弾のバースト射撃で、1弾あたりのダメージは1/5（合計は従来の1.2倍相当）。弾が壁に当たると反射し、射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程5倍（1380→6900、実効1104→5520）＋攻撃速度2倍（1200→2400）、ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。"},
   ayumu:{role:"サポート",hp:6200,atk:1391,spd:2150,dfd:1000,range:900,width:1100,reload:1.3,atkSpd:1300,bullet:1250,gadgetCd:7,waterWalk:true,charge:1.5,chargeHyper:2.5,chargeLabel:"ウルト1.5／ハイチャ2.5",
     desc:"水面を渡れる。ATK1391（+7%）。通常攻撃は弾を2発発射し、1弾あたりのダメージは60%（合計120%相当）。移動時に残影を残し（草むらの中では敵から見えない。ハイチャー中は残影が紫色になり長く残る）、ダメージを与えると1.5秒間SPD+450。ウルト（非エイム型）：自分と半径200以内の味方のSPD+20%（4秒）、自身はさらにSPD+400。その後、自身は2秒前のHP・リロードに戻る（位置のテレポートはなし）。ハイチャー中は通常攻撃で相手SPD-20%（2秒）、ウルトで6秒間あらゆる障害物を無視して移動でき、通常攻撃が壁を貫通する。ガジェット（7秒）：今の方向へ500/秒で0.7秒ダッシュし、ダッシュ中は無敵。ダッシュ後5秒間SPD+5%・ATK+10%。"},
   ktha:{role:"サポート",hp:8200,atk:1700,spd:1200,dfd:1600,range:600,width:1600,reload:1,atkSpd:4400,bullet:1000,gadgetCd:15,pierce:true,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒）",
     desc:"通常攻撃は敵と壁を貫通し、攻撃速度4400（2倍）。ATK1700。味方に当たるとカラオケモードではHP500回復、集中モードではSPD+500（2秒）。チャージは時間制でウルト5秒・ハイチャ20秒で満タン。ウルトでカラオケ⇔集中を切替え、カラオケ切替時は味方全員800回復、集中切替時は味方全員ATK+10%（4秒）。カラオケ中は自分のダメージ+5%、集中中は味方全員のダメージ+10%。ハイチャー中は通常攻撃ダメージ+10%、ウルトで6秒間《覚醒モード》（両モード同時）。ガジェット（15秒・常時発動型）：シールド30。"},
   cota:{role:"コントローラー",hp:6500,atk:1200,spd:1300,dfd:1500,range:620,width:3000,reload:1,reloadLabel:"1（円盤が戻るまで撃てない）",atkSpd:9999,atkSpdLabel:"∞",bullet:1000,bulletLabel:"特殊（距離で変化）",gadgetCd:10,waterWalk:true,disc:true,ammoMax:1,charge:1.25,chargeLabel:"1.25",
-    desc:"水面を渡れる。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってくる（壁に当たるとその時点で戻る）。円盤の速さは、攻撃開始時に射程+10の場所をL（表示されない）とし、自身とLとの距離をB、Cotaとの距離をAとして（B−A）^(5/6)×10と変化し、遠いほど遅くなる。敵には行きと戻りでそれぞれ1回ずつ、発射した瞬間のATKでダメージを与える。円盤が戻るとすぐに撃てる。死ぬと円盤も消える。通常攻撃中でもスキル・ガジェットが使える。ウルト（エイム・ポイント型、壁貫通、射程1050・実効840）：試合開始時はウルトが半分（2.5）チャージされた状態で始まり、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛ぶ（オートエイムは一番近い敵の場所）。蝶の間は600/秒で壁を貫通して移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできない。当たった敵に1500ダメージ。到達後は1秒間ATK1.5倍＋失ったHPの10%回復。使い始めるとウルトチャージは0になる。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げる。ハイチャー中のウルトは蝶の移動速度が従来の1/3（500/秒）になり、到達後1.5秒間、与えたダメージの50%を回復する。ハイチャーによる自動蝶の移動速度も従来の1/3（500/秒）。ガジェット（10秒）：シールド1000。特殊スキル：倒されるとその場所に花を1つ残し、花は3秒後に爆発して半径260以内の敵に固定1500ダメージを与える（花へのダッシュ回収はなし）。"},
+    desc:"水面を渡れる。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってくる（壁に当たるとその時点で戻る）。円盤の速さは、攻撃開始時に射程+20の場所をL（表示されない）とし、自身とLとの距離をB、Cotaとの距離をAとして（B−A）^(5/6)×10と変化し、遠いほど遅くなる。敵には行きと戻りでそれぞれ1回ずつ、発射した瞬間のATKでダメージを与える。射程の最先端（攻撃開始地点から射程の90%以上）で当てるとダメージ1.2倍（往路・復路とも、ハイチャー中の2枚目の円盤にも適用）。円盤が戻るとすぐに撃てる。死ぬと円盤も消える。通常攻撃中でもスキル・ガジェットが使える。ウルト（エイム・ポイント型、壁貫通、射程1050・実効840）：試合開始時はウルトが半分（2.5）チャージされた状態で始まり、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛ぶ（オートエイムは一番近い敵の場所）。蝶の間は600/秒で壁を貫通して移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできない。当たった敵に1500ダメージ。到達後は1秒間ATK1.5倍＋失ったHPの10%回復。使い始めるとウルトチャージは0になる。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げる。ハイチャー中のウルトは蝶の移動速度が従来の1/3（500/秒）になり、到達後1.5秒間、与えたダメージの50%を回復する。ハイチャーによる自動蝶の移動速度も従来の1/3（500/秒）。ガジェット（10秒）：シールド1000。特殊スキル：倒されるとその場所に花を1つ残し、花は3秒後に爆発して半径260以内の敵に固定1500ダメージを与える（花へのダッシュ回収はなし）。"},
   okzk:{role:"アタッカー",hp:5600,atk:1850,spd:1050,dfd:1000,range:1000,width:2200,reload:1.25,atkSpd:1100,bullet:1200,gadgetCd:18,charge:1.25,chargeLabel:"1.25",
     desc:"射程1000／射幅2200（+10%）／SPD1050（+5%）。通常攻撃を受けた敵は8秒間魅了状態になり、自分（と彼女）は魅了状態の敵へのダメージ+20%。ウルト（非エイム型）：彼女を隣に召喚する（永久・1人だけ・NPCが自動で戦う。ラウンドをまたいで残り、試合終了時に消える。倒された場合は再召喚が必要）。彼女がいる時に使うと、自分と彼女の失ったHPの30%をそれぞれ回復し、リロードを全回復する。彼女はHP5600／ATK1700／SPD1155／DFD1000／射程1000／射幅2200／攻撃速度1080／弾速1200で、通常攻撃で敵を8秒魅了し、魅了状態の敵へのダメージ+20%。OKZKと彼女の距離が1250未満の間、二人のATKは共に25%上昇する。彼女がいる時に倒されると、彼女が身代わりに死に、自分は彼女がいた場所にHP50%で復活する。ハイチャー中は自分あるいは彼女の通常攻撃が当たった敵が0.5秒沈黙し、ウルトで自分と彼女のSPDが2倍になる（ハイチャー中）。ガジェット（18秒）：SPD15%上昇（4秒）。彼女がいる場合は彼女を自分の近くへ引き寄せ、半径100以内の敵を2秒沈黙させる。"},
   okzk_gf:{role:"彼女（NPC）",hp:5600,atk:1700,spd:1155,dfd:1000,range:1000,width:2200,reload:1.25,atkSpd:1080,bullet:1200,gadgetCd:9999,charge:0,chargeLabel:"なし",
@@ -8919,7 +8934,7 @@ var KO_CHARS={
   lg_minion_melee:{role:"近接ミニオン",hp:1800,atk:420,spd:820,dfd:600,range:260,width:900,reload:1,atkSpd:900,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,desc:"レーンを進む近接ミニオン。"},
   lg_minion_caster:{role:"遠隔ミニオン",hp:1300,atk:520,spd:820,dfd:400,range:780,width:900,reload:1,atkSpd:850,bullet:1200,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"レーンを進む遠隔ミニオン。"},
   lg_minion_siege:{role:"砲撃ミニオン",hp:4200,atk:900,spd:760,dfd:900,range:980,width:1100,reload:1,atkSpd:550,bullet:1000,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"建造物に強い砲撃ミニオン。"},
-  lg_tower:{role:"タワー",hp:52000,atk:1500,spd:0,dfd:1600,range:1150,width:1600,reload:1,atkSpd:750,bullet:1700,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"レーンを守るタワー（HP52000・固定で動かない）。"},
+  lg_tower:{role:"タワー",hp:52000,atk:1500,spd:0,dfd:1600,range:1000,width:1600,reload:1,atkSpd:750,bullet:1700,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"レーンを守るタワー（HP52000・固定で動かない）。射程は1000で、攻撃ダメージに対象の最大HPの15%が追加される。"},
   lg_inhibitor:{role:"インヒビター",hp:18000,atk:0,spd:0,dfd:1200,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,desc:"破壊されると相手にスーパーミニオンが出る。"},
   lg_nexus:{role:"ネクサス",hp:32000,atk:0,spd:0,dfd:1400,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,desc:"破壊で勝利。"},
   lg_buff:{role:"バフモンスター",hp:13500,atk:1200,spd:700,dfd:900,range:420,width:1000,reload:1,atkSpd:1600,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,desc:"倒すとバフと経験値を得る。"},
@@ -9309,7 +9324,7 @@ function koUpdateSecretNote(){
   var el=$("ko-secret-note"); if(el) el.textContent=""; // 説明は表示しない
 }
 var koLocalInput=null, koGuestInput=null;
-function blankInput(){ return {mx:0,my:0,aim:null,aiming:false,aimDist:0,fire:false,ult:false,gadget:false,hyper:false,autoFire:false,autoUlt:false,ultAiming:false,gadgetAiming:false,pcAim:false}; }
+function blankInput(){ return {mx:0,my:0,aim:null,aiming:false,aimDist:0,fire:false,ult:false,gadget:false,hyper:false,autoFire:false,autoUlt:false,ultAiming:false,gadgetAiming:false,pcAim:false,recall:false}; }
 koLocalInput=blankInput(); koGuestInput=blankInput();
 var koLogLines=[];
 function koLog(m){ koLogLines.unshift(m); if(koLogLines.length>24) koLogLines.pop(); var el=$("ko-log"); if(el) el.textContent=koLogLines.join("\n"); }
@@ -9353,6 +9368,7 @@ function makeUnit(id,team,slot,key,control,name){
     atkBuffPct:0,atkBuffUntil:0,ayumuGadgetAt:-99,ayumuBuffAt:-99,skillLockUntil:0,shieldHitAt:{},history:[],lastGhostAt:0,
     dash:null,dots:[],cpu:null,res:{k:0,d:0,dmg:0,heal:0,taken:0},
     level:1,xp:0,cubes:0,respawnAt:0,invulnUntil:0,bassistUntil:0,dmgCutUntil:0,dmgCutRate:0,
+    recallUntil:0,recallStartAt:0,_mvWas:false,
     higaGadgetUntil:0,higaNextPierce:false,higaAuraUntil:0,chargeBuffUntil:0,minaZoneUntil:0,
     isMinion:false,isStructure:false,isMonster:false,structKind:"",lane:0,wpIdx:0,homeX:0,homeY:0,
     participantId:"",disconnected:false,buffUntil:0,teamBuffDmg:0}; // res＝リザルト用戦績（全ラウンド通算）
@@ -9373,6 +9389,7 @@ function resetUnitForRound(u,size){
   u.atkBuffPct=0; u.atkBuffUntil=0; u.ayumuGadgetAt=-99; u.ayumuBuffAt=-99; u.skillLockUntil=0; u.shieldHitAt={}; u.history=[]; u.lastGhostAt=0;
   u.discsOut=0; u.butterfly=false; u.cotaLifestealUntil=0; u.charmUntil=0; u.okzkHyperSpdUntil=0; u.invisUntil=0; u.gasFloatAcc=0; u.r=KO_CFG.unitR*(u.isSoldier?0.7:1);
   u.respawnAt=0; u.invulnUntil=0; u.bassistUntil=0; u.dmgCutUntil=0; u.dmgCutRate=0;
+  u.recallUntil=0; u.recallStartAt=0; u._mvWas=false;
   u.higaGadgetUntil=0; u.higaNextPierce=false; u.higaAuraUntil=0; u.chargeBuffUntil=0; u.minaZoneUntil=0; u.dots=[];
   if(!(KO&&(KO.gameMode==="legend"||KO.gameMode==="royale"))){ u.level=1; u.xp=0; u.cubes=0; }
   koApplyScaling(u); u.hp=u.maxHp;
@@ -9647,10 +9664,49 @@ function addGhost(u,life){
   if(KO.ghosts.length>60) KO.ghosts.shift();
 }
 function koSilenced(u){ return KO.t<u.silenceUntil||KO.t<u.rootUntil; }
+/* レジェンダリア：帰還（リコール、LoL参照）。8秒間その場で詠唱し、完了で自陣の泉へ戻る。
+   詠唱中は移動・通常攻撃・ウルト・ガジェット・ハイチャーの入力、被ダメージ（applyDamage側）、
+   沈黙・拘束などの行動不能状態で中断する。クールダウンはなく、中断後すぐ再試行できる。
+   泉（自陣スポーン中心から半径fountainR以内）では毎秒最大HPの25%回復する。 */
+function koFountainPos(team){ return spawnPos(team,2,5); }
+function koInFountainAt(u,x,y){ var b=koFountainPos(u.team); return dist(x,y,b.x,b.y)<=KO_CFG.fountainR; }
+function koCancelRecall(u,reason){
+  if(!u||!u.recallUntil) return false;
+  u.recallUntil=0; u.recallStartAt=0;
+  if(reason) addFloat(u.x,u.y-118,"帰還中断！","#ffab91",u.team);
+  return true;
+}
+function koTryRecall(u){
+  if(!KO||KO.gameMode!=="legend"||KO.phase!=="fight") return false;
+  if(!u||!u.alive||!koIsHero(u)||u.recallUntil||u.dash||koSilenced(u)) return false;
+  if(u.minaZoneUntil&&KO.t<u.minaZoneUntil) return false; // 死の領域の展開中は詠唱できない
+  u.recallStartAt=KO.t; u.recallUntil=KO.t+KO_CFG.recallTime;
+  addFloat(u.x,u.y-118,"帰還詠唱中…","#80deea",u.team);
+  return true;
+}
+function koCompleteRecall(u){
+  var ox=u.x, oy=u.y, p=spawnPos(u.team,u.slot,5);
+  u.recallUntil=0; u.recallStartAt=0;
+  u.x=p.x; u.y=p.y; u.dash=null; u.history=[];
+  addSweep(ox,oy,190,"#4dd0e1",u.facing,0.55);
+  addSweep(p.x,p.y,220,"#4dd0e1",u.facing,0.65);
+  addFloat(p.x,p.y-118,"帰還完了！泉で回復中","#80deea",u.team);
+  if(u.cpu){ u.cpu.fountainWait=true; u.cpu.recallSeek=null; u.cpu.wasRecalling=false; }
+}
+function koRecallState(u,now){
+  now=(now!=null?now:(KO?KO.t:0));
+  var ch=!!(u&&u.recallUntil&&now<u.recallUntil);
+  return {channeling:ch,
+    remain:ch?Math.max(0,u.recallUntil-now):0,
+    progress:ch?clamp(1-(u.recallUntil-now)/KO_CFG.recallTime,0,1):0,
+    recallTime:KO_CFG.recallTime,
+    inFountain:!!(u&&koInFountainAt(u,u.x,u.y)),
+    fountainR:KO_CFG.fountainR,fountainHealPct:KO_CFG.fountainHealPct};
+}
 function koRooted(u){ return KO.t<u.rootUntil; }
 
 /* ---------- ダメージ・回復 ---------- */
-function addFloat(x,y,text,color){ KO.floats.push({x:x,y:y,text:text,color:color,born:KO.t,until:KO.t+0.9}); if(KO.floats.length>24) KO.floats.shift(); }
+function addFloat(x,y,text,color,team){ KO.floats.push({x:x,y:y,text:text,color:color,born:KO.t,until:KO.t+0.9,team:(team==null?null:team)}); if(KO.floats.length>24) KO.floats.shift(); } // team指定時はそのチームにだけ表示（帰還の通知が敵に漏れないように）
 function chargeGauges(src,dmg,target){
   if(!src||dmg<=0) return;
   // レジェンダリア：与ダメージによるチャージは、キャラ（メインキャラ）へは1/2、
@@ -9700,6 +9756,10 @@ function applyDamage(src,target,raw,opts){
   // OKZK／彼女は魅了状態の敵へのダメージ+20%
   if(src&&(src.key==="okzk"||src.isGirlfriend)&&src.team!==target.team&&KO.t<target.charmUntil) raw*=1.2;
   var dmg=opts.fixed?raw:Math.max(1,raw-koStats(target).dfd*0.15);
+  // レジェンダリアのタワー：攻撃ダメージに対象の最大HPの15%を追加する
+  // （キャラ・ミニオン・影の兵士・彼女など、タワーが攻撃するすべての対象。残りHPではなく最大HP基準。
+  //   盾兵の身代わり分は追加後の合計を分けるので、再帰側では追加しない）
+  if(src&&src.key==="lg_tower"&&src.team!==target.team&&!opts.shoulder&&!opts.gas) dmg+=target.maxHp*KO_CFG.legendTowerBonusPct;
   if(!opts.gas&&KO.t<target.dmgCutUntil) dmg*=1-(target.dmgCutRate||0); // Higashisuウルト：4秒間ダメージ50%軽減
   // 盾兵：Kochiのダメージの60%を身代わりする（身代わり分は盾兵のシールド・HPで受ける）
   if(target.key==="kochi"&&!opts.shoulder&&src&&src.team!==target.team){
@@ -9717,6 +9777,8 @@ function applyDamage(src,target,raw,opts){
     }
   }
   var dealt=dmg;
+  // レジェンダリア：帰還の詠唱中に敵（または毒ガス等）からダメージを受けると中断する（シールドで受けた分も含む）
+  if(dealt>0&&target.recallUntil&&(!src||src.team!==target.team)) koCancelRecall(target,"damage");
   // リザルト用：実際に削った分だけ与ダメージ／被ダメージに数える（オーバーキル分は除く）
   var resEff=Math.min(dealt,target.hp+(opts.gas?0:(target.harukiShield||0)+(target.shield||0)));
   if(src&&src.team!==target.team){ var srcRes=koResOf(src); if(srcRes) srcRes.dmg+=resEff; }
@@ -9913,13 +9975,13 @@ function meleeHit(u,angle,s){
   });
   return hit;
 }
-/* cotaの円盤：射程620の最先端（攻撃開始時の位置）まで進んで戻る。速さは (B-A)^(5/6)×10（B＝自身とLとの距離、L＝攻撃開始時の射程+10の場所・表示されない）。
+/* cotaの円盤：射程620の最先端（攻撃開始時の位置）まで進んで戻る。速さは (B-A)^(5/6)×10（B＝自身とLとの距離、L＝攻撃開始時の射程+20の場所・表示されない）。
    行きと戻りでそれぞれ1回ずつダメージ（発射した瞬間のATK）。壁に当たるとその時点で戻る。 */
 function spawnDisc(u,angle,atk,hyper,dmgMul){
   KO.projectiles.push({id:KO.uidC++,kind:"cota-disc",x:u.x,y:u.y,team:u.team,ownerId:u.id,
-    atk:atk*dmgMul,hyper:hyper,phase:"out",
+    atk:atk*dmgMul,hyper:hyper,phase:"out",sx:u.x,sy:u.y, // sx,sy＝攻撃開始地点（射程最先端判定用）
     tipX:u.x+Math.cos(angle)*KO_CHARS.cota.range,tipY:u.y+Math.sin(angle)*KO_CHARS.cota.range,
-    lx:u.x+Math.cos(angle)*(KO_CHARS.cota.range+10),ly:u.y+Math.sin(angle)*(KO_CHARS.cota.range+10), // L＝攻撃開始時の射程+10の場所（表示されない）
+    lx:u.x+Math.cos(angle)*(KO_CHARS.cota.range+20),ly:u.y+Math.sin(angle)*(KO_CHARS.cota.range+20), // L＝攻撃開始時の射程+20の場所（表示されない）
     hitOut:{},hitBack:{},rot:0,bounces:0,hitIds:{},allyHitIds:{}});
 }
 function koSpawnBullet(u,angle,atk,s,extra){
@@ -9982,7 +10044,7 @@ function tryFire(u,input){
     var tgt=autoAimTarget(u,koReach(s)+120);
     for(var hi=0;hi<3;hi++){
       KO.pendingShots.push({at:KO.t+hi*0.13,unitId:u.id,angle:angle,atk:s.atk/3,range:s.range,width:s.width,bullet:s.bullet,
-        wallPierce:pierceNext,homing:homing,targetId:tgt?tgt.u.id:0});
+        wallPierce:pierceNext,homing:homing,targetId:tgt?tgt.u.id:0,kind:"higashisu"});
     }
     return true;
   }
@@ -9992,7 +10054,7 @@ function tryFire(u,input){
     return true;
   }
   if(u.key==="ayumu"){
-    // 弾を2発発射し、1弾あたりダメージ60%（合計120%相当）
+    // 扇状に2発同時発射（±0.035rad）、1弾あたりダメージ60%（合計120%相当）
     [-0.035,0.035].forEach(function(off){ koSpawnBullet(u,angle+off,s.atk*0.6,s,{}); });
     return true;
   }
@@ -10512,7 +10574,11 @@ var KO_CPU_PROFILE={
 };
 function cpuProfile(u){ return KO_CPU_PROFILE[u.key]||KO_CPU_PROFILE.takahiro; }
 function cpuHpFrac(u){ return u.hp/Math.max(1,u.maxHp); }
-function cpuDmgVs(u,e){ return Math.max(1,koStats(u).atk-koStats(e).dfd*0.15); }
+function cpuDmgVs(u,e){
+  var dmg=Math.max(1,koStats(u).atk-koStats(e).dfd*0.15);
+  if(u.key==="lg_tower") dmg+=e.maxHp*KO_CFG.legendTowerBonusPct; // タワーは対象の最大HPの15%を追加（CPUの危険度判定も合わせる）
+  return dmg;
+}
 /* K-Tha（サポートCPU）：支援すべき味方を選ぶ。
    カラオケ中はHPが減った味方、集中中は加速が切れた味方を優先し、
    どちらでもなければ一番近い味方（前衛）についていく。味方がいなければnull（1対1は通常戦闘）。 */
@@ -10559,7 +10625,7 @@ function cpuLegendTowerAt(u,x,y,team){
     if(d<bd){ bd=d; best=a; }
   });
   if(!best) return {tower:null,d:1e18,inRange:false,allyMinions:0};
-  var reach=koReach(koStats(best))+60; // タワー実効射程920＋余白
+  var reach=koReach(koStats(best))+60; // タワー射程1000（実効射程800）＋余白
   var allyMinions=0;
   if(team!==u.team){
     KO.units.forEach(function(a){
@@ -10811,7 +10877,7 @@ function cpuDiscSim(u,c,angle,hyper,targetId){
   var tipY=u.y+Math.sin(angle)*KO_CHARS.cota.range;
   var x=u.x, y=u.y, t=0, phase="out", hitOut={}, hitBack={};
   var score=0, minMiss=1e9, wallTip=false, hits=0;
-  var lx2=u.x+Math.cos(angle)*(KO_CHARS.cota.range+10), ly2=u.y+Math.sin(angle)*(KO_CHARS.cota.range+10); // L（表示されない）
+  var lx2=u.x+Math.cos(angle)*(KO_CHARS.cota.range+20), ly2=u.y+Math.sin(angle)*(KO_CHARS.cota.range+20); // L＝攻撃開始時の射程+20の場所（表示されない）
   while(t<3.4){
     var A=dist(x,y,u.x,u.y);
     var Bsim=dist(u.x,u.y,lx2,ly2); var speed=Bsim>A?Math.pow(Math.max(1,Bsim-A),5/6)*10:900;
@@ -12755,7 +12821,7 @@ function cpuThink(u,dt){
 /* koshiiの壁反射ショット計算：
    壁の面を鏡に見立てる鏡像法で、1回・2回・3回反射の全ての面の並びについて
    「どの角度で撃てば反射して敵に届くか」を厳密に解く。候補は実際の弾の動き
-   （壁で反射して射程+250・与ダメージ+10%累積）でシミュレーションして検証し、
+   （壁で反射して射程+250・与ダメージ+10%・弾速×130%累積）でシミュレーションして検証し、
    敵の移動先読み・反射ダメージ・倒しきり・角度ずれへの頑丈さ・飛行時間で採点する。
    壁の向こうや角の敵、直接射程の外でも反射の射程延長で届く敵を狙える。 */
 var KO_BANK_FACES=null;
@@ -12816,21 +12882,22 @@ function cpuBankSim(u,c,angle,e,s){
   var speed=s.bullet, reach=koReach(s);
   var x=u.x+Math.cos(angle)*(u.r+8), y=u.y+Math.sin(angle)*(u.r+8);
   var vx=Math.cos(angle)*speed, vy=Math.sin(angle)*speed;
-  var rangeLeft=reach, travelled=0, bounces=0, minMiss=1e9;
+  var rangeLeft=reach, travelled=0, bounces=0, minMiss=1e9, time=0;
   var foes=cpuVisibleEnemies(u), hitRBase=rectHalfWidth(s);
   while(rangeLeft>0&&travelled<reach+1100){
     var step=12, prevX=x, prevY=y;
-    x+=vx/speed*step; y+=vy/speed*step; travelled+=step; rangeLeft-=step;
+    x+=vx/speed*step; y+=vy/speed*step; travelled+=step; rangeLeft-=step; time+=step/speed;
     if(x<0||x>KO_CFG.mapW||y<0||y>KO_CFG.mapH) break;
     if(inAny(x,y,KO_WALLS,6)){
       var hitX=inAny(x,prevY,KO_WALLS,6), hitY=inAny(prevX,y,KO_WALLS,6);
       if(hitX&&!hitY) vx=-vx; else if(hitY&&!hitX) vy=-vy; else { vx=-vx; vy=-vy; }
+      vx*=1.3; vy*=1.3; speed*=1.3; // 反射ごとに弾速×130%（累積）
       x=prevX+vx/speed*step; y=prevY+vy/speed*step;
       if(inAny(x,y,KO_WALLS,6)){ x=prevX; y=prevY; }
       bounces++; rangeLeft+=250; // 反射で射程+250（ダメージ+10%は採点側で数える）
       if(bounces>6) break;
     }
-    var t=travelled/speed;
+    var t=time;
     for(var i=0;i<foes.length;i++){
       var foe=foes[i], pred=cpuPredDamped(c,foe,t);
       var d=dist(x,y,pred.x,pred.y);
@@ -12839,7 +12906,7 @@ function cpuBankSim(u,c,angle,e,s){
         return {hit:foe,bounces:bounces,travelled:travelled,time:t,minMiss:Math.min(minMiss,d)};
     }
   }
-  return {hit:null,bounces:bounces,travelled:travelled,time:travelled/speed,minMiss:minMiss};
+  return {hit:null,bounces:bounces,travelled:travelled,time:time,minMiss:minMiss};
 }
 /* 反射ショットの採点：反射ダメージ・倒しきり・頑丈さ・飛行時間 */
 function cpuBankScore(u,c,angle,e,s,sim){
@@ -13096,10 +13163,133 @@ function koGasSteer(u,input){
   if(ml>0.01){ input.mx/=ml; input.my/=ml; }
   return input;
 }
+/* レジェンダリア：CPUの帰還（リコール）活用。HPが最大HPの35%以下になったら、
+   安全な場所（草むらの中・味方タワーの射程内・敵が見えていない／近くにいない時）で帰還を開始し、
+   泉で十分回復してからレーンに戻る。敵が近くにいる・攻撃を受けそうな時は開始せず、
+   詠唱中に敵が近づいたら中断して逃げる（その後は通常判断で戦う／引く）。
+   味方CPU・敵CPUの両方に適用する。帰還用の入力を返す場合はその入力を、通常判断に任せる場合はnullを返す。 */
+function cpuLegendRecallInput(u,c,dt){
+  var hp=cpuHpFrac(u), base=koFountainPos(u.team), baseD=dist(u.x,u.y,base.x,base.y);
+  var inFountain=baseD<=KO_CFG.fountainR;
+  // 詠唱中：敵が近づいたら中断して自陣方向へ逃げる。それ以外はその場で詠唱を続ける
+  if(u.recallUntil){
+    c.wasRecalling=true; c.pending={};
+    var inBushNow=koInBush(u.x,u.y)&&KO.t>u.revealedUntil;
+    var towerNow=cpuLegendTowerAt(u,u.x,u.y,u.team).inRange;
+    var danger=null,dd=1e18;
+    KO.units.forEach(function(e){
+      if(!e.alive||e.team===u.team||e.isStructure) return;
+      var lim=koIsHero(e)?(inBushNow?540:(towerNow?780:920)):((e.isMinion||e.isMonster)?460:0);
+      if(!lim) return;
+      var d=dist(u.x,u.y,e.x,e.y);
+      if(d<lim&&d<dd&&koVisibleTo(e,u.team)){ dd=d; danger=e; }
+    });
+    if(danger){
+      var inp=blankInput(), dx=u.x-danger.x, dy=u.y-danger.y, dl=Math.sqrt(dx*dx+dy*dy)||1;
+      var bx=base.x-u.x, by=base.y-u.y, bl=Math.sqrt(bx*bx+by*by)||1;
+      inp.mx=dx/dl*0.75+bx/bl*0.55; inp.my=dy/dl*0.75+by/bl*0.55;
+      var ml=Math.sqrt(inp.mx*inp.mx+inp.my*inp.my)||1; inp.mx/=ml; inp.my/=ml;
+      c.recallRetryAt=KO.t+5; c.recallSeek=null; // 移動入力のエッジでstepUnitが詠唱を中断する
+      return koSteerAround(u,inp);
+    }
+    return blankInput();
+  }
+  if(c.wasRecalling){
+    c.wasRecalling=false;
+    if(inFountain) c.fountainWait=true;
+    else if(!c.recallRetryAt||c.recallRetryAt<KO.t+2) c.recallRetryAt=KO.t+4; // 中断直後はすぐ再詠唱しない
+  }
+  // 泉で回復待ち：十分回復するまでレーンに戻らない（敵が泉やネクサスへ迫ったら防衛に出る）
+  if(inFountain&&(c.fountainWait||hp<=0.6)&&hp<0.95){
+    var invader=KO.units.some(function(e){ return e.alive&&koIsHero(e)&&e.team!==u.team&&dist(e.x,e.y,base.x,base.y)<1500&&koVisibleTo(e,u.team); });
+    var minionPush=KO.units.some(function(e){ return e.alive&&e.isMinion&&e.team!==u.team&&dist(e.x,e.y,base.x,base.y)<1100; });
+    if(!((invader&&hp>0.55)||(minionPush&&hp>0.45))){
+      c.pending={}; c.recallSeek=null;
+      if(baseD>180){ var inp2=blankInput(); inp2.mx=(base.x-u.x)/baseD; inp2.my=(base.y-u.y)/baseD; return inp2; }
+      return blankInput();
+    }
+  }
+  if(hp>=0.95){ c.fountainWait=false; c.recallIntent=false; }
+  if(inFountain) return null;
+  // HP35%以下で帰還を決めたら、自然回復で少し戻っても意思を保持して泉で立て直す（十分回復したら解除）
+  if(hp<=0.35) c.recallIntent=true;
+  if(hp>=0.8){ c.recallIntent=false; c.recallSeek=null; }
+  if(!c.recallIntent) return null;
+  if(KO.t<(c.recallRetryAt||0)){ c.recallSeek=null; return null; }
+  if((c.legendKillOpp||0)>=430&&hp>0.26) return null; // 倒しきれる敵がいる時は仕留めてから
+  if(u.dash||koSilenced(u)) return null;
+  // 近くの見えている敵と、直近の被ダメージを確認する
+  var nearHero=1e18, nearMinion=1e18, visHeroes=[];
+  KO.units.forEach(function(e){
+    if(!e.alive||e.team===u.team||e.isStructure) return;
+    if(!koVisibleTo(e,u.team)) return;
+    var d=dist(u.x,u.y,e.x,e.y);
+    if(koIsHero(e)){ visHeroes.push(e); if(d<nearHero) nearHero=d; }
+    else if(e.isMinion||e.isMonster){ if(d<nearMinion) nearMinion=d; }
+  });
+  var recentlyHurt=KO.t-u.lastHurtAt<2.5;
+  var inBush=koInBush(u.x,u.y);
+  var towerInfo=cpuLegendTowerAt(u,u.x,u.y,u.team);
+  var safeHere=nearMinion>720&&
+    (nearHero>1650||(!recentlyHurt&&((inBush&&nearHero>620)||(towerInfo.inRange&&nearHero>1050))));
+  if(safeHere){
+    c.recallSeek=null; c.pending={};
+    var inp3=blankInput(); inp3.recall=true; return inp3;
+  }
+  // 敵が近くにいる・攻撃を受けそうな時は開始しない（通常の引き際判断でまず離れる）
+  if(nearHero<780||(recentlyHurt&&nearHero<1150)){ c.recallSeek=null; return null; }
+  // 安全な場所（味方タワーの裏・草むら）へ移動してから帰還する。泉が近ければ歩いて戻る
+  if(baseD<1500){
+    c.recallSeek={x:base.x,y:base.y,until:KO.t+8};
+  } else if(!c.recallSeek||KO.t>c.recallSeek.until){
+    var cands=[];
+    KO.units.forEach(function(a){
+      if(a.alive&&a.team===u.team&&a.key==="lg_tower"){
+        var td=dist(a.x,a.y,base.x,base.y)||1;
+        cands.push({x:a.x+(base.x-a.x)/td*300,y:a.y+(base.y-a.y)/td*300}); // タワーの自陣側
+      }
+    });
+    KO_BUSHES.forEach(function(r){ cands.push({x:r.x+r.w/2,y:r.y+r.h/2}); });
+    var best=null,bs=1e18;
+    cands.forEach(function(p){
+      var d=dist(u.x,u.y,p.x,p.y); if(d>2600) return;
+      var dangerD=1e18;
+      visHeroes.forEach(function(e){ var ed=dist(p.x,p.y,e.x,e.y); if(ed<dangerD) dangerD=ed; });
+      if(dangerD<950) return;
+      var score=d+(dangerD<1500?(1500-dangerD)*0.8:0);
+      if(score<bs){ bs=score; best=p; }
+    });
+    c.recallSeek=best?{x:best.x,y:best.y,until:KO.t+10}:{x:base.x,y:base.y,until:KO.t+10};
+    c.recallSeekCheckAt=KO.t+1.5; c.recallSeekCheckX=u.x; c.recallSeekCheckY=u.y;
+  }
+  var dest=c.recallSeek, destD=dist(u.x,u.y,dest.x,dest.y);
+  if(destD<130){ // 着いたのに安全でなければ、少し置いて再評価する
+    c.recallSeek=null; c.recallRetryAt=KO.t+2.5; return null;
+  }
+  if(c.recallSeekCheckAt&&KO.t>=c.recallSeekCheckAt){
+    if(dist(u.x,u.y,c.recallSeekCheckX,c.recallSeekCheckY)<30&&destD>200){
+      c.recallSeek=null; c.recallRetryAt=KO.t+3; return null; // 詰まっていたら通常判断で抜ける
+    }
+    c.recallSeekCheckAt=KO.t+1.5; c.recallSeekCheckX=u.x; c.recallSeekCheckY=u.y;
+  }
+  c.pending={};
+  var inp4=blankInput();
+  inp4.mx=(dest.x-u.x)/destD; inp4.my=(dest.y-u.y)/destD;
+  if(destD>300&&koLosBlocked(u.x,u.y,dest.x,dest.y,u.team)){
+    var nd=koNavDir(u,dest.x,dest.y); if(nd){ inp4.mx=nd.x; inp4.my=nd.y; }
+  }
+  var dodge=u.key==="ayumu"?cpuAyumuEvasion(u,c,inp4):cpuDodgeDir(u,c);
+  if(dodge){ inp4.mx=dodge.x; inp4.my=dodge.y; }
+  return koSteerAround(u,inp4);
+}
 function cpuInput(u,dt){
   if(u.isSoldier) return koGasSteer(u,soldierInput(u,dt));
   cpuThink(u,dt);
   var c=u.cpu, input=blankInput(), s=koStats(u), p=cpuProfile(u);
+  if(KO.gameMode==="legend"&&koIsHero(u)){
+    var recallInp=cpuLegendRecallInput(u,c,dt); // 帰還の詠唱・安全地帯への移動・泉での回復待ち
+    if(recallInp) return recallInp;
+  }
   if(KO.gameMode==="legend"&&koIsHero(u)){
     // ミニマップ活用：各レーンの危険度（味方タワー付近の見えている敵・タワーHP）を見て、
     // 危ないレーンへ防衛に向かう。アサシンはモンスター狩りを優先し、レベル差の大きい敵は集団で狙う。
@@ -13335,13 +13525,29 @@ function stepUnit(u,input,dt){
   if(input.aiming&&!u.wasAiming) u.aimStart=KO.t;
   if(!input.aiming&&!input.fire) u.aimStart=-1;
   u.wasAiming=!!input.aiming;
-  // 特殊を優先（リロード中でもウルト・ガジェット・ハイチャーは使える）
-  if(input.hyper) tryHyper(u);
-  if(input.gadget) tryGadget(u,input);
-  if(input.ult) tryUlt(u,input);
-  if(input.fire) tryFire(u,input);
+  // レジェンダリア：帰還（リコール）詠唱の開始・中断・完了。
+  // 移動は「新たに入力した時」に中断する（帰還ボタンを押す前から倒していたスティック／押しっぱなしのキーは、
+  // LoLで帰還コマンドが移動コマンドを上書きするのと同じく、詠唱開始で止まる）。攻撃・スキル入力と沈黙・拘束でも中断。
+  var moveActive=Math.sqrt((input.mx||0)*(input.mx||0)+(input.my||0)*(input.my||0))>0.05;
+  if(u.recallUntil){
+    if(KO.t>=u.recallUntil) koCompleteRecall(u);
+    else if(koSilenced(u)||u.dash) koCancelRecall(u,"cc");
+    else if(input.fire||input.ult||input.gadget||input.hyper||input.autoFire||input.autoUlt
+      ||input.ultAiming||input.gadgetAiming||(input.aiming&&!input.pcAim)
+      ||(moveActive&&!u._mvWas)) koCancelRecall(u,"input");
+  }
+  if(input.recall&&!u.recallUntil&&!input.fire&&!input.ult&&!input.gadget&&!input.hyper) koTryRecall(u);
+  var recalling=!!u.recallUntil;
+  u._mvWas=moveActive;
+  // 特殊を優先（リロード中でもウルト・ガジェット・ハイチャーは使える。帰還詠唱中は行動できない）
+  if(!recalling){
+    if(input.hyper) tryHyper(u);
+    if(input.gadget) tryGadget(u,input);
+    if(input.ult) tryUlt(u,input);
+    if(input.fire) tryFire(u,input);
+  }
   // PC版は常にマウスポインターの方向へエイム（pcAim）。R／E長押し中もその方向・場所を狙う
-  if(input.aim!=null&&(input.aiming||input.ultAiming||input.gadgetAiming||input.pcAim)&&!input.autoFire&&!input.autoUlt) u.facing=input.aim;
+  if(!recalling&&input.aim!=null&&(input.aiming||input.ultAiming||input.gadgetAiming||input.pcAim)&&!input.autoFire&&!input.autoUlt) u.facing=input.aim;
   // 移動
   if(u.dash){
     var dsh=u.dash, dx=dsh.tx-u.x, dy=dsh.ty-u.y, d=Math.sqrt(dx*dx+dy*dy), step=dsh.speed*dt;
@@ -13383,7 +13589,7 @@ function stepUnit(u,input,dt){
         if(dist(u.x,u.y,e.x,e.y)<=u.r*0.4+e.r){ dsh.hitIds[e.id]=1; applyDamage(u,e,1500,{}); }
       });
     }
-  } else if(!koRooted(u)){
+  } else if(!koRooted(u)&&!recalling){
     var mx=input.mx||0, my=input.my||0, ml=Math.sqrt(mx*mx+my*my);
     if(u.key==="cota"&&KO.t<u.hyperUntil&&ml>0.05&&!input.fire){
       if(!u.butterfly){ u.butterfly=true; addFloat(u.x,u.y-92,"蝶状態","#f48fb1"); }
@@ -13413,7 +13619,7 @@ function stepUnit(u,input,dt){
     u.hyperGauge=clamp(u.hyperGauge+dt,0,KO_CFG.hyperMax);
   }
   // ayumu：移動時に残影を残す
-  if(u.key==="ayumu"&&((input.mx||input.my)||u.dash)&&!koRooted(u)&&KO.t-u.lastGhostAt>=0.07){
+  if(u.key==="ayumu"&&((input.mx||input.my)||u.dash)&&!koRooted(u)&&!recalling&&KO.t-u.lastGhostAt>=0.07){
     u.lastGhostAt=KO.t; addGhost(u,KO.t<u.hyperUntil?0.95:0.38); // ハイチャー中は残影が紫色で長く残る
   }
   // ayumuウルト用に2秒前の状況を記録（位置・HP・リロード）
@@ -13439,7 +13645,7 @@ function stepUnit(u,input,dt){
   }
 }
 /* cotaの円盤1枚分の移動。戻ってきたらtrue（消滅）。
-   速さ=(B-A)^(5/6)×10（A=Cotaとの距離、B=自身とLとの距離。L＝攻撃開始時の射程+10の場所・表示されない） */
+   速さ=(B-A)^(5/6)×10（A=Cotaとの距離、B=自身とLとの距離。L＝攻撃開始時の射程+20の場所・表示されない） */
 function stepDisc(p,dt){
   var owner=unitById(p.ownerId);
   if(!owner||!owner.alive){ // 死んだら円盤も消える
@@ -13479,7 +13685,9 @@ function stepDisc(p,dt){
       if(!e.alive||e.team===p.team||hitSet[e.id]) continue;
       if(dist(p.x,p.y,e.x,e.y)<=75+e.r*0.82){
         hitSet[e.id]=1;
-        applyDamage(owner,e,p.atk,{});
+        // 射程の最先端（攻撃開始地点から射程の90%以上）で当てるとダメージ1.2倍（往路・復路とも、ハイチャー2枚目にも適用）
+        var tipMul=(p.sx!=null&&dist(p.x,p.y,p.sx,p.sy)>=KO_CHARS.cota.range*0.9)?1.2:1;
+        applyDamage(owner,e,p.atk*tipMul,{});
         if(p.hyper&&e.alive) applySlow(e,70,2); // ハイチャー：当たった敵のSPD-70%（2秒）
       }
     }
@@ -13509,11 +13717,12 @@ function stepProjectiles(dt){
       if(koWallAt(p.x,p.y,6,p.team)){
         var twHit=koTempWallAt(p.x,p.y,6);
         if(twHit&&!p.wallPierce) koDamageTempWall(twHit,p.atk,unitById(p.ownerId)); // Soharaの黒い壁は攻撃で破壊できる
-        if(p.reflect){ // koshii：壁で反射し、射程+250・与ダメージ+10%（累積可）
+        if(p.reflect){ // koshii：壁で反射し、射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）
           var hitX=koWallAt(p.x,prevY,6,p.team), hitY=koWallAt(prevX,p.y,6,p.team);
           if(hitX&&!hitY) p.vx=-p.vx;
           else if(hitY&&!hitX) p.vy=-p.vy;
           else { p.vx=-p.vx; p.vy=-p.vy; }
+          p.vx*=1.3; p.vy*=1.3; speed*=1.3; remain*=1.3; // 反射ごとに弾速×130%（累積）。このフレームの残り移動距離も新しい弾速に合わせる
           p.x=prevX+p.vx/speed*step; p.y=prevY+p.vy/speed*step;
           if(koWallAt(p.x,p.y,6,p.team)){ p.x=prevX; p.y=prevY; }
           p.bounces=(p.bounces||0)+1; p.rangeLeft+=250; p.atk*=1.1;
@@ -13686,6 +13895,7 @@ function koRespawn(u){
   u.harukiShield=u.key==="haruki"?2000:0;
   u.ammo=koAmmoMax(u.key); u.reloadAcc=0; u.nextShotAt=0; u.dash=null; u.butterfly=false; u.dots=[];
   u.silenceUntil=0; u.rootUntil=0; u.slowPct=0; u.slowUntil=0; u.respawnAt=0;
+  u.recallUntil=0; u.recallStartAt=0; u._mvWas=false;
   u.invulnUntil=KO.t+(KO.gameMode==="loop"?1.5:2);
   u.flowerPending=false;
   u.facing=u.team===0?0:Math.PI;
@@ -13760,7 +13970,7 @@ function stepMatch(dt){
       if(su&&su.alive){
         su.revealedUntil=KO.t+KO_CFG.revealTime;
         koSpawnBullet(su,ps.angle,ps.atk,{range:ps.range,width:ps.width,bullet:ps.bullet,wallPierce:ps.wallPierce,enemyPierce:false,hyper:KO.t<su.hyperUntil},
-          {higa:ps.kind!=="koshii",homing:ps.homing||0,targetId:ps.targetId||0,wallPierce:ps.wallPierce});
+          {higa:ps.kind==="higashisu",homing:ps.homing||0,targetId:ps.targetId||0,wallPierce:ps.wallPierce});
       }
     } else pendS.push(ps);
   });
@@ -13821,8 +14031,8 @@ function stepMatch(dt){
     KO.units.forEach(function(u){
       if(!u.alive||!koIsHero(u)) return;
       koGainXp(u,dt*4); // 時間経過の経験値
-      var base=spawnPos(u.team,2,5);
-      if(dist(u.x,u.y,base.x,base.y)<620&&u.hp<u.maxHp) u.hp=Math.min(u.maxHp,u.hp+u.maxHp*0.10*dt); // 泉回復
+      var base=koFountainPos(u.team);
+      if(dist(u.x,u.y,base.x,base.y)<=KO_CFG.fountainR&&u.hp<u.maxHp) u.hp=Math.min(u.maxHp,u.hp+u.maxHp*KO_CFG.fountainHealPct*dt); // 泉回復：毎秒最大HPの25%（LoL参照）
     });
   }
   // Soharaウルト：黒い予告（1.5秒）→壁破壊＋ダメージ＋中断→250×250を囲む黒い壁（6秒）
@@ -13964,7 +14174,7 @@ function stepMatch(dt){
   if(KO.gameMode==="legend") KO.units=KO.units.filter(function(u){ return !((u.isSoldier||u.isMinion)&&!u.alive); });
   // エッジ入力を消費
   [koLocalInput,koGuestInput].concat(KO.guestInputs?Object.keys(KO.guestInputs).map(function(k){return KO.guestInputs[k];}):[])
-    .forEach(function(inp){ inp.fire=false; inp.ult=false; inp.gadget=false; inp.hyper=false; inp.autoFire=false; inp.autoUlt=false; });
+    .forEach(function(inp){ inp.fire=false; inp.ult=false; inp.gadget=false; inp.hyper=false; inp.autoFire=false; inp.autoUlt=false; inp.recall=false; });
   // 勝敗判定
   if(KO.gameMode==="loop"){
     var d0=KO.deaths[0]||0, d1=KO.deaths[1]||0;
@@ -14205,6 +14415,21 @@ function drawKo(state,now){
       ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
       pts.slice(1).forEach(function(pt){ ctx.lineTo(pt.x,pt.y); });
       ctx.stroke();
+    });
+    // 泉（帰還先・回復範囲）：自陣スポーン中心から半径fountainR
+    [0,1].forEach(function(team){
+      var bp=spawnPos(team,2,5);
+      if(!ptInView(bp.x,bp.y,KO_CFG.fountainR+80)) return;
+      var mine=team===state.myTeam;
+      ctx.fillStyle=mine?"rgba(66,165,245,.16)":"rgba(239,83,80,.16)";
+      ctx.beginPath(); ctx.arc(bp.x,bp.y,KO_CFG.fountainR,0,7); ctx.fill();
+      ctx.strokeStyle=mine?"rgba(21,101,192,.75)":"rgba(183,28,28,.75)"; ctx.lineWidth=6; ctx.setLineDash([34,22]);
+      ctx.beginPath(); ctx.arc(bp.x,bp.y,KO_CFG.fountainR,0,7); ctx.stroke(); ctx.setLineDash([]);
+      ctx.font="bold 44px sans-serif"; ctx.textAlign="center";
+      ctx.lineWidth=7; ctx.strokeStyle="rgba(0,0,0,.55)";
+      var fl2=mine?"自陣の泉（回復）":"敵陣の泉";
+      ctx.strokeText(fl2,bp.x,bp.y-KO_CFG.fountainR+58);
+      ctx.fillStyle="#fff"; ctx.fillText(fl2,bp.x,bp.y-KO_CFG.fountainR+58);
     });
     ctx.restore();
   }
@@ -14682,6 +14907,41 @@ function drawKo(state,now){
     if(!koVisibleDraw(state,u,now)) return;
     var own=u.team===state.myTeam;
     var inBush=koInBush(u.x,u.y);
+    // レジェンダリア：帰還詠唱中は光の柱と進捗バーを表示する（敵からも視界内なら見える）
+    if(state.gameMode==="legend"&&now<(u.recallUntil||0)){
+      var rprog=clamp(1-(u.recallUntil-now)/KO_CFG.recallTime,0,1);
+      ctx.save();
+      var rgrad=ctx.createLinearGradient(u.x,u.y-330,u.x,u.y+40);
+      rgrad.addColorStop(0,"rgba(128,222,234,0)");
+      rgrad.addColorStop(0.55,"rgba(128,222,234,.38)");
+      rgrad.addColorStop(1,"rgba(224,247,250,.75)");
+      ctx.fillStyle=rgrad;
+      ctx.beginPath();
+      ctx.moveTo(u.x-u.r-16,u.y+34); ctx.lineTo(u.x-u.r*0.45,u.y-330);
+      ctx.lineTo(u.x+u.r*0.45,u.y-330); ctx.lineTo(u.x+u.r+16,u.y+34);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle="rgba(77,208,225,.95)"; ctx.lineWidth=7; ctx.lineCap="round";
+      for(var rri=0;rri<3;rri++){
+        var ra0=now*2.6+rri*Math.PI*2/3;
+        ctx.beginPath(); ctx.ellipse(u.x,u.y+u.r*0.72,u.r+30,(u.r+30)*0.36,0,ra0,ra0+1.5); ctx.stroke();
+      }
+      ctx.lineCap="butt";
+      ctx.fillStyle="rgba(224,247,250,.95)";
+      for(var rpi=0;rpi<6;rpi++){
+        var rph=((now*0.55+rpi/6+u.id*0.13)%1);
+        var rpx=u.x+Math.sin(rpi*2.4+now*3)*(u.r*0.8)*(1-rph*0.5);
+        ctx.beginPath(); ctx.arc(rpx,u.y+20-rph*300,Math.max(2,6-3*rph),0,7); ctx.fill();
+      }
+      var rw=132, ry=u.y-u.r-118;
+      ctx.fillStyle="#14161c"; rr(u.x-rw/2-3,ry-3,rw+6,22,9); ctx.fill();
+      ctx.fillStyle="#263238"; rr(u.x-rw/2,ry,rw,16,7); ctx.fill();
+      if(rprog>0){ ctx.fillStyle="#26c6da"; rr(u.x-rw/2,ry,rw*rprog,16,7); ctx.fill(); }
+      ctx.font="bold 25px sans-serif"; ctx.textAlign="center";
+      ctx.lineWidth=6; ctx.strokeStyle="rgba(0,0,0,.65)";
+      var rtxt="帰還 "+Math.max(0,u.recallUntil-now).toFixed(1);
+      ctx.strokeText(rtxt,u.x,ry-10); ctx.fillStyle="#e0f7fa"; ctx.fillText(rtxt,u.x,ry-10);
+      ctx.restore();
+    }
     if(u.butterfly){
       // cotaの蝶：サイズは本来の40%、名前は表示しない（HPバーのみ）
       ctx.save();
@@ -14899,6 +15159,7 @@ function drawKo(state,now){
     if(now<(u.bassistUntil||0)) tags.push("♪ベーシスト");
     if(now<(u.dmgCutUntil||0)) tags.push("ダメージ軽減");
     if(now<(u.invulnUntil||0)) tags.push("無敵");
+    if(now<(u.recallUntil||0)) tags.push("帰還詠唱中");
     if(u.disconnected) tags.push("CPU代行中");
     if(state.gameMode==="royale"&&u.cubes) tags.push("キューブ×"+u.cubes);
     if(state.gameMode==="legend"&&koIsHero(u)) tags.push("Lv"+(u.level||1));
@@ -14989,6 +15250,7 @@ function drawKo(state,now){
   }
   // 浮遊テキスト
   (state.floats||[]).forEach(function(f){
+    if(f.team!=null&&f.team!==state.myTeam) return; // チーム指定の通知は味方にだけ見える
     var age=now-f.born; if(age<0||age>0.9||!ptInView(f.x,f.y,220)) return;
     ctx.save(); ctx.globalAlpha=1-age/0.9;
     ctx.font="bold 38px sans-serif"; ctx.textAlign="center";
@@ -15285,7 +15547,7 @@ function koUpdateHud(state,now){
       else if(me.key==="higashisu") modeText=now<(me.bassistUntil||0)?"♪ベーシスト "+Math.ceil(me.bassistUntil-now)+"秒":"";
       else if(me.key==="minagawa") modeText=now<(me.minaZoneUntil||0)?"死の領域展開中":"";
       if(state.gameMode==="royale") modeText=(modeText?modeText+"　":"")+"キューブ×"+(me.cubes||0);
-      if(state.gameMode==="legend") modeText=(modeText?modeText+"　":"")+"Lv"+(me.level||1);
+      if(state.gameMode==="legend") modeText=(modeText?modeText+"　":"")+"Lv"+(me.level||1)+(now<(me.recallUntil||0)?"　帰還中"+Math.max(0,me.recallUntil-now).toFixed(1)+"秒":"");
       modeEl.textContent=modeText;
     }
     var bu=$("ko-btn-ult"), bg=$("ko-btn-gadget"), bh=$("ko-btn-hyper");
@@ -15306,17 +15568,30 @@ function koUpdateHud(state,now){
       if(bg.innerHTML!==gLbl) bg.innerHTML=gLbl;
     }
     if(bh) bh.className="ko-cbtn hyper"+(me.hyperGauge>=KO_CFG.hyperMax?" ready":" cd");
+    var brc=$("ko-btn-recall");
+    if(brc){
+      var showRecall=state.gameMode==="legend"&&!state.over;
+      brc.classList.toggle("hidden",!showRecall); // 帰還ボタンはレジェンダリアでのみ表示
+      if(showRecall){
+        var channeling=now<(me.recallUntil||0);
+        brc.className="ko-cbtn recall ready"+(channeling?" channeling":"");
+        var rLbl=channeling?("帰還中<span class='cdnum'>"+Math.ceil(me.recallUntil-now)+"</span>"):"帰還";
+        if(brc.innerHTML!==rLbl) brc.innerHTML=rLbl;
+      }
+    }
     var hint=$("ko-hint");
     if(hint){
       var gasSoon=state.phase==="fight"&&state.timer<=KO_CFG.roundTime-KO_CFG.gasStart+5&&state.timer>KO_CFG.roundTime-KO_CFG.gasStart;
       hint.textContent=meInGas?"毒ガスの中！ 毎秒最大HPの15%ダメージを受ける。安全地帯（緑の枠の内側）へ逃げよう。":
         (gasSoon?"まもなく毒ガスが外側から侵食してくる！ 内側へ寄っておこう。":
+        (now<(me.recallUntil||0)?"帰還詠唱中… 残り"+Math.max(0,me.recallUntil-now).toFixed(1)+"秒。移動・攻撃・スキル・被ダメージで中断します。":
         (koSecretCpu?(me.alive?"秘密コード：自分のキャラはCPUが操作しています（観戦中）。カメラは自分のキャラを追従します。":"秘密コード：自分のキャラは倒れました。味方を観戦中です（次のラウンドで復活します）。"):
         (!me.alive?"倒れました。味方を観戦中です（次のラウンドで復活します）。":
         (now<(me.rootUntil||0)?"拘束中：動けません。":
         (now<(me.silenceUntil||0)?"沈黙中：攻撃・ウルト・ガジェットが使えません（移動はできます）。":
         (now<(me.hyperUntil||0)?"ハイチャー中！ 残り"+Math.ceil(me.hyperUntil-now)+"秒":
-        (me.ult>=KO_CFG.ultMax?"ウルトが使えます！":"相手チーム全滅でラウンド勝利。草むらに隠れて奇襲しよう。")))))));
+        (me.ult>=KO_CFG.ultMax?"ウルトが使えます！":
+        (state.gameMode==="legend"?"レーンを進んでタワーを壊し、ネクサス破壊を目指そう。HPが減ったら帰還ボタン（PCはBキー）で泉へ戻って回復できます。":"相手チーム全滅でラウンド勝利。草むらに隠れて奇襲しよう。")))))))));
     }
   }
   var boardBtn=$("btn-ko-legend-board");
@@ -15730,6 +16005,7 @@ function koSetupInput(){
   })();
   btn("ko-btn-gadget",function(){ koLocalInput.gadget=true; });
   btn("ko-btn-hyper",function(){ koLocalInput.hyper=true; });
+  btn("ko-btn-recall",function(){ koLocalInput.recall=true; }); // レジェンダリア：帰還ボタン
   var cv=$("ko-canvas");
   cv.addEventListener("contextmenu",function(ev){ ev.preventDefault(); });
   cv.addEventListener("pointermove",function(ev){ koMouse.x=ev.clientX; koMouse.y=ev.clientY; koMouse.inside=true; });
@@ -15767,6 +16043,12 @@ function koSetupInput(){
     // Pキー：レジェンダリアのレベル・リザルト盤を開閉（試合は止まらない。観戦中・操作選択によらず効く）
     if((k==="p"||ev.code==="KeyP")&&!ev.repeat&&koLegendBoardAvailable(curState)){
       ev.preventDefault(); koToggleLegendBoard(); return;
+    }
+    // Bキー：レジェンダリアの帰還（LoL標準。操作選択によらずキーボードで効く）
+    if((k==="b"||ev.code==="KeyB")&&!ev.repeat&&curState&&curState.gameMode==="legend"&&!curState.over){
+      ev.preventDefault();
+      if(!koSecretCpu){ koLocalInput.recall=true; koMarkEdge(); }
+      return;
     }
     // スペースキー：オートエイム通常攻撃（全モード共通。操作選択によらずキーボードで効く。押し続けで連続射撃）
     if(k===" "||k==="spacebar"||ev.code==="Space"){
@@ -15978,6 +16260,7 @@ function koHostOnMsg(m,participantId){
     if(inp.autoUlt) gi.autoUlt=true;
     if(inp.gadget) gi.gadget=true;
     if(inp.hyper) gi.hyper=true;
+    if(inp.recall) gi.recall=true;
     return;
   }
   if(m.k==="ko-draft-pick"){
@@ -16074,6 +16357,7 @@ function koUnitSnap(u){
     charmUntil:u.charmUntil||0,isGirlfriend:!!u.isGirlfriend,isSoldier:!!u.isSoldier,ownerId:u.ownerId||0,invisUntil:u.invisUntil||0,dashKind:u.dash?u.dash.kind:null,
     level:u.level||1,cubes:u.cubes||0,bassistUntil:u.bassistUntil||0,higaAuraUntil:u.higaAuraUntil||0,
     minaZoneUntil:u.minaZoneUntil||0,minaZoneHyper:!!u.minaZoneHyper,invulnUntil:u.invulnUntil||0,dmgCutUntil:u.dmgCutUntil||0,
+    recallUntil:u.recallUntil||0,recallStartAt:u.recallStartAt||0,
     isMinion:!!u.isMinion,isStructure:!!u.isStructure,isMonster:!!u.isMonster,structKind:u.structKind||"",lane:u.lane||0,
     respawnAt:u.respawnAt||0,disconnected:!!u.disconnected,
     res:u.res?{k:u.res.k,d:u.res.d,dmg:Math.round(u.res.dmg),heal:Math.round(u.res.heal),taken:Math.round(u.res.taken)}:{k:0,d:0,dmg:0,heal:0,taken:0}};
@@ -16110,9 +16394,9 @@ function koSendGuestInput(){
     aiming:koLocalInput.aiming,ultAiming:koLocalInput.ultAiming,gadgetAiming:koLocalInput.gadgetAiming,
     pcAim:koLocalInput.pcAim,aimDist:koLocalInput.aimDist,
     fire:koLocalInput.fire,ult:koLocalInput.ult,gadget:koLocalInput.gadget,hyper:koLocalInput.hyper,
-    autoFire:koLocalInput.autoFire,autoUlt:koLocalInput.autoUlt}});
+    autoFire:koLocalInput.autoFire,autoUlt:koLocalInput.autoUlt,recall:koLocalInput.recall}});
   koLocalInput.fire=false; koLocalInput.ult=false; koLocalInput.gadget=false; koLocalInput.hyper=false;
-  koLocalInput.autoFire=false; koLocalInput.autoUlt=false;
+  koLocalInput.autoFire=false; koLocalInput.autoUlt=false; koLocalInput.recall=false;
 }
 function koGuestRenderState(){
   var s=koGuest.cur; if(!s) return null;
@@ -16122,6 +16406,7 @@ function koGuestRenderState(){
     seen[u.id]=1;
     var d=koGuest.disp[u.id];
     if(!d) koGuest.disp[u.id]={x:u.x,y:u.y};
+    else if(Math.abs(u.x-d.x)>900||Math.abs(u.y-d.y)>900){ d.x=u.x; d.y=u.y; } // 帰還・復活のテレポートは滑らせず即座に移す
     else { d.x+=(u.x-d.x)*0.42; d.y+=(u.y-d.y)*0.42; }
   });
   Object.keys(koGuest.disp).forEach(function(id){ if(!seen[id]) delete koGuest.disp[id]; });
@@ -16190,7 +16475,7 @@ var KO_MODE_DESC={
   knockout:"相手チーム全滅で1ラウンド、2ラウンド先取（1ラウンド2分・毒ガスあり）。",
   loop:"ノックループ：死んだら3秒で復活。どちらかのチームが合計20デスしたら終了（試合3分・毒ガスなし・マップは真平で障害物・水面・草むらなし）。3分経過時はデスの少ない側の勝ち。",
   royale:"バトルロワイヤル：8人全員敵同士、最後の1人が勝ち（3分・毒ガスあり）。マップは正方形で面積は通常の9倍。パワーキューブを拾うとHP・ATK・DFDが1個で+10%（10個で2倍）。倒した敵はキューブを落とす。画面右上にミニマップ（自分・見えている敵・毒ガス範囲・パワーキューブ）が表示されます。",
-  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）のサモナーズリフト参照の5対5。3レーン・タワー（HP52000・固定）・インヒビター・ネクサス・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。水面はなく、川は誰でも歩いて渡れます。ジャングルにはキャンプを囲む壁と狭い入口、バロン／ドラゴンピットの壁、基地を囲む弧状の壁と自陣だけ通れるゲートがあります（壁は移動と弾を遮ります）。Kochiの影の兵士は最大6体まで増えます。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。画面右上にミニマップ（壁・ゲート・自分・味方・見えている敵・タワー・ネクサス・ミニオン）が表示されます。試合中は右上の「⚙ 設定」ボタン（PC版はPキーでも可）で、試合を止めずに全員のレベルとリザルト（キル／デス／与ダメージ／回復量／被ダメージ）を確認できます。与ダメージによるチャージは、キャラへは1/2、ミニオン・建造物・ジャングルモンスターなどキャラ以外へは1/7です。フォグ・オブ・ウォーがあり、味方全員の視界（キャラ半径1400など、壁で遮られます）を共有して、敵は視界内だけ見えます。視界外は画面もミニマップも黒に近く暗くなり、地形や建造物がうっすら見える程度です。キル・タワー破壊・ドラゴン／バロン討伐は画面上部にスクロール表示されます。モンスター（アイコン「怪」）はHPとATK1.5倍・攻撃速度2倍・円形状攻撃です。CPUは、倒しきれる敵キャラが射程・追撃圏にいる、低HP、人数有利、ウルトが使える、タワーの射程外などの状況ではミニオン処理よりキャラキルを優先し、タワー下や不利・低HPの時は無理に追いません。"
+  legend:"レジェンダリア：LoL（リーグ・オブ・レジェンド）のサモナーズリフト参照の5対5。3レーン・タワー（HP52000・固定。射程は1000で、攻撃ダメージに対象の最大HPの15%が追加されます）・インヒビター・ネクサス・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。水面はなく、川は誰でも歩いて渡れます。ジャングルにはキャンプを囲む壁と狭い入口、バロン／ドラゴンピットの壁、基地を囲む弧状の壁と自陣だけ通れるゲートがあります（壁は移動と弾を遮ります）。Kochiの影の兵士は最大6体まで増えます。装備（アイテム購入）はなし。ネクサス破壊で勝利。Minagawaが使える。画面右上にミニマップ（壁・ゲート・自分・味方・見えている敵・タワー・ネクサス・ミニオン）が表示されます。試合中は右上の「⚙ 設定」ボタン（PC版はPキーでも可）で、試合を止めずに全員のレベルとリザルト（キル／デス／与ダメージ／回復量／被ダメージ）を確認できます。与ダメージによるチャージは、キャラへは1/2、ミニオン・建造物・ジャングルモンスターなどキャラ以外へは1/7です。フォグ・オブ・ウォーがあり、味方全員の視界（キャラ半径1400など、壁で遮られます）を共有して、敵は視界内だけ見えます。視界外は画面もミニマップも黒に近く暗くなり、地形や建造物がうっすら見える程度です。キル・タワー破壊・ドラゴン／バロン討伐は画面上部にスクロール表示されます。モンスター（アイコン「怪」）はHPとATK1.5倍・攻撃速度2倍・円形状攻撃です。CPUは、倒しきれる敵キャラが射程・追撃圏にいる、低HP、人数有利、ウルトが使える、タワーの射程外などの状況ではミニオン処理よりキャラキルを優先し、タワー下や不利・低HPの時は無理に追いません。帰還（リコール）があり、帰還ボタン（PCはBキー）で8秒間詠唱すると自陣の泉へ戻ってHPが急速回復します（毎秒最大HPの25%）。詠唱中に移動・攻撃・スキルを使うかダメージを受けると中断し、クールダウンはありません。CPUもHPが減ると安全な場所で帰還して回復します。"
 };
 function koSyncModeUi(){
   document.querySelectorAll("[data-komode]").forEach(function(x){ x.classList.toggle("on",x.getAttribute("data-komode")===koSel.gameMode); });
@@ -16278,8 +16563,8 @@ function koInit(){
       koSel.control=b.getAttribute("data-kocontrol");
       document.querySelectorAll("[data-kocontrol]").forEach(function(x){ x.classList.toggle("on",x===b); });
       $("ko-control-note").textContent=koSel.control==="touch"
-        ?"スマホ：左スティックで移動、右スティックを倒して離すとその方向へ通常攻撃、タップだけなら射程内の一番近い敵にオートエイムします。ウルトボタンはタップで一番近い敵にオートエイム、ドラッグして離すとその方向へエイムして発射します（koikuの沈黙弾などのエイム型ウルト対応。突進系はドラッグ量で距離調整）。ハイチャー・ガジェットはボタンで発動します。cotaのウルトはドラッグした方向・距離の場所へ蝶ダッシュします（死後の花は3秒後に爆発します）。"
-        :"PC：WASDで移動し、常にマウスポインターの方向へエイムします。クリックでその方向へ通常攻撃（harukiは長押しで溜めて離して発射）。Eキーを押している間はガジェットをマウスポインターの方向または場所へエイムし、離すと発動します。Rキーを押している間はスキル（ウルト）をマウスポインターの方向または場所へエイムし、離すと発動します（突進系はマウス位置までの距離、takahashiはマウス位置へテレポート）。Fキーでハイチャーです。スペースキーでオートエイム通常攻撃（全モード共通、押し続けで連続射撃）、レジェンダリアではPキーで全員のレベル・リザルト盤を開閉できます。Qのオートエイムウルトと右クリックのウルトも使えます。cotaはRでマウスポインターの場所へ蝶ダッシュします（死後の花は3秒後に爆発します）。";
+        ?"スマホ：左スティックで移動、右スティックを倒して離すとその方向へ通常攻撃、タップだけなら射程内の一番近い敵にオートエイムします。ウルトボタンはタップで一番近い敵にオートエイム、ドラッグして離すとその方向へエイムして発射します（koikuの沈黙弾などのエイム型ウルト対応。突進系はドラッグ量で距離調整）。ハイチャー・ガジェットはボタンで発動します。レジェンダリアでは帰還ボタンで8秒間詠唱して自陣の泉へ戻れます（移動・攻撃・被ダメージで中断）。cotaのウルトはドラッグした方向・距離の場所へ蝶ダッシュします（死後の花は3秒後に爆発します）。"
+        :"PC：WASDで移動し、常にマウスポインターの方向へエイムします。クリックでその方向へ通常攻撃（harukiは長押しで溜めて離して発射）。Eキーを押している間はガジェットをマウスポインターの方向または場所へエイムし、離すと発動します。Rキーを押している間はスキル（ウルト）をマウスポインターの方向または場所へエイムし、離すと発動します（突進系はマウス位置までの距離、takahashiはマウス位置へテレポート）。Fキーでハイチャーです。スペースキーでオートエイム通常攻撃（全モード共通、押し続けで連続射撃）、レジェンダリアではPキーで全員のレベル・リザルト盤を開閉でき、Bキーで帰還（8秒詠唱で自陣の泉へ戻る。移動・攻撃・被ダメージで中断）できます。Qのオートエイムウルトと右クリックのウルトも使えます。cotaはRでマウスポインターの場所へ蝶ダッシュします（死後の花は3秒後に爆発します）。";
     };
   });
   koSyncModeUi();
@@ -16333,6 +16618,9 @@ window.KO_TEST={version:2,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
   fire:tryFire, charge:chargeGauges, ult:tryUlt, gadget:tryGadget, hyper:tryHyper, damage:applyDamage, rectHalfWidth:rectHalfWidth, cpuInput:cpuInput,
   circleAttack:circleAttack, reach:koReach, meleeHit:meleeHit, summonSoldier:summonSoldier, invisible:koInvisible, invincible:koInvincible,
   legendBoard:{toggle:koToggleLegendBoard,set:koSetLegendBoard,render:koRenderLegendBoard,get open(){ return koLegendBoardOpen; }},
+  recall:{tryRecall:koTryRecall,cancel:koCancelRecall,complete:koCompleteRecall,state:koRecallState,
+    fountainPos:koFountainPos,inFountain:koInFountainAt,cpuInput:cpuLegendRecallInput,
+    time:KO_CFG.recallTime,fountainR:KO_CFG.fountainR,fountainHealPct:KO_CFG.fountainHealPct},
   gasProgress:koGasProgress, gasInset:koGasInset, inGas:koInGas, gasMargin:koGasMargin, gasSteer:koGasSteer, attackCooldown:koAttackCooldown, renderResult:koRenderResult, resOf:koResOf};
 })();
 </script>
