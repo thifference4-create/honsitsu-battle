@@ -1438,6 +1438,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月23日（最新）</p>
       <ul class="update-list">
+        <li><strong>SK CPU：味方に長く張り付いて支援するようになりました</strong>：ノックアウト系のSKのCPUが、張り付いた味方がほぼ全快でも、敵が1400以内にいる間は降りずに張り付き続け、回復とDFD+50%の支援を続けるようになりました（これまでは敵が950より遠いと降りていました）。キャラの数値バランスは変わりません。</li>
         <li><strong>Dragon1 CPU：飛んでくる弾への回避が上手くなりました</strong>：ノックアウト系のDragon1のCPUが、飛んでくる弾への回避反応が早くなり、回避の間隔も短くなりました。半円攻撃の間合いに貼り付きながら弾を避けて戦い続けます。キャラの数値バランスは変わりません。</li>
       </ul>
       <p class="update-date">2026年12月22日</p>
@@ -13513,7 +13514,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(u.attachId){
       var skHost3=unitById(u.attachId);
       // 味方が全快で敵も遠ければ降りて、次の張り付き先を探す
-      if(skHost3&&cpuHpFrac(skHost3)>0.97&&(!e||d>950)) p.ult=true;
+      if(skHost3&&cpuHpFrac(skHost3)>0.97&&(!e||d>1400)) p.ult=true;
       if(hyperReady&&!p.hyper&&e&&d<1050) p.hyper=true; // 射程無限＋沈黙で支援射撃
       if(gadgetReady&&skFoesNear>=1&&(hp<0.72||skFoesNear>=2)) p.gadget=true;
     } else {
