@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>okzk：CPUの横移動が大きくなりました</strong>：okzkのCPUは、通常マップ（壁・草むら・水面・毒ガスあり）で敵と撃ち合う時に横へ大きく動きながら戦うようになり、弾を避けながら魅了を当てやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii：CPUが早めに引いて生き残るようになりました</strong>：koshiiのCPUは、通常マップ（壁・草むら・水面・毒ガスあり）でHPが減ったらこれまでより早めに引いて自然回復し、壁反射の狙撃位置を保ちながら倒されにくくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックアウト：Soharaのウルトの黒い壁を250×250に変更</strong>：ウルト〈常に大原ってせつがいて…〉で隆起する黒い壁が囲む空間が200×200→250×250になりました（厚さ40・各辺HP3000・6秒はそのまま）。ハイチャーウルトで壁に囲まれた敵への毎秒600ダメージも250×250の範囲に合わせて広がります。</li>
         <li><strong>Sohara：CPUが敵に張り付いて追うようになりました</strong>：SoharaのCPUは、味方の位置に引っ張られて離れることがなくなり、射程300の至近距離まで詰めて敵に張り付き続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -10494,7 +10495,7 @@ var KO_CPU_PROFILE={
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:340,aimErr:0.008,lead:0.98,cover:90},
   ktha:    {desired:460,retreat:0.38,bush:70,ally:300,strafe:150,aimErr:0.015,lead:0.85,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:115,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95},
-  okzk:    {desired:620,retreat:0.30,bush:85,ally:0,strafe:235,aimErr:0.010,lead:0.95,cover:85},
+  okzk:    {desired:620,retreat:0.30,bush:85,ally:0,strafe:320,aimErr:0.010,lead:0.95,cover:85},
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:225,aimErr:0.012,lead:0.95,cover:95},
   kochi:   {desired:620,retreat:0.32,bush:80,ally:0,strafe:220,aimErr:0.014,lead:0.95,cover:80},
   kochi_shield:{desired:220,retreat:0,   bush:0, ally:170,strafe:60, aimErr:0,    lead:0,   cover:0},
