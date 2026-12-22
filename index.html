@@ -1438,6 +1438,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>Ryo-kun CPU：味方のすぐそばで身代わりするようになりました</strong>：ノックアウト系のRyo-kunのCPUが、味方との理想距離を420から280に縮め、味方のすぐそばに張り付いて身代わり（半径600）と回復ガジェットを確実に届かせるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Haruki CPU：味方と離れて粘り強く戦うようになりました</strong>：ノックアウト系のHarukiのCPUが、味方とさらに離れた位置（味方との理想距離750→950）を取り、HPが減ってもこれまでより粘って（引き際28%→20%）シールドと後ろ跳び全回復を活かして戦うようになりました。味方と一緒に集中砲火を受けにくくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>Higashisu CPU：横移動を大きくして弾を避けるようになりました</strong>：ノックアウト系のHigashisuのCPUが、撃ち合い中の横移動（ストレイフ）を大きくし、敵の弾を避けながら3連弾を撃ち続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>K-Tha CPU：味方の後ろで少し離れて支援するようになりました</strong>：ノックアウト系のK-ThaのCPUが、味方がいる間は敵との間合いを460から520に広げ、味方の後ろから支援射撃（カラオケ回復／集中加速）を続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -11051,7 +11052,7 @@ var KO_CPU_PROFILE={
   kochi_spy:   {desired:110,retreat:0.25,bush:120,ally:0,strafe:200,aimErr:0.010,lead:0,  cover:40},
   higashisu:   {desired:880,retreat:0.36,bush:150,ally:0,strafe:280,aimErr:0.008,lead:0.95,cover:130},
   minagawa:    {desired:640,retreat:0.30,bush:90,ally:0,strafe:240,aimErr:0.012,lead:0.9,cover:80},
-  "ryo-kun":   {desired:200,retreat:0.18,bush:60,ally:420,strafe:110,aimErr:0.012,lead:0,cover:40}, // タンク：味方の近くで身代わりし、半円225の至近距離で薙ぐ
+  "ryo-kun":   {desired:200,retreat:0.18,bush:60,ally:280,strafe:110,aimErr:0.012,lead:0,cover:40}, // タンク：味方の近くで身代わりし、半円225の至近距離で薙ぐ
   sk:          {desired:760,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：味方のそばで張り付きとホーミング支援
   sohara:      {desired:165,retreat:0.22,bush:60,ally:0,strafe:110,aimErr:0.020,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、味方位置に引っ張られず敵を追う
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
