@@ -687,7 +687,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   #ko-mode-num{color:#ffd54f;white-space:nowrap}
   .ko-cbtn .sublbl{display:block;font-size:.62rem;line-height:1.1;opacity:.95}
 </style>
-</head>
+<script>var ICE={config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}};</script></head>
 <body>
 <main>
 
@@ -1438,6 +1438,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>SK：本人の移動では壁を貫通できなくなりました</strong>：SK本人の移動は壁を貫通できなくなりました。通常の移動はもちろん、ウルト《張り付きモード》の飛び付きも壁で止まり、壁の向こうの味方には張り付けません。弾の壁貫通（ホーミング通常攻撃・ガジェット弾）はそのままで、水面の移動もそのままです。CPUも壁を避けて移動し、壁の向こうの味方へは飛び付かなくなりました。</li>
+        <li><strong>Ryo-kun：DFDが8000から6000になりました</strong>：ノックアウト系（ノックブレイン／ノックスター／バトルロワイヤル／レジェンド・ノックリア／ノックレクト／訓練所）のRyo-kunのDFDを8000から6000に下げました。通常モードとキャッスルガーディングのryoは変わりません。</li>
+        <li><strong>Minagawa：SPDが1100から1030になりました</strong>：ノックアウト系（ノックブレイン／ノックスター／バトルロワイヤル／レジェンド・ノックリア／ノックレクト／訓練所）のMinagawaの移動速度（SPD）を1100から1030に下げました。通常モードとキャッスルガーディングのminagawaは変わりません。</li>
         <li><strong>ノックレクト：CPUがルビー4個で籠らなくなりました</strong>：CPUが守りに徹して自陣側へ後退する（籠る）のは、チーム合計ルビーが10個以上かつ相手より多く、15秒のカウントダウンが始まっている時だけになりました。カウントダウンでない間は、ルビーを4個程度持っていても通常通り戦い・拾いに参加します。拾い役の温存や引き際の慎重さも、所持8個以上から効くようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>SK：張り付きモード中はダメージを受けなくなりました</strong>：SKが味方に張り付いている間（《張り付きモード》中）は、敵の通常攻撃・ウルト・ガジェット・固定ダメージ・継続ダメージ・即死効果など、あらゆるダメージを受けなくなりました（無敵。HPもシールドも減りません）。毒ガスだけは、cotaのハイチャーウルト蝶状態やtakahiroのウルト突進中など既存の無敵と同じく貫通します。張り付きが終わった（時間切れ・自分で降りた・張り付いた味方が倒れた等）直後からは通常どおりダメージを受けます。フレンドバトルでも同じです。</li>
         <li><strong>壁を壊す効果で草むらも壊れるようになりました</strong>：Higashisuのウルト、Soharaのウルトなど、壁を壊す効果で壁を壊すとき、同じ範囲にある草むらも一緒に壊れるようになりました。ノックレクトだけでなく、ノックブレイン／ノックスター／バトルロワイヤル／レジェンド・ノックリア／訓練所など全モードの草むらに適用されます。壊れた草むらはその試合（ラウンド）中は消えたままで、隠れる効果もなくなります（踏み荒らされた跡が表示されます）。フレンドバトルでも壊れた草むらが同期されます。</li>
@@ -1459,9 +1462,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <li><strong>全キャラ：自然回復量-25%</strong>：自然回復（被弾3秒後から毎秒最大HPの13%）が毎秒最大HPの9.75%になりました。HP回復効果-25%は自然回復のみで、スキル・ガジェット等の他の回復は変わりません。</li>
         <li><strong>Kota（cota）：ハイチャー蝶のエフェクト表示・速度2倍・無敵＋開始時ウルト満タン</strong>：ハイチャー中の蝶状態でも紫の炎と紫の蝶のエフェクトが表示されるようになりました。ハイチャーウルトによる蝶状態の移動速度は2倍（500→1000/秒）になり、その間はダメージを受けません。Kotaは最初からウルトがたまるようになり、試合開始時にウルトゲージが満タンで始まります（自動蝶の速度500/秒はそのままです）。</li>
         <li><strong>Koiku・Koshii・Takahashi・K-Tha・Sohara・Minagawa：通常攻撃が敵を貫通</strong>：この6キャラの通常攻撃はすべて敵を貫通するようになりました（既に貫通していたKoiku・Koshii・K-Tha・Minagawaはそのまま、TakahashiとSoharaが新たに敵貫通化。同じ敵には1弾につき1回までしか当たりません）。</li>
-        <li><strong>新キャラ Minagawa（アサシン）をノックアウト系全モードに追加</strong>：レジェンド・ノックリア専用だったMinagawaが新仕様になり、ノックブレイン・ノックスター・バトルロワイヤル・レジェンド・ノックリアすべてで使えるようになりました（通常モードとキャッスルガーディングのminagawaはそのままです）。HP7200／ATK2000／SPD1100／DFD3000／射程950／射幅1600／チャージ率1.25／攻撃速度1200／弾速1700。水面を渡れ、通常攻撃の弾は敵を貫通し、リロード速度×1.3。2秒ごとにウルト+1・ハイチャー+0.5チャージします。ウルトは半径1000以内のエイムした場所へ800/秒で飛び付き、到達地点に死の海（半径310・青緑色）を2.8秒展開します。展開終了時に範囲内に残った敵キャラは即死し（兵士・ミニオンも即死、タワー等の建造物とモンスターは最大HPの20%ダメージ）、即死させたキャラ1体につきウルト・ハイチャー両ゲージが+2チャージされます。死の海の中の敵はSPD-40%、展開中は自分のDFDが2.5倍になります。ハイチャー中は通常攻撃で追加2.5チャージ（両ゲージ）＋1秒間透明、ウルトの飛び付き速度が2倍（1600/秒）になって到達時に半径300以内の敵を1.5秒沈黙させ、死の海は青紫色になって展開中は自分のSPD+30%です。ガジェット（15秒・常時発動型。沈黙中でも発動できます）は1000＋失ったHPの20%を回復し、シールド1000を得ます。CPUも使います。</li>
-        <li><strong>新キャラ Ryo-kun（タンク）をノックアウト系全モードに追加</strong>：HP12000／ATK2000／SPD1000／DFD8000／射程1500／チャージ率1／攻撃速度2500。通常攻撃は半円状攻撃（半径＝射程×15%＝225、中心角＝射程×10%＝150度）です。半径600以内の味方が受けるダメージの25%を身代わりし（ハイチャー中は60%）、2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1チャージされます（端数持ち越し）。ウルトは射程1050・射幅1200・弾速1000・壁貫通の台風（3弾）を発射し、敵キャラに当たると1000ダメージを与えてそのキャラを連れて同じ速度で自分の元へ戻ってきます（運ばれている間、その敵は沈黙）。ハイチャー中は通常攻撃で相手のリロードを1つ奪い（相手の残弾-1、自分の残弾+1。相手が0なら奪えません）、ウルトは連れてきた後2秒間沈黙させて射幅が2倍になります。ガジェット（20秒・常時発動型。沈黙中でも発動できます）は自分と半径600以内の味方のHPを1000＋失ったHPの21%回復します。CPUも味方の近くで身代わりしながら使います。</li>
-        <li><strong>特殊キャラ SK（サポート）をノックアウト系全モードに追加</strong>：アイコンは「政」。HP5900／ATK1050／SPD1200／DFD1000／射程1250／射幅600／チャージ率0.5／攻撃速度1700／弾速400。水面を移動でき、移動でも弾でも壁を貫通できます。2秒ごとにウルト+1・ハイチャー+1.5チャージします。通常攻撃は射程の許される限り敵を追跡（ホーミング）し、当たると半径50以内の範囲ダメージを与えて、ダメージを受けた敵のDFDを5%下げます（4秒間・重複可）。ウルト《張り付きモード》は半径1200以内のエイムした場所へ800/秒で飛び付き、到達後に半径300以内に味方キャラがいればそのキャラに張り付きます（8秒。オートエイムは一番近い味方）。張り付き中は自分のアイコンが1/10の大きさになりゲージは表示されず、味方を毎秒500回復してDFD+50%させます。自分は通常攻撃はできますが移動はできず（味方と一緒に移動）、スキルボタンを押すと味方から降ります。張り付かれている味方は青白く発光し、SKがハイチャー中は紫白く発光します。ハイチャー中は通常攻撃の射程が無限になってダメージを与えると1秒間沈黙させ、ウルトの飛び付き速度が2倍（1600/秒）になって張り付いた味方が4秒間無敵になります。ハイチャーエフェクトは紫の炎が他キャラより大きく燃えます。ガジェット（15秒・張り付きモード中も発動可）は半径500以内のすべての敵へ射程無限の通常攻撃を発射し、シールド500を得ます。CPUも味方に張り付いて回復しながら使います。</li>
+        <li><strong>新キャラ Minagawa（アサシン）をノックアウト系全モードに追加</strong>：レジェンド・ノックリア専用だったMinagawaが新仕様になり、ノックブレイン・ノックスター・バトルロワイヤル・レジェンド・ノックリアすべてで使えるようになりました（通常モードとキャッスルガーディングのminagawaはそのままです）。HP7200／ATK2000／SPD1030／DFD3000／射程950／射幅1600／チャージ率1.25／攻撃速度1200／弾速1700。水面を渡れ、通常攻撃の弾は敵を貫通し、リロード速度×1.3。2秒ごとにウルト+1・ハイチャー+0.5チャージします。ウルトは半径1000以内のエイムした場所へ800/秒で飛び付き、到達地点に死の海（半径310・青緑色）を2.8秒展開します。展開終了時に範囲内に残った敵キャラは即死し（兵士・ミニオンも即死、タワー等の建造物とモンスターは最大HPの20%ダメージ）、即死させたキャラ1体につきウルト・ハイチャー両ゲージが+2チャージされます。死の海の中の敵はSPD-40%、展開中は自分のDFDが2.5倍になります。ハイチャー中は通常攻撃で追加2.5チャージ（両ゲージ）＋1秒間透明、ウルトの飛び付き速度が2倍（1600/秒）になって到達時に半径300以内の敵を1.5秒沈黙させ、死の海は青紫色になって展開中は自分のSPD+30%です。ガジェット（15秒・常時発動型。沈黙中でも発動できます）は1000＋失ったHPの20%を回復し、シールド1000を得ます。CPUも使います。</li>
+        <li><strong>新キャラ Ryo-kun（タンク）をノックアウト系全モードに追加</strong>：HP12000／ATK2000／SPD1000／DFD6000／射程1500／チャージ率1／攻撃速度2500。通常攻撃は半円状攻撃（半径＝射程×15%＝225、中心角＝射程×10%＝150度）です。半径600以内の味方が受けるダメージの25%を身代わりし（ハイチャー中は60%）、2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1チャージされます（端数持ち越し）。ウルトは射程1050・射幅1200・弾速1000・壁貫通の台風（3弾）を発射し、敵キャラに当たると1000ダメージを与えてそのキャラを連れて同じ速度で自分の元へ戻ってきます（運ばれている間、その敵は沈黙）。ハイチャー中は通常攻撃で相手のリロードを1つ奪い（相手の残弾-1、自分の残弾+1。相手が0なら奪えません）、ウルトは連れてきた後2秒間沈黙させて射幅が2倍になります。ガジェット（20秒・常時発動型。沈黙中でも発動できます）は自分と半径600以内の味方のHPを1000＋失ったHPの21%回復します。CPUも味方の近くで身代わりしながら使います。</li>
+        <li><strong>特殊キャラ SK（サポート）をノックアウト系全モードに追加</strong>：アイコンは「政」。HP5900／ATK1050／SPD1200／DFD1000／射程1250／射幅600／チャージ率0.5／攻撃速度1700／弾速400。水面を移動でき、弾は壁を貫通できますが、本人の移動は壁を貫通できません。2秒ごとにウルト+1・ハイチャー+1.5チャージします。通常攻撃は射程の許される限り敵を追跡（ホーミング）し、当たると半径50以内の範囲ダメージを与えて、ダメージを受けた敵のDFDを5%下げます（4秒間・重複可）。ウルト《張り付きモード》は半径1200以内のエイムした場所へ800/秒で飛び付き、到達後に半径300以内に味方キャラがいればそのキャラに張り付きます（8秒。オートエイムは一番近い味方）。張り付き中は自分のアイコンが1/10の大きさになりゲージは表示されず、味方を毎秒500回復してDFD+50%させます。自分は通常攻撃はできますが移動はできず（味方と一緒に移動）、スキルボタンを押すと味方から降ります。張り付かれている味方は青白く発光し、SKがハイチャー中は紫白く発光します。ハイチャー中は通常攻撃の射程が無限になってダメージを与えると1秒間沈黙させ、ウルトの飛び付き速度が2倍（1600/秒）になって張り付いた味方が4秒間無敵になります。ハイチャーエフェクトは紫の炎が他キャラより大きく燃えます。ガジェット（15秒・張り付きモード中も発動可）は半径500以内のすべての敵へ射程無限の通常攻撃を発射し、シールド500を得ます。CPUも味方に張り付いて回復しながら使います。</li>
         <li><strong>takahiro：CPUの狙いと弾の避け方が上手くなりました</strong>：takahiroのCPUは、通常攻撃のエイム誤差が小さくなり、飛んでくる弾への回避反応も早くなりました。アサシンとして撃ち合いと接近が安定します。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii：CPUの狙撃が9弾バーストの中心に合うようになりました</strong>：koshiiのCPUは、0.08秒間隔で9弾を撃つバースト射撃の中心の弾が敵に届く時刻まで敵の移動を先読みして狙うようになりました。動く敵への命中が安定します。キャラの数値バランスは変わりません。</li>
         <li><strong>cota：蝶状態解除後の1.5秒間、円盤の弾速が1.7倍になりました</strong>：cotaがウルトの蝶ダッシュで到達して蝶状態が解除された後、1.5秒間は通常攻撃の円盤の弾速が1.7倍になるようになりました。蝶で飛び込んでから素早い円盤で追撃できます。CPUの円盤予測も新しい速度に合わせています。</li>
@@ -4413,7 +4416,7 @@ function attachHostPeerHandlers(){
       }
       net.code=genCode(); $("room-code").textContent=net.code;
       try{net.peer.destroy();}catch(e){}
-      net.peer=new Peer("tegaki-battle-"+net.code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+      net.peer=new Peer("tegaki-battle-"+net.code,ICE);
       attachHostPeerHandlers();
       return;
     }
@@ -4441,7 +4444,7 @@ function createRoom(){
   $("lobby-msg").textContent="このコードを相手に伝えてください。相手が参加するとロビーに表示されます。";
   showLobbyError("");
   show("view-lobby"); renderLobbyHost();
-  net.peer=new Peer("tegaki-battle-"+net.code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  net.peer=new Peer("tegaki-battle-"+net.code,ICE);
   attachHostPeerHandlers();
 }
 function wireHostPeer(){
@@ -4466,7 +4469,7 @@ function joinRoom(){
   $("lobby-msg").textContent="ホストに接続しています…";
   showLobbyError("");
   show("view-lobby"); renderLobbyGuestWaiting();
-  net.peer=new Peer(undefined, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  net.peer=new Peer(undefined,ICE);
   net.peer.on("open",function(){
     var conn=net.peer.connect("tegaki-battle-"+code,{reliable:true});
     net.conn=conn; setupConn(conn,false);
@@ -8823,7 +8826,7 @@ function cgCreateRoom(){
   $("cg-pvp-room").classList.remove("hidden");
   cgRenderPvpDecks();
   cgPvpStatus("ルームを作成しました。このコードを相手に伝えてください。");
-  cgNet.peer=new Peer("tegaki-castle-"+code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  cgNet.peer=new Peer("tegaki-castle-"+code,ICE);
   cgNet.peer.on("connection",function(conn){ cgSetupConn(conn,true); });
   cgNet.peer.on("error",function(err){ cgPvpStatus("接続エラー（"+err.type+"）。コードが使用中の場合は別のコードにしてください。"); });
 }
@@ -8836,7 +8839,7 @@ function cgJoinRoom(){
   $("cg-room-code").textContent=code;
   $("cg-pvp-room").classList.remove("hidden");
   cgPvpStatus("ホストに接続しています…");
-  cgNet.peer=new Peer(undefined, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  cgNet.peer=new Peer(undefined,ICE);
   cgNet.peer.on("open",function(){
     var conn=cgNet.peer.connect("tegaki-castle-"+code,{reliable:true});
     cgNet.conn=conn; cgSetupConn(conn,false);
@@ -8971,14 +8974,14 @@ var KO_CHARS={
     ultDesc:"半径200以内に不協和音を響かせ2500ダメージ。範囲内の壁と草むらをそのラウンド中破壊し（壊れた草むらは隠れる効果もなくなります）、敵を範囲外までノックバック。自身は4秒間ダメージ50%軽減。ハイチャー中は半径200の不協和音を発信し続け、入った敵は毎秒1500ダメージ＋沈黙。不協和音を通過した自分の弾は4秒かけて1000の毒ダメージ（重複可）。",
     gadgetDesc:"2秒間ATK2.0倍。次の攻撃（3弾とも）は壁を貫通し、少しだけ敵を追跡する。",
     desc:"特殊：半径500以内の草むらが見える（草むら内の敵が見える）。通常攻撃は連続した3弾で、1弾あたりのダメージは1/3。当たると相手のSPD-20%（1秒）、自身の次の3弾が打てるまでの時間が0.9秒短縮され、リロードが0.4増える。ダメージを与えることに成功するとベーシスト状態（8秒、与ダメージ+5%）に入る。ウルト：半径200以内に不協和音を響かせ2500ダメージ、範囲内の壁と草むらをそのラウンド中破壊し（壊れた草むらは隠れる効果もなくなる）、敵を範囲外までノックバック、自身は4秒間ダメージ50%軽減。ハイチャー中は通常攻撃の射程1.5倍＋敵を追跡し、ウルトは半径200の不協和音を発信し続けて入った敵に毎秒1500ダメージ＋沈黙、不協和音を通過した弾は4秒かけて1000の毒ダメージ（重複可）。ガジェット（20秒・非エイム型）：2秒間ATK2.0倍、次の攻撃（3弾とも）は壁貫通＋少しだけ敵を追跡。"},
-  minagawa:{role:"アサシン",hp:7200,atk:2000,spd:1100,dfd:3000,range:950,width:1600,reload:1.3,reloadLabel:"速度×1.3",atkSpd:1200,bullet:1700,gadgetCd:15,waterWalk:true,enemyPierce:true,charge:1.25,chargeLabel:"1.25＋2秒ごとにウルト+1・ハイチャ+0.5",
+  minagawa:{role:"アサシン",hp:7200,atk:2000,spd:1030,dfd:3000,range:950,width:1600,reload:1.3,reloadLabel:"速度×1.3",atkSpd:1200,bullet:1700,gadgetCd:15,waterWalk:true,enemyPierce:true,charge:1.25,chargeLabel:"1.25＋2秒ごとにウルト+1・ハイチャ+0.5",
     desc:"水面を渡れる。通常攻撃の弾は敵を貫通し、リロード速度×1.3。2秒ごとにウルトゲージ+1・ハイチャーゲージ+0.5チャージする。ウルト（エイム型・半径1000以内）：エイムした場所へ800/秒で飛び付き、到達地点に死の海（半径310・青緑色）を2.8秒間展開する。展開終了後、範囲内にいるすべての敵キャラは即死する（兵士・ミニオンも即死。タワー等の建造物とモンスターは最大HPの20%ダメージ）。即死させたキャラ1体につきウルト・ハイチャー両ゲージが+2チャージされる。死の海に入った敵キャラはSPD-40%。展開中、自身のDFDは2.5倍。ハイチャー中は通常攻撃で追加2.5チャージ（両ゲージ）し1秒間透明になる。ハイチャーウルトは飛び付くスピードが2倍（1600/秒）になり、到達時に半径300以内の敵を1.5秒間沈黙させる。死の海展開中は自身SPD+30%で、死の海は青紫色になる。ガジェット（15秒・常時発動型。沈黙中でも発動できる）：1000＋失ったHPの20%を回復し、1000のシールドを得る。"},
   sohara:{role:"タンク",hp:9300,atk:2500,spd:1100,dfd:3000,range:300,width:10000,reload:1.25,atkSpd:2100,bullet:2500,gadgetCd:10,enemyPierce:true,charge:1.7,chargeLabel:"1.7＋被ダメージ2000ごとに両ゲージ+1",
     desc:"通常攻撃は4弾を同時に発射し、1弾あたりのダメージは1/4で、弾は敵を貫通する（同じ敵には1弾につき1回まで）。2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1される（累積・端数持ち越し）。ウルト〈常に大原ってせつがいて…〉（エイム型・半径1000以内）：エイムした場所の半径250以内の地面が1.5秒間黒色に染まり、その後範囲内のすべての壁と草むらを壊し（壊れた草むらはその試合中消えたままで、隠れる効果もなくなります）、敵に固定1500ダメージを与えて行動を中断させる（1秒沈黙）。その直後、その場所に250×250の空間を囲むように破壊可能な黒い壁が隆起する（各辺HP3000、壊されなければ6秒継続。敵味方とも通行・弾を遮り、敵の攻撃で破壊できる）。ハイチャー中は通常攻撃が当たった敵のSPD-70%（2秒）、ハイチャーウルトは固定2000ダメージ＋壁に囲まれた敵に毎秒600ダメージ。ガジェット（10秒）：今の方向へ0.7秒間500/秒で突進する。"},
-  "ryo-kun":{role:"タンク",hp:12000,atk:2000,spd:1000,dfd:8000,range:1500,width:1500,reload:1.25,atkSpd:2500,bullet:Infinity,gadgetCd:20,melee:true,circle:true,charge:1,chargeLabel:"1＋被ダメージ2000ごとに両ゲージ+1",
+  "ryo-kun":{role:"タンク",hp:12000,atk:2000,spd:1000,dfd:6000,range:1500,width:1500,reload:1.25,atkSpd:2500,bullet:Infinity,gadgetCd:20,melee:true,circle:true,charge:1,chargeLabel:"1＋被ダメージ2000ごとに両ゲージ+1",
     desc:"通常攻撃は半円状攻撃（円形状攻撃：射程1500で半径＝射程×15%＝225、中心角＝射程×10%＝150度。即時判定で、攻撃範囲を横に払うエフェクトが出る）。半径600以内の味方が受けるダメージの25%を身代わりする（ハイチャー中は60%）。2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1チャージされる（端数持ち越し）。ウルト（エイム型・射程1050／射幅1200／弾速1000／壁貫通）：台風（3弾）を発射し、敵キャラに当たったら1000ダメージを与えてそのキャラを連れて同じスピードで自身の元に戻ってくる。台風に運ばれている間、その敵は沈黙になる。ハイチャー中は通常攻撃で相手のリロードを1つ奪う（相手の残弾-1、自分の残弾+1。相手が0なら奪えない）。ハイチャーウルトは連れてきた後2秒間沈黙させ、射幅が2倍になる。ガジェット（20秒・常時発動型。沈黙中でも発動できる）：自身と半径600以内の味方のHPを1000＋失ったHPの21%回復する。"},
   sk:{role:"サポート",hp:5900,atk:1050,spd:1200,dfd:1000,range:1250,width:600,reload:1.25,atkSpd:1700,bullet:400,gadgetCd:15,waterWalk:true,wallPierceOnly:true,charge:0.5,chargeLabel:"0.5＋2秒ごとにウルト+1・ハイチャ+1.5",
-    desc:"アイコンは「政」。水面を移動でき、移動で壁を貫通でき、弾も壁を貫通できる。2秒ごとにウルトを1、ハイチャーを1.5チャージする。通常攻撃は射程の許される限り敵を追跡（ホーミング）し、敵に当たると半径50以内の範囲ダメージを与える。ダメージを与えると対象のDFD-5%（4秒間、重複可）。ウルト《張り付きモード》（エイム型・半径1200以内。オートエイムは一番近い味方）：エイムした場所へ800/秒で飛び付き、到達後、半径300以内に味方キャラがいる場合そのキャラに張り付く（8秒）。張り付き中は自分のアイコンが1/10の大きさになりゲージは表示されず、味方を毎秒500回復させDFD+50%させる。自分は通常攻撃ができるが移動できない（味方と一緒に移動する）。張り付きモード中は自分はダメージを受けない（無敵。HPもシールドも減らない。毒ガスだけは既存の無敵と同じく貫通する）。スキルボタンを押すと味方から降りる。張り付かれている味方は青白く発光し、SKがハイチャー中は紫白く発光する。ハイチャー中は通常攻撃の射程が無限になり、ダメージを与えると1秒間沈黙させる。ハイチャーウルトは飛び付くスピードが2倍（1600/秒）になり、張り付いた味方は4秒間無敵になる。ハイチャーエフェクトは紫の炎が大きくなる。ガジェット（15秒・張り付きモード中も発動可）：半径500以内のすべての敵に向けて射程無限の通常攻撃を発射し、500のシールドを得る。"},
+    desc:"アイコンは「政」。水面を移動でき、弾は壁を貫通できるが、本人の移動（ウルトの飛び付き含む）は壁を貫通できない。2秒ごとにウルトを1、ハイチャーを1.5チャージする。通常攻撃は射程の許される限り敵を追跡（ホーミング）し、敵に当たると半径50以内の範囲ダメージを与える。ダメージを与えると対象のDFD-5%（4秒間、重複可）。ウルト《張り付きモード》（エイム型・半径1200以内。オートエイムは一番近い味方）：エイムした場所へ800/秒で飛び付き、到達後、半径300以内に味方キャラがいる場合そのキャラに張り付く（8秒）。張り付き中は自分のアイコンが1/10の大きさになりゲージは表示されず、味方を毎秒500回復させDFD+50%させる。自分は通常攻撃ができるが移動できない（味方と一緒に移動する）。張り付きモード中は自分はダメージを受けない（無敵。HPもシールドも減らない。毒ガスだけは既存の無敵と同じく貫通する）。スキルボタンを押すと味方から降りる。張り付かれている味方は青白く発光し、SKがハイチャー中は紫白く発光する。ハイチャー中は通常攻撃の射程が無限になり、ダメージを与えると1秒間沈黙させる。ハイチャーウルトは飛び付くスピードが2倍（1600/秒）になり、張り付いた味方は4秒間無敵になる。ハイチャーエフェクトは紫の炎が大きくなる。ガジェット（15秒・張り付きモード中も発動可）：半径500以内のすべての敵に向けて射程無限の通常攻撃を発射し、500のシールドを得る。"},
   waseda_dummy:{role:"訓練用人形",hp:999999,atk:0,spd:0,dfd:0,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,waterWalk:true,desc:"訓練所のHP無制限の人形。攻撃しても倒れない。"},
   lg_minion_melee:{role:"近接ミニオン",hp:1800,atk:420,spd:820,dfd:600,range:260,width:900,reload:1,atkSpd:900,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,desc:"レーンを進む近接ミニオン。"},
   lg_minion_caster:{role:"遠隔ミニオン",hp:1300,atk:520,spd:820,dfd:400,range:780,width:900,reload:1,atkSpd:850,bullet:1200,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"レーンを進む遠隔ミニオン。"},
@@ -9021,7 +9024,7 @@ var KO_ULT_DESC={
  higashisu:"ウルト：半径200に不協和音2500ダメージ＋壁・草むら破壊＋範囲外へノックバック＋自身4秒ダメージ50%軽減。ハイチャー中は不協和音を発信し続け毎秒1500＋沈黙、通過した弾に4秒1000毒。",
  minagawa:"ウルト：半径1000以内のエイムした場所へ800/秒で飛び付き、死の海（半径310・青緑色）を2.8秒展開。終了時に範囲内の敵キャラは即死（兵士・ミニオンも即死、建造物・モンスターは最大HP20%）。即死1体につき両ゲージ+2。海の中の敵はSPD-40%、展開中は自分のDFD2.5倍。ハイチャー中は飛び付き速度2倍＋到達時に半径300の敵を1.5秒沈黙、海は青紫色で展開中SPD+30%。",
  "ryo-kun":"ウルト：射程1050・射幅1200・弾速1000・壁貫通の台風（3弾）。敵キャラに当たると1000ダメージを与えて連れて戻ってくる（運ばれている間は沈黙）。ハイチャー中は連れてきた後2秒沈黙＋射幅2倍。",
- sk:"ウルト《張り付きモード》：半径1200以内の場所へ800/秒で飛び付き（オートエイムは一番近い味方）、半径300以内の味方に8秒張り付く。味方を毎秒500回復＋DFD+50%。自分は通常攻撃可・移動不可で、張り付き中はダメージを受けない（無敵）。スキルボタンで降りる。ハイチャー中は飛び付き速度2倍＋張り付いた味方が4秒無敵。",
+ sk:"ウルト《張り付きモード》：半径1200以内の場所へ800/秒で飛び付き（オートエイムは一番近い味方。飛び付きは壁を貫通せず壁で止まる）、半径300以内の味方に8秒張り付く。味方を毎秒500回復＋DFD+50%。自分は通常攻撃可・移動不可で、張り付き中はダメージを受けない（無敵）。スキルボタンで降りる。ハイチャー中は飛び付き速度2倍＋張り付いた味方が4秒無敵。",
  sohara:"ウルト〈常に大原ってせつがいて…〉：半径1000以内の場所を指定。半径250の地面が1.5秒黒く染まった後、範囲内の壁と草むらを壊し敵に固定1500ダメージ＋中断（1秒沈黙）。直後に250×250を囲む黒い壁（各辺HP3000・6秒）が隆起する。ハイチャー中は固定2000＋壁に囲まれた敵に毎秒600ダメージ。"
 };
 var KO_GADGET_DESC={
@@ -9312,7 +9315,6 @@ function koBlocked(x,y,u){
   // ayumuハイチャウルト中はあらゆる障害物を無視して移動できる
   if(u&&u.phaseUntil>KO.t) return false;
   if(u&&u.butterfly) return false; // cota蝶状態（ダッシュ／ハイチャー自動蝶）は壁貫通
-  if(u&&u.key==="sk") return false; // SKは移動で壁を貫通できる（水面も渡れる）
   var wallPierce=u&&(u.key==="takahiro"&&u.yamatoUntil>KO.t&&u.hyperUntil>KO.t);
   // 障害物の中にいる場合は脱出できるよう移動を許可する（ayumuの効果終了時など）
   var inside=u&&(koWallAt(u.x,u.y,r,u.team)||inAny(u.x,u.y,KO_WATER,r));
@@ -10538,7 +10540,8 @@ function dashArrive(u,kind,dsh){
     alliesOf(u).forEach(function(a){
       if(a===u||!(koIsHero(a)||a.isGirlfriend)) return;
       var ad=dist(u.x,u.y,a.x,a.y);
-      if(ad<=300+a.r&&ad<skBd){ skBd=ad; skBest=a; }
+      // SK本人は壁を貫通できないので、壁の向こうの味方には張り付けない
+      if(ad<=300+a.r&&ad<skBd&&!koLosBlocked(u.x,u.y,a.x,a.y,u.team)){ skBd=ad; skBest=a; }
     });
     if(skBest){
       u.attachId=skBest.id; u.attachUntil=KO.t+8; skBest.skAttachedBy=u.id;
@@ -10852,7 +10855,7 @@ function tryUlt(u,input){
     u.facing=Math.atan2(skTy-u.y,skTx-u.x);
     koLog("SKのウルト《張り付きモード》！");
     addFloat(u.x,u.y-92,"張り付きモード","#b39ddb");
-    startDash(u,skTx,skTy,hyper?1600:800,"sk-ult",true,{hyper:hyper});
+    startDash(u,skTx,skTy,hyper?1600:800,"sk-ult",false,{hyper:hyper}); // SK本人は壁を貫通できない（飛び付きも壁で止まる。弾の壁貫通はそのまま）
   } else if(u.key==="sohara"){
     // 〈常に大原ってせつがいて…〉エイム型・半径1000以内：半径250の地面が1.5秒黒く染まり、
     // その後範囲内の壁を壊して敵にダメージ＋中断、直後に250×250を囲む黒い壁が隆起する（処理はstepMatch）
@@ -13499,6 +13502,7 @@ function cpuDecideSpecials(u,c,target,s){
       var skAlly2=null, skAlly2D=1e18;
       allies.forEach(function(a){
         if(a===u) return;
+        if(koLosBlocked(u.x,u.y,a.x,a.y,u.team)) return; // SK本人は壁を貫通できない：壁の向こうの味方へは飛び付かない
         var ad3=dist(u.x,u.y,a.x,a.y);
         if(ad3<skAlly2D){ skAlly2D=ad3; skAlly2=a; }
       });
@@ -17787,7 +17791,7 @@ function koCreateRoom(){
   var st=$("btn-ko-pvp-start"); st.classList.remove("hidden"); st.disabled=false;
   koRenderPvpInfo();
   koPvpStatus("ルームを作成しました。このコードを相手に伝えてください（参加者はロビーで配置変更できます）。");
-  koNet.peer=new Peer("tegaki-knockout-"+code, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  koNet.peer=new Peer("tegaki-knockout-"+code,ICE);
   koNet.peer.on("connection",function(conn){ koSetupConn(conn,true); });
   koNet.peer.on("error",function(err){ koPvpStatus("接続エラー（"+err.type+"）。コードが使用中の場合は別のコードにしてください。"); });
 }
@@ -17801,7 +17805,7 @@ function koJoinRoom(){
   $("ko-pvp-room").classList.remove("hidden");
   $("btn-ko-pvp-start").classList.add("hidden");
   koPvpStatus("ホストに接続しています…");
-  koNet.peer=new Peer(undefined, {config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}});
+  koNet.peer=new Peer(undefined,ICE);
   koNet.peer.on("open",function(){
     var conn=koNet.peer.connect("tegaki-knockout-"+code,{reliable:true});
     koNet.conn=conn; koSetupConn(conn,false);
