@@ -1438,6 +1438,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月23日（最新）</p>
       <ul class="update-list">
+        <li><strong>Minagawa CPU：飛んでくる弾への回避が上手くなりました</strong>：ノックアウト系のMinagawaのCPUが、飛んでくる弾への回避反応が早くなり、回避の間隔も短くなりました。死の海の好機を待ちながら弾を避けて戦い続けます。キャラの数値バランスは変わりません。</li>
         <li><strong>SK CPU：味方に長く張り付いて支援するようになりました</strong>：ノックアウト系のSKのCPUが、張り付いた味方がほぼ全快でも、敵が1400以内にいる間は降りずに張り付き続け、回復とDFD+50%の支援を続けるようになりました（これまでは敵が950より遠いと降りていました）。キャラの数値バランスは変わりません。</li>
         <li><strong>Dragon1 CPU：飛んでくる弾への回避が上手くなりました</strong>：ノックアウト系のDragon1のCPUが、飛んでくる弾への回避反応が早くなり、回避の間隔も短くなりました。半円攻撃の間合いに貼り付きながら弾を避けて戦い続けます。キャラの数値バランスは変わりません。</li>
       </ul>
@@ -13841,7 +13842,7 @@ function cpuBestBankShot(u,c,e,s){
 function cpuDodgeDir(u,c){
   if(KO.t<c.dodgeUntil) return {x:c.dodgeX,y:c.dodgeY};
   if(KO.t<(c.dodgeReadyAt||0)) return null;
-  var react=(u.key==="cota"||u.key==="koiku"||u.key==="ktha"||u.key==="takahashi"||u.key==="dragon1")?0.68:(cpuIsPair(u)?0.68:(u.key==="ayumu"?0.58:(u.key==="haruki"?0.55:(u.key==="takahiro"?0.58:(u.key==="koshii"?0.58:(u.key==="sohara"?0.68:0.38))))));
+  var react=(u.key==="cota"||u.key==="koiku"||u.key==="ktha"||u.key==="takahashi"||u.key==="dragon1"||u.key==="minagawa")?0.68:(cpuIsPair(u)?0.68:(u.key==="ayumu"?0.58:(u.key==="haruki"?0.55:(u.key==="takahiro"?0.58:(u.key==="koshii"?0.58:(u.key==="sohara"?0.68:0.38))))));
   for(var i=0;i<KO.projectiles.length;i++){
     var pr=KO.projectiles[i];
     if(pr.team===u.team) continue;
@@ -13856,7 +13857,7 @@ function cpuDodgeDir(u,c){
       if((u.x-cx)*px+(u.y-cy)*py<0){ px=-px; py=-py; }
       var chosen=cpuDodgeChoice(u,c,px,py); px=chosen.x; py=chosen.y;
       c.dodgeX=px; c.dodgeY=py; c.dodgeUntil=KO.t+0.27;
-      c.dodgeReadyAt=KO.t+((u.key==="cota"||u.key==="koiku"||u.key==="ktha"||u.key==="takahashi"||u.key==="dragon1")?0.40:(u.key==="haruki"?0.32:(u.key==="ayumu"?0.36:(u.key==="koshii"?0.45:(u.key==="sohara"?0.40:(u.key==="takahiro"?0.45:(cpuIsPair(u)?0.40:0.95)))))));
+      c.dodgeReadyAt=KO.t+((u.key==="cota"||u.key==="koiku"||u.key==="ktha"||u.key==="takahashi"||u.key==="dragon1"||u.key==="minagawa")?0.40:(u.key==="haruki"?0.32:(u.key==="ayumu"?0.36:(u.key==="koshii"?0.45:(u.key==="sohara"?0.40:(u.key==="takahiro"?0.45:(cpuIsPair(u)?0.40:0.95)))))));
       return {x:px,y:py};
     }
   }
