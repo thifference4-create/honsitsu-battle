@@ -1429,6 +1429,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>cota：蝶状態解除後の1.5秒間、円盤の弾速が1.7倍になりました</strong>：cotaがウルトの蝶ダッシュで到達して蝶状態が解除された後、1.5秒間は通常攻撃の円盤の弾速が1.7倍になるようになりました。蝶で飛び込んでから素早い円盤で追撃できます。CPUの円盤予測も新しい速度に合わせています。</li>
         <li><strong>koiku：CPUが壁越しの無駄撃ちをしなくなりました</strong>：koikuのCPUは、壁を貫通してダメージが70%になる通常攻撃を、敵のHPが低い時とハイチャー中の時だけ撃つようになりました。それ以外は弾を温存して、見通しの良い位置で撃ちます。キャラの数値バランスは変わりません。</li>
         <li><strong>全体：CPUが自分の役割に応じて狙う敵の順序をつけるようになりました</strong>：ノックアウト系のCPUは、自分の能力（役割）に応じて撃破すべき対象に順序をつけるようになりました。アサシン（takahiro・cota・minagawa）はHPの低い敵を、スナイパー（koshii・higashisu）は射程内で倒し切れる敵を、タンク（dragon1・sohara）とサポート（haruki・ayumu・K-Tha）は味方を狙う敵を、コントローラー（koiku・kochi）はウルト・ハイチャーが溜まった危険な敵を、範囲攻撃持ちは固まった敵を優先して狙います。キャラの数値バランスは変わりません。</li>
         <li><strong>全体：CPU同士の連携が強くなりました</strong>：味方がハイチャーを使っている間、もう一方のCPUも間合いを詰めて一緒に押し込むようになりました。ハイチャー中の味方を孤立させず、2人で圧をかけます。キャラの数値バランスは変わりません。</li>
@@ -8915,7 +8916,7 @@ var KO_CHARS={
   ktha:{role:"サポート",hp:8200,atk:1700,spd:1200,dfd:1600,range:600,width:1600,reload:1,atkSpd:4400,bullet:1000,gadgetCd:15,pierce:true,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒）",
     desc:"通常攻撃は敵と壁を貫通し、攻撃速度4400（2倍）。ATK1700。味方に当たるとカラオケモードではHP500回復、集中モードではSPD+500（2秒）。チャージは時間制でウルト5秒・ハイチャ20秒で満タン。ウルトでカラオケ⇔集中を切替え、カラオケ切替時は味方全員800回復、集中切替時は味方全員ATK+10%（4秒）。カラオケ中は自分のダメージ+5%、集中中は味方全員のダメージ+10%。ハイチャー中は通常攻撃ダメージ+10%、ウルトで6秒間《覚醒モード》（両モード同時）。ガジェット（15秒・常時発動型。沈黙中でも発動できる）：シールド30。"},
   cota:{role:"コントローラー",hp:6500,atk:1200,spd:1300,dfd:1500,range:620,width:3000,reload:1,reloadLabel:"1（円盤が戻るまで撃てない）",atkSpd:9999,atkSpdLabel:"∞",bullet:1000,bulletLabel:"特殊（距離で変化）",gadgetCd:10,waterWalk:true,disc:true,ammoMax:1,charge:1.25,chargeLabel:"1.25",
-    desc:"水面を渡れる。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってくる（壁に当たるとその時点で戻る）。円盤の速さは、攻撃開始時に射程+20の場所をL（表示されない）とし、自身とLとの距離をB、Cotaとの距離をAとして（B−A）^(5/6)×10と変化し、遠いほど遅くなる。敵には行きと戻りでそれぞれ1回ずつ、発射した瞬間のATKでダメージを与える。射程の最先端（攻撃開始地点から射程の90%以上）で当てるとダメージ1.2倍（往路・復路とも、ハイチャー中の2枚目の円盤にも適用）。円盤が戻るとすぐに撃てる。死ぬと円盤も消える。通常攻撃中でもスキル・ガジェットが使える。ウルト（エイム・ポイント型、壁貫通、射程1050・実効840）：試合開始時はウルトが半分（2.5）チャージされた状態で始まり、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛ぶ（オートエイムは一番近い敵の場所）。蝶の間は600/秒で壁を貫通して移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできない。当たった敵に1500ダメージ。到達後は1秒間ATK1.5倍＋失ったHPの10%回復。使い始めるとウルトチャージは0になる。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げる。ハイチャー中のウルトは蝶の移動速度が従来の1/3（500/秒）になり、到達後1.5秒間、与えたダメージの50%を回復する。ハイチャーによる自動蝶の移動速度も従来の1/3（500/秒）。ガジェット（10秒）：シールド1000。特殊スキル：倒されるとその場所に花を1つ残し、花は3秒後に爆発して半径260以内の敵に固定1500ダメージを与える（花へのダッシュ回収はなし）。"},
+    desc:"水面を渡れる。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってくる（壁に当たるとその時点で戻る）。円盤の速さは、攻撃開始時に射程+20の場所をL（表示されない）とし、自身とLとの距離をB、Cotaとの距離をAとして（B−A）^(5/6)×10と変化し、遠いほど遅くなる。敵には行きと戻りでそれぞれ1回ずつ、発射した瞬間のATKでダメージを与える。射程の最先端（攻撃開始地点から射程の90%以上）で当てるとダメージ1.2倍（往路・復路とも、ハイチャー中の2枚目の円盤にも適用）。円盤が戻るとすぐに撃てる。死ぬと円盤も消える。通常攻撃中でもスキル・ガジェットが使える。ウルト（エイム・ポイント型、壁貫通、射程1050・実効840）：試合開始時はウルトが半分（2.5）チャージされた状態で始まり、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛ぶ（オートエイムは一番近い敵の場所）。蝶の間は600/秒で壁を貫通して移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできない。当たった敵に1500ダメージ。到達後は1秒間ATK1.5倍＋失ったHPの10%回復し、到達後1.5秒間は円盤の弾速が1.7倍になる。使い始めるとウルトチャージは0になる。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げる。ハイチャー中のウルトは蝶の移動速度が従来の1/3（500/秒）になり、到達後1.5秒間、与えたダメージの50%を回復する。ハイチャーによる自動蝶の移動速度も従来の1/3（500/秒）。ガジェット（10秒）：シールド1000。特殊スキル：倒されるとその場所に花を1つ残し、花は3秒後に爆発して半径260以内の敵に固定1500ダメージを与える（花へのダッシュ回収はなし）。"},
   okzk:{role:"アタッカー",hp:5600,atk:1850,spd:1050,dfd:1000,range:1000,width:2200,reload:1.25,atkSpd:1100,bullet:1200,gadgetCd:18,charge:1.25,chargeLabel:"1.25",
     desc:"射程1000／射幅2200（+10%）／SPD1050（+5%）。通常攻撃を受けた敵は8秒間魅了状態になり、自分（と彼女）は魅了状態の敵へのダメージ+20%。ウルト（非エイム型）：彼女を隣に召喚する（永久・1人だけ・NPCが自動で戦う。ラウンドをまたいで残り、試合終了時に消える。倒された場合は再召喚が必要）。彼女がいる時に使うと、自分と彼女の失ったHPの30%をそれぞれ回復し、リロードを全回復する。彼女はHP5600／ATK1700／SPD1155／DFD1000／射程1000／射幅2200／攻撃速度1080／弾速1200で、通常攻撃で敵を8秒魅了し、魅了状態の敵へのダメージ+20%。OKZKと彼女の距離が1250未満の間、二人のATKは共に25%上昇する。彼女がいる時に倒されると、彼女が身代わりに死に、自分は彼女がいた場所にHP50%で復活する。ハイチャー中は自分あるいは彼女の通常攻撃が当たった敵が0.5秒沈黙し、ウルトで自分と彼女のSPDが2倍になる（ハイチャー中）。ガジェット（18秒）：SPD15%上昇（4秒）。彼女がいる場合は彼女を自分の近くへ引き寄せ、半径100以内の敵を2秒沈黙させる。"},
   okzk_gf:{role:"彼女（NPC）",hp:5600,atk:1700,spd:1155,dfd:1000,range:1000,width:2200,reload:1.25,atkSpd:1080,bullet:1200,gadgetCd:9999,charge:0,chargeLabel:"なし",
@@ -8972,7 +8973,7 @@ var KO_ULT_DESC={
  koshii:"ウルト（常時発動型。沈黙中でも発動できる）：シールド4800＋半径200の敵を200吹き飛ばし＋SPD+25%（4秒）＋状態異常解除。ハイチャー中は吹き飛ばした敵に固定3000。",
  ayumu:"ウルト：自分と半径200以内の味方SPD+20%（4秒）、自身はさらにSPD+400し、HP・リロードだけ2秒前に戻る（位置は戻らない）。ハイチャー中は6秒間障害物無視＋壁貫通射撃。",
  ktha:"ウルト：カラオケ⇔集中を切替。カラオケ切替で味方全員800回復、集中切替で味方全員ATK+10%（4秒）。ハイチャー中は6秒《覚醒モード》。",
- cota:"ウルト：射程1050（実効840）以内のエイムした場所へ蝶ダッシュ（3回まで・試合開始時は半分チャージ済み）。当たった敵に1500ダメージ、到達後1秒ATK2倍＋失ったHP10%回復。倒されると花を残し、3秒後に爆発して半径260の敵に固定1500ダメージ。",
+ cota:"ウルト：射程1050（実効840）以内のエイムした場所へ蝶ダッシュ（3回まで・試合開始時は半分チャージ済み）。当たった敵に1500ダメージ、到達後1秒ATK2倍＋失ったHP10%回復、到達後1.5秒間は円盤の弾速1.7倍。倒されると花を残し、3秒後に爆発して半径260の敵に固定1500ダメージ。",
  okzk:"ウルト：彼女を召喚。彼女がいる時は二人とも失ったHP30%回復＋リロード全回復。ハイチャー中は二人ともSPD2倍。",
  kochi:"ウルト：盾兵・弓兵・剣兵・暗報者のランダム1体を召喚（ハイチャー中は4人全員＋命中で0.5秒透明）。",
  higashisu:"ウルト：半径200に不協和音2500ダメージ＋壁破壊＋範囲外へノックバック＋自身4秒ダメージ50%軽減。ハイチャー中は不協和音を発信し続け毎秒1500＋沈黙、通過した弾に4秒1000毒。",
@@ -9369,7 +9370,7 @@ function makeUnit(id,team,slot,key,control,name){
     x:0,y:0,r:KO_CFG.unitR,hp:c.hp,maxHp:c.hp,shield:0,harukiShield:key==="haruki"?2000:0,
     alive:true,facing:team===0?0:Math.PI,ammo:koAmmoMax(key),ammoMax:koAmmoMax(key),nextShotAt:0,lastShotAt:-99,reloadAcc:0,
     ult:0,hyperGauge:0,hyperUntil:0,gadgetReadyAt:0,dragonTakenAcc:0,
-    discsOut:0,ultCharges:0,butterfly:false,flowerPending:false,cotaLifestealUntil:0,
+    discsOut:0,ultCharges:0,butterfly:false,flowerPending:false,cotaLifestealUntil:0,cotaDiscFastUntil:0,
     charmUntil:0,isGirlfriend:false,isSoldier:false,ownerId:0,okzkHyperSpdUntil:0,invisUntil:0,
     silenceUntil:0,rootUntil:0,slowPct:0,slowUntil:0,spdBuffPct:0,spdBuffUntil:0,bulletBuffPct:0,bulletBuffUntil:0,
     gadgetShieldBuff:false,yamatoUntil:0,lastHurtAt:-99,revealedUntil:0,aimStart:-1,wasAiming:false,
@@ -9396,7 +9397,7 @@ function resetUnitForRound(u,size){
   u.stage=1; u.mode="karaoke"; u.awakenUntil=0; u.phaseUntil=0;
   u.spdFlatAmt=0; u.spdFlatUntil=0; u.ultFlatUntil=0;
   u.atkBuffPct=0; u.atkBuffUntil=0; u.ayumuGadgetAt=-99; u.ayumuBuffAt=-99; u.skillLockUntil=0; u.shieldHitAt={}; u.history=[]; u.lastGhostAt=0;
-  u.discsOut=0; u.butterfly=false; u.cotaLifestealUntil=0; u.charmUntil=0; u.okzkHyperSpdUntil=0; u.invisUntil=0; u.gasFloatAcc=0; u.r=KO_CFG.unitR*(u.isSoldier?0.7:1);
+  u.discsOut=0; u.butterfly=false; u.cotaLifestealUntil=0; u.cotaDiscFastUntil=0; u.charmUntil=0; u.okzkHyperSpdUntil=0; u.invisUntil=0; u.gasFloatAcc=0; u.r=KO_CFG.unitR*(u.isSoldier?0.7:1);
   u.respawnAt=0; u.invulnUntil=0; u.bassistUntil=0; u.dmgCutUntil=0; u.dmgCutRate=0;
   u.recallUntil=0; u.recallStartAt=0; u._mvWas=false;
   u.higaGadgetUntil=0; u.higaNextPierce=false; u.higaAuraUntil=0; u.chargeBuffUntil=0; u.minaZoneUntil=0; u.dots=[];
@@ -10141,6 +10142,7 @@ function dashArrive(u,kind,dsh){
     addFloat(u.x,u.y-92,"大和魂モード","#ffd54f");
   } else if(kind==="cota-butterfly"){
     u.butterfly=false;
+    u.cotaDiscFastUntil=KO.t+1.5; // 蝶状態解除（ウルト蝶ダッシュ到達）後1.5秒間、円盤の弾速×1.7
     var hyperB=KO.t<u.hyperUntil;
     // 到達後1秒間ATK2倍＋失ったHPの10%回復（花を回収した場合はATK2倍が1.5秒）
     var buffDur=(dsh&&dsh.flower)?1.5:1;
@@ -10947,6 +10949,7 @@ function cpuDiscSim(u,c,angle,hyper,targetId){
     var A=dist(x,y,u.x,u.y);
     var Bsim=dist(u.x,u.y,lx2,ly2); var speed=Bsim>A?Math.pow(Math.max(1,Bsim-A),5/6)*10:900;
     if(speed<110) speed=110;
+    if(KO.t+t<(u.cotaDiscFastUntil||0)) speed*=1.7; // 蝶解除後1.5秒間の弾速×1.7を予測に反映
     var dt=Math.min(0.04,28/speed); t+=dt;
     var step=speed*dt;
     if(phase==="out"){
@@ -11575,6 +11578,7 @@ function cpuAyumuThreats(u,c){
         var ox=owner.x+ov.vx*t, oy=owner.y+ov.vy*t;
         var A=dist(x,y,ox,oy);
         var Bth=(pr.lx!=null)?dist(ox,oy,pr.lx,pr.ly):640; var speed=Math.max(110,Bth>A?Math.pow(Math.max(1,Bth-A),5/6)*10:900);
+        if(KO.t+t<(owner.cotaDiscFastUntil||0)) speed*=1.7; // 蝶解除後1.5秒間の弾速×1.7を脅威予測に反映
         var dt=Math.min(0.06,34/speed); t+=dt;
         var step=speed*dt;
         if(phase==="out"){
@@ -13740,6 +13744,7 @@ function stepDisc(p,dt){
     var B=(p.lx!=null)?dist(owner.x,owner.y,p.lx,p.ly):640;
     var speed=B>A?Math.pow(B-A,5/6)*10:900;
     speed=Math.max(speed,110);
+    if(KO.t<(owner.cotaDiscFastUntil||0)) speed*=1.7; // 蝶解除後1.5秒間は弾速×1.7（往路・復路・2枚目とも、切れたら飛行中でも通常速度へ）
     var sub=Math.min(remain,30/speed), stepLen=speed*sub;
     remain-=sub;
     if(p.phase==="out"){
