@@ -1429,6 +1429,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>koshii：CPUの狙撃が9弾バーストの中心に合うようになりました</strong>：koshiiのCPUは、0.08秒間隔で9弾を撃つバースト射撃の中心の弾が敵に届く時刻まで敵の移動を先読みして狙うようになりました。動く敵への命中が安定します。キャラの数値バランスは変わりません。</li>
         <li><strong>cota：蝶状態解除後の1.5秒間、円盤の弾速が1.7倍になりました</strong>：cotaがウルトの蝶ダッシュで到達して蝶状態が解除された後、1.5秒間は通常攻撃の円盤の弾速が1.7倍になるようになりました。蝶で飛び込んでから素早い円盤で追撃できます。CPUの円盤予測も新しい速度に合わせています。</li>
         <li><strong>koiku：CPUが壁越しの無駄撃ちをしなくなりました</strong>：koikuのCPUは、壁を貫通してダメージが70%になる通常攻撃を、敵のHPが低い時とハイチャー中の時だけ撃つようになりました。それ以外は弾を温存して、見通しの良い位置で撃ちます。キャラの数値バランスは変わりません。</li>
         <li><strong>全体：CPUが自分の役割に応じて狙う敵の順序をつけるようになりました</strong>：ノックアウト系のCPUは、自分の能力（役割）に応じて撃破すべき対象に順序をつけるようになりました。アサシン（takahiro・cota・minagawa）はHPの低い敵を、スナイパー（koshii・higashisu）は射程内で倒し切れる敵を、タンク（dragon1・sohara）とサポート（haruki・ayumu・K-Tha）は味方を狙う敵を、コントローラー（koiku・kochi）はウルト・ハイチャーが溜まった危険な敵を、範囲攻撃持ちは固まった敵を優先して狙います。キャラの数値バランスは変わりません。</li>
@@ -13495,7 +13496,7 @@ function cpuInput(u,dt){
       cpuPatternFire(u,c,input,target,s);
     }else{
     var lead=isFinite(s.bullet)?clamp(td/Math.max(300,s.bullet),0,0.65)*p.lead:0;
-    var pp=u.key==="koshii"?cpuPredDamped(c,e,td/Math.max(300,s.bullet)*1.35):cpuPredictedPos(c,e,lead);
+    var pp=u.key==="koshii"?cpuPredDamped(c,e,td/Math.max(300,s.bullet)*1.35+0.32):cpuPredictedPos(c,e,lead); // 9弾バースト（0.08秒間隔）の中心弾が届く時刻まで先読みする
     input.aim=Math.atan2(pp.y-u.y,pp.x-u.x)+(Math.random()-0.5)*2*p.aimErr;
     input.aimDist=td;
     var reach=koReach(s);
