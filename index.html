@@ -1426,6 +1426,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>Sohara：CPUが敵に張り付いて追うようになりました</strong>：SoharaのCPUは、味方の位置に引っ張られて離れることがなくなり、射程300の至近距離まで詰めて敵に張り付き続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii：CPUの狙撃の先読みが正確になりました</strong>：koshiiのCPUは、弾速1000の弾が届くまでの敵の移動をより正確に先読みして狙うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku：CPUのエイムが正確になり、早めに引くようになりました</strong>：koikuのCPUは、通常攻撃の狙いが正確になり、HPが減ったら早めに引いて自然回復するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu：CPUが早めに引いて生き残るようになりました</strong>：ayumuのCPUは、巻き戻しウルトやフェイズの保険がない時はこれまでより早めに引いて自然回復し、倒されにくくなりました。キャラの数値バランスは変わりません。</li>
@@ -10500,7 +10501,7 @@ var KO_CPU_PROFILE={
   kochi_spy:   {desired:110,retreat:0.25,bush:120,ally:0,strafe:200,aimErr:0.010,lead:0,  cover:40},
   higashisu:   {desired:880,retreat:0.36,bush:150,ally:0,strafe:190,aimErr:0.008,lead:0.95,cover:130},
   minagawa:    {desired:640,retreat:0.30,bush:90,ally:0,strafe:240,aimErr:0.012,lead:0.9,cover:80},
-  sohara:      {desired:210,retreat:0.22,bush:60,ally:260,strafe:110,aimErr:0.020,lead:0.8,cover:40}, // タンク：射程300（実効240）の近距離で味方の盾になる
+  sohara:      {desired:165,retreat:0.22,bush:60,ally:0,strafe:110,aimErr:0.020,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、味方位置に引っ張られず敵を追う
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
   lg_minion_siege:{desired:700,retreat:0,bush:0,ally:0,strafe:30,aimErr:0.02,lead:0.5,cover:0}
