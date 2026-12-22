@@ -1434,6 +1434,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月23日（最新）</p>
       <ul class="update-list">
+        <li><strong>Koshii CPU：地雷を5個まで置くようになりました</strong>：ノックアウト系のKoshiiのCPUが、草むら・壁際・退路に置く地雷をこれまでの最大4個から最大5個まで置くようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Kochi CPU：飛んでくる弾への回避が上手くなりました</strong>：ノックアウト系のKochiのCPUが、飛んでくる弾への回避反応が早くなり、回避の間隔も短くなりました。兵隊を呼びながら弾を避けて戦い続けます。キャラの数値バランスは変わりません。</li>
         <li><strong>Ayumu CPU：横移動を大きくして弾を避けるようになりました</strong>：ノックアウト系のAyumuのCPUが、撃ち合い中の横移動（ストレイフ）を大きくし、速さを活かして敵の弾を避けながら撃ち続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Minagawa CPU：飛んでくる弾への回避が上手くなりました</strong>：ノックアウト系のMinagawaのCPUが、飛んでくる弾への回避反応が早くなり、回避の間隔も短くなりました。死の海の好機を待ちながら弾を避けて戦い続けます。キャラの数値バランスは変わりません。</li>
@@ -13418,7 +13419,7 @@ function cpuDecideSpecials(u,c,target,s){
       var myMines=KO.mines.filter(function(m){ return m.ownerId===u.id; });
       var nearMine=myMines.some(function(m){ return dist(m.x,m.y,u.x,u.y)<280; });
       var goodSpot=koInBush(u.x,u.y)||inAny(u.x,u.y,KO_WALLS,110)||c.retreating;
-      if(!nearMine&&myMines.length<4&&goodSpot&&((e&&d<1020)||!e)) p.gadget=true; // 草むら・壁際・退路に地雷
+      if(!nearMine&&myMines.length<5&&goodSpot&&((e&&d<1020)||!e)) p.gadget=true; // 草むら・壁際・退路に地雷
     }
   } else if(u.key==="ayumu"){
     cpuAyumuSpecials(u,c,{p:p,hp:hp,hyperReady:hyperReady,hyperActive:hyperActive,
