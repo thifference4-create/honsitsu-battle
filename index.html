@@ -1426,10 +1426,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>koshii：CPUが早めに引いて生き残るようになりました</strong>：koshiiのCPUは、通常マップ（壁・草むら・水面・毒ガスあり）でHPが減ったらこれまでより早めに引いて自然回復し、壁反射の狙撃位置を保ちながら倒されにくくなりました。キャラの数値バランスは変わりません。</li>
+        <li><strong>ノックアウト：Soharaのウルトの黒い壁を250×250に変更</strong>：ウルト〈常に大原ってせつがいて…〉で隆起する黒い壁が囲む空間が200×200→250×250になりました（厚さ40・各辺HP3000・6秒はそのまま）。ハイチャーウルトで壁に囲まれた敵への毎秒600ダメージも250×250の範囲に合わせて広がります。</li>
         <li><strong>Sohara：CPUが敵に張り付いて追うようになりました</strong>：SoharaのCPUは、味方の位置に引っ張られて離れることがなくなり、射程300の至近距離まで詰めて敵に張り付き続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii：CPUの狙撃の先読みが正確になりました</strong>：koshiiのCPUは、弾速1000の弾が届くまでの敵の移動をより正確に先読みして狙うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku：CPUのエイムが正確になり、早めに引くようになりました</strong>：koikuのCPUは、通常攻撃の狙いが正確になり、HPが減ったら早めに引いて自然回復するようになりました。キャラの数値バランスは変わりません。</li>
-        <li><strong>ayumu：CPUが早めに引いて生き残るようになりました</strong>：ayumuのCPUは、巻き戻しウルトやフェイズの保険がない時はこれまでより早めに引いて自然回復し、倒されにくくなりました。キャラの数値バランスは変わりません。</li>
+        <li><strong>ayumu：CPUが早めに引いて生き残るようになりました</strong>：ayumuのCPUは、ウルト（自分と半径200以内の味方のSPD+20%を4秒、自分はさらにSPD+400。HPとリロードだけ2秒前に戻り、位置は戻りません）やハイチャー中の障害物無視の保険がない時はこれまでより早めに引いて自然回復し、倒されにくくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii：CPUがウルトの自衛シールドを早めに張り、草むらや壁の陰に寄りすぎず射線を保つようになりました</strong>：koshiiのCPUは、敵が近づいた時やHPが減った時にウルトの自衛シールドを早めに張り、草むらや壁の陰に寄りすぎず射線を保って狙撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックアウト：takahashi CPUが弾を避けて少し遠めの間合いを保つ</strong>：takahashiのCPUは、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになり、射程の少し遠めの間合いを保つようになりました。キャラの数値バランスは変更していません。</li>
         <li><strong>haruki：CPUが敵の弾を早めに避けるようになりました</strong>：harukiのCPUは、飛んでくる弾への反応と回避の間隔が改善され、シールドと後ろ跳び全回復を活かして長く生き残るようになりました。キャラの数値バランスは変わりません。</li>
@@ -1440,7 +1442,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <li><strong>Sohara：CPUが敵弾を早めに避けるようになりました</strong>：SoharaのCPUは、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになりました。近距離のタンクとして前に出ながら、被弾を減らして味方の盾を続けます。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii：CPUが敵弾を早めに避けるようになりました</strong>：koshiiのCPUは、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになりました。壁反射の狙撃位置を保ちながら被弾を減らします。キャラの数値バランスは変わりません。</li>
         <li><strong>cota：CPUが敵弾を早めに避けるようになりました</strong>：cotaのCPUは、飛んでくる敵の弾をより早い段階で察知して避け始め、避けた直後でも次の弾を避け直せるようになりました。円盤を投げた直後の無防備な時間を、立ち位置だけでなく回避でも守ります。キャラの数値バランスは変わりません。</li>
-        <li><strong>ayumu：CPUが巻き戻しウルトを早めに使うようになりました</strong>：ayumuのCPUは、2秒前へ戻るウルトの価値を採点して使う判断の基準を下げ、回復・弾の戻り・味方への速度バフが得られる場面で抱え込まずに使うようになりました。キャラの数値バランスは変わりません。</li>
+        <li><strong>ayumu：CPUがウルトを早めに使うようになりました</strong>：ayumuのCPUは、自分と半径200以内の味方のSPD+20%（4秒、自分はさらにSPD+400）とHP・リロードを2秒前に戻す（位置は戻りません）ウルトの価値を採点して使う判断の基準を下げ、回復・弾の戻り・味方への速度バフが得られる場面で抱え込まずに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>K-Tha：CPUが味方を早めに回復するようになりました</strong>：K-ThaのCPUは、味方のHPが少し減った段階で回復の支援射撃を行い、味方の不足HPが増えたら早めにカラオケ（全体回復）へ切り替えるようになりました。キャラの数値バランスは変わりません。</li>
       </ul>
       <p class="update-date">2026年12月21日</p>
@@ -8911,7 +8913,7 @@ var KO_CHARS={
     gadgetDesc:"3ターン相当（6秒）の間、ウルトとハイチャーのチャージ率が1.25倍になる。",
     desc:"レジェンダリア専用（ノックアウト水準で設定：HP6400／ATK2100／SPD1250／DFD1300／射程950／射幅1200／攻撃速度1150／弾速1400／チャージ率1.4）。ウルトはキャスガの《数学研究会》の死の領域を参照し、最寄りの敵へ走って半径260の死の領域を3秒展開する。領域内の敵は毎秒最大HP12%ダメージ、終了時に残った敵は即死（建造物は最大HP20%ダメージ）。ガジェット（16秒）：6秒間チャージ率1.25倍。"},
   sohara:{role:"タンク",hp:9300,atk:2500,spd:1100,dfd:3000,range:300,width:10000,reload:1.25,atkSpd:2100,bullet:2500,gadgetCd:10,charge:1.7,chargeLabel:"1.7＋被ダメージ2000ごとに両ゲージ+1",
-    desc:"通常攻撃は4弾を同時に発射し、1弾あたりのダメージは1/4。2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1される（累積・端数持ち越し）。ウルト〈常に大原ってせつがいて…〉（エイム型・半径1000以内）：エイムした場所の半径250以内の地面が1.5秒間黒色に染まり、その後範囲内のすべての壁を壊し、敵に固定1500ダメージを与えて行動を中断させる（1秒沈黙）。その直後、その場所に200×200の空間を囲むように破壊可能な黒い壁が隆起する（各辺HP3000、壊されなければ6秒継続。敵味方とも通行・弾を遮り、敵の攻撃で破壊できる）。ハイチャー中は通常攻撃が当たった敵のSPD-70%（2秒）、ハイチャーウルトは固定2000ダメージ＋壁に囲まれた敵に毎秒600ダメージ。ガジェット（10秒）：今の方向へ0.7秒間500/秒で突進する。"},
+    desc:"通常攻撃は4弾を同時に発射し、1弾あたりのダメージは1/4。2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1される（累積・端数持ち越し）。ウルト〈常に大原ってせつがいて…〉（エイム型・半径1000以内）：エイムした場所の半径250以内の地面が1.5秒間黒色に染まり、その後範囲内のすべての壁を壊し、敵に固定1500ダメージを与えて行動を中断させる（1秒沈黙）。その直後、その場所に250×250の空間を囲むように破壊可能な黒い壁が隆起する（各辺HP3000、壊されなければ6秒継続。敵味方とも通行・弾を遮り、敵の攻撃で破壊できる）。ハイチャー中は通常攻撃が当たった敵のSPD-70%（2秒）、ハイチャーウルトは固定2000ダメージ＋壁に囲まれた敵に毎秒600ダメージ。ガジェット（10秒）：今の方向へ0.7秒間500/秒で突進する。"},
   lg_minion_melee:{role:"近接ミニオン",hp:1800,atk:420,spd:820,dfd:600,range:260,width:900,reload:1,atkSpd:900,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,desc:"レーンを進む近接ミニオン。"},
   lg_minion_caster:{role:"遠隔ミニオン",hp:1300,atk:520,spd:820,dfd:400,range:780,width:900,reload:1,atkSpd:850,bullet:1200,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"レーンを進む遠隔ミニオン。"},
   lg_minion_siege:{role:"砲撃ミニオン",hp:4200,atk:900,spd:760,dfd:900,range:980,width:1100,reload:1,atkSpd:550,bullet:1000,gadgetCd:9999,charge:0,chargeLabel:"なし",desc:"建造物に強い砲撃ミニオン。"},
@@ -8942,14 +8944,14 @@ var KO_ULT_DESC={
  dragon1:"ウルト：エイム距離へ突進し、半径350以内の敵に固定2500ダメージ＋SPD-10%（4秒）。ハイチャー中は発動時に半径500の敵を沈黙。",
  takahashi:"ウルト：ステージ+1（ハイチャー中+3）＋半径200以内へテレポート。ステージごとにATK+220・SPD+30・射程+60。",
  koshii:"ウルト（常時発動型）：シールド4800＋半径200の敵を200吹き飛ばし＋SPD+25%（4秒）＋状態異常解除。ハイチャー中は吹き飛ばした敵に固定3000。",
- ayumu:"ウルト：自分と半径200以内の味方SPD+20%（4秒）、自身は2秒前のHP・リロードへ巻き戻る（位置は戻らない）。ハイチャー中は6秒間障害物無視＋壁貫通射撃。",
+ ayumu:"ウルト：自分と半径200以内の味方SPD+20%（4秒）、自身はさらにSPD+400し、HP・リロードだけ2秒前に戻る（位置は戻らない）。ハイチャー中は6秒間障害物無視＋壁貫通射撃。",
  ktha:"ウルト：カラオケ⇔集中を切替。カラオケ切替で味方全員800回復、集中切替で味方全員ATK+10%（4秒）。ハイチャー中は6秒《覚醒モード》。",
  cota:"ウルト：射程1050（実効840）以内のエイムした場所へ蝶ダッシュ（3回まで・試合開始時は半分チャージ済み）。当たった敵に1500ダメージ、到達後1秒ATK2倍＋失ったHP10%回復。倒されると花を残し、3秒後に爆発して半径260の敵に固定1500ダメージ。",
  okzk:"ウルト：彼女を召喚。彼女がいる時は二人とも失ったHP30%回復＋リロード全回復。ハイチャー中は二人ともSPD2倍。",
  kochi:"ウルト：盾兵・弓兵・剣兵・暗報者のランダム1体を召喚（ハイチャー中は4人全員＋命中で0.5秒透明）。",
  higashisu:"ウルト：半径200に不協和音2500ダメージ＋壁破壊＋範囲外へノックバック＋自身4秒ダメージ50%軽減。ハイチャー中は不協和音を発信し続け毎秒1500＋沈黙、通過した弾に4秒1000毒。",
  minagawa:"ウルト：最寄りの敵へ走り半径260の死の領域を3秒展開。領域内は毎秒最大HP12%ダメージ、終了時に残った敵は即死（建造物は最大HP20%）。",
- sohara:"ウルト〈常に大原ってせつがいて…〉：半径1000以内の場所を指定。半径250の地面が1.5秒黒く染まった後、範囲内の壁を壊し敵に固定1500ダメージ＋中断（1秒沈黙）。直後に200×200を囲む黒い壁（各辺HP3000・6秒）が隆起する。ハイチャー中は固定2000＋壁に囲まれた敵に毎秒600ダメージ。"
+ sohara:"ウルト〈常に大原ってせつがいて…〉：半径1000以内の場所を指定。半径250の地面が1.5秒黒く染まった後、範囲内の壁を壊し敵に固定1500ダメージ＋中断（1秒沈黙）。直後に250×250を囲む黒い壁（各辺HP3000・6秒）が隆起する。ハイチャー中は固定2000＋壁に囲まれた敵に毎秒600ダメージ。"
 };
 var KO_GADGET_DESC={
  takahiro:"ガジェット（15秒）：シールド1200＋状態異常解除＋SPD+10%。",
@@ -10198,7 +10200,7 @@ function tryUlt(u,input){
     koLog(koName(u.key)+" のウルト！ シールド4800＋吹き飛ばし"+(blown.length?"（"+blown.length+"人）":""));
     addFloat(u.x,u.y-92,"シールド4800","#4dd0e1");
   } else if(u.key==="ayumu"){
-    // 自分と半径200以内の味方SPD+20%（4秒）、自身さらにSPD+400。付与後に2秒前へ巻き戻る
+    // 自分と半径200以内の味方SPD+20%（4秒）、自身さらにSPD+400。HP・リロードだけ2秒前に戻る（位置は戻らない）
     alliesOf(u).forEach(function(a){
       if(dist(u.x,u.y,a.x,a.y)<=200+a.r) applySpdBuff(a,20,4);
     });
@@ -10210,14 +10212,14 @@ function tryUlt(u,input){
     if(!snap&&u.history.length) snap=u.history[0];
     addGhost(u,0.65);
     if(snap){
-      // 位置のテレポートはなし。HP・リロードだけ2秒前に巻き戻る
-      var ayumuHealRes=koResOf(u); if(ayumuHealRes) ayumuHealRes.heal+=Math.max(0,clamp(snap.hp,1,u.maxHp)-u.hp); // 巻き戻しで増えたHPは回復量に含める
+      // 位置のテレポートはなし。HP・リロードだけ2秒前に戻る
+      var ayumuHealRes=koResOf(u); if(ayumuHealRes) ayumuHealRes.heal+=Math.max(0,clamp(snap.hp,1,u.maxHp)-u.hp); // 2秒前に戻って増えたHPは回復量に含める
       u.hp=clamp(snap.hp,1,u.maxHp);
       u.ammo=snap.ammo; u.reloadAcc=snap.reloadAcc; u.nextShotAt=snap.nextShotAt;
     }
     addSweep(u.x,u.y,200,"#69f0ae",u.facing,0.45);
-    koLog(koName(u.key)+" のウルト！ 味方SPDアップ＋HP・リロードが2秒前に巻き戻し（位置はそのまま）"+(hyper?"＋障害物無視":""));
-    addFloat(u.x,u.y-92,hyper?"障害物無視":"巻き戻し","#69f0ae");
+    koLog(koName(u.key)+" のウルト！ 味方SPDアップ＋HP・リロードが2秒前に戻った（位置はそのまま）"+(hyper?"＋障害物無視":""));
+    addFloat(u.x,u.y-92,hyper?"障害物無視":"HP・弾が戻った","#69f0ae");
   } else if(u.key==="ktha"){
     // キャスガ参照：カラオケ⇔集中の切替＋味方全体への効果。ハイチャウルは《覚醒モード》6秒
     if(hyper){
@@ -10339,7 +10341,7 @@ function tryUlt(u,input){
     startDash(u,clamp(mtx,50,KO_CFG.mapW-50),clamp(mty,50,KO_CFG.mapH-50),hyper?1000:650,"minagawa-ult",true,{hyper:hyper});
   } else if(u.key==="sohara"){
     // 〈常に大原ってせつがいて…〉エイム型・半径1000以内：半径250の地面が1.5秒黒く染まり、
-    // その後範囲内の壁を壊して敵にダメージ＋中断、直後に200×200を囲む黒い壁が隆起する（処理はstepMatch）
+    // その後範囲内の壁を壊して敵にダメージ＋中断、直後に250×250を囲む黒い壁が隆起する（処理はstepMatch）
     var soD=resolved.target?clamp(resolved.target.d,0,1000):(resolved.auto?600:(input.aimDist>0?clamp(input.aimDist,0,1000):600));
     var soX=clamp(u.x+Math.cos(angle)*soD,170,KO_CFG.mapW-170), soY=clamp(u.y+Math.sin(angle)*soD,170,KO_CFG.mapH-170);
     u.facing=Math.atan2(soY-u.y,soX-u.x);
@@ -10488,7 +10490,7 @@ var KO_CPU_PROFILE={
   koiku:   {desired:760,retreat:0.44,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:40},
   dragon1: {desired:150,retreat:0.16,bush:120,ally:0,strafe:90,aimErr:0.010,lead:0,cover:30},
   takahashi:{desired:580,retreat:0.30,bush:60,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
-  koshii:  {desired:850,retreat:0.34,bush:80,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90},
+  koshii:  {desired:850,retreat:0.44,bush:80,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90},
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:340,aimErr:0.008,lead:0.98,cover:90},
   ktha:    {desired:460,retreat:0.38,bush:70,ally:300,strafe:150,aimErr:0.015,lead:0.85,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:115,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95},
@@ -10704,8 +10706,8 @@ function cpuPredictedPos(c,e,leadTime){
 }
 /* ---------- cota／OKZK＋彼女／ayumu：パターンCPU ----------
    状況ごとに行動パターンを切り替える専用判断。数値バランスは変更しない。
-   ayumu：2秒前巻き戻しの価値評価（HP・弾・戻り先の安全・味方バフ・危険回避）と
-         温存／ダイブしてから戻る使い方、味方への速度バフの寄せ、ハイチャー＋ウルトの
+   ayumu：ウルトの価値評価（HP・弾の戻り・現在地の安全・味方SPDバフ・危険回避。位置は戻らない）と
+         温存／ダイブしてからウルトで立て直す使い方、味方への速度バフの寄せ、ハイチャー＋ウルトの
          障害物無視・壁貫通射撃、ガジェットATK上昇の温存とピーク合わせ、速度を活かした
          間合い管理・草むら（残影が隠れる）・水面・残影フェイント、敵弾／円盤の戻り／
          突進／地雷／近接の軌道予測と複数方向からの弾除け。
@@ -11384,10 +11386,10 @@ function cpuOkzkSpecials(u,c,ctx){
   }
 }
 /* ---------- ayumu：パターンCPU ----------
-   速さ（SPD2150＋命中+450）と2秒前巻き戻しを軸に、状況でパターンを切り替える。
-   ・ウルトは「今使う価値」を毎回採点する（回復量・弾の戻り・戻り先の安全・
+   速さ（SPD2150＋命中+450）とウルト（味方SPDバフ＋HP・弾の戻り）を軸に、状況でパターンを切り替える。
+   ・ウルトは「今使う価値」を毎回採点する（回復量・弾の戻り・現在地の安全・
      味方への速度バフ・飛んでくる弾の回避）。価値が低い間は温存して保険にし、
-     逆に保険がある間は前に出て撃ち合ってから戻る（rewind-dive）
+     逆に保険がある間は前に出て撃ち合ってからウルトで立て直す（rewind-dive）
    ・味方バフは半径200に入ってから使う。追撃／離脱／近接の味方を優先して寄せる
    ・ハイチャーはウルトと合わせて障害物無視＋壁貫通射撃にするのが基本。
      単体では命中スローでカイト／味方を剥がす時に切る
@@ -11532,7 +11534,7 @@ function cpuAyumuThreatPos(th,t){
   }
   return {x:th.x+th.vx*t,y:th.y+th.vy*t};
 }
-/* 巻き戻しの価値評価。snap＝2秒前の自分。戻り先が危険なら価値は大きく下がる */
+/* ウルトの価値評価。snap＝2秒前の自分（HP・弾だけ戻り、位置は戻らない）。現在地が危険なら価値は大きく下がる */
 function cpuAyumuInfo(u,c,target){
   var snap=cpuAyumuSnap(u);
   var foes=cpuVisibleEnemies(u);
@@ -11560,12 +11562,12 @@ function cpuAyumuInfo(u,c,target){
     +clamp(snapMinD-nowMinD,-520,520)*0.55
     +clamp(cpuThreatAt(u,u.x,u.y)-(snap?cpuThreatAt(u,snap.x,snap.y):0),-420,420)*0.8
     +allyBuff.value+(snapCover?130:0)+Math.min(540,incoming*0.5);
-  if(gain<0) value+=gain*0.7;                              // HPが減る巻き戻しは強く避ける
+  if(gain<0) value+=gain*0.7;                              // HPが減るウルトは強く避ける
   if(snapMinD<300) value-=330;
-  if(snapMinD<200) value-=380;                             // 戻り先に敵が張っている
+  if(snapMinD<200) value-=380;                             // 現在地の近くに敵が張っている
   if(target){
     var e=target.u;
-    if(e.hp<=cpuDmgVs(u,e)&&u.ammo>=1&&target.d<=760) value-=380; // 倒しきれる瞬間は戻らない
+    if(e.hp<=cpuDmgVs(u,e)&&u.ammo>=1&&target.d<=760) value-=380; // 倒しきれる瞬間はウルトを使わない
     if(snap&&cpuHpFrac(e)<0.32&&dist(snap.x,snap.y,e.x,e.y)>target.d+280) value-=230; // 追撃を逃がさない
   }
   var info={snap:snap,gain:gain,ammoGain:ammoGain,nowMinD:nowMinD,snapMinD:snapMinD,
@@ -11894,8 +11896,8 @@ function cpuAyumuSpecials(u,c,ctx){
       p.hyper=true;                                             // スローカイト／剥がし／逃げ
   }else if(ctx.hyperReady&&hp<0.26&&e&&d<860&&u.ammo>=1) p.hyper=true; // 死に際に抱えない
 
-  /* --- ウルト（味方SPDバフ＋2秒前巻き戻し）---
-     価値を採点して、低い間は温存する。ダイブ中は戻り先が安全なうちに切り上げる。 */
+  /* --- ウルト（味方SPDバフ＋HP・リロードが2秒前に戻る。位置は戻らない）---
+     価値を採点して、低い間は温存する。ダイブ中は現在地が安全なうちに切り上げる。 */
   if(ctx.ultReady){
     var hyperNow=hyperLeft>0||!!p.hyper;
     var diveAge=c.pattern==="rewind-dive"&&c.ayumuDiveAt?KO.t-c.ayumuDiveAt:0;
@@ -11960,7 +11962,7 @@ function cpuAyumuFire(u,c,input,target,s){
   input.aim=Math.atan2(pred.y-u.y,pred.x-u.x)+(Math.random()-0.5)*0.01;
   input.aimDist=foeD;
   if(u.ammo<1||KO.t<u.nextShotAt||koSilenced(u)||u.dash) return true;
-  if(c.pending.ult) return true;                                // 巻き戻し直後の位置から撃ち直す
+  if(c.pending.ult) return true;                                // ウルト直後に撃ち直す
   if(foeD>748) return true;                                     // 射程720＋半径ぶんまで
   if(!phase&&koLosBlocked(u.x,u.y,foe.x,foe.y)) return true;   // 壁に当たる弾は撃たない
   var finishShot=foe.hp<=cpuDmgVs(u,foe);
@@ -12698,7 +12700,7 @@ function cpuThink(u,dt){
   if(u.key==="okzk"){ retreatAt=girlfriendOf(u)?0.29:0.38; exitAt=0.60; }     // 身代わり復活がある分少し粘れる
   if(u.isGirlfriend){ retreatAt=0.40; exitAt=0.62; }                          // 彼女は温存する
   if(u.key==="ayumu"){
-    // 巻き戻し／フェイズの保険がある分だけ粘り、なければ早めに引く
+    // ウルト／ハイチャー中の障害物無視の保険がある分だけ粘り、なければ早めに引く
     var ayumuTeam=alliesOf(u).length>=2;
     retreatAt=cpuAyumuPhaseLeft(u)>0?0.26:
       (u.ult>=KO_CFG.ultMax?(ayumuTeam?0.36:0.40):(ayumuTeam?0.44:0.49));
@@ -13821,7 +13823,7 @@ function stepMatch(dt){
       if(dist(u.x,u.y,base.x,base.y)<620&&u.hp<u.maxHp) u.hp=Math.min(u.maxHp,u.hp+u.maxHp*0.10*dt); // 泉回復
     });
   }
-  // Soharaウルト：黒い予告（1.5秒）→壁破壊＋ダメージ＋中断→200×200を囲む黒い壁（6秒）
+  // Soharaウルト：黒い予告（1.5秒）→壁破壊＋ダメージ＋中断→250×250を囲む黒い壁（6秒）
   if(KO.soharaZones&&KO.soharaZones.length){
     KO.soharaZones=KO.soharaZones.filter(function(z){
       var owner=unitById(z.ownerId);
@@ -13843,11 +13845,11 @@ function stepMatch(dt){
           if(e.alive&&!e.isStructure){ e.dash=null; e.silenceUntil=Math.max(e.silenceUntil,KO.t+1); addFloat(e.x,e.y-92,"中断！","#212121"); }
         });
         addSweep(z.x,z.y,250,"#212121",0,0.6);
-        // 200×200の空間を囲む黒い壁（厚さ40・各辺HP3000・6秒）
+        // 250×250の空間を囲む黒い壁（厚さ40・各辺HP3000・6秒）
         KO.tempWalls=KO.tempWalls||[];
         var segs=[
-          {x:z.x-140,y:z.y-140,w:280,h:40},{x:z.x-140,y:z.y+100,w:280,h:40},
-          {x:z.x-140,y:z.y-100,w:40,h:200},{x:z.x+100,y:z.y-100,w:40,h:200}];
+          {x:z.x-165,y:z.y-165,w:330,h:40},{x:z.x-165,y:z.y+125,w:330,h:40},
+          {x:z.x-165,y:z.y-125,w:40,h:250},{x:z.x+125,y:z.y-125,w:40,h:250}];
         z.wallIds=[];
         segs.forEach(function(sg){
           var w2={id:KO.uidC++,x:sg.x,y:sg.y,w:sg.w,h:sg.h,hp:3000,maxHp:3000,team:z.team,ownerId:z.ownerId,until:KO.t+6,sohara:true};
@@ -13862,7 +13864,7 @@ function stepMatch(dt){
         if(z.hyper){ // ハイチャーウルト：壁に囲まれた敵は毎秒600ダメージ（壁が残っている間）
           var wallsAlive=(KO.tempWalls||[]).some(function(w){ return z.wallIds.indexOf(w.id)>=0; });
           if(wallsAlive&&owner) enemiesOf(owner).forEach(function(e){
-            if(Math.abs(e.x-z.x)<=100&&Math.abs(e.y-z.y)<=100) applyDamage(owner,e,600*dt,{fixed:true,quiet:true});
+            if(Math.abs(e.x-z.x)<=125&&Math.abs(e.y-z.y)<=125) applyDamage(owner,e,600*dt,{fixed:true,quiet:true});
           });
         }
         return KO.t<z.until;
