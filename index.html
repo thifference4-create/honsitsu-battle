@@ -1438,6 +1438,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月22日（最新）</p>
       <ul class="update-list">
+        <li><strong>Haruki CPU：味方と離れて粘り強く戦うようになりました</strong>：ノックアウト系のHarukiのCPUが、味方とさらに離れた位置（味方との理想距離750→950）を取り、HPが減ってもこれまでより粘って（引き際28%→20%）シールドと後ろ跳び全回復を活かして戦うようになりました。味方と一緒に集中砲火を受けにくくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>Higashisu CPU：横移動を大きくして弾を避けるようになりました</strong>：ノックアウト系のHigashisuのCPUが、撃ち合い中の横移動（ストレイフ）を大きくし、敵の弾を避けながら3連弾を撃ち続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>K-Tha CPU：味方の後ろで少し離れて支援するようになりました</strong>：ノックアウト系のK-ThaのCPUが、味方がいる間は敵との間合いを460から520に広げ、味方の後ろから支援射撃（カラオケ回復／集中加速）を続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Minagawa：時間チャージが半分になりました</strong>：ノックアウト系（ノックブレイン／ノックスター／バトルロワイヤル／レジェンド・ノックリア／ノックレクト／訓練所）のMinagawaの時間経過によるチャージを半分にしました。これまでの「2秒ごとにウルト+1・ハイチャー+0.5」から「2秒ごとにウルト+0.5・ハイチャー+0.25」になりました。通常攻撃のチャージ率1.25や、死の海の即死によるチャージなどの他の仕様は変わりません。通常モードとキャッスルガーディングのminagawaは変わりません。</li>
@@ -11033,7 +11034,7 @@ var KO_CPU_PROFILE={
   // desired: 基本の間合い / retreat: 引き際のHP割合 / bush: 草むら好み / ally: 味方との理想距離(0=自由)
   // strafe: 横移動の大きさ / aimErr: エイム誤差(rad) / lead: 先読みの強さ / cover: 壁の陰の好み
   takahiro:{desired:820,retreat:0.30,bush:70,ally:0,strafe:150,aimErr:0.012,lead:0.85,cover:60},
-  haruki:  {desired:800,retreat:0.28,bush:90,ally:750,strafe:230,aimErr:0.011,lead:0.95,cover:130},
+  haruki:  {desired:800,retreat:0.20,bush:90,ally:950,strafe:230,aimErr:0.011,lead:0.95,cover:130},
   koiku:   {desired:800,retreat:0.44,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:40}, // 射程1150（実効920）・ハイチャー射程1265（実効1012）・弾速3600に合わせた間合い
   dragon1: {desired:150,retreat:0.16,bush:120,ally:0,strafe:90,aimErr:0.010,lead:0,cover:30},
   takahashi:{desired:580,retreat:0.30,bush:60,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
