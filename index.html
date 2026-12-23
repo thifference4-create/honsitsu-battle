@@ -1434,6 +1434,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月23日（最新）</p>
       <ul class="update-list">
+        <li><strong>Ayumu CPU：リロード中は大きく下がって立て直すようになりました</strong>：ノックアウト系のAyumuのCPUが、弾が尽きてリロードしている間は、これまでより大きく下がって距離を取り、被ダメージを減らしながら立て直すようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Dragon1 CPU：横移動を大きくして弾を避けるようになりました</strong>：ノックアウト系のDragon1のCPUが、半円攻撃の間合いに貼り付きながら横移動（ストレイフ）を大きくし、敵の弾を避けながら薙ぎ続けられるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックレクト CPU：敵に近いルビーを避けて拾うようになりました</strong>：ノックレクトのCPUが、落ちたルビーを選ぶ時に、見えている敵が近いルビーをこれまでより危険とみなして、安全に拾えるルビーを優先するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Cota CPU：蝶ダッシュで早めに離脱するようになりました</strong>：ノックアウト系のCotaのCPUが、HPが44%を下回って敵が700以内にいる時に、蝶ダッシュで早めに離脱して立て直すようになりました（これまではHP37%未満・敵620以内でした）。キャラの数値バランスは変わりません。</li>
@@ -12514,7 +12515,7 @@ function cpuAyumuDesired(u,s,target,c){
   if(alliesOf(u).length>=2&&(c.pattern==="orbit-kite"||c.pattern==="pressure"||
      c.pattern==="rewind-dive"||c.pattern==="gadget-peak"||c.pattern==="hyper-slow-kite"||
      c.pattern==="escort")) want-=40;                       // 味方がいる間は寄って集中砲火する
-  if(u.ammo<1&&c.pattern!=="rewind-dive") want+=190;       // リロード中は下がる
+  if(u.ammo<1&&c.pattern!=="rewind-dive") want+=280;       // リロード中は大きく下がって立て直す（弾が尽きたら距離を取って被ダメージを減らす）
   else if(u.ammo<2&&c.pattern==="orbit-kite") want+=70;
   if(c.finishMode&&c.pattern!=="phase-escape"&&c.pattern!=="retreat-regen")
     want=Math.min(want,470);
