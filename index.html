@@ -1434,6 +1434,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月23日（最新）</p>
       <ul class="update-list">
+        <li><strong>Dragon1 CPU：横移動を大きくして弾を避けるようになりました</strong>：ノックアウト系のDragon1のCPUが、半円攻撃の間合いに貼り付きながら横移動（ストレイフ）を大きくし、敵の弾を避けながら薙ぎ続けられるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックレクト CPU：敵に近いルビーを避けて拾うようになりました</strong>：ノックレクトのCPUが、落ちたルビーを選ぶ時に、見えている敵が近いルビーをこれまでより危険とみなして、安全に拾えるルビーを優先するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Cota CPU：蝶ダッシュで早めに離脱するようになりました</strong>：ノックアウト系のCotaのCPUが、HPが44%を下回って敵が700以内にいる時に、蝶ダッシュで早めに離脱して立て直すようになりました（これまではHP37%未満・敵620以内でした）。キャラの数値バランスは変わりません。</li>
         <li><strong>OKZK CPU：横移動を少し小さくして二人で狙うようになりました</strong>：ノックアウト系のOKZKと彼女のCPUが、撃ち合い中の横移動を少し小さくし、魅了した敵へ二人で交叉射撃を当て続けやすくなりました。キャラの数値バランスは変わりません。</li>
@@ -11047,7 +11048,7 @@ var KO_CPU_PROFILE={
   takahiro:{desired:820,retreat:0.30,bush:70,ally:0,strafe:150,aimErr:0.012,lead:0.85,cover:60},
   haruki:  {desired:800,retreat:0.20,bush:90,ally:950,strafe:230,aimErr:0.011,lead:0.95,cover:130},
   koiku:   {desired:800,retreat:0.44,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:40}, // 射程1150（実効920）・ハイチャー射程1265（実効1012）・弾速3600に合わせた間合い
-  dragon1: {desired:150,retreat:0.16,bush:120,ally:0,strafe:90,aimErr:0.010,lead:0,cover:30},
+  dragon1: {desired:150,retreat:0.16,bush:120,ally:0,strafe:220,aimErr:0.010,lead:0,cover:30},
   takahashi:{desired:580,retreat:0.30,bush:60,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
   koshii:  {desired:850,retreat:0.44,bush:80,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90},
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:440,aimErr:0.008,lead:0.98,cover:90},
