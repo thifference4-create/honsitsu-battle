@@ -1434,6 +1434,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月23日（最新）</p>
       <ul class="update-list">
+        <li><strong>Ryo-kun CPU：味方のすぐそばで身代わりするようになりました</strong>：ノックアウト系のRyo-kunのCPUが、これまでより味方の近くに張り付いて、身代わりと回復ガジェットを確実に届かせるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Ayumu CPU：リロード中は大きく下がって立て直すようになりました</strong>：ノックアウト系のAyumuのCPUが、弾が尽きてリロードしている間は、これまでより大きく下がって距離を取り、被ダメージを減らしながら立て直すようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Dragon1 CPU：横移動を大きくして弾を避けるようになりました</strong>：ノックアウト系のDragon1のCPUが、半円攻撃の間合いに貼り付きながら横移動（ストレイフ）を大きくし、敵の弾を避けながら薙ぎ続けられるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックレクト CPU：敵に近いルビーを避けて拾うようになりました</strong>：ノックレクトのCPUが、落ちたルビーを選ぶ時に、見えている敵が近いルビーをこれまでより危険とみなして、安全に拾えるルビーを優先するようになりました。キャラの数値バランスは変わりません。</li>
@@ -11064,7 +11065,7 @@ var KO_CPU_PROFILE={
   kochi_spy:   {desired:110,retreat:0.25,bush:120,ally:0,strafe:200,aimErr:0.010,lead:0,  cover:40},
   higashisu:   {desired:880,retreat:0.36,bush:150,ally:0,strafe:280,aimErr:0.008,lead:0.95,cover:130},
   minagawa:    {desired:640,retreat:0.30,bush:90,ally:0,strafe:240,aimErr:0.012,lead:0.9,cover:80},
-  "ryo-kun":   {desired:200,retreat:0.18,bush:60,ally:280,strafe:110,aimErr:0.012,lead:0,cover:40}, // タンク：味方の近くで身代わりし、半円225の至近距離で薙ぐ
+  "ryo-kun":   {desired:200,retreat:0.18,bush:60,ally:200,strafe:110,aimErr:0.012,lead:0,cover:40}, // タンク：味方の近くで身代わりし、半円225の至近距離で薙ぐ
   sk:          {desired:760,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：味方のそばで張り付きとホーミング支援
   sohara:      {desired:165,retreat:0.22,bush:60,ally:0,strafe:110,aimErr:0.020,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、味方位置に引っ張られず敵を追う
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
