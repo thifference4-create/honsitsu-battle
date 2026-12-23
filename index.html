@@ -1434,6 +1434,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月23日（最新）</p>
       <ul class="update-list">
+        <li><strong>Takahashi CPU：少し遠めの間合いを保つようになりました</strong>：ノックアウト系のTakahashiのCPUが、ステージで伸びる射程に合わせて、これまでより少し遠めの間合いを保って戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Koshii CPU：地雷を5個まで置くようになりました</strong>：ノックアウト系のKoshiiのCPUが、草むら・壁際・退路に置く地雷をこれまでの最大4個から最大5個まで置くようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Kochi CPU：飛んでくる弾への回避が上手くなりました</strong>：ノックアウト系のKochiのCPUが、飛んでくる弾への回避反応が早くなり、回避の間隔も短くなりました。兵隊を呼びながら弾を避けて戦い続けます。キャラの数値バランスは変わりません。</li>
         <li><strong>Ayumu CPU：横移動を大きくして弾を避けるようになりました</strong>：ノックアウト系のAyumuのCPUが、撃ち合い中の横移動（ストレイフ）を大きくし、速さを活かして敵の弾を避けながら撃ち続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -13069,7 +13070,7 @@ function cpuDesiredDist(u,s,target,c){
     else if(u.ult>=KO_CFG.ultMax) want=650;                        // ウルト突進の間合いまで詰める
   }
   if(u.key==="dragon1") want=hyper?430:150;                       // 半円270（ハイチャ810）に貼る
-  if(u.key==="takahashi") want=koReach(s)*0.95;                    // ステージで伸びる射程に合わせる
+  if(u.key==="takahashi") want=koReach(s)*1.02;                    // ステージで伸びる射程の少し遠めの間合いを保つ
   if(u.key==="koshii") want=hyper?1900:860;                        // 射程1380（実効1104）／ハイチャ射程6900（実効5520）・攻撃速度2倍で遠くから狙撃
   if(u.key==="ktha"){
     // サポート：味方がいる間は敵から520の距離を保って味方の後ろから支援し、前に出過ぎない。
