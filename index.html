@@ -1434,6 +1434,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月23日（最新）</p>
       <ul class="update-list">
+        <li><strong>Cota CPU：蝶ダッシュで早めに離脱するようになりました</strong>：ノックアウト系のCotaのCPUが、HPが44%を下回って敵が700以内にいる時に、蝶ダッシュで早めに離脱して立て直すようになりました（これまではHP37%未満・敵620以内でした）。キャラの数値バランスは変わりません。</li>
         <li><strong>OKZK CPU：横移動を少し小さくして二人で狙うようになりました</strong>：ノックアウト系のOKZKと彼女のCPUが、撃ち合い中の横移動を少し小さくし、魅了した敵へ二人で交叉射撃を当て続けやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Takahiro CPU：飛んでくる弾への回避が上手くなりました</strong>：ノックアウト系のTakahiroのCPUが、飛んでくる弾への回避反応が早くなり、回避の間隔も短くなりました。アサシンとして撃ち合いながら弾を避けて戦い続けます。キャラの数値バランスは変わりません。</li>
         <li><strong>Takahashi CPU：少し遠めの間合いを保つようになりました</strong>：ノックアウト系のTakahashiのCPUが、ステージで伸びる射程に合わせて、これまでより少し遠めの間合いを保って戦うようになりました。キャラの数値バランスは変わりません。</li>
@@ -12117,7 +12118,7 @@ function cpuCotaSpecials(u,c,ctx){
   }
   if(charges>0&&e){
     var butterflyDmg=Math.max(1,1500-koStats(e).dfd*0.15);
-    if((hp<0.37&&d<620)||(hp<0.52&&meleeThreat)||(c.retreating&&hp<0.46&&d<460)){
+    if((hp<0.44&&d<700)||(hp<0.52&&meleeThreat)||(c.retreating&&hp<0.46&&d<460)){
       if(ctx.hyperReady&&hp<0.34) p.hyper=true;            // ハイチャウルト蝶は1000/秒・無敵で離脱
       p.ult=true; cpuAimPoint(p,u,cpuCotaDest(u,c,e,"escape"));
       return;
