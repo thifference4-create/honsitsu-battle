@@ -1434,6 +1434,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月23日（最新）</p>
       <ul class="update-list">
+        <li><strong>OKZK CPU：横移動を少し小さくして二人で狙うようになりました</strong>：ノックアウト系のOKZKと彼女のCPUが、撃ち合い中の横移動を少し小さくし、魅了した敵へ二人で交叉射撃を当て続けやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Takahiro CPU：飛んでくる弾への回避が上手くなりました</strong>：ノックアウト系のTakahiroのCPUが、飛んでくる弾への回避反応が早くなり、回避の間隔も短くなりました。アサシンとして撃ち合いながら弾を避けて戦い続けます。キャラの数値バランスは変わりません。</li>
         <li><strong>Takahashi CPU：少し遠めの間合いを保つようになりました</strong>：ノックアウト系のTakahashiのCPUが、ステージで伸びる射程に合わせて、これまでより少し遠めの間合いを保って戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Koshii CPU：地雷を5個まで置くようになりました</strong>：ノックアウト系のKoshiiのCPUが、草むら・壁際・退路に置く地雷をこれまでの最大4個から最大5個まで置くようになりました。キャラの数値バランスは変わりません。</li>
@@ -11050,8 +11051,8 @@ var KO_CPU_PROFILE={
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:440,aimErr:0.008,lead:0.98,cover:90},
   ktha:    {desired:460,retreat:0.38,bush:70,ally:300,strafe:150,aimErr:0.015,lead:0.85,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:115,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95},
-  okzk:    {desired:620,retreat:0.30,bush:85,ally:0,strafe:320,aimErr:0.010,lead:0.95,cover:85},
-  okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:225,aimErr:0.012,lead:0.95,cover:95},
+  okzk:    {desired:620,retreat:0.30,bush:85,ally:0,strafe:220,aimErr:0.010,lead:0.95,cover:85},
+  okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
   kochi:   {desired:620,retreat:0.32,bush:80,ally:0,strafe:220,aimErr:0.014,lead:0.95,cover:80},
   kochi_shield:{desired:220,retreat:0,   bush:0, ally:170,strafe:60, aimErr:0,    lead:0,   cover:0},
   kochi_bow:   {desired:1050,retreat:0.45,bush:90,ally:0,strafe:180,aimErr:0.012,lead:0.95,cover:60},
