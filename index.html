@@ -1434,6 +1434,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月23日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックレクト CPU：敵に近いルビーを避けて拾うようになりました</strong>：ノックレクトのCPUが、落ちたルビーを選ぶ時に、見えている敵が近いルビーをこれまでより危険とみなして、安全に拾えるルビーを優先するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Cota CPU：蝶ダッシュで早めに離脱するようになりました</strong>：ノックアウト系のCotaのCPUが、HPが44%を下回って敵が700以内にいる時に、蝶ダッシュで早めに離脱して立て直すようになりました（これまではHP37%未満・敵620以内でした）。キャラの数値バランスは変わりません。</li>
         <li><strong>OKZK CPU：横移動を少し小さくして二人で狙うようになりました</strong>：ノックアウト系のOKZKと彼女のCPUが、撃ち合い中の横移動を少し小さくし、魅了した敵へ二人で交叉射撃を当て続けやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Takahiro CPU：飛んでくる弾への回避が上手くなりました</strong>：ノックアウト系のTakahiroのCPUが、飛んでくる弾への回避反応が早くなり、回避の間隔も短くなりました。アサシンとして撃ち合いながら弾を避けて戦い続けます。キャラの数値バランスは変わりません。</li>
@@ -11095,7 +11096,7 @@ function cpuCollectBestRuby(u){
     var foeNear=1e18;
     enemiesOf(u).forEach(function(e){ if(koIsHero(e)&&koVisibleTo(e,u.team)) foeNear=Math.min(foeNear,dist(rb.x,rb.y,e.x,e.y)); });
     var score=d-cluster*170;
-    if(foeNear<620) score+=(620-foeNear)*0.45; // 敵に近いルビーは危険ぶん割り引く
+    if(foeNear<760) score+=(760-foeNear)*0.55; // 敵に近いルビーは危険ぶん割り引く
     if(score<bestScore){ bestScore=score; best={x:rb.x,y:rb.y,d:d,cluster:cluster,score:score}; }
   });
   return best;
