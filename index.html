@@ -1444,6 +1444,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月24日（最新）</p>
       <ul class="update-list">
+        <li><strong>minagawa CPU：死の海展開中は敵を追って詰める</strong>：CPUのminagawaがウルト（死の海）を使ったとき、展開中は逃げる敵を追って詰め、死の海の範囲内に捉え続けるようになりました（死の海はminagawaに追随します）。数値は変わりません。</li>
+        <li><strong>maru CPU：ガジェットで安全な場所へ転移</strong>：CPUのmaruがガジェット（次の通常攻撃地点へテレポート）を使うとき、敵陣へ突っ込まず、草むらや壁裏・味方寄りなど安全な場所へ転移するようになりました。プレイヤーが自分で使うときは従来どおり狙った場所へ転移します。</li>
         <li><strong>higashisu：命中時の次攻撃短縮を0.9秒に戻しました</strong>：ノックアウト系higashisuの通常攻撃が命中したとき、次の攻撃までの待ち時間を短縮する量を0.6秒から元の0.9秒に戻しました。その他の数値はそのままです。</li>
         <li><strong>takahiro：大和魂中のチャージ率が通常の0.325倍になりました</strong>：ノックアウト系takahiroの大和魂中（ハイチャー大和魂含む）は、与ダメージによるウルト・ハイチャー両ゲージのチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍）になりました。通常状態のチャージ率1.7はそのままです。</li>
         <li><strong>フレンドバトル：試合開始前に陣営抽選</strong>：フレンドバトルでは、試合開始前に参加プレイヤーの陣営（チーム）をランダム抽選し、結果を表示してからキャラ選択に進むようになりました。再戦時も抽選をやり直します。</li>
@@ -9239,7 +9241,7 @@ var KO_ULT_DESC={
  okzk:"ウルト：彼女を召喚。彼女がいる時は二人とも失ったHP30%回復＋リロード全回復。ハイチャー中は二人ともSPD2倍。",
  kochi:"ウルト：盾兵・弓兵・剣兵・暗報者のランダム1体を召喚（ハイチャー中は4人全員＋命中で0.5秒透明）。",
  higashisu:"ウルト：半径200に不協和音2500ダメージ＋壁・草むら破壊＋範囲外へノックバック＋自身4秒ダメージ50%軽減。ハイチャー中は不協和音を発信し続け毎秒1500＋沈黙、通過した弾に4秒1000毒。",
- minagawa:"ウルト：半径1000以内のエイムした場所へ400/秒で飛び付き、死の海（半径260・青緑色）を2.8秒展開（海の中心は自分についてくる）。展開中は通常攻撃ができない。終了時に範囲内の敵キャラは即死（兵士・ミニオンも即死、建造物・モンスターは最大HP20%）。即死1体につき両ゲージ+2。海の中の敵はSPD-40%、展開中は自分のDFD2.5倍。ハイチャー中は飛び付き速度2倍（800/秒）＋到達時に半径300の敵を1.5秒沈黙、海は青紫色で展開中SPD+30%。",
+ minagawa:"ウルト：半径1000以内のエイムした場所へ400/秒で飛び付き、死の海（半径260・青緑色）を2.8秒展開（海の中心は自分についてくる）。展開中は通常攻撃ができない。終了時に範囲内の敵キャラは即死（兵士・ミニオンも即死、建造物・モンスターは最大HP20%）。即死1体につき両ゲージ+2。海の中の敵はSPD-40%、展開中は自分のDFD2.5倍。ハイチャー中は飛び付き速度2倍（800/秒）＋到達時に半径300の敵を1.5秒沈黙、海は青紫色で展開中SPD+30%。CPUは展開中、敵を範囲内に捉え続けるよう追って詰める。",
  "ryo-kun":"ウルト：射程1050・射幅960・弾速1000・壁貫通の台風（3弾・サイズ-20%）。敵キャラに当たると1000ダメージを与えて連れて戻ってくる（運ばれている間は沈黙）。ハイチャー中は連れてきた後2秒沈黙＋射幅2倍。",
  sk:"ウルト《張り付きモード》：半径1200以内の場所へ800/秒で飛び付き（オートエイムは一番近い味方。飛び付きダッシュは壁を貫通するので壁の向こうの味方にも張り付ける。通常移動は壁を貫通できない）、半径300以内の味方に8秒張り付く。味方を毎秒500回復＋ATK+5%・SPD／弾速／リロード速度+15%・DFD／攻撃速度+25%。自分は通常攻撃可・移動不可で、張り付き中はダメージを受けない（無敵）。スキルボタンで降りる。ハイチャー中は飛び付き速度2倍＋張り付いた味方が1秒無敵＋張り付き中ずっとSPD+10%・攻撃速度+15%が加算される。",
  sohara:"ウルト〈常に大原ってせつがいて…〉：半径1000以内の場所を指定。半径250の地面が1.5秒黒く染まった後、範囲内の壁と草むらを壊し敵に固定1500ダメージ＋中断（1秒沈黙）。直後に250×250を囲む黒い壁（各辺HP3000・6秒）が隆起する。黒い壁は通常攻撃では壊れず、壁破壊効果でしか壊れない。ハイチャー中は固定2000＋壁に囲まれた敵に毎秒600ダメージ。",
@@ -9265,7 +9267,7 @@ var KO_GADGET_DESC={
  sk:"ガジェット（15秒・張り付きモード中も発動可）：半径500以内のすべての敵へ射程無限の通常攻撃を発射し、シールド500を得る。",
  sohara:"ガジェット（10秒）：今の方向へ0.7秒間500/秒で突進する。",
  tana:"ガジェット（13秒）：次の通常攻撃が壁を貫通し、弾速×1.3になる。",
- maru:"ガジェット（20秒）：次の通常攻撃をした場所へテレポートする。",
+ maru:"ガジェット（20秒）：次の通常攻撃をした場所へテレポートする。自分で使うときは狙った場所へ転移し、CPUは草むらや壁裏など安全な場所へ転移する。",
  wk:"ガジェット（15秒）：HP1000の雪だるまを設置。半径250以内の味方はSPD+10%（範囲内はうすい青色）。雪だるまは12秒かけてHPが0になって消滅し、敵に攻撃されうる。"
 };
 function koUltDesc(k){ return KO_ULT_DESC[k]||(KO_CHARS[k]&&KO_CHARS[k].ultDesc)||""; }
@@ -13923,6 +13925,127 @@ function cpuChoosePoint(u,c,target,want,s){
   if(best){ c.tx=best.x; c.ty=best.y; }
 }
 /* ウルト／ガジェット／ハイチャーの判断（キャラ別） */
+/* CPUのmaru専用：ガジェット（次の通常攻撃地点へテレポート）の安全な転移先を選ぶ。
+   候補は周囲のリング＋草むらの中＋壁の外側（壁裏）＋味方のそば。
+   見えている敵との距離・草むら・壁裏（敵から見通せない）・味方との距離・自陣寄りかで採点し、
+   敵の近く／敵陣側へ深く入る候補は除外する。mode 0=厳密（安全な候補がなければnull＝ガジェット温存）、
+   1=待機中の選び直し、2=待機中で他に候補がない時の最善手。プレイヤー手動の転移には使わない。 */
+function cpuMaruSafeTeleport(u,c,mode){
+  var reach=koReach(koStats(u));
+  var foes=enemiesOf(u).filter(function(e){ return (koIsHero(e)||e.isGirlfriend)&&koVisibleTo(e,u.team); });
+  var structs=enemiesOf(u).filter(function(e){ return e.key==="lg_tower"||e.structKind==="vault"||e.structKind==="nexus"||e.structKind==="inhibitor"; });
+  var allies=alliesOf(u).filter(function(a){ return a!==u&&(koIsHero(a)||a.isGirlfriend); });
+  var home=spawnPos(u.team,2,5);
+  var hx=home.x-KO_CFG.mapW/2, hy=home.y-KO_CFG.mapH/2, hl=Math.sqrt(hx*hx+hy*hy)||1;
+  hx/=hl; hy/=hl; // 自陣方向（敵陣へ突っ込まないための基準）
+  var curNear=1e9;
+  foes.forEach(function(e){ curNear=Math.min(curNear,dist(u.x,u.y,e.x,e.y)); });
+  var cand=[];
+  function add(x,y){ cand.push({x:clamp(x,70,KO_CFG.mapW-70),y:clamp(y,70,KO_CFG.mapH-70)}); }
+  [300,480,660,840].forEach(function(r){
+    for(var i=0;i<16;i++){ var a=i*Math.PI/8; add(u.x+Math.cos(a)*r,u.y+Math.sin(a)*r); }
+  });
+  KO_BUSHES.forEach(function(b){ // 近くの草むらの中
+    add(clamp(u.x,b.x+70,b.x+b.w-70),clamp(u.y,b.y+70,b.y+b.h-70));
+    add(b.x+b.w/2,b.y+b.h/2);
+    add(clamp(u.x,b.x+70,b.x+b.w-70),b.y+b.h/2);
+    add(b.x+b.w/2,clamp(u.y,b.y+70,b.y+b.h-70));
+  });
+  KO_WALLS.forEach(function(w){ // 壁の四辺の外側（壁裏候補）
+    add(clamp(u.x,w.x,w.x+w.w),w.y-95);
+    add(clamp(u.x,w.x,w.x+w.w),w.y+w.h+95);
+    add(w.x-95,clamp(u.y,w.y,w.y+w.h));
+    add(w.x+w.w+95,clamp(u.y,w.y,w.y+w.h));
+  });
+  allies.forEach(function(a){ // 味方寄り（味方の少し自陣側・横）
+    add(a.x+hx*240,a.y+hy*240);
+    add(a.x-hy*260,a.y+hx*260);
+    add(a.x+hy*260,a.y-hx*260);
+  });
+  var best=null, bestScore=-1e18;
+  cand.forEach(function(pt){
+    var x=pt.x, y=pt.y, travel=dist(u.x,u.y,x,y);
+    if(travel<260||travel>reach-8) return; // 通常攻撃で届く範囲だけ（転移先＝通常攻撃地点）
+    if(koBlocked(x,y,u)) return;
+    if(koGasMargin(x,y,2)<30) return; // 毒ガスの中・際へは転移しない
+    var homeDot=(x-u.x)*hx+(y-u.y)*hy;
+    if(homeDot<-(mode===0?170:(mode===1?300:460))) return; // 敵陣側へ深く入り込まない
+    var near=1e9, coverAll=foes.length>0, coverAny=false;
+    foes.forEach(function(e){
+      near=Math.min(near,dist(x,y,e.x,e.y));
+      if(koLosBlocked(x,y,e.x,e.y,u.team)) coverAny=true; else coverAll=false;
+    });
+    if(near<(mode===0?600:(mode===1?430:0))) return; // 見えている敵の近くへは転移しない
+    var structNear=1e9;
+    structs.forEach(function(e){ structNear=Math.min(structNear,dist(x,y,e.x,e.y)); });
+    if(structNear<760) return; // 敵タワー・金庫の近くへは転移しない
+    var bush=koInBush(x,y), allyNear=1e9;
+    allies.forEach(function(a){ allyNear=Math.min(allyNear,dist(x,y,a.x,a.y)); });
+    var hidden=bush||coverAll;
+    if(mode===0){
+      // 現在より安全になる候補だけ（草むら・壁裏に隠れられるなら距離が少し短くてもよい）
+      if(!(near>=curNear+130||(hidden&&near>=curNear-30)||curNear>=950)) return;
+      if(!(hidden||near>=860||allyNear<=680)) return;
+    }
+    var score=Math.min(near,1450)*0.55          // 見えている敵から遠いほど安全
+      +(bush?360:0)                              // 草むらボーナス
+      +(coverAll?320:(coverAny?130:0))           // 壁裏ボーナス
+      +clamp(720-allyNear,0,720)*0.34            // 味方寄りボーナス
+      +(allyNear<230?-(230-allyNear)*0.9:0)      // 味方と重なりすぎない
+      +clamp(homeDot,-300,900)*0.34              // 自陣寄りほど安全
+      -travel*0.07;
+    var edge=Math.min(x,KO_CFG.mapW-x,y,KO_CFG.mapH-y);
+    if(edge<210) score-=(210-edge)*1.4;          // 端に追い込まれない
+    if(near>1400) score-=(near-1400)*0.18;       // 戦線から離れすぎない
+    if(structNear<1250) score-=(1250-structNear)*0.5;
+    if(score>bestScore){ bestScore=score; best={x:x,y:y,at:KO.t,score:score,near:near,bush:bush,cover:coverAll}; }
+  });
+  return best;
+}
+/* CPUのminagawa専用：死の海（半径260・2.8秒）展開中は、逃げる敵を先読みして詰め、範囲内に捉え続ける。
+   死の海の中心はminagawaに追随するので、敵の予測位置（複数なら範囲内の敵を重くした重心）へ移動し続ける。
+   敵キャラが見えない時は金庫・タワーのそばに留まって最大HP20%を狙う。数値は変更しない。 */
+function cpuMinagawaSeaChase(u,c,input){
+  if(u.key!=="minagawa"||u.dash||koRooted(u)) return false;
+  var sea=null;
+  (KO.deathSeas||[]).forEach(function(z){ if(z.ownerId===u.id&&KO.t<z.until) sea=z; });
+  if(!sea) return false;
+  var prey=enemiesOf(u).filter(function(e){
+    return (koIsHero(e)||e.isGirlfriend)&&koVisibleTo(e,u.team)&&dist(u.x,u.y,e.x,e.y)<=760;
+  });
+  if(!prey.length){
+    var struct=enemiesOf(u).filter(function(e){
+      return (e.key==="lg_tower"||e.structKind==="vault"||e.structKind==="nexus"||e.structKind==="inhibitor")
+        &&dist(u.x,u.y,e.x,e.y)<=420;
+    })[0];
+    if(!struct) return false;
+    prey=[struct];
+  }
+  var wx=0, wy=0, ws=0;
+  prey.forEach(function(e){
+    var d=dist(u.x,u.y,e.x,e.y);
+    var inside=d<=260+e.r*0.82; // 死の海の範囲内（終了時の即死判定と同じ半径）
+    var w=e.isStructure?1:(inside?3:(d<=460?1.4:0.6));
+    var lead=clamp(d/Math.max(160,koMoveSpeed(u)),0,0.85); // 到達までの時間分、逃げる敵を先読みする
+    var pp=e.isStructure?{x:e.x,y:e.y}:cpuPredictedPos(c,e,lead);
+    wx+=pp.x*w; wy+=pp.y*w; ws+=w;
+  });
+  var tx=clamp(wx/ws,60,KO_CFG.mapW-60), ty=clamp(wy/ws,60,KO_CFG.mapH-60);
+  if(koGasMargin(tx,ty,0)<-80) return false; // 毒ガス深くへは追わない
+  var dx=tx-u.x, dy=ty-u.y, d=Math.sqrt(dx*dx+dy*dy);
+  input.aim=Math.atan2(dy,dx); input.aimDist=d;
+  input.fire=false; // 死の海展開中は通常攻撃できない
+  if(d<28){ input.mx=0; input.my=0; return true; } // すでに中心で捉えている
+  var mx=dx/d, my=dy/d;
+  if(koBlocked(u.x+mx*125,u.y+my*125,u)){ // 壁に阻まれたら横へ回り込む
+    var rx=-my*c.strafeDir, ry=mx*c.strafeDir;
+    if(koBlocked(u.x+rx*125,u.y+ry*125,u)){ rx=-rx; ry=-ry; }
+    var bx=mx*0.35+rx*0.9, by=my*0.35+ry*0.9, bl=Math.sqrt(bx*bx+by*by)||1;
+    mx=bx/bl; my=by/bl;
+  }
+  input.mx=mx; input.my=my;
+  return true;
+}
 function cpuDecideSpecials(u,c,target,s){
   var p=c.pending, hp=cpuHpFrac(u), hyperReady=u.hyperGauge>=KO_CFG.hyperMax;
   var hyperActive=KO.t<u.hyperUntil, ultReady=u.ult>=KO_CFG.ultMax;
@@ -14147,7 +14270,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(gadgetReady&&e&&d<1100&&u.ammo>=1&&(koLosBlocked(u.x,u.y,e.x,e.y)||cpuHpFrac(e)<0.5)) p.gadget=true; // 壁貫通で仕留める
   }
   if(u.key==="maru"){
-    // 電磁場は敵集団の方向へ。ガジェットは逃げ／詰め用に温存し、安全な場所へだけテレポートする
+    // 電磁場は敵集団の方向へ。ガジェットは逃げ・安全な位置取り直し専用で、草むら／壁裏／味方寄りへだけテレポートする（敵陣へ詰める使い方はしない）
     if(ultReady&&e&&d<1250){
       var clusterMa=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&dist(x.x,x.y,e.x,e.y)<=560; }).length;
       if(clusterMa>=2||d<820||lgKill||(hyperReady&&clusterMa>=1)){
@@ -14156,9 +14279,17 @@ function cpuDecideSpecials(u,c,target,s){
       }
     }
     if(hyperReady&&!p.hyper&&e&&d<900&&u.ammo>=1) p.hyper=true; // 感電半径1.5倍で撃ち合う
-    if(gadgetReady&&e&&!u.maruNextTeleport){
-      if(hp<0.42&&d<560){ p.gadget=true; p.aim=Math.atan2(u.y-e.y,u.x-e.x); p.aimDist=760; } // 後ろへ通常攻撃して逃げる
-      else if(cpuHpFrac(e)<0.3&&d>520&&d<860){ p.gadget=true; aimAtTarget(880); } // 詰めて仕留める
+    if(u.maruNextTeleport){
+      // ガジェット待機中は転移先を選び直し続ける（敵が寄ってきたら別の安全な場所へ）
+      var refreshDest=cpuMaruSafeTeleport(u,c,1);
+      if(refreshDest) c.maruTeleportDest=refreshDest;
+    } else if(gadgetReady&&e&&u.ammo>=1){
+      var wantEscape=(hp<0.42&&d<640)||(c.retreating&&d<780)||(hp<0.65&&d<390)||(u.ammo<2&&hp<0.55&&d<560);
+      if(wantEscape){
+        var safeDest=cpuMaruSafeTeleport(u,c,0);
+        if(safeDest){ p.gadget=true; p.ult=false; c.maruTeleportDest=safeDest; } // ウルトは転移後に改めて判断する
+        // 安全な転移先がなければガジェットは温存する
+      }
     }
   }
   if(u.key==="wk"){
@@ -14892,6 +15023,8 @@ function cpuInput(u,dt){
     var ml2=Math.sqrt(input.mx*input.mx+input.my*input.my);
     if(ml2>1){ input.mx/=ml2; input.my/=ml2; }
   }
+  // minagawa：死の海展開中は間合い維持・弾回避より、敵を範囲内に捉え続ける追撃を優先する
+  cpuMinagawaSeaChase(u,c,input);
   var target=c.target&&c.target.u.alive&&koVisibleTo(c.target.u,u.team)?c.target:null;
   if(target){
     var e=target.u, td=dist(u.x,u.y,e.x,e.y);
@@ -14996,6 +15129,7 @@ function cpuInput(u,dt){
     var wkTgt=c.target;
     if(!(wkTgt&&wkTgt.u.alive&&dist(u.x,u.y,wkTgt.u.x,wkTgt.u.y)<=320)) input.fire=false;
   }
+  var maruGadgetPending=u.key==="maru"&&!!c.pending.gadget;
   if(c.pending.hyper){ input.hyper=true; c.pending.hyper=false; }
   if(c.pending.gadget){
     input.gadget=true; c.pending.gadget=false;
@@ -15006,6 +15140,26 @@ function cpuInput(u,dt){
     if(c.pending.aim!=null){ input.aim=c.pending.aim; input.aimDist=c.pending.aimDist||input.aimDist; }
   }
   c.pending.aim=null; c.pending.aimDist=0;
+  if(u.key==="maru"&&(u.maruNextTeleport||maruGadgetPending)){
+    // CPUのmaruはガジェット待機中の通常攻撃を、敵地点ではなく選んだ安全な転移先（草むら／壁裏／味方寄り）へ撃つ。
+    // 通常攻撃地点＝転移先のため、ここで狙いを転移先に固定しないと敵陣へ突っ込んでしまう。
+    var mdest=c.maruTeleportDest;
+    if(mdest&&(KO.t-mdest.at>2.5||dist(u.x,u.y,mdest.x,mdest.y)>koReach(s)+40)) mdest=null;
+    if(!mdest) mdest=cpuMaruSafeTeleport(u,c,u.maruNextTeleport?1:0);
+    if(!mdest&&u.maruNextTeleport) mdest=cpuMaruSafeTeleport(u,c,2); // 待機中は最善の安全地帯へ
+    c.maruTeleportDest=mdest;
+    if(mdest){
+      input.aim=Math.atan2(mdest.y-u.y,mdest.x-u.x);
+      input.aimDist=dist(u.x,u.y,mdest.x,mdest.y);
+      input.fire=u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)&&!u.dash&&KO.t>=(u.noAtkUntil||0);
+      input.ult=false; input.autoFire=false; input.autoUlt=false; // ウルトの狙いで転移先が上書きされないようにする
+    } else {
+      // 安全な転移先がなければガジェットを温存し、待機中も敵地点へ撃って突っ込まない
+      input.gadget=false; input.fire=false;
+    }
+  } else if(u.key==="maru"&&c.maruTeleportDest){
+    c.maruTeleportDest=null; // 転移が終わったら転移先を忘れる（通常の感電攻撃は従来どおり敵を狙う）
+  }
   return koGasSteer(u,input);
 }
 
