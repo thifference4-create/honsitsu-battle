@@ -1435,6 +1435,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月24日（最新）</p>
       <ul class="update-list">
+        <li><strong>PC操作：Rキー単体でスキルをオートエイム、R＋左クリックでマウス方向へ発動</strong>：ノックアウト系のPC操作で、Rキーを単体で押す（離す）とスキル（ウルト）をオートエイムで発動するようになりました。Rキーを押しながら左クリックすると、マウスでエイムした方向へスキルを発動します（そのクリックで通常攻撃は出ません）。右クリックのウルトとQのオートエイムウルトも従来どおり使えます。</li>
         <li><strong>新キャラ WK（アサシン・アイコン「渡」）をノックアウト系全モードに追加</strong>：HP6600／ATK1500／SPD1500／DFD1200／射程850／射幅1000／チャージ率1.3／攻撃速度5000／弾速1600。特殊：水面を渡れ、リロード速度×1.5、草むらの中ではSPD×1.1です。通常攻撃は3弾を15度間隔で一斉発射し、これを3連続行います（解釈：1回の攻撃で3方向×3波＝9弾、1弾あたりATKの1/3、波間隔は攻撃速度5000に基づく0.2秒）。ウルト《忍術・気配消し》（非エイム型）は6.5秒間透明状態で、透明中SPD×1.5。攻撃する・ダメージを与える・敵との距離が60以下になると自動解除され、解除後0.5秒間ATK×1.2です。SKが張り付いていても両名とも透明状態になります（敵から見えず、味方・本人には半透明表示。CPUの敵も透明中は標的にしません）。ハイチャー中は通常攻撃の弾速×2・与ダメージの20%回復・リロード速度さらに×1.5。ハイチャーウルトは透明9.5秒で、一度解除しても解除条件がなくなってから1秒経ち、透明カウントダウンが残っていれば透明に戻り、透明中は毎秒HP500回復します。ガジェット（15秒）はHP1000の雪だるまを設置し、半径250以内の味方はSPD+10%（範囲内はうすい青色に覆われます）。雪だるまは12秒かけてHPが0になって消滅し、設置物として敵に攻撃されえます（オートエイムとCPUは基本狙いません）。CPUは透明で至近まで詰めてから撃ち、雪だるまも使います。通常モードとキャッスルガーディングには入りません。</li>
         <li><strong>HP変更：Dragon1・Sohara・Ryo-kun</strong>：Dragon1のHPが9000から10000、SoharaのHPが9300から11000になりました。Ryo-kunのHPは12000のままです（変更なし）。</li>
         <li><strong>自然回復は通常攻撃でも止まるようになりました</strong>：全キャラ共通で、通常攻撃をするとダメージを受けた時と同様に自然回復タイマーがリセットされます（被弾・攻撃から3秒経過後に毎秒最大HPの9.75%回復）。</li>
@@ -18451,6 +18452,12 @@ function koSetupInput(){
     koPollPcInput();
     if(ev.button===2){ koLocalInput.autoUlt=false; koLocalInput.ult=true; koMarkEdge(); return; } // 右クリック：マウス方向へウルト
     if(ev.button!==0) return;
+    if(koLocalInput.ultAiming){ // Rを押しながら左クリック：マウスエイム方向（場所指定型はマウス位置）へスキル発動。そのクリックで通常攻撃は出さない
+      koLocalInput.ultAiming=false; // その後Rを離しても二重発動しない
+      koLocalInput.autoUlt=false;
+      koLocalInput.ult=true; koMarkEdge();
+      return;
+    }
     koMouse.down=true;
     koLocalInput.autoFire=false; // クリック：マウス方向へ通常攻撃
     var state=koGuest.active?koGuestRenderState():KO, me=state?koMyUnit(state):null;
@@ -18465,8 +18472,9 @@ function koSetupInput(){
     }
   });
   /* PC版ボタン配置：移動=WASD、E=ガジェット、R=スキル（ウルト）、F=ハイチャー。
-     常にマウスポインターの方向へエイムし、E／Rを押している間はガジェット／スキルを
-     マウスポインターの方向または場所へエイムして、キーを離すと発動する。 */
+     常にマウスポインターの方向へエイムする。Eを押している間はガジェットをマウス方向・場所へ
+     エイムして離すと発動。R単体（離す）でスキルをオートエイム発動、Rを押しながら左クリックで
+     マウスでエイムした方向・場所へスキルを発動する（そのクリックで通常攻撃は出ない）。 */
   window.addEventListener("keydown",function(ev){
     var k=(ev.key||"").toLowerCase();
     koKeys[k]=true;
@@ -18494,7 +18502,7 @@ function koSetupInput(){
     if(koSecretCpu||koSel.control!=="pc") return;
     if(k==="q"){ koLocalInput.autoUlt=true; koLocalInput.ult=true; koMarkEdge(); } // Q：オートエイムウルト
     else if(k==="e"){ if(!ev.repeat){ koPollPcInput(); koLocalInput.gadgetAiming=true; koMarkEdge(); } } // E長押し：ガジェットをマウス方向・場所へエイム
-    else if(k==="r"){ if(!ev.repeat){ koPollPcInput(); koLocalInput.ultAiming=true; koMarkEdge(); } } // R長押し：スキル（ウルト）をマウス方向・場所へエイム
+    else if(k==="r"){ if(!ev.repeat){ koPollPcInput(); koLocalInput.ultAiming=true; koMarkEdge(); } } // R押下中：スキルエイム表示。単体で離すとオートエイム、左クリックでマウス方向へ発動
     else if(k==="f"){ if(!ev.repeat){ koLocalInput.hyper=true; koMarkEdge(); } } // F：ハイチャー
     if(["arrowup","arrowdown","arrowleft","arrowright"," "].indexOf(k)>=0) ev.preventDefault();
   });
@@ -18511,9 +18519,9 @@ function koSetupInput(){
       koLocalInput.gadgetAiming=false;
       koLocalInput.gadget=true; koMarkEdge();
     } else if(k==="r"&&koLocalInput.ultAiming){
-      koPollPcInput(); // 離した瞬間のマウス方向・場所で確定
+      // R単体（左クリックせずに離した）：スキル（ウルト）をオートエイムで発動
       koLocalInput.ultAiming=false;
-      koLocalInput.autoUlt=false; // マウス指定が優先（オートエイムしない）
+      koLocalInput.autoUlt=true; // オートエイム（対象がいなければ向いている方向へ発動）
       koLocalInput.ult=true; koMarkEdge();
     }
   });
@@ -19029,7 +19037,7 @@ function koInit(){
       document.querySelectorAll("[data-kocontrol]").forEach(function(x){ x.classList.toggle("on",x===b); });
       $("ko-control-note").textContent=koSel.control==="touch"
         ?"スマホ：左スティックで移動、右スティックを倒して離すとその方向へ通常攻撃、タップだけなら射程内の一番近い敵にオートエイムします。ウルトボタンはタップで一番近い敵にオートエイム、ドラッグして離すとその方向へエイムして発射します（koikuの沈黙弾などのエイム型ウルト対応。突進系はドラッグ量で距離調整）。ハイチャー・ガジェットはボタンで発動します。レジェンド・ノックリアでは帰還ボタンで8秒間詠唱して自陣の泉へ戻れます（移動・攻撃・被ダメージで中断）。cotaのウルトはドラッグした方向・距離の場所へ蝶ダッシュします（死後の花は3秒後に爆発します）。"
-        :"PC：WASDで移動し、常にマウスポインターの方向へエイムします。クリックでその方向へ通常攻撃（harukiは長押しで溜めて離して発射）。Eキーを押している間はガジェットをマウスポインターの方向または場所へエイムし、離すと発動します。Rキーを押している間はスキル（ウルト）をマウスポインターの方向または場所へエイムし、離すと発動します（突進系はマウス位置までの距離、takahashiはマウス位置へテレポート）。Fキーでハイチャーです。スペースキーでオートエイム通常攻撃（全モード共通、押し続けで連続射撃）、レジェンド・ノックリアではPキーで全員のレベル・リザルト盤を開閉でき、Bキーで帰還（8秒詠唱で自陣の泉へ戻る。移動・攻撃・被ダメージで中断）できます。Qのオートエイムウルトと右クリックのウルトも使えます。cotaはRでマウスポインターの場所へ蝶ダッシュします（死後の花は3秒後に爆発します）。";
+        :"PC：WASDで移動し、常にマウスポインターの方向へエイムします。クリックでその方向へ通常攻撃（harukiは長押しで溜めて離して発射）。Eキーを押している間はガジェットをマウスポインターの方向または場所へエイムし、離すと発動します。Rキーを単体で押す（離す）とスキル（ウルト）をオートエイムで発動します。Rキーを押しながら左クリックすると、マウスでエイムした方向または場所へスキルを発動します（そのクリックで通常攻撃は出ません。突進系はマウス位置までの距離、takahashiはマウス位置へテレポート）。Fキーでハイチャーです。スペースキーでオートエイム通常攻撃（全モード共通、押し続けで連続射撃）、レジェンド・ノックリアではPキーで全員のレベル・リザルト盤を開閉でき、Bキーで帰還（8秒詠唱で自陣の泉へ戻る。移動・攻撃・被ダメージで中断）できます。Qのオートエイムウルトと右クリックのウルトも使えます。cotaはR単体でオートエイム方向へ、R＋左クリックでマウスポインターの場所へ蝶ダッシュします（死後の花は3秒後に爆発します）。";
     };
   });
   koSyncModeUi();
