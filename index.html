@@ -1478,6 +1478,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月25日（最新）</p>
       <ul class="update-list">
+        <li><strong>higashisu CPU：壁陰に寄りすぎず開けた位置で撃つようになりました</strong>：ノックアウト系higashisuのCPUが、壁の陰に寄りすぎず開けた位置で撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：開けた位置で正確に撃つようになりました</strong>：ノックアウト系takahiroのCPUが、草むらに寄りすぎず開けた位置で撃ち合うようになり、照準も正確になりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku CPU：壁の陰を好み、粘って撃ち続けるようになりました</strong>：ノックアウト系koikuのCPUが、壁の陰を好んで立ち位置を取るようになり、引き際も少し粘るようになりました。狙われにくい位置から沈黙と射撃を続けやすくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：味方と離れて別の敵へ圧をかけるようになりました</strong>：ノックアウト系dragon1のCPUが、味方との理想距離を大きめに取るようになりました。味方と一緒に集中砲火を受けにくくなり、別の敵へ圧をかけながら半円攻撃で薙ぎやすくなります。キャラの数値バランスは変わりません。</li>
@@ -11882,7 +11883,7 @@ var KO_CPU_PROFILE={
   kochi_bow:   {desired:1050,retreat:0.45,bush:90,ally:0,strafe:180,aimErr:0.012,lead:0.95,cover:60},
   kochi_sword: {desired:150,retreat:0.15,bush:60,ally:0,strafe:120,aimErr:0.010,lead:0,   cover:20},
   kochi_spy:   {desired:110,retreat:0.25,bush:120,ally:0,strafe:200,aimErr:0.010,lead:0,  cover:40},
-  higashisu:   {desired:880,retreat:0.36,bush:150,ally:0,strafe:280,aimErr:0.008,lead:0.95,cover:130},
+  higashisu:   {desired:880,retreat:0.36,bush:150,ally:0,strafe:280,aimErr:0.008,lead:0.95,cover:60},
   minagawa:    {desired:640,retreat:0.30,bush:90,ally:0,strafe:240,aimErr:0.012,lead:0.9,cover:80},
   "ryo-kun":   {desired:200,retreat:0.18,bush:60,ally:200,strafe:110,aimErr:0.012,lead:0,cover:40}, // タンク：味方の近くで身代わりし、半円225の至近距離で薙ぐ
   sk:          {desired:760,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：味方のそばで張り付きとホーミング支援
