@@ -1478,6 +1478,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月25日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahashi CPU：草むらに隠れてステージを上げるようになりました</strong>：ノックアウト系takahashiのCPUが、草むらを好んで隠れながら戦うようになりました。姿を消して狙われにくくなり、ステージを上げやすくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>haruki CPU：味方と少し離れて集中砲火を避けるようになりました</strong>：ノックアウト系harukiのCPUが、味方との理想距離をこれまでより少し大きく取るようになりました。味方と一緒に集中砲火を受けにくくなり、シールドと後ろ跳び全回復を活かして長く生き残ります。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：横移動を小さくして詰めた位置から撃ち続けるようになりました</strong>：ノックアウト系WKのCPUが、横へ大きく振れずに、透明で詰めた位置から9弾を浴びせ続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii CPU：早めに引いて回復・再配置するようになりました</strong>：ノックアウト系koshiiのCPUが、HPが半分を切る前から早めに引いて回復・再配置するようになりました。キャラの数値バランスは変わりません。</li>
@@ -11866,7 +11867,7 @@ var KO_CPU_PROFILE={
   haruki:  {desired:800,retreat:0.20,bush:90,ally:1100,strafe:230,aimErr:0.011,lead:0.95,cover:130},
   koiku:   {desired:800,retreat:0.44,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:40}, // 射程1150（実効920）・ハイチャー射程1265（実効1012）・弾速3600に合わせた間合い
   dragon1: {desired:150,retreat:0.16,bush:120,ally:0,strafe:220,aimErr:0.010,lead:0,cover:30},
-  takahashi:{desired:580,retreat:0.30,bush:60,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
+  takahashi:{desired:580,retreat:0.30,bush:140,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
   koshii:  {desired:850,retreat:0.56,bush:80,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90},
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:440,aimErr:0.008,lead:0.98,cover:90},
   ktha:    {desired:460,retreat:0.38,bush:70,ally:300,strafe:150,aimErr:0.015,lead:0.85,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）
