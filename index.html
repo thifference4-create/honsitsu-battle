@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head>
-<script>var ICE={config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}};</script>
+<head><script>var ICE={config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},{urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}]}};</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
@@ -1008,15 +1007,22 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         </select>
         <p class="small" id="pick-mode-note" style="margin-top:4px">ガチバ形式では、先選・後選がランダムで決まり、順番に1人ずつ選んでロックします。相手の選択も見えます。</p>
       </div>
+      <div id="draw-panel" class="draft-info" style="margin-top:10px">
+        <span class="dturn" id="draw-title">陣営抽選</span>
+        <p class="small" id="draw-note" style="margin:4px 0 0">試合開始前に陣営（先攻・後攻）をランダム抽選し、結果を表示してからキャラ選択に進みます。</p>
+        <div class="controls" style="margin-top:8px">
+          <button class="action hidden" id="btn-draw">陣営抽選</button>
+        </div>
+      </div>
       <div class="players" style="margin-top:10px">
         <div class="playerbox">
           <div class="pname" id="host-name">ホスト</div>
-          <div class="small">先攻 ・ <span id="host-ready">未準備</span></div>
+          <div class="small"><span id="host-side-label">陣営未抽選</span> ・ <span id="host-ready">未準備</span></div>
           <div class="small" id="host-picks">未選択</div>
         </div>
         <div class="playerbox">
           <div class="pname" id="guest-name">ゲスト（未接続）</div>
-          <div class="small">後攻 ・ <span id="guest-ready">未準備</span></div>
+          <div class="small"><span id="guest-side-label">陣営未抽選</span> ・ <span id="guest-ready">未準備</span></div>
           <div class="small" id="guest-picks">未選択</div>
         </div>
       </div>
@@ -1179,7 +1185,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <section id="view-castle-pvp" class="hidden">
     <div class="panel">
       <h2>キャッスルガーディング：フレンドバトル</h2>
-      <p class="small">ルームコードで友達と対戦します（1対1／2対2／3対3。人数はデッキ編成画面で選択）。ホストが対戦を進行し（ホスト権威）、参加者の配置はホストが検証してから反映されます。入力遅延200msは全員共通です。デッキは各自の保存デッキ（8体）を使い、不足分はCPUが担当します。ロビーで敵味方の配置を変更できます。途中で抜けた参加者の担当はCPUに代わり、同じ名前で再参加すると本人が戻ります。</p>
+      <p class="small">ルームコードで友達と対戦します（1対1／2対2／3対3。人数はデッキ編成画面で選択）。ホストが対戦を進行し（ホスト権威）、参加者の配置はホストが検証してから反映されます。入力遅延200msは全員共通です。デッキは各自の保存デッキ（8体）を使い、不足分はCPUが担当します。試合開始前に陣営抽選を行い、結果を表示してからデッキの確認・変更に進みます。再戦時も抽選をやり直します。途中で抜けた参加者の担当はCPUに代わり、同じ名前で再参加すると本人が戻ります。</p>
       <div class="field">
         <label class="flabel" for="cg-host-code">ルームコード（任意：自分で決められます）</label>
         <input type="text" id="cg-host-code" class="code-input" maxlength="16" placeholder="空欄ならランダムなコードになります" autocomplete="off" autocapitalize="off" spellcheck="false" />
@@ -1197,6 +1203,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <div id="cg-pvp-room" class="hidden">
         <div class="codebox"><span class="small">ルームコード</span><span class="code" id="cg-room-code">------</span><span class="badge" id="cg-conn-badge">接続待ち</span></div>
         <div id="cg-pvp-decks" style="margin-top:10px"></div>
+        <div id="cg-draw-panel" class="draft-info hidden" style="margin-top:10px"></div>
         <div class="controls">
           <button class="action hidden" id="btn-cg-pvp-start" disabled>対戦開始（ホスト）</button>
           <button class="action sub" id="btn-cg-pvp-leave">退出する</button>
@@ -1255,7 +1262,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <button type="button" data-kosize="2">2対2</button>
         <button type="button" data-kosize="3" class="on">3対3</button>
       </div>
-      <p class="small">味方・敵の不足分はCPUが操作します。フレンドバトルでは、参加者がそれぞれ自分のキャラを操作し、残りはCPUです。ロビーで敵味方の配置を変更できます。</p>
+      <p class="small">味方・敵の不足分はCPUが操作します。フレンドバトルでは、参加者がそれぞれ自分のキャラを操作し、残りはCPUです。試合開始前に陣営抽選を行い、結果を表示してからキャラ選択に進みます。再戦時も抽選をやり直します。</p>
       <h3 style="margin-top:12px" id="ko-pick-head">ピック方式</h3>
       <div class="ko-seg" id="ko-pick-seg">
         <button type="button" data-kopick="normal" class="on">通常（ランダム編成）</button>
@@ -1306,6 +1313,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <div class="codebox"><span class="small">ルームコード</span><span class="code" id="ko-room-code">------</span><span class="badge" id="ko-conn-badge">接続待ち</span></div>
         <div id="ko-pvp-info" style="margin-top:10px"></div>
         <div id="ko-lobby-list" style="margin-top:8px"></div>
+        <div id="ko-draw-panel" class="draft-info hidden" style="margin-top:10px"></div>
         <div class="controls">
           <button class="action hidden" id="btn-ko-pvp-start" type="button" disabled>対戦開始（ホスト）</button>
           <button class="action sub" id="btn-ko-pvp-leave" type="button">退出する</button>
@@ -1316,7 +1324,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2>ルールメモ</h2>
       <p class="small">試合時間は1ラウンド2分です。開始から30秒経過したところで、マップの外側から毒ガス（緑色の霧）が内側に向かって侵食し始めます。安全地帯はマップの縦横に比例して縮み続け、2分ちょうどでマップ全体が毒ガスに侵食されます（安全地帯は中心で閉じます）。毒ガスの中にいるキャラ（彼女・兵隊も含む）は毎秒最大HPの15%の継続ダメージを受けます。毒ガスのダメージはシールドでは防げず、受けている間は自然回復も始まりません。CPUは毒ガスを避けて安全地帯の内側へ移動します。フレンドバトルでもホスト権威で毒ガスの侵食とダメージが同期されます。</p>
       <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程判定は長方形で、縦＝射程×80%、横＝射幅×5%です（エイム表示も長方形）。ただし円形状攻撃（dragon1の通常攻撃と、takahiro《大和魂モード》の通常攻撃）は扇形で、半径＝射程×15%、円周角＝射程×10%（上限180度）です。dragon1は射程1530なので半径229.5・円周角153度で、ハイチャー中は射程3倍（4590）で半径688.5・円周角180度（上限・半円）になります。takahiroの大和魂は射程1150なので半径172.5・円周角115度で、ハイチャー中の大和魂は射程2700で半径405・円周角180度（半円）になります。エイム表示も扇形で、攻撃時は範囲を横に払うエフェクトが出ます。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。画面下のゲージ欄の「次の攻撃」ゲージは、次の通常攻撃を打てるまでの時間（攻撃速度のクールダウンと、弾0の時のリロード残り）を表し、満タンで「攻撃OK」になります（cotaは円盤が戻るまでの目安です）。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
-      <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiroが1.7（《大和魂モード》中は与ダメージによるチャージ獲得が半分）、haruki・dragon1が1、koikuがウルト1.1／ハイチャ1.4、koshiiが2.5、ayumuがウルト1.5／ハイチャ2.5、Higashisuが2.55、Tanaがウルト1.7／ハイチャ3、WKが1.3。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。dragon1はさらに、2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1されます（累積ダメージで判定し、2000未満の端数は持ち越します。シールドで受けた分と毒ガスのダメージも数えます）。ハイチャーは7秒持続します。ガジェットは使用回数制限なしのクールタイム制です。沈黙中は、常時発動型（koshiiのウルト、harukiとK-Thaのガジェット）のみ発動でき、それ以外は通常攻撃・スキル・ハイチャーはもちろん移動もできなくなります（その場で止まります。帰還も開始できず、詠唱中なら中断します）。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの9.75%です（従来13%から-25%。自然回復のみで、他の回復効果は変わりません。通常攻撃をすると、ダメージを受けた時と同様に自然回復タイマーがリセットされて止まります）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒400回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン、PCのスペースとQ）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
+      <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiroが1.7（《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍））、haruki・dragon1が1、koikuがウルト1.4／ハイチャ2.4、koshiiが2.5、ayumuがウルト1.5／ハイチャ2.5、Higashisuが2.55、Tanaがウルト1.7／ハイチャ3、WKが1.3。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。dragon1はさらに、2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1されます（累積ダメージで判定し、2000未満の端数は持ち越します。シールドで受けた分と毒ガスのダメージも数えます）。ハイチャーは7秒持続します。ガジェットは使用回数制限なしのクールタイム制です。沈黙中は、常時発動型（koshiiのウルト、harukiとK-Thaのガジェット）のみ発動でき、それ以外は通常攻撃・スキル・ハイチャーはもちろん移動もできなくなります（その場で止まります。帰還も開始できず、詠唱中なら中断します）。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの9.75%です（従来13%から-25%。自然回復のみで、他の回復効果は変わりません。通常攻撃をすると、ダメージを受けた時と同様に自然回復タイマーがリセットされて止まります）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒400回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン、PCのスペースとQ）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
       <p class="small">takahiroのウルト突進は速度700/秒で、突進中は軍艦大和に変身して無敵になります。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走します。《大和魂モード》は突進が終わったあと10秒間発動し、通常攻撃は半円攻撃（射程1350で半径202.5・円周角135度、ハイチャー中は射程2700で半径405・円周角180度）の2連射で、ダメージを2回与えます。Kochiのウルトでは兵隊（盾兵・弓兵・剣兵・暗報者）が呼ばれ、ガジェットの信号機の半径300以内では敵はスキル（ウルト）を使えません。koshiiを操作する時は視野が通常の1.2倍になります。</p>
       <p class="small">新キャラのチャージはキャラごとに違います。takahashiは1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージが+1されます（ウルトはステージ上昇＋半径200以内のエイム位置へテレポート）。koshiiは射程1380（実効1104、ハイチャー中は射程5倍の6900・実効5520＋攻撃速度2倍の2400）・弾速1150・チャージ率1.25で、弾は壁で反射して射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）になります。koshiiのCPUは鏡像法で1〜3回反射の角度を計算し、敵の移動先読み・反射ごとの射程延長とダメージ上昇・倒しきれるかどうかまで採点して、壁の向こうや角の敵を反射で狙います。ayumuはチャージ率がウルト1.5・ハイチャ2.5で、さらに2秒ごとにウルト・ハイチャー両ゲージが+1チャージされます。K-Thaは与ダメージではチャージせず、ウルトは5秒・ハイチャーは20秒で時間経過により満タンになります（通常攻撃は敵を貫通し、味方に当たるとモードに応じた効果。ウルトでカラオケ⇔集中を切り替え、現在のモードは画面に表示されます）。「常時発動型」（harukiのガジェット、koshiiのウルト、K-Thaのガジェット）は沈黙・拘束中でも発動できますが、それ以外の通常攻撃・スキル・ハイチャーと移動は沈黙中は一切できません。</p>
     </div>
@@ -1440,6 +1448,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月24日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahiro：大和魂中のチャージ率が通常の0.325倍になりました</strong>：ノックアウト系takahiroの大和魂中（ハイチャー大和魂含む）は、与ダメージによるウルト・ハイチャー両ゲージのチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍）になりました。通常状態のチャージ率1.7はそのままです。</li>
+        <li><strong>フレンドバトル：試合開始前に陣営抽選</strong>：フレンドバトルでは、試合開始前に参加プレイヤーの陣営（チーム）をランダム抽選し、結果を表示してからキャラ選択に進むようになりました。再戦時も抽選をやり直します。</li>
+        <li><strong>okzkと彼女の射幅が1.2倍になりました</strong>：ノックアウト系okzkと彼女の射幅が2200から2640になりました。その他の数値はそのままです。</li>
+        <li><strong>koiku：ガジェットに攻撃速度・リロード速度+15%、ハイチャウルトが追跡、ウルトチャージ率1.4</strong>：ノックアウト系koikuのガジェットで、4秒間のSPD・弾速+15%に加えて攻撃速度とリロード速度も+15%になりました。あわせて、ハイチャー中のウルト弾が敵を追跡（ホーミング）するようになりました（通常ウルトは従来どおり直進）。さらに、ウルトチャージ率が1.1から1.4になりました（ハイチャーチャージ率2.4はそのままです）。</li>
+        <li><strong>koikuのハイチャーチャージ率が2.4になりました</strong>：ノックアウト系koikuのハイチャーチャージ率が1.4から2.4になりました。その他の数値はそのままです。</li>
         <li><strong>higashisu：命中時の次攻撃短縮が0.6秒になりました</strong>：ノックアウト系higashisuの通常攻撃が命中したとき、次の攻撃までの待ち時間を短縮する量が0.9秒から0.6秒になりました。その他の数値はそのままです。</li>
         <li><strong>takahiro：大和魂中の攻撃ダメージ70%、リロード速度+25%、スキルでリロードリセット</strong>：ノックアウト系takahiroの大和魂中の通常攻撃1回のダメージが現行の70%になりました（通常大和魂は実効ATK1487.5、ハイチャー大和魂は実効ATK1785）。大和魂中はリロード速度が25%アップします。あわせて、スキル（ウルト）を使うと通常攻撃のリロード（弾）が満タンにリセットされるようになりました。</li>
         <li><strong>WKは試合開始時スキルが半分溜まった状態で開始します</strong>：ノックアウト系WKは、試合開始時にウルトゲージが半分（2.5/5）溜まった状態で始まるようになりました。復活時は従来どおりです。</li>
@@ -4431,7 +4444,7 @@ $("btn-preset-reset").onclick=function(){ if(!balanceReadOnly()){ try{localStora
 
 // ================= P2P（PeerJS） =================
 var net={ peer:null, conn:null, connected:false, isHost:false, code:"", customCode:false, timeoutTimer:null, intentionalClose:false };
-var host={ name:"ホスト", guestName:null, hostPicks:[], guestPicks:[], hostReady:false, guestReady:false, battle:null, running:false, matchMode:"normal", teamSize:2, pickMode:"simul", draft:null };
+var host={ name:"ホスト", guestName:null, hostPicks:[], guestPicks:[], hostReady:false, guestReady:false, battle:null, running:false, matchMode:"normal", teamSize:2, pickMode:"simul", draft:null, side:null };
 var guestState=null; // ゲストが受け取った最新状態
 
 function genCode(){
@@ -4513,7 +4526,7 @@ function createRoom(){
   $("home-msg").textContent="";
   cleanupPeer(); net.intentionalClose=false;
   app.mode="host"; host.name=myName("ホスト"); host.guestName=null;
-  host.hostPicks=[]; host.guestPicks=[]; host.hostReady=false; host.guestReady=false; host.battle=null; host.running=false; host.matchMode="normal"; host.teamSize=2; host.pickMode="simul"; host.draft=null;
+  host.hostPicks=[]; host.guestPicks=[]; host.hostReady=false; host.guestReady=false; host.battle=null; host.running=false; host.matchMode="normal"; host.teamSize=2; host.pickMode="simul"; host.draft=null; host.side=null;
   net.isHost=true; net.customCode=!!customCode; net.code=customCode||genCode();
   $("room-code").textContent=net.code;
   setConnBadge("接続待ち（ゲストを待っています）","");
@@ -4573,7 +4586,7 @@ function setupConn(conn, isHostSide){
     setConnBadge("接続中","ok");
     showLobbyError("");
     if(isHostSide){
-      $("lobby-msg").textContent="ゲストが接続しました。キャラを選んで準備完了を押してください。";
+      $("lobby-msg").textContent="ゲストが接続しました。まず陣営抽選をしてください。";
       syncLobby();
     } else {
       sendIntent({kind:"hello", name:myName("ゲスト")});
@@ -4589,7 +4602,7 @@ function setupConn(conn, isHostSide){
 function onDisconnected(wasHostSide){
   net.connected=false;
   setConnBadge("切断されました","ng");
-  if(app.mode==="host"){ host.running=false; host.guestName=null; host.guestReady=false; host.guestPicks=[]; host.draft=null; net.conn=null; renderLobbyHost(); showLobbyError("相手との接続が切れました。相手が再参加するのを待つか、退出してルームを作り直してください。"); if(!$("view-battle").classList.contains("hidden")){ $("turn-label").textContent="接続が切断されました"; } }
+  if(app.mode==="host"){ host.running=false; host.guestName=null; host.guestReady=false; host.guestPicks=[]; host.draft=null; host.side=null; host.hostPicks=[]; host.hostReady=false; net.conn=null; renderLobbyHost(); showLobbyError("相手との接続が切れました。相手が再参加するのを待つか、退出してルームを作り直してください。"); if(!$("view-battle").classList.contains("hidden")){ $("turn-label").textContent="接続が切断されました"; } }
   if(app.mode==="guest"){ showLobbyError("ホストとの接続が切れました。トップへ戻って参加し直してください。"); if(!$("view-battle").classList.contains("hidden")){ $("turn-label").textContent="接続が切断されました"; $("action-area").innerHTML='<div class="controls"><button class="action" onclick="leaveRoom()">トップへ戻る</button></div>'; } }
 }
 function sendIntent(obj){
@@ -4602,7 +4615,7 @@ function lobbyState(){
   return { kind:"lobby", params:params, hostName:host.name, guestName:host.guestName,
     hostPicks:host.hostPicks.slice(), guestPicks:host.guestPicks.slice(),
     hostReady:host.hostReady, guestReady:host.guestReady, connected:!!host.guestName,
-    matchMode:host.matchMode||"normal", teamSize:host.teamSize||2, pickMode:host.pickMode||"simul",
+    matchMode:host.matchMode||"normal", teamSize:host.teamSize||2, pickMode:host.pickMode||"simul", side:host.side||null,
     draft: host.draft ? { seq:host.draft.seq.slice(), idx:host.draft.idx, history:host.draft.history.slice(), done:host.draft.done } : null };
 }
 function renderMatchMode(isHostSide, mode){
@@ -4651,8 +4664,12 @@ function renderLobbyDraftInfo(){
   var hostLabel = isHostSide ? "あなた（ホスト）" : ((guestState&&guestState.hostName)||"ホスト")+"（ホスト）";
   var guestLabel = isHostSide ? (host.guestName||"ゲスト")+"（ゲスト）" : "あなた（ゲスト）";
   if(!d){
+    if(!drawDone()){
+      info.innerHTML='<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">まず陣営抽選をしてください。抽選結果を表示してからピック（キャラ選択）に進みます。順番は '+draftSeqText(currentLobbyTeamSize())+' です。</p>';
+      return;
+    }
     info.innerHTML = isHostSide
-      ? '<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">ゲストが接続したら「ピック開始」を押してください。先選・後選がランダムで決まります。順番は '+draftSeqText(currentLobbyTeamSize())+' です。</p>'
+      ? '<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">「ピック開始」を押してください。先選・後選がランダムで決まります。順番は '+draftSeqText(currentLobbyTeamSize())+' です。</p>'
       : '<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">ホストがピックを開始するのを待っています。先選・後選はランダムで決まります。順番は '+draftSeqText(currentLobbyTeamSize())+' です。</p>';
     return;
   }
@@ -4685,13 +4702,13 @@ function renderPickMode(isHostSide, mode){
     var showStart = mode==="draft" && isHostSide && !(host.draft && !host.draft.done);
     db.classList.toggle("hidden", !showStart);
     db.textContent = (host.draft && host.draft.done) ? "ピックをやり直す" : "ピック開始（先選・後選を抽選）";
-    db.disabled = !host.guestName;
+    db.disabled = !host.guestName || !host.side;
   }
   renderLobbyDraftInfo();
 }
 // ホスト：ガチバピックの開始と進行
 function startPvpDraft(){
-  if(app.mode!=="host" || !host.guestName || host.battle) return;
+  if(app.mode!=="host" || !host.guestName || host.battle || !host.side) return;
   var hostFirst = Math.random()<0.5;
   host.draft={ seq:draftSequence(clampTeamSize(host.teamSize||2), hostFirst?"host":"guest", hostFirst?"guest":"host"), idx:0, history:[], done:false };
   host.hostPicks=[]; host.guestPicks=[]; host.hostReady=false; host.guestReady=false;
@@ -4710,6 +4727,46 @@ function pvpDraftPick(role, key){
   }
   syncLobby(); return true;
 }
+// ---- 陣営抽選（先攻・後攻）：ホストが抽選してゲストへ同期し、結果表示後にキャラ選択へ進む ----
+function hostSide(){ return host.side==="B"?"B":"A"; }
+function guestSide(){ return hostSide()==="A"?"B":"A"; }
+function drawDone(){
+  if(app.mode==="host") return !!host.side;
+  if(app.mode==="guest"&&guestState) return !!guestState.side;
+  return false;
+}
+function renderDrawPanel(){
+  var title=$("draw-title"), note=$("draw-note"), btn=$("btn-draw");
+  if(!title||!note) return;
+  var isHostSide=app.mode==="host";
+  var side=isHostSide?host.side:(guestState?guestState.side:null);
+  var hName=isHostSide?host.name:((guestState&&guestState.hostName)||"ホスト");
+  var gName=isHostSide?(host.guestName||"ゲスト"):((guestState&&guestState.guestName)||myName("ゲスト"));
+  var hl=$("host-side-label"), gl=$("guest-side-label");
+  if(hl) hl.textContent=side?(side==="A"?"先攻":"後攻"):"陣営未抽選";
+  if(gl) gl.textContent=side?(side==="A"?"後攻":"先攻"):"陣営未抽選";
+  if(btn){
+    btn.classList.toggle("hidden",!isHostSide||!!side);
+    btn.disabled=!host.guestName;
+  }
+  if(!side){
+    title.textContent="陣営抽選";
+    note.textContent=isHostSide
+      ? (host.guestName?"「陣営抽選」を押すと、先攻・後攻をランダムに決めます。結果を表示してからキャラ選択に進みます。":"ゲストが接続したら、陣営（先攻・後攻）の抽選ができます。抽選結果を表示してからキャラ選択に進みます。")
+      : "ホストが陣営（先攻・後攻）を抽選するのを待っています。結果が表示されてからキャラ選択に進みます。";
+    return;
+  }
+  var firstName=side==="A"?hName:gName, secondName=side==="A"?gName:hName;
+  var myFirst=isHostSide?(side==="A"):(side==="B");
+  title.textContent="陣営抽選の結果：あなたは"+(myFirst?"先攻":"後攻")+"です";
+  note.textContent="先攻："+firstName+" ／ 後攻："+secondName+"。キャラを選んでください。";
+}
+function startDraw(){
+  if(app.mode!=="host"||!host.guestName||host.battle||host.side) return;
+  host.side=Math.random()<0.5?"A":"B";
+  host.hostPicks=[]; host.guestPicks=[]; host.hostReady=false; host.guestReady=false; host.draft=null;
+  syncLobby();
+}
 function syncLobby(){ hostSend(lobbyState()); renderLobbyHost(); }
 function renderLobbyHost(){
   $("host-name").textContent=host.name+"（あなた）";
@@ -4722,11 +4779,14 @@ function renderLobbyHost(){
   renderMatchMode(true, host.matchMode);
   renderTeamSize(true, host.teamSize);
   renderPickMode(true, host.pickMode);
+  renderDrawPanel();
   renderLobbyChars({ mine:host.hostPicks, opp:host.guestPicks, myReady:host.hostReady, canPick:true });
-  $("btn-ready").disabled = !(host.hostPicks.length===clampTeamSize(host.teamSize||2) && !host.hostReady);
+  $("btn-ready").disabled = !(host.side && host.hostPicks.length===clampTeamSize(host.teamSize||2) && !host.hostReady);
   $("btn-ready").textContent = host.hostReady?"準備完了済み":"準備完了";
   $("btn-ready").className="action"+(host.hostReady?" ready-on":"");
-  $("ready-msg").textContent = currentPickMode()==="draft"
+  $("ready-msg").textContent = !host.side
+    ? "まず「陣営抽選」を押してください。抽選結果を表示してからキャラ選択に進みます。"
+    : currentPickMode()==="draft"
     ? (host.draft&&host.draft.done ? "ピック完了。対戦を開始します…" : "ガチバ形式ピック：ホストが「ピック開始」を押すと、先選・後選がランダムで決まります。")
     : host.hostReady ? (host.guestReady?"両者準備完了。対戦を開始します…":"相手の準備完了を待っています…") : "自分の"+clampTeamSize(host.teamSize||2)+"人を選んだら「準備完了」を押してください。";
 }
@@ -4739,12 +4799,15 @@ function renderLobbyGuestWaiting(){
   renderMatchMode(false, "normal");
   renderTeamSize(false, 2);
   renderPickMode(false, "simul");
+  renderDrawPanel();
 }
 function renderLobbyGuest(){
   var s=guestState; if(!s) return;
   // ロビー情報が届いたら「ホストのロビー情報を待っています…」のままにせず、接続済みの状態文に更新する
   $("lobby-msg").textContent = (s.hostReady && s.guestReady)
     ? "両者準備完了。対戦開始を待っています…"
+    : !s.side
+    ? "ホスト「"+s.hostName+"」と接続しました。陣営抽選を待っています…"
     : "ホスト「"+s.hostName+"」と接続しました。キャラを選んで準備完了を押してください。";
   $("host-name").textContent=s.hostName+"（相手）";
   $("guest-name").textContent=(s.guestName||myName("ゲスト"))+"（あなた）";
@@ -4756,11 +4819,14 @@ function renderLobbyGuest(){
   renderMatchMode(false, s.matchMode);
   renderTeamSize(false, s.teamSize);
   renderPickMode(false, s.pickMode);
+  renderDrawPanel();
   renderLobbyChars({ mine:s.guestPicks, opp:s.hostPicks, myReady:s.guestReady, canPick:true });
-  $("btn-ready").disabled = !(s.guestPicks.length===clampTeamSize(s.teamSize) && !s.guestReady);
+  $("btn-ready").disabled = !(s.side && s.guestPicks.length===clampTeamSize(s.teamSize) && !s.guestReady);
   $("btn-ready").textContent = s.guestReady?"準備完了済み":"準備完了";
   $("btn-ready").className="action"+(s.guestReady?" ready-on":"");
-  $("ready-msg").textContent = (s.pickMode==="draft")
+  $("ready-msg").textContent = !s.side
+    ? "ホストの陣営抽選を待っています。結果が表示されてからキャラ選択に進みます。"
+    : (s.pickMode==="draft")
     ? (s.draft&&s.draft.done ? "ピック完了。対戦開始を待っています…" : "ガチバ形式ピック：順番に1人ずつ選びます。")
     : s.guestReady ? (s.hostReady?"両者準備完了。対戦開始を待っています…":"ホストの準備完了を待っています…") : "自分の"+clampTeamSize(s.teamSize)+"人を選んだら「準備完了」を押してください。";
 }
@@ -4777,6 +4843,7 @@ function renderLobbyChars(o){
     btn.setAttribute("role","button"); btn.setAttribute("tabindex","0");
     var disabled = opp || o.myReady || (!mine && o.mine.length>=currentLobbyTeamSize());
     if(draftMode) disabled = mine || opp || !myTurn;
+    if(!drawDone()) disabled = true;
     if(disabled){ btn.style.opacity=".55"; }
     btn.innerHTML='<div class="name"><span class="sel-ava" style="background:'+charColor(key)+'">'+esc(CHAR_META[key].displayName.charAt(0))+'</span>'+esc(CHAR_META[key].displayName)+'（'+esc(key)+'）</div><div class="stat">'+esc(CHAR_META[key].role)+'</div><div class="stat">HP '+p.hp+' / ATK '+p.atk+'</div><div class="stat">JST '+p.jst+' / DFD '+p.dfd+'</div><div class="stat">スキル：'+esc(CHAR_META[key].skillName)+'</div>'
       +charCardExtra(key)
@@ -4789,6 +4856,7 @@ function renderLobbyChars(o){
   });
 }
 function lobbyPick(key, isMine){
+  if(!drawDone()) return;
   if(currentPickMode()==="draft"){
     if(app.mode==="host"){ pvpDraftPick("host", key); }
     else if(app.mode==="guest"){
@@ -4811,6 +4879,7 @@ function lobbyPick(key, isMine){
     sendIntent(isMine?{kind:"unpick",key:key}:{kind:"pick",key:key});
   }
 }
+$("btn-draw").onclick=function(){ startDraw(); };
 $("btn-ready").onclick=function(){
   if(app.mode==="host"){
     if(host.hostPicks.length!==(host.teamSize||2)) return;
@@ -4869,7 +4938,7 @@ function leaveRoom(){
   statSession=null;
   cleanupPeer();
   net.customCode=false; net.code=""; net.isHost=false;
-  host.running=false; host.battle=null; guestState=null;
+  host.running=false; host.battle=null; host.side=null; guestState=null;
   app.mode="home";
   show("view-home");
 }
@@ -4880,7 +4949,7 @@ function requestRematch(){
 }
 function hostResetToLobby(){
   host.battle=null; host.running=false;
-  host.hostPicks=[]; host.guestPicks=[]; host.hostReady=false; host.guestReady=false; host.draft=null;
+  host.hostPicks=[]; host.guestPicks=[]; host.hostReady=false; host.guestReady=false; host.draft=null; host.side=null;
   show("view-lobby"); syncLobby();
 }
 
@@ -4888,26 +4957,27 @@ function hostResetToLobby(){
 function hostOnData(data){
   if(!data || data.type!=="intent") return;
   var it=data.intent||{};
-  if(it.kind==="hello"){ host.guestName=it.name||"ゲスト"; setConnBadge("接続中","ok"); $("lobby-msg").textContent="ゲスト「"+host.guestName+"」が接続しました。キャラを選んで準備完了を押してください。"; syncLobby(); return; }
+  if(it.kind==="hello"){ host.guestName=it.name||"ゲスト"; setConnBadge("接続中","ok"); $("lobby-msg").textContent="ゲスト「"+host.guestName+"」が接続しました。まず陣営抽選をしてください。"; syncLobby(); return; }
   if(it.kind==="pick"){
-    if(host.guestReady) return;
+    if(!host.side||host.guestReady) return;
     if(host.hostPicks.indexOf(it.key)>=0 || host.guestPicks.indexOf(it.key)>=0) return;
     if(host.guestPicks.length>=(host.teamSize||2)) return;
     host.guestPicks.push(it.key); syncLobby(); return;
   }
   if(it.kind==="unpick"){ host.guestPicks=host.guestPicks.filter(function(k){return k!==it.key;}); syncLobby(); return; }
   if(it.kind==="draft-pick"){ pvpDraftPick("guest", it.key); return; }
-  if(it.kind==="ready"){ if(host.guestPicks.length===(host.teamSize||2)){ host.guestReady=true; syncLobby(); maybeStartPvp(); } return; }
+  if(it.kind==="ready"){ if(host.side&&host.guestPicks.length===(host.teamSize||2)){ host.guestReady=true; syncLobby(); maybeStartPvp(); } return; }
   if(it.kind==="gadget" || it.kind==="hyper"){
     var b=host.battle;
-    if(b && b.pending && b.pending.side==="B"){
-      var gu=b.teamB.filter(function(f){return f.key===b.pending.key;})[0];
+    if(b && b.pending && b.pending.side===guestSide()){
+      var gTeam=guestSide()==="A"?b.teamA:b.teamB, hTeam=guestSide()==="A"?b.teamB:b.teamA;
+      var gu=gTeam.filter(function(f){return f.key===b.pending.key;})[0];
       if(gu){
         if(it.kind==="hyper"){ activateHyper(gu, function(m){ battleLog(b,m); }); }
         else {
           var g=it.gadget||{}, gt=null;
-          if(g.targetKey) gt=b.teamA.filter(function(e){return e.key===g.targetKey;})[0]||null;
-          performGadget(gu, b.teamB, b.teamA, {target:gt}, function(m){ battleLog(b,m); });
+          if(g.targetKey) gt=hTeam.filter(function(e){return e.key===g.targetKey;})[0]||null;
+          performGadget(gu, gTeam, hTeam, {target:gt}, function(m){ battleLog(b,m); });
         }
         syncBattle();
       }
@@ -4915,7 +4985,7 @@ function hostOnData(data){
     return;
   }
   if(it.kind==="action"){
-    if(host.battle && host.battle.pending && host.battle.pending.side==="B" && battleActionCb){
+    if(host.battle && host.battle.pending && host.battle.pending.side===guestSide() && battleActionCb){
       var a=it.action||{};
       var cb=battleActionCb; battleActionCb=null; cb({type:a.type, targetKey:a.targetKey||null, allyKey:a.allyKey||null, useHyper:!!a.useHyper});
     }
@@ -4924,22 +4994,25 @@ function hostOnData(data){
   if(it.kind==="rematch"){ if(host.battle && host.battle.finished) hostResetToLobby(); return; }
 }
 function maybeStartPvp(){
-  if(host.hostReady && host.guestReady && host.hostPicks.length===(host.teamSize||2) && host.guestPicks.length===(host.teamSize||2) && !host.battle){
+  if(host.side && host.hostReady && host.guestReady && host.hostPicks.length===(host.teamSize||2) && host.guestPicks.length===(host.teamSize||2) && !host.battle){
     startPvpBattle();
   }
 }
 function syncBattle(){
   var b=host.battle; if(!b) return;
-  var vA=viewFromBattle(b,"A",host.name,host.guestName||"ゲスト");
-  battleView=vA; renderBattle();
-  var vB=viewFromBattle(b,"B",host.guestName||"ゲスト",host.name);
-  // ゲスト視点：self=ゲスト(B), opp=ホスト(A)
-  hostSend({ kind:"battle", params:params, selfTeam:vB.selfTeam, oppTeam:vB.oppTeam, round:vB.round, logs:vB.logs,
-    pending:vB.pending, acting:vB.acting||null, result:vB.result, finished:vB.finished, selfName:vB.selfName, oppName:vB.oppName, mySide:"B", hpMult:b.hpMult||1 });
+  var vH=viewFromBattle(b,hostSide(),host.name,host.guestName||"ゲスト");
+  battleView=vH; renderBattle();
+  var vG=viewFromBattle(b,guestSide(),host.guestName||"ゲスト",host.name);
+  // ゲスト視点：self=ゲスト（抽選で決まった陣営）, opp=ホスト
+  hostSend({ kind:"battle", params:params, selfTeam:vG.selfTeam, oppTeam:vG.oppTeam, round:vG.round, logs:vG.logs,
+    pending:vG.pending, acting:vG.acting||null, result:vG.result, finished:vG.finished, selfName:vG.selfName, oppName:vG.oppName, mySide:guestSide(), hpMult:b.hpMult||1 });
 }
 function startPvpBattle(){
   statBegin("pvp");
-  host.battle=makeBattle(host.hostPicks.slice(), host.guestPicks.slice(), host.matchMode==="hp6"?6:1);
+  var picksA=hostSide()==="A"?host.hostPicks.slice():host.guestPicks.slice();
+  var picksB=hostSide()==="A"?host.guestPicks.slice():host.hostPicks.slice();
+  host.battle=makeBattle(picksA, picksB, host.matchMode==="hp6"?6:1);
+  battleLog(host.battle, "陣営抽選の結果、先攻は"+(hostSide()==="A"?host.name:(host.guestName||"ゲスト"))+"です！");
   host.running=true;
   battleFxInit=false;
   show("view-battle");
@@ -4970,7 +5043,7 @@ function guestOnData(data){
     params=s.params;
     if(!s.finished && (!statSession || statSession.counted)) statBegin("pvp");
     battleView={ selfTeam:s.selfTeam, oppTeam:s.oppTeam, round:s.round, logs:s.logs, pending:s.pending, acting:s.acting||null,
-      result:s.result, finished:s.finished, selfName:s.selfName, oppName:s.oppName, mySide:"B", hpMult:s.hpMult||1 };
+      result:s.result, finished:s.finished, selfName:s.selfName, oppName:s.oppName, mySide:s.mySide||"B", hpMult:s.hpMult||1 };
     show("view-battle");
     renderBattle();
     return;
@@ -4981,7 +5054,7 @@ function guestOnData(data){
 var _origReset=hostResetToLobby;
 hostResetToLobby=function(){
   host.battle=null; host.running=false;
-  host.hostPicks=[]; host.guestPicks=[]; host.hostReady=false; host.guestReady=false; host.draft=null;
+  host.hostPicks=[]; host.guestPicks=[]; host.hostReady=false; host.guestReady=false; host.draft=null; host.side=null;
   show("view-lobby"); syncLobby();
   hostSend({kind:"back-to-lobby"});
   syncLobby();
@@ -8648,7 +8721,7 @@ function onCanvasTap(ev){
 }
 
 /* ---------- 対人戦（フレンドバトル：ホスト権威＋スナップショット同期） ---------- */
-var cgNet={peer:null,conn:null,conns:{},isHost:false,code:"",hostDeck:null,guestDeck:null,hostName:"",guestName:"",connected:false,snapTimer:0,participants:[]};
+var cgNet={peer:null,conn:null,conns:{},isHost:false,code:"",hostDeck:null,guestDeck:null,hostName:"",guestName:"",connected:false,snapTimer:0,participants:[],drawn:false,drawList:null};
 function cgSend(obj,participantId){
   if(cgNet.isHost){
     if(participantId){ var c=cgNet.conns[participantId]; if(c) try{c.send({type:"cg",msg:obj});}catch(e){} return; }
@@ -8660,7 +8733,7 @@ function cgSend(obj,participantId){
 function cgPvpStatus(t){ var el=$("cg-pvp-status"); if(el) el.textContent=t; }
 function cgEsc(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
 function cgLobbyPayload(){
-  return {k:"cg-lobby",teamSize:cgTeamSize,
+  return {k:"cg-lobby",teamSize:cgTeamSize,drawn:!!cgNet.drawn,drawList:cgNet.drawList,
     participants:cgNet.participants.map(function(pt){ return {id:pt.id,name:pt.name,team:pt.team,deck:pt.deck,connected:pt.connected}; })};
 }
 function cgBroadcastLobby(){ if(cgNet.isHost) cgSend(cgLobbyPayload()); }
@@ -8671,7 +8744,7 @@ function cgRenderPvpDecks(){
     html+="<div class='ko-lobby-row'><span>"+(pt.team==="P"?"味方":"敵")+"：<strong>"+cgEsc(pt.name)+"</strong>"
       +(pt.id==="host"?"（ホスト）":"")+(pt.connected?"":"（切断中・CPU代行）")
       +"<br><span class='small'>"+(pt.deck?pt.deck.map(function(k){return cgEsc(cgName(k));}).join(" / "):"")+"</span></span>";
-    if(cgNet.isHost) html+='<button type="button" class="ghost" data-cgteam="'+cgEsc(pt.id)+'">'+(pt.team==="P"?"敵へ":"味方へ")+"</button>";
+    if(cgNet.isHost&&!cgNet.drawn) html+='<button type="button" class="ghost" data-cgteam="'+cgEsc(pt.id)+'">'+(pt.team==="P"?"敵へ":"味方へ")+"</button>";
     html+="</div>";
   });
   el.innerHTML=html;
@@ -8684,7 +8757,49 @@ function cgRenderPvpDecks(){
     };
   });
   var st=$("btn-cg-pvp-start");
-  if(st){ st.classList.toggle("hidden",!cgNet.isHost); st.disabled=!cgNet.isHost; }
+  if(st){ st.classList.toggle("hidden",!cgNet.isHost); st.disabled=!cgNet.isHost;
+    st.textContent=cgNet.drawn?"この陣営で対戦開始（ホスト）":(cgNet.participants.length>=2?"陣営抽選（ホスト）":"対戦開始（ホスト）"); }
+  cgRenderDrawPanel();
+}
+/* ---------- 陣営抽選：ホストが抽選して全員に同期し、結果表示後にデッキ選択（変更）へ進む ---------- */
+function cgRenderDrawPanel(){
+  var el=$("cg-draw-panel"); if(!el) return;
+  if(!cgNet.drawn||!cgNet.drawList||!cgNet.drawList.length){ el.classList.add("hidden"); el.innerHTML=""; return; }
+  var pNames=cgNet.drawList.filter(function(x){return x.team==="P";}).map(function(x){return x.name;});
+  var cNames=cgNet.drawList.filter(function(x){return x.team==="C";}).map(function(x){return x.name;});
+  el.classList.remove("hidden");
+  el.innerHTML='<span class="dturn">陣営抽選の結果</span>'
+    +'<p class="small" style="margin:4px 0 0">味方チーム：'+cgEsc(pNames.join(" / ")||"（CPU）")+'<br>敵チーム：'+cgEsc(cNames.join(" / ")||"（CPU）")+'</p>'
+    +'<p class="small" style="margin:4px 0 0">デッキを変更したい場合はデッキ編成へ戻って変更できます。'+(cgNet.isHost?"「この陣営で対戦開始」を押すと試合が始まります。":"ホストが対戦を開始するのを待っています…")+'</p>';
+}
+function cgPlayingParticipants(){ return cgNet.participants.slice(0,cgTeamSize*2); }
+function cgDrawTeams(){
+  var playing=cgPlayingParticipants();
+  var guests=playing.filter(function(pt){return pt.id!=="host";});
+  for(var i=guests.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=guests[i]; guests[i]=guests[j]; guests[j]=t; }
+  var n=playing.length;
+  var pCount=Math.floor(n/2);
+  if(n%2===1&&Math.random()<0.5) pCount++;
+  if(pCount<1) pCount=1;
+  if(pCount>cgTeamSize) pCount=cgTeamSize;
+  if(n-pCount>cgTeamSize) pCount=n-cgTeamSize;
+  playing.forEach(function(pt){ if(pt.id==="host") pt.team="P"; });
+  guests.forEach(function(pt,i){ pt.team=(i<pCount-1)?"P":"C"; });
+  cgNet.drawn=true;
+  cgNet.drawList=playing.map(function(pt){ return {id:pt.id,name:pt.name,team:pt.team}; });
+}
+function cgHostStartFlow(){
+  if(!cgNet.isHost) return;
+  var playing=cgPlayingParticipants();
+  var hasGuest=playing.some(function(pt){return pt.id!=="host"&&pt.connected;});
+  if(playing.length>=2&&hasGuest&&!cgNet.drawn){
+    cgDrawTeams();
+    cgRenderPvpDecks();
+    var payload=cgLobbyPayload(); payload.k="cg-draw"; cgSend(payload);
+    cgPvpStatus("陣営抽選が終わりました。デッキを確認・変更してから「この陣営で対戦開始」を押してください。");
+    return;
+  }
+  startCastlePvpBattle();
 }
 function sideSnap(S){
   return { elixir:Math.round(S.elixir*100)/100, hand:S.hand.map(function(c){return c?{key:c.key,hyper:!!c.hyper}:null;}), next:S.queue[0]||null,
@@ -8709,6 +8824,7 @@ function cgHostSendSnap(onlyId){
   });
 }
 function startCastlePvpBattle(){
+  cgNet.drawn=false; cgNet.drawList=null; cgRenderDrawPanel();
   cgDeckSel=cgLoadDeck();
   cgNet.participants.forEach(function(pt){ if(pt.id==="host"){ pt.deck=cgDeckSel.slice(); pt.secretCpu=cgSecretCodeMatches(); } });
   var parts=cgNet.participants.slice(0,cgTeamSize*2).map(function(pt){
@@ -8728,7 +8844,7 @@ function cgCleanupNet(){
   Object.keys(cgNet.conns||{}).forEach(function(id){ try{cgNet.conns[id].close();}catch(e){} });
   try{ if(cgNet.conn) cgNet.conn.close(); }catch(e){}
   try{ if(cgNet.peer) cgNet.peer.destroy(); }catch(e){}
-  cgNet.conn=null; cgNet.conns={}; cgNet.peer=null; cgNet.connected=false; cgNet.guestDeck=null; cgNet.participants=[];
+  cgNet.conn=null; cgNet.conns={}; cgNet.peer=null; cgNet.connected=false; cgNet.guestDeck=null; cgNet.participants=[]; cgNet.drawn=false; cgNet.drawList=null; cgRenderDrawPanel();
   cgGuest.active=false; if(cgGuest.raf) cancelAnimationFrame(cgGuest.raf);
 }
 function cgGenCode(){ var ch="abcdefghjkmnpqrstuvwxyz23456789",s=""; for(var i=0;i<6;i++) s+=ch[Math.floor(Math.random()*ch.length)]; return s; }
@@ -8771,6 +8887,7 @@ function cgHostHello(conn,m){
   var pt=cgNet.participants.filter(function(x){return x.id===id;})[0];
   var rejoin=!!pt;
   if(!pt){
+    cgNet.drawn=false; cgNet.drawList=null;
     var pCount=cgNet.participants.filter(function(x){return x.team==="P";}).length;
     var cCount=cgNet.participants.filter(function(x){return x.team==="C";}).length;
     pt={id:id,name:name,team:cCount<=pCount?"C":"P",deck:(m.deck||[]).slice(),secretCpu:!!m.secretCpu,connected:true};
@@ -8782,7 +8899,7 @@ function cgHostHello(conn,m){
   cgNet.guestDeck=pt.deck; cgNet.guestName=name;
   cgSend(cgLobbyPayload(),id); cgBroadcastLobby();
   cgRenderPvpDecks();
-  cgPvpStatus(name+" が"+(rejoin?"再参加":"参加")+"しました。配置を確認して対戦開始を押してください。");
+  cgPvpStatus(name+" が"+(rejoin?"再参加":"参加")+"しました。「陣営抽選」を押してください。");
   if(G&&G.mode==="host"&&!G.over){
     var ctrl=(G.controllers||[]).filter(function(c){return c.id===id;})[0];
     if(ctrl){
@@ -8795,6 +8912,11 @@ function cgHostHello(conn,m){
   return id;
 }
 function cgHostOnMsg(m,participantId){
+  if(m.k==="cg-deck"){
+    var dpt=cgNet.participants.filter(function(x){return x.id===participantId;})[0];
+    if(dpt&&Array.isArray(m.deck)&&m.deck.length===8){ dpt.deck=m.deck.slice(); cgRenderPvpDecks(); cgBroadcastLobby(); }
+    return;
+  }
   if(m.k==="cg-deploy"){
     if(!G||G.mode!=="host"||G.over) return;
     var ctrl=(G.controllers||[]).filter(function(c){return c.id===participantId;})[0];
@@ -8803,7 +8925,7 @@ function cgHostOnMsg(m,participantId){
     G.deployQueue.push({S:ctrl,key:m.key,x:m.x,y:m.y,at:G.t+0.2});
     return;
   }
-  if(m.k==="cg-rematch"){ if(G&&G.over) startCastlePvpBattle(); return; }
+  if(m.k==="cg-rematch"){ if(G&&G.over){ cgShow("view-castle-pvp"); cgHostStartFlow(); } return; }
   if(m.k==="cg-quit"){
     var pt=cgNet.participants.filter(function(x){return x.id===participantId;})[0];
     if(pt) pt.connected=false;
@@ -8814,15 +8936,25 @@ function cgHostOnMsg(m,participantId){
   }
 }
 function cgGuestOnMsg(m){
-  if(m.k==="cg-lobby"){
+  if(m.k==="cg-lobby"||m.k==="cg-draw"){
     cgTeamSize=m.teamSize||cgTeamSize;
     cgNet.participants=m.participants||[];
+    cgNet.drawn=!!m.drawn; cgNet.drawList=m.drawList||null;
+    if(m.k==="cg-draw"){
+      cgGuest.active=false;
+      $("cg-result").classList.add("hidden");
+      $("cg-pvp-room").classList.remove("hidden");
+      cgShow("view-castle-pvp");
+    }
     document.querySelectorAll("[data-cgsize]").forEach(function(x){ x.classList.toggle("on",+x.getAttribute("data-cgsize")===cgTeamSize); });
     cgRenderPvpDecks();
-    cgPvpStatus("接続完了。参加者と配置を確認できます。ホストが対戦を開始するのを待っています…");
+    cgPvpStatus(m.k==="cg-draw"
+      ? "陣営抽選の結果が表示されました。デッキを変更したい場合はデッキ編成へ戻って変更できます。ホストが対戦を開始するのを待っています…"
+      : "接続完了。参加者と陣営を確認できます。ホストが対戦を開始するのを待っています…");
     return;
   }
   if(m.k==="cg-start"){
+    cgNet.drawn=false; cgNet.drawList=null; cgRenderDrawPanel();
     cgGuest.active=true; cgGuest.cur=null; cgGuest.disp={}; cgGuest.sel=-1; cgGuest.over=false; cgGuest.fxList=[]; cgGuest.fxNow=0;
     cgGuest.myTeam=m.myTeam||"C"; cgGuest.secretCpu=!!m.secretCpu;
     $("cg-result").classList.add("hidden");
@@ -8924,7 +9056,7 @@ function cgJoinRoom(){
   cgNet.peer.on("error",function(err){ cgPvpStatus(err.type==="peer-unavailable"?"そのコードのルームが見つかりませんでした。":"接続エラー（"+err.type+"）"); });
 }
 /* ---------- 画面遷移・配線 ---------- */
-function cgSaveDeck(){ try{ localStorage.setItem(CG_LS,JSON.stringify(cgDeckSel)); }catch(e){} }
+function cgSaveDeck(){ try{ localStorage.setItem(CG_LS,JSON.stringify(cgDeckSel)); }catch(e){} if(!cgNet.isHost&&cgNet.connected&&cgDeckSel.length===8) cgSend({k:"cg-deck",deck:cgDeckSel.slice()}); }
 function cgStopBattle(){
   if(G){ G.over=true; if(G.raf) cancelAnimationFrame(G.raf); }
   if(cgGuest.raf) cancelAnimationFrame(cgGuest.raf);
@@ -8933,13 +9065,13 @@ function cgStopBattle(){
 $("btn-castle-home").onclick=function(){ openCastleDeck(); };
 $("btn-cg-deck-back").onclick=function(){ cgShow("view-home"); };
 $("btn-cg-deck-next").onclick=function(){ cgSaveDeck(); cgShow("view-castle-diff"); };
-$("btn-cg-to-pvp").onclick=function(){ cgSaveDeck(); cgShow("view-castle-pvp"); };
+$("btn-cg-to-pvp").onclick=function(){ cgSaveDeck(); if(cgNet.isHost){ cgNet.participants.forEach(function(pt){ if(pt.id==="host") pt.deck=cgDeckSel.slice(); }); cgRenderPvpDecks(); cgBroadcastLobby(); } cgShow("view-castle-pvp"); };
 $("btn-cg-diff-back").onclick=function(){ cgShow("view-castle-deck"); };
 document.querySelectorAll("[data-cgsize]").forEach(function(b){
   b.onclick=function(){
     cgTeamSize=+b.getAttribute("data-cgsize");
     document.querySelectorAll("[data-cgsize]").forEach(function(x){ x.classList.toggle("on",x===b); });
-    if(cgNet.isHost){ cgRenderPvpDecks(); cgBroadcastLobby(); }
+    if(cgNet.isHost){ cgNet.drawn=false; cgNet.drawList=null; cgRenderPvpDecks(); cgBroadcastLobby(); }
   };
 });
 document.querySelectorAll("[data-cgdiff]").forEach(function(b){
@@ -8953,7 +9085,7 @@ $("btn-cg-quit").onclick=function(){
 };
 $("btn-cg-rematch").onclick=function(){
   if(cgGuest.active){ cgSend({k:"cg-rematch"}); cgGuest.over=false; $("cg-result").classList.add("hidden"); return; }
-  if(G&&G.mode==="host"){ startCastlePvpBattle(); return; }
+  if(G&&G.mode==="host"){ cgShow("view-castle-pvp"); cgHostStartFlow(); return; }
   startCastleBattle();
 };
 $("btn-cg-res-diff").onclick=function(){
@@ -8963,7 +9095,7 @@ $("btn-cg-res-diff").onclick=function(){
 $("btn-cg-res-home").onclick=function(){ cgStopBattle(); cgCleanupNet(); cgShow("view-home"); };
 $("btn-cg-create").onclick=cgCreateRoom;
 $("btn-cg-join").onclick=cgJoinRoom;
-$("btn-cg-pvp-start").onclick=function(){ if(cgNet.isHost) startCastlePvpBattle(); };
+$("btn-cg-pvp-start").onclick=function(){ cgHostStartFlow(); };
 $("btn-cg-pvp-leave").onclick=function(){ cgCleanupNet(); $("cg-pvp-room").classList.add("hidden"); cgPvpStatus("退出しました。"); };
 $("btn-cg-pvp-back").onclick=function(){ cgShow("view-castle-deck"); };
 window.CG_TEST={ version:2, costs:CG_COST, loadDeck:cgLoadDeck, matchup:CG_MATCHUP, matchupVal:matchupVal,
@@ -9015,11 +9147,11 @@ var KO_CFG={
 };
 var KO_CHARS={
   takahiro:{role:"アサシン",hp:7500,atk:1600,spd:1050,dfd:1000,range:1150,width:1400,reload:1.25,atkSpd:650,bullet:2400,gadgetCd:15,charge:1.7,chargeLabel:"1.7",
-    desc:"射程1150／射幅1400。チャージ率1.7（ウルト・ハイチャー両方。ただし《大和魂モード》中は与ダメージによるチャージ獲得が半分になる）。SPD1050、通常攻撃の弾速2400（1.2倍。ハイチャー中は弾速+1200で3600）。ウルトでエイム先へ速度700/秒で突進し、突進中は軍艦大和に変身して無敵。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走する。突進先の敵に固定2000・周囲に固定1000ダメージ。突進が当たった敵には沈黙1.5秒を与える（沈黙中は移動も含めて何もできず、常時発動型のみ発動できる）。スキル（ウルト）を使うと通常攻撃のリロード（弾）が満タンにリセットされる。突進後は10秒間《大和魂モード》（実効ATK1487.5・SPD2000）になり、通常攻撃が半円攻撃（円形状攻撃：射程1150で半径＝射程×15%＝172.5、円周角＝射程×10%＝115度。即時判定で、攻撃範囲を横に払うエフェクトが出る）の2連射になる（大和魂中の通常攻撃1回のダメージは従来の70%、大和魂中はリロード速度が25%アップする）。ハイチャー中の大和魂は実効ATK1785・射程2700で半径405・円周角180度（半円、SPD2500）になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
+    desc:"射程1150／射幅1400。チャージ率1.7（ウルト・ハイチャー両方。ただし《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍）になる）。SPD1050、通常攻撃の弾速2400（1.2倍。ハイチャー中は弾速+1200で3600）。ウルトでエイム先へ速度700/秒で突進し、突進中は軍艦大和に変身して無敵。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走する。突進先の敵に固定2000・周囲に固定1000ダメージ。突進が当たった敵には沈黙1.5秒を与える（沈黙中は移動も含めて何もできず、常時発動型のみ発動できる）。スキル（ウルト）を使うと通常攻撃のリロード（弾）が満タンにリセットされる。突進後は10秒間《大和魂モード》（実効ATK1487.5・SPD2000）になり、通常攻撃が半円攻撃（円形状攻撃：射程1150で半径＝射程×15%＝172.5、円周角＝射程×10%＝115度。即時判定で、攻撃範囲を横に払うエフェクトが出る）の2連射になる（大和魂中の通常攻撃1回のダメージは従来の70%、大和魂中はリロード速度が25%アップする）。ハイチャー中の大和魂は実効ATK1785・射程2700で半径405・円周角180度（半円、SPD2500）になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
   haruki:{role:"サポート",hp:4000,atk:1100,atkMax:2000,spd:1540,dfd:1100,range:1700,width:1100,reload:1.5,atkSpd:1150,bullet:1900,gadgetCd:14,charge:1,chargeLabel:"1",
     desc:"SPD1540（-30%）／リロード速度1.2倍。通常攻撃で与えたダメージの50%分、半径75以内の味方（自身含む）を回復する。エイム中ATKが1100から最大2000まで上昇し、離すと発射。開始時シールド2000（毎秒400回復）。ウルト：半径2300以内の味方を2000回復（リロード1消費）。ガジェット（14秒・常時発動型。沈黙中でも発動できる）：後ろへ450ジャンプしHPとシールドを全回復、デバフ解除。"},
-  koiku:{role:"コントローラー",hp:5500,atk:2100,spd:1200,dfd:1000,range:1150,width:1500,reload:1.30,atkSpd:1500,bullet:1200,gadgetCd:10,pierce:true,waterWalk:true,charge:1.1,chargeHyper:1.4,chargeLabel:"ウルト1.1／ハイチャ1.4",
-    desc:"HP5500（+500）／射程1150（+50）／ATK2100／弾速1200。通常攻撃は敵と壁を貫通し（壁を貫通した場合は与ダメージ70%）、水面を渡れる。ハイチャー中は視界（カメラ表示範囲とレジェンド・ノックリアの視界半径）×1.2倍、弾速3倍（3600）、射程1.1倍（1265）になる。ウルト：エイム方向の敵は5秒間、通常攻撃とウルト（スキル）が使えなくなる（移動とガジェットは使える）。ハイチャー中のウルトは代わりに5秒間沈黙させる（移動も含めて何もできず、常時発動型のウルト／ガジェットのみ発動できる）。どちらも4秒間で合計1000の固定ダメージ（毎秒250）も与え、状態異常として解除の対象になる。ガジェット（10秒）：ハイチャーゲージ+4、SPDと弾速が4秒間15%上昇。"},
+  koiku:{role:"コントローラー",hp:5500,atk:2100,spd:1200,dfd:1000,range:1150,width:1500,reload:1.30,atkSpd:1500,bullet:1200,gadgetCd:10,pierce:true,waterWalk:true,charge:1.4,chargeHyper:2.4,chargeLabel:"ウルト1.4／ハイチャ2.4",
+    desc:"HP5500（+500）／射程1150（+50）／ATK2100／弾速1200。通常攻撃は敵と壁を貫通し（壁を貫通した場合は与ダメージ70%）、水面を渡れる。ハイチャー中は視界（カメラ表示範囲とレジェンド・ノックリアの視界半径）×1.2倍、弾速3倍（3600）、射程1.1倍（1265）になる。ウルト：エイム方向の敵は5秒間、通常攻撃とウルト（スキル）が使えなくなる（移動とガジェットは使える）。ハイチャー中のウルトは代わりに5秒間沈黙させる（移動も含めて何もできず、常時発動型のウルト／ガジェットのみ発動できる）。ハイチャー中のウルト弾は見えている敵を追跡する（通常ウルトは直進）。どちらも4秒間で合計1000の固定ダメージ（毎秒250）も与え、状態異常として解除の対象になる。ガジェット（10秒）：両ゲージ+4、SPD・弾速・攻撃速度・リロード速度が4秒間15%上昇。"},
   dragon1:{role:"タンク",hp:10000,atk:2500,atkMax:4000,spd:1200,dfd:2000,range:1301,width:1500,reload:1,atkSpd:1000,bullet:Infinity,gadgetCd:20,melee:true,circle:true,charge:1,chargeLabel:"1＋被ダメージ2000ごとに両ゲージ+1",
     desc:"HPが減るほどATK上昇（最大4000）。2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1される（累積ダメージで判定し、2000未満の端数は持ち越す。シールドで受けた分と毒ガスのダメージも数える）。HP10000。通常攻撃は半円攻撃（円形状攻撃：射程1301（1530から-15%）で半径＝射程×15%＝195.15、円周角＝射程×10%＝130.1度。即時判定で、攻撃範囲を横に払うエフェクトが出る）。ハイチャー中は射程3倍（3903）で半径585.45・円周角180度（上限・半円）になる。ウルト：射程0〜1000をエイムで調整して突進し（突進スピードは562.5/秒。ハイチャー中も突進速度-25%）、半径350以内の敵に固定2500ダメージ＋SPD10%減少（4秒）。突進後は3秒間ダメージ20%軽減（白い膜で表示）。ガジェット（20秒）：残りHPに応じて半径500以内の敵のSPDを10〜70%減少（4秒）。"},
   takahashi:{role:"アタッカー",hp:7500,atk:2000,atkMax:3100,spd:1150,spdMax:1300,dfd:1700,range:810,rangeMax:1080,width:1300,reload:1.25,atkSpd:1000,bullet:1150,gadgetCd:15,waterWalk:true,enemyPierce:true,charge:2.5,chargeLabel:"命中で両ゲージ+2.5／毎秒+1",
@@ -9032,10 +9164,10 @@ var KO_CHARS={
     desc:"SPD1440（+20%）／弾速1100（+10%）／リロード速度1.1倍。通常攻撃は敵と壁を貫通し、攻撃速度4400（2倍）。ATK1700。味方に当たるとカラオケモードではHP500回復、集中モードではSPD+500（2秒）。バフ範囲（カラオケ／集中の効果が味方に当たる範囲）は40%大きい。チャージは時間制でウルト5秒・ハイチャ20秒で満タン。ウルトでカラオケ⇔集中を切替え、カラオケ切替時は味方全員800回復、集中切替時は味方全員ATK+10%（4秒）。カラオケ中は自分のダメージ+5%、集中中は味方全員のダメージ+10%。ハイチャー中は通常攻撃ダメージ+10%、ウルトで6秒間《覚醒モード》（両モード同時）。ガジェット（15秒・常時発動型。沈黙中でも発動できる）：シールド30＋3秒間ATK+50%・SPD+20%。"},
   cota:{role:"コントローラー",hp:6500,atk:1200,spd:1300,dfd:1500,range:620,width:3000,reload:1,reloadLabel:"1（円盤が戻るまで撃てない）",atkSpd:9999,atkSpdLabel:"∞",bullet:1000,bulletLabel:"特殊（距離で変化）",gadgetCd:10,waterWalk:true,disc:true,ammoMax:1,charge:1.25,chargeLabel:"1.25",
     desc:"水面を渡れる。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってくる（壁に当たるとその時点で戻る）。円盤の速さは、エイム方向射程+20の場所（表示されない）とKotaの距離をL、円盤からKotaへの距離をSとして、行き・帰りとも速度＝(L−S)^(4/5)×10で変化する（行きは先端に近づくほど減速し、帰りはKotaに近づくほど加速する）。L−Sが21以下になると円盤は0.2秒間その場で停止してから戻る。敵には行き・停止中・帰りの各過程でそれぞれ1回ずつ（最大3回）、発射した瞬間のATKでダメージを与え、行き・帰りで当たった敵はDFD-10%（0.5秒）、停止中に当たった敵はDFD-10%（0.2秒）になる。先端当てダメージバフはない。壁に当たると停止せずその時点で戻る。円盤が戻るとすぐに撃てる。死ぬと円盤も消える。通常攻撃中でもスキル・ガジェットが使える。ウルト（エイム・ポイント型、壁貫通、射程1050・実効840）：試合開始時はウルトゲージが満タン（最初からウルトがたまる）で、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛ぶ（オートエイムは一番近い敵の場所）。蝶の間は780/秒（従来600/秒の1.3倍）で壁を貫通して移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできない。当たった敵に1500ダメージ。到達後は1秒間ATK1.7倍＋失ったHPの10%回復する。蝶状態が解除された瞬間（到達時・ハイチャー自動蝶の解除時とも）、身の回りに蝶が3匹・2秒間出現し、半径700以内の最も近い敵を1300/秒で追跡攻撃する（1匹固定300ダメージ・壁貫通）。使い始めるとウルトチャージは0になる。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（ダメージ50%）を投げる。ハイチャー中のウルトは蝶の移動速度が従来の1000/秒の2倍（2000/秒）になり、その間はダメージを受けない（無敵）。到達後1.5秒間、与えたダメージの50%を回復する。ハイチャー中の蝶状態でも紫の炎と紫の蝶のエフェクトが表示される。ハイチャーによる自動蝶の移動速度は従来の1/3（500/秒）のまま。ガジェット（10秒）：シールド1000。特殊スキル：倒されるとその場所に花を1つ残し、花は3秒後に爆発して半径260以内の敵に固定1500ダメージを与える（花へのダッシュ回収はなし）。"},
-  okzk:{role:"アタッカー",hp:5600,atk:1850,spd:1050,dfd:1000,range:1000,width:2200,reload:1.25,atkSpd:1100,bullet:1200,gadgetCd:18,charge:1.25,chargeLabel:"1.25",
-    desc:"射程1000／射幅2200（+10%）／SPD1050（+5%）。通常攻撃を受けた敵は8秒間魅了状態になり、自分（と彼女）は魅了状態の敵へのダメージ+20%。魅了中の相手はSPD-10%で、魅了状態の相手にダメージを与えると相手の現HPの10%を追加ダメージとして与え、その相手のHPが15%以下なら即死させる。ウルト（非エイム型）：彼女を隣に召喚する（永久・1人だけ・NPCが自動で戦う。ラウンドをまたいで残り、試合終了時に消える。倒された場合は再召喚が必要）。彼女がいる時に使うと、自分と彼女の失ったHPの30%をそれぞれ回復し、リロードを全回復する。彼女はHP5600／ATK1700／SPD1155／DFD1000／射程1000／射幅2200／攻撃速度1080／弾速1200で、通常攻撃で敵を8秒魅了し、魅了状態の敵へのダメージ+20%＋現HP10%の追加ダメージ＋HP15%以下で即死（魅了中は相手SPD-10%）。OKZKと彼女の距離が1250未満の間、二人のATKは共に25%上昇する。彼女がいる時に倒されると、彼女が身代わりに死に、自分は彼女がいた場所にHP50%で復活する。ハイチャー中は自分あるいは彼女の通常攻撃が当たった敵が0.5秒沈黙し、ウルトで自分と彼女のSPDが2倍になる（ハイチャー中）。ガジェット（18秒）：SPD15%上昇（4秒）。彼女がいる場合は彼女を自分の近くへ引き寄せ、半径100以内の敵を2秒沈黙させる。"},
-  okzk_gf:{role:"彼女（NPC）",hp:5600,atk:1700,spd:1155,dfd:1000,range:1000,width:2200,reload:1.25,atkSpd:1080,bullet:1200,gadgetCd:9999,charge:0,chargeLabel:"なし",
-    desc:"OKZKのウルトで召喚される彼女（NPC）。射程1000／射幅2200／SPD1155。"},
+  okzk:{role:"アタッカー",hp:5600,atk:1850,spd:1050,dfd:1000,range:1000,width:2640,reload:1.25,atkSpd:1100,bullet:1200,gadgetCd:18,charge:1.25,chargeLabel:"1.25",
+    desc:"射程1000／射幅2640／SPD1050（+5%）。通常攻撃を受けた敵は8秒間魅了状態になり、自分（と彼女）は魅了状態の敵へのダメージ+20%。魅了中の相手はSPD-10%で、魅了状態の相手にダメージを与えると相手の現HPの10%を追加ダメージとして与え、その相手のHPが15%以下なら即死させる。ウルト（非エイム型）：彼女を隣に召喚する（永久・1人だけ・NPCが自動で戦う。ラウンドをまたいで残り、試合終了時に消える。倒された場合は再召喚が必要）。彼女がいる時に使うと、自分と彼女の失ったHPの30%をそれぞれ回復し、リロードを全回復する。彼女はHP5600／ATK1700／SPD1155／DFD1000／射程1000／射幅2640／攻撃速度1080／弾速1200で、通常攻撃で敵を8秒魅了し、魅了状態の敵へのダメージ+20%＋現HP10%の追加ダメージ＋HP15%以下で即死（魅了中は相手SPD-10%）。OKZKと彼女の距離が1250未満の間、二人のATKは共に25%上昇する。彼女がいる時に倒されると、彼女が身代わりに死に、自分は彼女がいた場所にHP50%で復活する。ハイチャー中は自分あるいは彼女の通常攻撃が当たった敵が0.5秒沈黙し、ウルトで自分と彼女のSPDが2倍になる（ハイチャー中）。ガジェット（18秒）：SPD15%上昇（4秒）。彼女がいる場合は彼女を自分の近くへ引き寄せ、半径100以内の敵を2秒沈黙させる。"},
+  okzk_gf:{role:"彼女（NPC）",hp:5600,atk:1700,spd:1155,dfd:1000,range:1000,width:2640,reload:1.25,atkSpd:1080,bullet:1200,gadgetCd:9999,charge:0,chargeLabel:"なし",
+    desc:"OKZKのウルトで召喚される彼女（NPC）。射程1000／射幅2640／SPD1155。"},
   kochi:{role:"コントローラー",hp:6600,atk:2300,spd:1250,dfd:1200,range:950,width:1700,reload:1.25,atkSpd:1200,bullet:1600,gadgetCd:20,waterWalk:true,charge:2.5,chargeLabel:"2.5",
     desc:"水面を渡れる。ウルト（非エイム型）：盾兵・弓兵・剣兵・暗報者のうちランダムに一体を身近に呼ぶ（CPU操作・アイコンは通常より30%小さい）。影の兵士は敵からは見えず、攻撃した瞬間だけ姿が見える。兵士から攻撃を受けた敵は4秒間スキル（ウルト）を使えない。盾兵はHP4800（-20%）で通常攻撃できないが盾を向けた方向から来る長方形判定の攻撃をすべて無効化して弾を打ち消し、Kochiのダメージの60%を身代わりする。弓兵は射程2250・弾速1800（各-10%）・ATK1600（-20%）で壁を貫通し半径500以内の草むらが見える。剣兵は半円状攻撃（射程1350・半径202.5・中心角135度）で当たった相手を10ノックバックする。暗報者は半円状攻撃で半径200以内に敵がいない時透明になり、1回ダメージを与えたら死ぬ。ハイチャー中は通常攻撃でダメージを与えると0.5秒間透明になり、ウルトで兵隊を4人とも呼び出す。ガジェット（20秒）：信号機を設置し、その半径300以内の敵は5秒間スキル（ウルト）を使うことができない。レジェンド・ノックリアでは影の兵士はウルトを繰り返すと増えていき、最大6体まで（上限時はウルトを消費しない）。"},
   kochi_shield:{role:"盾兵（NPC）",hp:4800,atk:0,spd:900,dfd:10000,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,
@@ -9100,7 +9232,7 @@ function koUltRange(key){ return KO_ULT_AIM[key]?KO_ULT_AIM[key].range*0.8:2300;
 var KO_ULT_DESC={
  takahiro:"ウルト：エイム先へ速度700/秒で突進（軍艦大和で無敵・壁バウンド）。突進先の敵に固定2000・周囲に固定1000、沈黙1.5秒。突進後10秒《大和魂モード》（大和魂中の通常攻撃ダメージは70%、リロード速度+25%）。スキルを使うとリロード（弾）が満タンにリセットされる。",
  haruki:"ウルト：半径2300以内の味方を2000回復（リロード1消費）。ハイチャー中は失ったHPの30%も追加回復し、超過分はシールド。",
- koiku:"ウルト：エイム方向の敵は5秒間、通常攻撃とウルトが使えなくなる（移動・ガジェットは可）。ハイチャー中は代わりに5秒沈黙（移動も不可。常時発動型のみ発動できる）。どちらも4秒間で合計1000の固定ダメージ（毎秒250）も与え、状態異常として解除できる。",
+ koiku:"ウルト：エイム方向の敵は5秒間、通常攻撃とウルトが使えなくなる（移動・ガジェットは可）。ハイチャー中は代わりに5秒沈黙（移動も不可。常時発動型のみ発動できる）で、ウルト弾が見えている敵を追跡する（通常ウルトは直進）。どちらも4秒間で合計1000の固定ダメージ（毎秒250）も与え、状態異常として解除できる。",
  dragon1:"ウルト：エイム距離へ突進し（突進速度-25%）、半径350以内の敵に固定2500ダメージ＋SPD-10%（4秒）。突進後3秒間ダメージ20%軽減（白い膜）。ハイチャー中は発動時に半径500の敵を沈黙。",
  takahashi:"ウルト：ステージ+1（ハイチャー中+3）＋半径200以内（ハイチャー中は半径400以内）へテレポート。テレポート前と後がうすい太い線でつながる（味方は水色・敵はピンク色）。発動後1.2秒間、攻撃速度×2.1・弾速×1.2。ステージごとにATK+220・SPD+30・射程+54。",
  koshii:"ウルト（常時発動型。沈黙中でも発動できる）：シールド4800＋半径200の敵を200吹き飛ばし＋SPD+25%（4秒）＋状態異常解除。ハイチャー中は吹き飛ばした敵に固定3000。",
@@ -9121,7 +9253,7 @@ var KO_ULT_DESC={
 var KO_GADGET_DESC={
  takahiro:"ガジェット（15秒）：シールド1200＋状態異常解除＋SPD+10%。",
  haruki:"ガジェット（14秒・常時発動型。沈黙中でも発動できる）：後ろへ450ジャンプしHP・シールド全回復＋デバフ解除。",
- koiku:"ガジェット（10秒）：ハイチャーゲージ+4、SPDと弾速+15%（4秒）。",
+ koiku:"ガジェット（10秒）：両ゲージ+4、SPD・弾速・攻撃速度・リロード速度+15%（4秒）。",
  dragon1:"ガジェット（20秒）：残りHPに応じて半径500以内の敵のSPDを10〜70%低下（4秒）。",
  takahashi:"ガジェット（15秒）：HP1500回復。",
  koshii:"ガジェット（9秒）：地雷設置（相手には見えず味方にだけ見える。起爆の点滅も相手には見えない）。敵が半径50に入ると1秒後に爆発し半径200に固定1500＋SPD-40%（3秒）。地雷でダメージを受けた敵は4秒間受けるダメージ+30%。自分の弾が自分の地雷に触れるたび弾速+5%・地雷の爆発ダメージ+10%（最大+400%）。",
@@ -9145,7 +9277,7 @@ function koGadgetDesc(k){ return KO_GADGET_DESC[k]||(KO_CHARS[k]&&KO_CHARS[k].ga
 var KO_BRIEF_SHORT={
   takahiro:{ult:"軍艦大和で無敵突進→10秒《大和魂モード》で半円2連射",gadget:"シールド1200＋状態異常解除＋SPD+10%"},
   haruki:{ult:"半径2300の味方を2000回復",gadget:"後ろへ跳んでHP・シールド全回復"},
-  koiku:{ult:"敵は5秒間、通常攻撃とウルトが使えない（ハイチャーは沈黙）",gadget:"ハイチャーゲージ+4、SPDと弾速+15%"},
+  koiku:{ult:"敵は5秒間、通常攻撃とウルトが使えない（ハイチャーは沈黙＋ウルト弾が敵を追跡）",gadget:"両ゲージ+4、SPD・弾速・攻撃速度・リロード速度+15%（4秒）"},
   dragon1:{ult:"突進して半径350に固定2500、後3秒ダメージ20%軽減",gadget:"半径500の敵を鈍足（残りHPで10〜70%）"},
   takahashi:{ult:"ステージ+1＋テレポート（発動後1.2秒、攻撃速度×2.1・弾速×1.2）",gadget:"HP1500回復"},
   koshii:{ult:"シールド4800＋吹き飛ばし＋SPD+25%＋状態異常解除",gadget:"見えない地雷を設置"},
@@ -10041,6 +10173,7 @@ function koStats(u){
     } }
   if(u.key==="minagawa"&&KO.deathSeas&&KO.deathSeas.some(function(z){ return z.ownerId===u.id; })) s.dfd*=2.5; // 死の海展開中：自身のDFD2.5倍
   if(KO.t<u.bulletBuffUntil&&isFinite(s.bullet)) s.bullet*=1+u.bulletBuffPct/100;
+  if(u.key==="koiku"&&KO.t<(u.koikuGadgetUntil||0)){ s.atkSpd*=1.15; s.reload*=1.15; } // ガジェット：4秒間、攻撃速度・リロード速度+15%（SPD・弾速+15%と同じ割合）
   s.pierce=s.wallPierce; // 旧参照互換（壁貫通）
   return s;
 }
@@ -10163,7 +10296,7 @@ function chargeGauges(src,dmg,target,multExtra){
   // キャラ以外（ミニオン・建造物・ジャングルモンスター・彼女・兵隊など）へは1/7
   var mult=1;
   if(KO&&KO.gameMode==="legend"&&target) mult=koIsHero(target)?1/2:1/7;
-  if(src.key==="takahiro"&&KO.t<src.yamatoUntil) mult*=0.5; // 《大和魂モード》中は与ダメージによるチャージ獲得が半分（ウルト・ハイチャー両方。レジェンダリア倍率とも重なる）
+  if(src.key==="takahiro"&&KO.t<src.yamatoUntil) mult*=0.325; // 《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍。ウルト・ハイチャー両方。レジェンダリア倍率とも重なる）
   if(src.key==="takahashi"){ // 1発当てると両ゲージ+2.5（ダメージ量によらない。レジェンダリアの倍率もかかる）
     src.ult=clamp(src.ult+2.5*mult*(multExtra!=null?multExtra:1),0,KO_CFG.ultMax);
     src.hyperGauge=clamp(src.hyperGauge+2.5*mult*(multExtra!=null?multExtra:1),0,KO_CFG.hyperMax);
@@ -10992,9 +11125,12 @@ function tryUlt(u,input){
     koLog(koName(u.key)+" のウルト回復！");
     addFloat(u.x,u.y-92,"回復","#69f0ae");
   } else if(u.key==="koiku"){
+    // ハイチャー中のウルト弾は見えている敵を追跡する（通常ウルトは直進）。追跡対象はオートエイムと同じく見えている敵のみ（草むら・透明中の敵は追跡しない）
+    var koikuUltTgt=hyper?autoAimTarget(u,1200*0.8+160):null;
     KO.projectiles.push({id:KO.uidC++,x:u.x+Math.cos(angle)*(u.r+8),y:u.y+Math.sin(angle)*(u.r+8),
       vx:Math.cos(angle)*1000,vy:Math.sin(angle)*1000,team:u.team,ownerId:u.id,atk:0,
       rangeLeft:1200*0.8,travelled:0,wallPierce:true,enemyPierce:true,kind:"koiku-ult",hyper:hyper,
+      homing:hyper?3.6:0,targetId:koikuUltTgt?koikuUltTgt.u.id:0,
       hitR0:rectHalfWidth({width:1000}),hitRGrow:0,hitIds:{},allyHitIds:{},bounces:0});
     koLog(koName(u.key)+(hyper?" のハイチャウルト沈黙！":" のウルト！ 攻撃・スキル不可"));
   } else if(u.key==="dragon1"){
@@ -11316,9 +11452,11 @@ function tryGadget(u,input){
     u.hp=u.maxHp; u.harukiShield=2000; cleanse(u);
     addFloat(u.x,u.y-92,"全回復ジャンプ","#69f0ae");
   } else if(u.key==="koiku"){
+    u.ult=clamp(u.ult+4,0,KO_CFG.ultMax);
     u.hyperGauge=clamp(u.hyperGauge+4,0,KO_CFG.hyperMax);
     u.spdBuffPct=Math.max(u.spdBuffPct,15); u.spdBuffUntil=KO.t+4;
     u.bulletBuffPct=15; u.bulletBuffUntil=KO.t+4;
+    u.koikuGadgetUntil=KO.t+4; // 4秒間、攻撃速度・リロード速度も+15%（koStats側）
     addFloat(u.x,u.y-92,"チャージ+4","#e879f9");
   } else if(u.key==="dragon1"){
     var pct=10+60*(1-clamp(u.hp/u.maxHp,0,1));
@@ -15382,7 +15520,7 @@ function stepProjectiles(dt){
     while(remain>0&&!dead){
       if(p.homing&&p.targetId){
         var ht=unitById(p.targetId);
-        if(ht&&ht.alive&&ht.team!==p.team){
+        if(ht&&ht.alive&&ht.team!==p.team&&!(p.kind==="koiku-ult"&&!koVisibleTo(ht,p.team))){ // koikuハイチャウルトは見えなくなった敵（草むら・透明）は追跡しない
           var curA=Math.atan2(p.vy,p.vx), wantA=Math.atan2(ht.y-p.y,ht.x-p.x);
           var turn=clamp(angDiff(wantA,curA),-p.homing*dt,p.homing*dt);
           var na=curA+turn; p.vx=Math.cos(na)*speed; p.vy=Math.sin(na)*speed;
@@ -18546,7 +18684,7 @@ function koSetupInput(){
 
 /* ---------- フレンドバトル（ホスト権威） ---------- */
 var koNet={peer:null,conn:null,conns:{},participants:[],isHost:false,code:"",connected:false,
-  guestChar:null,guestName:"",hostChar:null,hostName:"",size:3,guestSecretCpu:false,draftPicks:null};
+  guestChar:null,guestName:"",hostChar:null,hostName:"",size:3,guestSecretCpu:false,draftPicks:null,drawn:false,drawList:null};
 var koGuest={active:false,cur:null,recvAt:0,disp:{},myId:0,myTeam:1};
 function koSend(obj,participantId){
   if(koNet.isHost){
@@ -18559,7 +18697,7 @@ function koSend(obj,participantId){
 function koPvpStatus(t){ var el=$("ko-pvp-status"); if(el) el.textContent=t; }
 function koLobbyPayload(){
   return {k:"ko-lobby",hostName:koNet.hostName,hostChar:koNet.hostChar,size:koNet.size,
-    gameMode:koSel.gameMode,pick:koSel.pick,
+    gameMode:koSel.gameMode,pick:koSel.pick,drawn:!!koNet.drawn,drawList:koNet.drawList,
     participants:(koNet.participants||[]).map(function(pt){ return {id:pt.id,name:pt.name,char:pt.char,team:pt.team,slot:pt.slot||0,connected:pt.connected!==false}; }),
     draft:koDraft?{idx:koDraft.idx,picks:koDraft.picks,seq:koDraft.seq}:null};
 }
@@ -18575,7 +18713,7 @@ function koRenderPvpInfo(){
     var teamLabel=koSel.gameMode==="royale"?("参加順"+(i+1)):(pt.team===0?"味方チーム":"敵チーム");
     row.innerHTML='<span class="who">'+koEsc(pt.name)+(pt.id==="host"?"（ホスト）":"")+'</span>'
       +'<span>'+koEsc(koName(pt.char))+'</span><span class="small">'+teamLabel+(pt.connected===false?"・切断中（CPU代行）":"")+'</span>';
-    if(koNet.isHost&&pt.id!=="host"&&koSel.gameMode!=="royale"){
+    if(koNet.isHost&&!koNet.drawn&&pt.id!=="host"&&koSel.gameMode!=="royale"){
       [0,1].forEach(function(team){
         var b=document.createElement("button"); b.type="button"; b.textContent=team===0?"味方へ":"敵へ";
         if(pt.team===team) b.className="on";
@@ -18583,7 +18721,7 @@ function koRenderPvpInfo(){
         row.appendChild(b);
       });
     }
-    if(koNet.isHost&&koSel.gameMode==="royale"&&i>0){
+    if(koNet.isHost&&!koNet.drawn&&koSel.gameMode==="royale"&&i>0){
       var up=document.createElement("button"); up.type="button"; up.textContent="順番を上げる";
       up.onclick=function(){
         var arr=koNet.participants, t=arr[i-1]; arr[i-1]=arr[i]; arr[i]=t;
@@ -18594,7 +18732,65 @@ function koRenderPvpInfo(){
     }
     list.appendChild(row);
   });
+  var st=$("btn-ko-pvp-start");
+  if(st&&koNet.isHost) st.textContent=koNet.drawn?"この陣営で対戦開始（ホスト）":((koNet.participants||[]).length>=2?"陣営抽選（ホスト）":"対戦開始（ホスト）");
+  koRenderDrawPanel();
   if(koDraft) koDraftInfo();
+}
+/* ---------- 陣営抽選：ホストが抽選して全員に同期し、結果表示後にキャラ選択へ進む ---------- */
+function koRenderDrawPanel(){
+  var el=$("ko-draw-panel"); if(!el) return;
+  if(!koNet.drawn||!koNet.drawList||!koNet.drawList.length){ el.classList.add("hidden"); el.innerHTML=""; return; }
+  var html='<span class="dturn">陣営抽選の結果</span>';
+  if(koSel.gameMode==="royale"){
+    html+='<p class="small" style="margin:4px 0 0">'+koNet.drawList.map(function(x,i){ return "参加順"+(i+1)+"："+koEsc(x.name); }).join("<br>")+'</p>';
+  } else {
+    var t0=koNet.drawList.filter(function(x){return x.team===0;}).map(function(x){return x.name;});
+    var t1=koNet.drawList.filter(function(x){return x.team===1;}).map(function(x){return x.name;});
+    html+='<p class="small" style="margin:4px 0 0">味方チーム：'+koEsc(t0.join(" / ")||"（CPU）")+'<br>敵チーム：'+koEsc(t1.join(" / ")||"（CPU）")+'</p>';
+  }
+  html+='<p class="small" style="margin:4px 0 0">'
+    +(koSel.pick==="draft"?"次にガチバ式ピックでキャラを選びます。":"キャラを選んでください（変更できます）。")
+    +(koNet.isHost?"「この陣営で対戦開始」を押すと"+(koSel.pick==="draft"?"ピックが始まります。":"試合が始まります。"):"ホストが対戦を開始するのを待っています…")
+    +'</p>';
+  el.classList.remove("hidden"); el.innerHTML=html;
+}
+function koPlayingParticipants(){
+  var cap=koSel.gameMode==="royale"?8:koModeSize()*2;
+  return (koNet.participants||[]).slice(0,cap);
+}
+function koDrawTeams(){
+  var playing=koPlayingParticipants();
+  var shuffled=playing.slice();
+  for(var i=shuffled.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=shuffled[i]; shuffled[i]=shuffled[j]; shuffled[j]=t; }
+  if(koSel.gameMode==="royale"){
+    shuffled.forEach(function(pt,i){ pt.team=i; });
+  } else {
+    var n=shuffled.length, size=koModeSize();
+    var t0=Math.floor(n/2);
+    if(n%2===1&&Math.random()<0.5) t0++;
+    if(t0>size) t0=size;
+    if(n-t0>size) t0=n-size;
+    shuffled.forEach(function(pt,i){ pt.team=i<t0?0:1; });
+  }
+  koNet.participants=shuffled.concat((koNet.participants||[]).slice(playing.length));
+  koNet.drawn=true;
+  koNet.drawList=shuffled.map(function(pt){ return {id:pt.id,name:pt.name,team:pt.team}; });
+}
+function koHostStartFlow(){
+  if(!koNet.isHost) return;
+  if(koSel.gameMode==="training"){ startHostMatch(koNet.draftPicks); return; }
+  var playing=koPlayingParticipants();
+  var hasGuest=playing.some(function(pt){return pt.id!=="host"&&pt.connected!==false;});
+  if(playing.length>=2&&hasGuest&&!koNet.drawn){
+    koDrawTeams();
+    koShow("view-ko-setup");
+    koRenderPvpInfo();
+    var payload=koLobbyPayload(); payload.k="ko-draw"; koSend(payload);
+    koPvpStatus("陣営抽選が終わりました。"+(koSel.pick==="draft"?"「この陣営で対戦開始」を押すとガチバ式ピックが始まります。":"キャラを選んでから「この陣営で対戦開始」を押してください。"));
+    return;
+  }
+  startHostMatch((koSel.pick==="draft"&&hasGuest)?null:koNet.draftPicks);
 }
 function koCleanupNet(){
   try{ if(koNet.conn) koNet.conn.close(); }catch(e){}
@@ -18602,6 +18798,7 @@ function koCleanupNet(){
   try{ if(koNet.peer) koNet.peer.destroy(); }catch(e){}
   koNet.conn=null; koNet.conns={}; koNet.peer=null; koNet.connected=false;
   koNet.guestChar=null; koNet.guestSecretCpu=false; koNet.participants=[]; koNet.draftPicks=null;
+  koNet.drawn=false; koNet.drawList=null; koRenderDrawPanel();
   koGuest.active=false; koGuest.cur=null; koGuest.disp={};
   koDraft=null;
 }
@@ -18658,6 +18855,7 @@ function koHostHello(conn,m){
   koNet.participants.forEach(function(x){ if(x.id===id) pt=x; });
   var isReconnect=!!pt;
   if(!pt){
+    koNet.drawn=false; koNet.drawList=null;
     // 配置：人数の少ないチームへ（バトロワは参加順）
     var team;
     if(koSel.gameMode==="royale") team=koNet.participants.length;
@@ -18673,7 +18871,7 @@ function koHostHello(conn,m){
     koNet.participants.push(pt);
   } else {
     pt.connected=true; pt.secretCpu=!!m.secretCpu;
-    if(!(KO&&KO.mode==="host")) pt.char=KO_CHARS[m.char]?m.char:pt.char;
+    if(!(KO&&KO.mode==="host"&&!KO.over)) pt.char=KO_CHARS[m.char]?m.char:pt.char;
   }
   koNet.conns[id]=conn;
   koNet.guestChar=pt.char; koNet.guestName=name; koNet.guestSecretCpu=pt.secretCpu;
@@ -18681,7 +18879,7 @@ function koHostHello(conn,m){
   koBroadcastLobby();
   koRenderPvpInfo();
   var st=$("btn-ko-pvp-start"); if(st){ st.classList.remove("hidden"); st.disabled=false; }
-  if(KO&&KO.mode==="host"&&isReconnect){
+  if(KO&&KO.mode==="host"&&!KO.over&&isReconnect){
     // 離脱していた参加者が戻ってきた：CPU代行から本人操作へ
     var unit=null;
     KO.units.forEach(function(u){ if(u.participantId===id){ unit=u; u.disconnected=false; } });
@@ -18693,7 +18891,7 @@ function koHostHello(conn,m){
       return id;
     }
   }
-  koPvpStatus("「"+name+"」が参加しました。配置を確認して対戦開始を押してください。");
+  koPvpStatus("「"+name+"」が参加しました。「陣営抽選」を押してください。");
   return id;
 }
 function koHostOnMsg(m,participantId){
@@ -18722,7 +18920,7 @@ function koHostOnMsg(m,participantId){
     if(cur&&koDraftWho(cur)===participantId) koDraftPick(m.char,false);
     return;
   }
-  if(m.k==="ko-rematch"){ if(KO&&KO.over) startHostMatch(koNet.draftPicks); return; }
+  if(m.k==="ko-rematch"){ if(KO&&KO.over) koHostStartFlow(); return; }
   if(m.k==="ko-quit"){
     var pt=null;
     koNet.participants.forEach(function(x){ if(x.id===participantId) pt=x; });
@@ -18741,13 +18939,29 @@ function koGuestOnMsg(m){
     if(m.gameMode&&KO_MODES[m.gameMode]) koSel.gameMode=m.gameMode;
     if(m.pick) koSel.pick=m.pick;
     koNet.participants=m.participants||[];
+    koNet.drawn=!!m.drawn; koNet.drawList=m.drawList||null;
     if(m.draft){ koDraft={seq:m.draft.seq,idx:m.draft.idx,picks:m.draft.picks,onDone:null}; $("ko-draft").classList.remove("hidden"); }
     else if(koDraft&&!koGuest.active){ /* ピック完了後は開始待ち */ }
     koSyncModeUi(); koRenderPvpInfo(); koDraftInfo();
-    koPvpStatus("接続完了。ホストが対戦を開始するのを待っています…（配置はロビーで確認できます）");
+    koPvpStatus("接続完了。ホストが対戦を開始するのを待っています…（陣営はロビーで確認できます）");
+    return;
+  }
+  if(m.k==="ko-draw"){
+    koNet.hostName=m.hostName||"ホスト"; koNet.hostChar=m.hostChar; koNet.size=m.size||3;
+    if(m.gameMode&&KO_MODES[m.gameMode]) koSel.gameMode=m.gameMode;
+    if(m.pick) koSel.pick=m.pick;
+    koNet.participants=m.participants||[];
+    koNet.drawn=!!m.drawn; koNet.drawList=m.drawList||null;
+    koGuest.active=false;
+    var res=$("ko-result"); if(res) res.classList.add("hidden");
+    $("ko-pvp-room").classList.remove("hidden");
+    koShow("view-ko-setup");
+    koSyncModeUi(); koRenderPvpInfo();
+    koPvpStatus("陣営抽選の結果が表示されました。"+(koSel.pick==="draft"?"次にガチバ式ピックでキャラを選びます。":"キャラを選んでください。")+"ホストが対戦を開始するのを待っています…");
     return;
   }
   if(m.k==="ko-start"){
+    koNet.drawn=false; koNet.drawList=null; koRenderDrawPanel();
     KO=null;
     koSecretCpu=!!m.secretCpu;
     if(m.gameMode) koApplyModeMap(m.gameMode);
@@ -18778,6 +18992,7 @@ function startHostMatch(draftPicks){
     koBroadcastLobby();
     return;
   }
+  koNet.drawn=false; koNet.drawList=null; koRenderDrawPanel();
   koSecretCpu=koSecretCodeMatches();
   // ホスト参加者を更新
   var host=koNet.participants.filter(function(x){return x.id==="host";})[0];
@@ -18911,7 +19126,7 @@ function koCreateRoom(){
   $("ko-pvp-room").classList.remove("hidden");
   var st=$("btn-ko-pvp-start"); st.classList.remove("hidden"); st.disabled=false;
   koRenderPvpInfo();
-  koPvpStatus("ルームを作成しました。このコードを相手に伝えてください（参加者はロビーで配置変更できます）。");
+  koPvpStatus("ルームを作成しました。このコードを相手に伝えてください（試合開始前に陣営抽選を行います）。");
   koNet.peer=new Peer("tegaki-knockout-"+code,ICE);
   koNet.peer.on("connection",function(conn){ koSetupConn(conn,true); });
   koNet.peer.on("error",function(err){ koPvpStatus("接続エラー（"+err.type+"）。コードが使用中の場合は別のコードにしてください。"); });
@@ -19018,26 +19233,26 @@ function koInit(){
     b.onclick=function(){
       koSel.size=+b.getAttribute("data-kosize");
       document.querySelectorAll("[data-kosize]").forEach(function(x){ x.classList.toggle("on",x===b); });
-      if(koNet.isHost){ koNet.size=koModeSize(); koRenderPvpInfo(); koBroadcastLobby(); }
+      if(koNet.isHost){ koNet.size=koModeSize(); koNet.drawn=false; koNet.drawList=null; koRenderPvpInfo(); koBroadcastLobby(); }
     };
   });
   document.querySelectorAll("[data-komode]").forEach(function(b){
     b.onclick=function(){
       koSel.gameMode=b.getAttribute("data-komode");
       koSyncModeUi();
-      if(koNet.isHost){ koNet.size=koModeSize(); koRenderPvpInfo(); koBroadcastLobby(); }
+      if(koNet.isHost){ koNet.size=koModeSize(); koNet.drawn=false; koNet.drawList=null; koRenderPvpInfo(); koBroadcastLobby(); }
     };
   });
   document.querySelectorAll("[data-kopick]").forEach(function(b){
     b.onclick=function(){
       koSel.pick=b.getAttribute("data-kopick");
       koSyncModeUi();
-      if(koNet.isHost) koBroadcastLobby();
+      if(koNet.isHost){ koNet.drawn=false; koNet.drawList=null; koRenderPvpInfo(); koBroadcastLobby(); }
     };
   });
   var draftBtn=$("btn-ko-draft-start");
   if(draftBtn) draftBtn.onclick=function(){
-    if(koNet.isHost){ startHostMatch(); return; }
+    if(koNet.isHost){ koHostStartFlow(); return; }
     if(koNet.connected){ koPvpStatus("ガチバ式ピックはホストが開始します。"); return; }
     koCleanupNet();
     koStartDraft(function(picks){ startCpuMatch(picks); });
@@ -19062,7 +19277,7 @@ function koInit(){
   $("btn-ko-setup-back").onclick=function(){ koCleanupNet(); koShow("view-home"); };
   $("btn-ko-create").onclick=koCreateRoom;
   $("btn-ko-join").onclick=koJoinRoom;
-  $("btn-ko-pvp-start").onclick=function(){ if(koNet.isHost) startHostMatch(koNet.draftPicks); };
+  $("btn-ko-pvp-start").onclick=function(){ koHostStartFlow(); };
   $("btn-ko-pvp-leave").onclick=function(){
     koCleanupNet(); $("ko-pvp-room").classList.add("hidden"); koPvpStatus("退出しました。");
   };
@@ -19071,7 +19286,7 @@ function koInit(){
   $("btn-ko-legend-board-close").onclick=function(ev){ koSetLegendBoard(false); ev.currentTarget.blur(); };
   $("btn-ko-rematch").onclick=function(){
     if(koGuest.active){ koSend({k:"ko-rematch"}); var rb=$("btn-ko-rematch"); rb.disabled=true; rb.textContent="再戦リクエスト済み"; $("ko-res-detail").textContent="ホストに再戦をリクエストしました。ホストが再戦を始めると新しい試合が始まります。"; return; }
-    if(KO&&KO.mode==="host"){ startHostMatch(koNet.draftPicks); return; }
+    if(KO&&KO.mode==="host"){ koHostStartFlow(); return; }
     startCpuMatch(koSel.pick==="draft"?{}:null);
   };
   $("btn-ko-res-setup").onclick=function(){ koLeaveBattle(true); };
