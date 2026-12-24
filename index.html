@@ -1478,6 +1478,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月24日（最新）</p>
       <ul class="update-list">
+        <li><strong>cota CPU：円盤の先端で当てる間合いを好むようになりました</strong>：ノックアウト系cotaのCPUが、立ち位置を選ぶときに円盤の先端寄り（460〜620）の距離を好むようになりました。先端で当てたときのダメージを活かしやすくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：照準の先読みを弱めて9弾を中心に集めるようになりました</strong>：ノックアウト系WKのCPUが、敵の移動を先読みして狙う度合いを少し弱めるようになりました。15度間隔で撃つ9弾が敵の進行方向へずれにくくなり、中心に集めて当てやすくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>新規登録でエラーになる原因の表示と対処案内を直しました</strong>：名前とパスワードで登録・ログインする方式の説明と入力例を追加し、新規登録とログインの切り替えをタブで明確にしました。サーバー側で確認メールが必要な設定のため名前だけでは登録を完了できない場合は、その原因と対処（メールアドレスで登録すれば確認メールで完了できること）を具体的に表示します。パスワードが短い、名前が使われている、確認メールが必要などの失敗理由も具体的に表示します。</li>
         <li><strong>ブラウザ保存がアップデートで消えないよう直しました</strong>：塔の進行・デッキ・バランス調整・戦績などの保存キーを固定し、旧キー名の保存があれば自動で引き継ぐようにしました。保存に失敗したときや保存データが読み取れないときは、黙って初期化せず画面に表示します。設定に「保存データ」の書き出し／読み込みを追加し、開くURLや端末が変わっても保存を移せるようになりました（保存は同じURLで開くと残ります）。</li>
@@ -12743,7 +12744,7 @@ function cpuPatternScorePoint(u,c,x,y,target,want,s){
   score+=cpuCoverBonus(u,x,y)*(c.retreating||u.ammo<1||c.pairRole==="anchor"||c.pattern==="preserve"?1.15:0.38);
   if(u.key==="cota"){
     if(e){
-      if(d>=370&&d<=565) score+=95;                       // 行き／戻り両当ての甘い間合い
+      if(d>=460&&d<=620) score+=95;                       // 行き／戻り両当ての甘い間合い
       if(d<295&&c.pattern!=="butterfly-finish"&&c.pattern!=="hyper-burst") score-=(295-d)*1.15;
       if(d>675&&u.ammo>=1&&!c.retreating) score-=(d-675)*0.85;
       if(cpuWallBehind({x:x,y:y},e)&&d<660) score+=72;    // 壁反転で戻りが早い角度
