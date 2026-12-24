@@ -1476,7 +1476,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月24日（最新）</p>
+      <p class="update-date">2026年12月25日（最新）</p>
+      <ul class="update-list">
+        <li><strong>WK CPU：横移動を小さくして詰めた位置から撃ち続けるようになりました</strong>：ノックアウト系WKのCPUが、横へ大きく振れずに、透明で詰めた位置から9弾を浴びせ続けるようになりました。キャラの数値バランスは変わりません。</li>
+        <li><strong>koshii CPU：早めに引いて回復・再配置するようになりました</strong>：ノックアウト系koshiiのCPUが、HPが半分を切る前から早めに引いて回復・再配置するようになりました。キャラの数値バランスは変わりません。</li>
+      </ul>
+      <p class="update-date">2026年12月24日</p>
       <ul class="update-list">
         <li><strong>cota CPU：円盤の先端で当てる間合いを好むようになりました</strong>：ノックアウト系cotaのCPUが、立ち位置を選ぶときに円盤の先端寄り（460〜620）の距離を好むようになりました。先端で当てたときのダメージを活かしやすくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：照準の先読みを弱めて9弾を中心に集めるようになりました</strong>：ノックアウト系WKのCPUが、敵の移動を先読みして狙う度合いを少し弱めるようになりました。15度間隔で撃つ9弾が敵の進行方向へずれにくくなり、中心に集めて当てやすくなります。キャラの数値バランスは変わりません。</li>
@@ -11861,7 +11866,7 @@ var KO_CPU_PROFILE={
   koiku:   {desired:800,retreat:0.44,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:40}, // 射程1150（実効920）・ハイチャー射程1265（実効1012）・弾速3600に合わせた間合い
   dragon1: {desired:150,retreat:0.16,bush:120,ally:0,strafe:220,aimErr:0.010,lead:0,cover:30},
   takahashi:{desired:580,retreat:0.30,bush:60,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
-  koshii:  {desired:850,retreat:0.44,bush:80,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90},
+  koshii:  {desired:850,retreat:0.56,bush:80,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90},
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:440,aimErr:0.008,lead:0.98,cover:90},
   ktha:    {desired:460,retreat:0.38,bush:70,ally:300,strafe:150,aimErr:0.015,lead:0.85,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:115,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95},
@@ -11879,7 +11884,7 @@ var KO_CPU_PROFILE={
   sohara:      {desired:165,retreat:0.22,bush:60,ally:0,strafe:110,aimErr:0.020,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、味方位置に引っ張られず敵を追う
   tana:    {desired:940,retreat:0.42,bush:210,ally:450,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：遠距離・草むら好み（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:85,ally:550,strafe:205,aimErr:0.010,lead:0.9,cover:80}, // コントローラー：中距離で感電ポイントと電磁場
-  wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:260,aimErr:0.014,lead:0.7,cover:80}, // アサシン：草むらと透明で近づいて9弾を浴びせる
+  wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:180,aimErr:0.014,lead:0.7,cover:80}, // アサシン：草むらと透明で近づいて9弾を浴びせる
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
   lg_minion_siege:{desired:700,retreat:0,bush:0,ally:0,strafe:30,aimErr:0.02,lead:0.5,cover:0}
