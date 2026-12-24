@@ -1478,6 +1478,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月25日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahiro CPU：開けた位置で正確に撃つようになりました</strong>：ノックアウト系takahiroのCPUが、草むらに寄りすぎず開けた位置で撃ち合うようになり、照準も正確になりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku CPU：壁の陰を好み、粘って撃ち続けるようになりました</strong>：ノックアウト系koikuのCPUが、壁の陰を好んで立ち位置を取るようになり、引き際も少し粘るようになりました。狙われにくい位置から沈黙と射撃を続けやすくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：味方と離れて別の敵へ圧をかけるようになりました</strong>：ノックアウト系dragon1のCPUが、味方との理想距離を大きめに取るようになりました。味方と一緒に集中砲火を受けにくくなり、別の敵へ圧をかけながら半円攻撃で薙ぎやすくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：草むらに隠れてステージを上げるようになりました</strong>：ノックアウト系takahashiのCPUが、草むらを好んで隠れながら戦うようになりました。姿を消して狙われにくくなり、ステージを上げやすくなります。キャラの数値バランスは変わりません。</li>
@@ -11865,7 +11866,7 @@ function tryHyper(u){
 var KO_CPU_PROFILE={
   // desired: 基本の間合い / retreat: 引き際のHP割合 / bush: 草むら好み / ally: 味方との理想距離(0=自由)
   // strafe: 横移動の大きさ / aimErr: エイム誤差(rad) / lead: 先読みの強さ / cover: 壁の陰の好み
-  takahiro:{desired:820,retreat:0.30,bush:70,ally:0,strafe:150,aimErr:0.012,lead:0.85,cover:60},
+  takahiro:{desired:820,retreat:0.30,bush:30,ally:0,strafe:150,aimErr:0.006,lead:0.85,cover:60},
   haruki:  {desired:800,retreat:0.20,bush:90,ally:1100,strafe:230,aimErr:0.011,lead:0.95,cover:130},
   koiku:   {desired:800,retreat:0.36,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:90}, // 射程1150（実効920）・ハイチャー射程1265（実効1012）・弾速3600に合わせた間合い
   dragon1: {desired:150,retreat:0.16,bush:120,ally:850,strafe:220,aimErr:0.010,lead:0,cover:30},
