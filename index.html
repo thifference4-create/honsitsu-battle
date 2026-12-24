@@ -1435,6 +1435,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月24日（最新）</p>
       <ul class="update-list">
+        <li><strong>cota CPU：通常時の間合いを少し詰める判断に変更</strong>：cotaのCPUは、通常パターン（orbit）の理想間合いを480から430に詰め、円盤の行き・戻りを当てやすい距離で戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Maru CPU：弾回避が上手くなり、味方の近くで戦うようになりました</strong>：ノックアウト系のMaruのCPUが、飛んでくる弾への回避反応が早くなり回避の間隔も短くなりました。あわせて味方との理想距離を350から550に広げ、味方の近くで感電ポイントと電磁場を使い続けやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>金庫は自然回復せず、味方からの回復効果は半減になりました</strong>：ノックデストロイの金庫は勝手にHP回復しません（自然回復なし）。HarukiやK-Tha、Ryo-kunのガジェット、SKの張り付きなど、味方からの回復効果は金庫に対して半減（×0.5）になります。</li>
         <li><strong>Tana CPU：味方の近くで戦うようになりました</strong>：ノックアウト系のTanaのCPUが、味方との理想距離450を保って味方の近くで戦うようになりました。孤立して狙われにくくなり、遠距離射撃を続けやすくなります。キャラの数値バランスは変わりません。</li>
@@ -12146,7 +12147,7 @@ function cpuPatternDesired(u,s,target,c){
     var map={flower:520,"butterfly-escape":840,"butterfly-finish":360,"disc-return":500,
       "disc-out-kite":630,"hyper-burst":430,"group-disc":500,"wall-short":520,
       "water-bait":545,"bush-ambush":480,"chase-finish":420,"retreat-regen":920,
-      "poke-outrange":575,orbit:480};
+      "poke-outrange":575,orbit:430};
     want=map[c.pattern]!=null?map[c.pattern]:480;
     if(c.pattern==="anti-melee"&&e) want=Math.max(570,koReach(koStats(e))+310);
     if(KO.t<u.atkBuffUntil&&u.ammo>=1) want=Math.min(want,445); // ATK1.5倍の間に円盤を当てる
