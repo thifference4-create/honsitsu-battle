@@ -1435,6 +1435,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月24日（最新）</p>
       <ul class="update-list">
+        <li><strong>OKZK CPU：照準の先読みを実際の弾速に合わせて当てやすくしました</strong>：ノックアウト系のOKZKと彼女のCPUが、敵の移動を先読みして狙う計算を実際の弾速1200に合わせるようになりました。先読みしすぎて弾がずれていた分が直り、魅了と二人での集中砲火を当てやすくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumuのSPDを2050に変更しました</strong>：ノックアウト系ayumuのSPDが2150から2050になりました（移動速度430/秒→410/秒）。命中時のSPD+450やウルトのSPD上乗せなど、その他の数値はそのままです。</li>
         <li><strong>cota CPU：通常時の間合いを少し詰める判断に変更</strong>：cotaのCPUは、通常パターン（orbit）の理想間合いを480から430に詰め、円盤の行き・戻りを当てやすい距離で戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Maru CPU：弾回避が上手くなり、味方の近くで戦うようになりました</strong>：ノックアウト系のMaruのCPUが、飛んでくる弾への回避反応が早くなり回避の間隔も短くなりました。あわせて味方との理想距離を350から550に広げ、味方の近くで感電ポイントと電磁場を使い続けやすくなりました。キャラの数値バランスは変わりません。</li>
@@ -13264,9 +13265,9 @@ function cpuPatternFire(u,c,input,target,s){
     }else if(charmedFoe) foe=charmedFoe;
     foeD=dist(u.x,u.y,foe.x,foe.y);
   }
-  var lead=clamp(foeD/1000,0,0.9);
-  var pred=cpuPredDamped(c,foe,lead*1.18);                 // 弾速1000の到達時刻まで先読み（減衰ぶんを補正）
-  lead=clamp(dist(u.x,u.y,pred.x,pred.y)/1000,0,0.9);
+  var lead=clamp(foeD/1200,0,0.9);
+  var pred=cpuPredDamped(c,foe,lead*1.18);                 // 弾速1200の到達時刻まで先読み（減衰ぶんを補正）
+  lead=clamp(dist(u.x,u.y,pred.x,pred.y)/1200,0,0.9);
   pred=cpuPredDamped(c,foe,lead*1.18);
   input.aim=Math.atan2(pred.y-u.y,pred.x-u.x)+(Math.random()-0.5)*0.01;
   input.aimDist=foeD;
