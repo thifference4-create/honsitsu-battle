@@ -1480,7 +1480,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月25日（最新）</p>
+      <p class="update-date">2026年12月26日（最新）</p>
+      <ul class="update-list">
+        <li><strong>higashisu CPU：ウルトを早めに自衛で使うようになりました</strong>：ノックアウト系higashisuのCPUが、HP65%未満で敵が近づいた時に、不協和音のウルトをこれまでより早めに使って吹き飛ばしとダメージ軽減で身を守るようになりました。キャラの数値バランスは変わりません。</li>
+      </ul>
+      <p class="update-date">2026年12月25日</p>
       <ul class="update-list">
         <li><strong>haruki CPU：ハイチャーを温存して切るようになりました</strong>：ノックアウト系harukiのCPUが、ハイチャーを味方の失ったHPが多い時・自分のHPが半分未満の時に絞って使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Takeshi CPU：横移動を抑えて正確に撃つようになりました</strong>：ノックアウト系Takeshi「安」のCPUが、撃ち合い中の横移動を小さくし、エイムの誤差を半分にして正確に撃つようになりました。キャラの数値バランスは変わりません。</li>
@@ -14684,7 +14688,7 @@ function cpuDecideSpecials(u,c,target,s){
     var nearCount=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&dist(u.x,u.y,x.x,x.y)<=260; }).length;
     if(ultReady){
       if(hyperReady&&e&&d<980){ p.hyper=true; p.ult=true; }        // ハイチャ不協和音＋追跡弾
-      else if(nearCount>=1||(hp<0.45&&e&&d<420)) p.ult=true;       // 近づかれたら不協和音で吹き飛ばす
+      else if(nearCount>=1||(hp<0.65&&e&&d<560)) p.ult=true;       // 近づかれたら不協和音で吹き飛ばす
     }
     if(hyperReady&&!p.hyper&&e&&d>560&&d<1500) p.hyper=true;       // 射程1.5倍＋追跡で遠距離から
     if(gadgetReady&&e&&d<1150&&u.ammo>=1&&(koLosBlocked(u.x,u.y,e.x,e.y)||cpuHpFrac(e)<0.55)) p.gadget=true; // 壁貫通追跡で仕留める
