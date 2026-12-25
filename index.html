@@ -1478,6 +1478,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月25日（最新）</p>
       <ul class="update-list">
+        <li><strong>WK CPU：ウルトがたまっていない間はちょくちょく通常攻撃するようになりました</strong>：ノックアウト系WKのCPUが、ウルトがたまっていない間は少し詰めた間合いで通常攻撃をこまめに撃つようになりました。透明中は今までどおり380以内まで近づいてから撃ちます。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：透明で詰めてから撃つ判断を強化しました</strong>：ノックアウト系WKのCPUが、透明中は380以内まで近づいてから撃つようになり、ウルトを逃げに使うのはHP38%未満のときに絞るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu CPU：味方支援のウルトと最後の1弾の判断を改善しました</strong>：ノックアウト系ayumuのCPUが、味方を支援できる場面で少し早めにウルトを使うようになり、最後の1弾も中距離では温存しすぎずに撃つようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ryo-kun CPU：味方と少し離れて身代わりしやすくなりました</strong>：ノックアウト系ryo-kunのCPUが、味方との理想距離を大きめに取るようになりました。味方と一緒に集中砲火を受けにくくなり、身代わりと半円攻撃を活かしやすくなります。キャラの数値バランスは変わりません。</li>
@@ -13957,7 +13958,7 @@ function cpuDesiredDist(u,s,target,c){
   if(u.key==="cota") want=430;                                     // 円盤620の中距離で行き帰りを当てる
   if(u.key==="tana") want=hyper?900:950;                           // 遠いほど強い（実効射程1024の端近く）
   if(u.key==="maru") want=700;                                     // 感電ポイントの実効924の中距離
-  if(u.key==="wk") want=(u.wkStealthActive&&!c.retreating)?260:520; // 透明中は至近まで詰めてから撃つ
+  if(u.key==="wk") want=(u.wkStealthActive&&!c.retreating)?260:(u.ult<KO_CFG.ultMax&&!u.wkStealthActive?430:520); // 透明中は至近まで詰め、ウルトがたまっていない間はちょくちょく通常攻撃する間合い（430）で撃ち合う
   if(target&&target.u.structKind==="vault"&&!s.melee) want=Math.min(want,koReach(s)*0.92); // 金庫は射程内で削り続ける
   if(KO.gameMode==="legend"&&target&&koIsHero(target.u)){
     var allyNearMe=alliesOf(u).some(function(a){ return a!==u&&koIsHero(a)&&dist(a.x,a.y,u.x,u.y)<1500; });
@@ -13972,7 +13973,7 @@ function cpuDesiredDist(u,s,target,c){
     if((target.u.key==="dragon1"||KO.t<target.u.yamatoUntil)&&!s.melee) want=Math.max(want,eReach+260);
   }
   if(u.ammo<1&&!(u.key==="cota"&&u.discsOut>0)) want+=280;          // 弾切れは下がってリロード（cotaの円盤飛行中は除く）
-  else if(u.ammo<2&&!s.melee&&u.key!=="cota") want+=90;
+  else if(u.ammo<2&&!s.melee&&u.key!=="cota"&&!(u.key==="wk"&&u.ult<KO_CFG.ultMax&&!u.wkStealthActive)) want+=90;
   if(alliesOf(u).some(function(a){ return a!==u&&KO.t<a.hyperUntil; })) want-=180; // 連携：味方がハイチャー中は一緒に押し込む
   var aliveA=alliesOf(u).length, aliveE=enemiesOf(u).length;
   if(aliveA<aliveE) want+=130;                                     // 人数不利は慎重に
@@ -15400,7 +15401,7 @@ function cpuInput(u,dt){
         var px2=clamp(seen.x+sv.vx*Math.min(seenAge,1.2),60,KO_CFG.mapW-60);
         var py2=clamp(seen.y+sv.vy*Math.min(seenAge,1.2),60,KO_CFG.mapH-60);
         input.aim=Math.atan2(py2-u.y,px2-u.x); input.aimDist=dist(u.x,u.y,px2,py2);
-        input.fire=true; c.searchShotAt=KO.t+1.1;
+        input.fire=true; c.searchShotAt=KO.t+((u.key==="wk"&&u.ult<KO_CFG.ultMax&&!u.wkStealthActive)?0.55:1.1);
       }
     }
     if(u.key==="ktha"&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)){
