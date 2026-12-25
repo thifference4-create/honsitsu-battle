@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahashi CPU：ステージ6で弱った敵をテレポートで追うようになりました</strong>：ノックアウト系takahashiのCPUが、ステージ6の時にHP45%未満の敵が少し離れた位置にいると、ウルトのテレポートで敵へ近づいて追撃するようになりました。HPがかなり減って敵が近い時の逃げテレポートは従来どおりです。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku CPU：ガジェットを敵が遠いうちから使うようになりました</strong>：ノックアウト系koikuのCPUが、敵が見えていない時や敵が少し遠い段階から、両ゲージ+4と速度系+15%のガジェットを早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>okzk CPU：彼女がいない時にガジェットを早めに使うようになりました</strong>：ノックアウト系okzkのCPUが、彼女を召喚する前は、自分のHPが少し減った段階・敵のHPが減った段階から、ガジェットのSPD+15%を早めに使って離脱・追撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：ウルト突進を近づいてから撃つようになりました</strong>：ノックアウト系takahiroのCPUが、ウルト突進を敵に近づいてから撃つようになり、HPが減った敵には少し早めに突っ込んで仕留めに行くようになりました。キャラの数値バランスは変わりません。</li>
@@ -14624,9 +14625,10 @@ function cpuDecideSpecials(u,c,target,s){
             p.aim=Math.atan2(sp.y-u.y,sp.x-u.x); p.aimDist=200;
           } else aimAtTarget(200);
         }
-      } else if(e&&(hp<0.20&&d<400)){                              // ステージ6のウルトは逃げ／追撃用
-        p.ult=true; var sp2=spawnPos(u.team,u.slot,KO.size);
-        p.aim=Math.atan2(sp2.y-u.y,sp2.x-u.x); p.aimDist=200;
+      } else if(e&&((hp<0.20&&d<400)||(cpuHpFrac(e)<0.45&&d>350&&d<900))){ // ステージ6のウルトは逃げ／追撃用
+        p.ult=true;
+        if(cpuHpFrac(e)<0.45&&d>350){ aimAtTarget(200); }
+        else { var sp2=spawnPos(u.team,u.slot,KO.size); p.aim=Math.atan2(sp2.y-u.y,sp2.x-u.x); p.aimDist=200; }
       }
     }
     if(hyperReady&&!p.hyper&&e&&d<koReach(s)+240&&((u.stage||1)>=4||cpuHpFrac(e)<0.55)) p.hyper=true;
