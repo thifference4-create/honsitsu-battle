@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>minagawa CPU：死の海の入りと飛び付き先を調整しました</strong>：ノックアウト系minagawaのCPUが、単独の敵にも少し離れた位置から死の海で飛び付くようになり、飛び付き先の先読みを控えめにして敵の足元へより正確に着地するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：ステージ6で弱った敵をテレポートで追うようになりました</strong>：ノックアウト系takahashiのCPUが、ステージ6の時にHP45%未満の敵が少し離れた位置にいると、ウルトのテレポートで敵へ近づいて追撃するようになりました。HPがかなり減って敵が近い時の逃げテレポートは従来どおりです。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku CPU：ガジェットを敵が遠いうちから使うようになりました</strong>：ノックアウト系koikuのCPUが、敵が見えていない時や敵が少し遠い段階から、両ゲージ+4と速度系+15%のガジェットを早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>okzk CPU：彼女がいない時にガジェットを早めに使うようになりました</strong>：ノックアウト系okzkのCPUが、彼女を召喚する前は、自分のHPが少し減った段階・敵のHPが減った段階から、ガジェットのSPD+15%を早めに使って離脱・追撃するようになりました。キャラの数値バランスは変わりません。</li>
@@ -14709,11 +14710,11 @@ function cpuDecideSpecials(u,c,target,s){
     if(ultReady&&e&&d<1050){
       var clusterM=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&dist(x.x,x.y,e.x,e.y)<=260; }).length;
       var vaultSea=KO.gameMode==="destroy"&&e.structKind==="vault"&&KO.t>=e.invulnUntil; // 金庫へ死の海（最大HP20%）
-      if(clusterM>=2||cpuHpFrac(e)<0.45||d<620||lgKill||vaultSea||(hyperReady&&clusterM>=1&&d<900)){
+      if(clusterM>=2||cpuHpFrac(e)<0.45||d<800||lgKill||vaultSea||(hyperReady&&clusterM>=1&&d<900)){
         if(hyperReady) p.hyper=true; // ハイチャー：到達時沈黙で海から逃がさない
         p.ult=true;
-        // 突進速度（通常400/秒・ハイチャー800/秒）で到達するまでの時間分、敵の移動を先読みして狙う
-        var mLead=clamp(d/(hyperReady?800:700),0,1.6)*0.7;
+        // 突進速度（通常700/秒・ハイチャー800/秒）で到達するまでの時間分、敵の移動を先読みして狙う
+        var mLead=clamp(d/(hyperReady?800:700),0,1.6)*0.35;
         var mPp=cpuPredictedPos(c,e,mLead);
         p.aim=Math.atan2(mPp.y-u.y,mPp.x-u.x);
         p.aimDist=clamp(dist(u.x,u.y,mPp.x,mPp.y),0,1000);
