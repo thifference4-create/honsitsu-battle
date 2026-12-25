@@ -1478,6 +1478,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月25日（最新）</p>
       <ul class="update-list">
+        <li><strong>K-Tha CPU：先読みを控えめにして正確に撃つようになりました</strong>：ノックアウト系K-ThaのCPUが、敵の動きへの先読みを控えめにし、照準も正確になりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：開けた位置で正確に撃つようになりました</strong>：ノックアウト系kochiのCPUが、壁の陰に寄りすぎず開けた位置で撃ち合うようになり、照準も正確になりました。キャラの数値バランスは変わりません。</li>
         <li><strong>登録画面の入力例の名前を「たかひろ」に変えました</strong>：新規登録・ログイン画面の名前の入力例が「たかひろ」になりました。</li>
         <li><strong>minagawa CPU：照準が正確になりました</strong>：ノックアウト系minagawaのCPUが、より正確に狙って撃つようになりました。キャラの数値バランスは変わりません。</li>
@@ -11878,7 +11879,7 @@ var KO_CPU_PROFILE={
   takahashi:{desired:580,retreat:0.30,bush:140,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
   koshii:  {desired:850,retreat:0.56,bush:80,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90},
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:440,aimErr:0.008,lead:0.98,cover:90},
-  ktha:    {desired:460,retreat:0.38,bush:70,ally:300,strafe:150,aimErr:0.015,lead:0.85,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）
+  ktha:    {desired:460,retreat:0.38,bush:70,ally:300,strafe:150,aimErr:0.008,lead:0.65,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:115,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95},
   okzk:    {desired:620,retreat:0.30,bush:85,ally:0,strafe:220,aimErr:0.010,lead:0.95,cover:85},
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
