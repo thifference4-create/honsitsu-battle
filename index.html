@@ -1478,6 +1478,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月25日（最新）</p>
       <ul class="update-list">
+        <li><strong>maru CPU：ハイチャーを無駄撃ちしにくくなりました</strong>：ノックアウト系maruのCPUが、ハイチャーを単体で使うのは敵が近く弾が2発以上ある時だけに絞るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa：ウルトの突進速度が700/秒になりました</strong>：ノックアウト系minagawaのウルトの飛び付き（突進）速度を、通常時だけ400/秒から700/秒に上げました。ハイチャー中は800/秒のままです。死の海の展開・即死などの他の仕様は変わりません。通常モードとキャッスルガーディングのminagawaは変わりません。</li>
         <li><strong>SK CPU：ハイチャーを少し早めに使うようになりました</strong>：ノックアウト系SK「政」のCPUが、敵が少し遠くてもハイチャーを発動して支援射撃するようになり、味方の近くに敵がいる場面の判定も少し広くなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：ウルトがたまっていない間はちょくちょく通常攻撃するようになりました</strong>：ノックアウト系WKのCPUが、ウルトがたまっていない間は少し詰めた間合いで通常攻撃をこまめに撃つようになりました。透明中は今までどおり380以内まで近づいてから撃ちます。キャラの数値バランスは変わりません。</li>
@@ -14574,7 +14575,7 @@ function cpuDecideSpecials(u,c,target,s){
         p.ult=true; aimAtTarget(1100);
       }
     }
-    if(hyperReady&&!p.hyper&&e&&d<900&&u.ammo>=1) p.hyper=true; // 感電半径1.5倍で撃ち合う
+    if(hyperReady&&!p.hyper&&e&&d<820&&u.ammo>=2) p.hyper=true; // 感電半径1.5倍で撃ち合う
     if(u.maruNextTeleport){
       // ガジェット待機中は転移先を選び直し続ける（敵が寄ってきたら別の安全な場所へ）
       var refreshDest=cpuMaruSafeTeleport(u,c,1);
