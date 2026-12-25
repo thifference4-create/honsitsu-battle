@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>okzk CPU：彼女がいない時にガジェットを早めに使うようになりました</strong>：ノックアウト系okzkのCPUが、彼女を召喚する前は、自分のHPが少し減った段階・敵のHPが減った段階から、ガジェットのSPD+15%を早めに使って離脱・追撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：ウルト突進を近づいてから撃つようになりました</strong>：ノックアウト系takahiroのCPUが、ウルト突進を敵に近づいてから撃つようになり、HPが減った敵には少し早めに突っ込んで仕留めに行くようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sohara CPU：ハイチャーを敵が固まった時まで温存するようになりました</strong>：ノックアウト系soharaのCPUが、ウルトと同時にハイチャーを切るのは敵が固まっている時だけにし、自分のHPが減っているだけの時は温存して、後で至近距離で張り付いて撃ち合うために使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：雪だるまを早めに置くようになりました</strong>：ノックアウト系WK「渡」のCPUが、敵が少し遠い段階・自分のHPが少し減った段階からガジェットの雪だるまを早めに置くようになりました。半径750以内の味方のSPD+25%を早めに活かして、透明で至近距離まで近づいて一気に攻撃します。キャラの数値バランスは変わりません。</li>
@@ -13246,7 +13247,7 @@ function cpuOkzkSpecials(u,c,ctx){
       p.ult=true;                                          // 彼女は永久・身代わり保険。温存しない
       return;
     }
-    if(ctx.gadgetReady&&e&&((hp<0.62&&d<520)||(cpuHpFrac(e)<0.3&&d<560)||
+    if(ctx.gadgetReady&&e&&((hp<0.85&&d<850)||(cpuHpFrac(e)<0.55&&d<850)||
        (u.ammo>=2&&d>560&&d<980&&hp>0.5)))
       p.gadget=true;                                       // SPD+15%で離脱／追撃／詰めて魅了を当てる
     if(ctx.hyperReady&&e&&d<800&&(cpuHpFrac(e)<0.5||hp<0.42)) p.hyper=true;
