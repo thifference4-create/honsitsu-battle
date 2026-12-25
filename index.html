@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>Mio CPU：謝罪モードから早めに戻り、ガジェットで早めに離脱するようになりました</strong>：ノックアウト系Mio「山田」のCPUが、謝罪モードの残り時間が少なくなったら敵を連れて元の場所へ早めに戻るようになりました。また、HPが減って敵が近い時は、ガジェットで飛んでシールドを得て早めに離脱するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Takeshi CPU：《赤点》を複数人に当たる向きへ撃ち、ハイチャーを温存するようになりました</strong>：ノックアウト系Takeshi「安」のCPUが、ウルト《赤点》を撃つ時に、見えている敵の中で直線上に最も多くの敵を巻き込める向きを選ぶようになりました。また、ハイチャー単独では敵がかなり近い時まで温存し、2連射を確実に当てる間合いで切るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：鈍足ガジェットをHPが減ってから使うようになりました</strong>：ノックアウト系dragon1のCPUが、半径500の敵を鈍足にするガジェットを、自分のHPが60%未満になるまで温存するようになりました。失ったHPが多いほど鈍足が強くなるため、弱い鈍足で使い切らず、強い鈍足で敵を逃がさないようにします。キャラの数値バランスは変わりません。</li>
         <li><strong>higashisu CPU：ウルトを早めに自衛で使うようになりました</strong>：ノックアウト系higashisuのCPUが、HP65%未満で敵が近づいた時に、不協和音のウルトをこれまでより早めに使って吹き飛ばしとダメージ軽減で身を守るようになりました。キャラの数値バランスは変わりません。</li>
@@ -14823,7 +14824,7 @@ function cpuDecideSpecials(u,c,target,s){
       // 謝罪モード：半径内の敵を連れて戻れる時（敵がいる／危ない／残り1秒を切った）は戻る。いなければ近くの敵へ詰めて薙ぐ
       var mioNear=enemiesOf(u).filter(function(x){ return !x.isStructure&&dist(u.x,u.y,x.x,x.y)<=(u.mioZoneR||200)+x.r*0.82; }).length;
       var mioLeft=u.mioApologyUntil-KO.t;
-      if(ultReady&&(mioNear>=1||hp<0.45||mioLeft<0.9)) p.ult=true;
+      if(ultReady&&(mioNear>=1||hp<0.45||mioLeft<1.6)) p.ult=true;
       if(hyperReady&&!p.hyper&&e&&d<430) p.hyper=true;
     } else {
       // 敵の足元へテレポートして謝罪モードで薙ぎ、戻って連行する。低HPの逃げにも使う
@@ -14836,7 +14837,7 @@ function cpuDecideSpecials(u,c,target,s){
       }
       if(hyperReady&&!p.hyper&&e&&d<430&&u.ammo>=1) p.hyper=true; // 360度で薙ぐ
       if(gadgetReady&&e){
-        if(hp<0.42&&d<560){ // 飛んで離脱＋シールド
+        if(hp<0.55&&d<640){ // 飛んで離脱＋シールド
           var mioSp=spawnPos(u.team,u.slot,KO.size);
           p.gadget=true; p.aim=Math.atan2(mioSp.y-u.y,mioSp.x-u.x); p.aimDist=600;
         } else if(cpuHpFrac(e)<0.32&&d>380&&d<640){ // 詰めて仕留める
