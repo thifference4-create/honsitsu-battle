@@ -1478,6 +1478,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月25日（最新）</p>
       <ul class="update-list">
+        <li><strong>WK CPU：透明で詰めてから撃つ判断を強化しました</strong>：ノックアウト系WKのCPUが、透明中は380以内まで近づいてから撃つようになり、ウルトを逃げに使うのはHP38%未満のときに絞るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu CPU：味方支援のウルトと最後の1弾の判断を改善しました</strong>：ノックアウト系ayumuのCPUが、味方を支援できる場面で少し早めにウルトを使うようになり、最後の1弾も中距離では温存しすぎずに撃つようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ryo-kun CPU：味方と少し離れて身代わりしやすくなりました</strong>：ノックアウト系ryo-kunのCPUが、味方との理想距離を大きめに取るようになりました。味方と一緒に集中砲火を受けにくくなり、身代わりと半円攻撃を活かしやすくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>K-Tha CPU：先読みを控えめにして正確に撃つようになりました</strong>：ノックアウト系K-ThaのCPUが、敵の動きへの先読みを控えめにし、照準も正確になりました。キャラの数値バランスは変わりません。</li>
@@ -14587,7 +14588,7 @@ function cpuDecideSpecials(u,c,target,s){
   if(u.key==="wk"){
     // 透明で近づいて9弾を浴びせる。低HPの逃げにも使う。雪だるまは味方と戦う場所に置く
     if(ultReady&&e&&d<980&&!(u.wkStealthUntil>KO.t)){
-      if(hp<0.5||(d>380&&u.ammo>=2)||(hyperReady&&d>300)){ if(hyperReady&&d>300) p.hyper=true; p.ult=true; }
+      if(hp<0.38||(d>380&&u.ammo>=2)||(hyperReady&&d>300)){ if(hyperReady&&d>300) p.hyper=true; p.ult=true; }
     }
     if(hyperReady&&!p.hyper&&e&&d<760&&u.ammo>=1) p.hyper=true; // 弾速×2・与ダメージ20%回復で撃ち合う
     if(gadgetReady&&e&&d<920&&(hp<0.72||allies.some(function(a){ return a!==u&&dist(a.x,a.y,u.x,u.y)<=430; }))) p.gadget=true;
@@ -15417,9 +15418,9 @@ function cpuInput(u,dt){
     }
   }
   if(u.key==="wk"&&u.wkStealthActive){
-    // 透明中は至近（320以内）まで撃たずに近づく（撃つと解除されるため）
+    // 透明中は至近（380以内）まで撃たずに近づく（撃つと解除されるため）
     var wkTgt=c.target;
-    if(!(wkTgt&&wkTgt.u.alive&&dist(u.x,u.y,wkTgt.u.x,wkTgt.u.y)<=320)) input.fire=false;
+    if(!(wkTgt&&wkTgt.u.alive&&dist(u.x,u.y,wkTgt.u.x,wkTgt.u.y)<=380)) input.fire=false;
   }
   var maruGadgetPending=u.key==="maru"&&!!c.pending.gadget;
   if(c.pending.hyper){ input.hyper=true; c.pending.hyper=false; }
