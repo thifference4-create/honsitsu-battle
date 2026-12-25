@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahiro CPU：ウルト突進を近づいてから撃つようになりました</strong>：ノックアウト系takahiroのCPUが、ウルト突進を敵に近づいてから撃つようになり、HPが減った敵には少し早めに突っ込んで仕留めに行くようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sohara CPU：ハイチャーを敵が固まった時まで温存するようになりました</strong>：ノックアウト系soharaのCPUが、ウルトと同時にハイチャーを切るのは敵が固まっている時だけにし、自分のHPが減っているだけの時は温存して、後で至近距離で張り付いて撃ち合うために使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：雪だるまを早めに置くようになりました</strong>：ノックアウト系WK「渡」のCPUが、敵が少し遠い段階・自分のHPが少し減った段階からガジェットの雪だるまを早めに置くようになりました。半径750以内の味方のSPD+25%を早めに活かして、透明で至近距離まで近づいて一気に攻撃します。キャラの数値バランスは変わりません。</li>
         <li><strong>K-Tha CPU：敵が少し遠いうちから集中モードへ切り替えるようになりました</strong>：ノックアウト系K-ThaのCPUが、味方が元気で近くにいる時、敵が少し遠い段階からカラオケモードを集中モードに切り替えて、味方全員の加速・火力支援を早めに始めるようになりました。キャラの数値バランスは変わりません。</li>
@@ -14566,10 +14567,10 @@ function cpuDecideSpecials(u,c,target,s){
   }
   if(u.key==="takahiro"){
     var yamato=KO.t<u.yamatoUntil;
-    if(ultReady&&e&&d<1060){
+    if(ultReady&&e&&d<820){
       var clustered=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=460; }).length>=2;
       var tanky=e.key==="dragon1"&&cpuHpFrac(e)>0.65&&!hyperReady;
-      if(!tanky&&(e.hp<2800||clustered||hyperReady||lgKill||(hp>0.42&&d<920))){
+      if(!tanky&&(e.hp<4200||clustered||hyperReady||lgKill||(hp>0.42&&d<920))){
         if(hyperReady) p.hyper=true;                               // ハイチャー大和魂で突っ込む
         p.ult=true; aimAtTarget(1080);
         if(gadgetReady&&hp<0.78) p.gadget=true;                    // 突進前にシールド
