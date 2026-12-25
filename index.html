@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>Takeshi CPU：《赤点》を複数人に当たる向きへ撃ち、ハイチャーを温存するようになりました</strong>：ノックアウト系Takeshi「安」のCPUが、ウルト《赤点》を撃つ時に、見えている敵の中で直線上に最も多くの敵を巻き込める向きを選ぶようになりました。また、ハイチャー単独では敵がかなり近い時まで温存し、2連射を確実に当てる間合いで切るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：鈍足ガジェットをHPが減ってから使うようになりました</strong>：ノックアウト系dragon1のCPUが、半径500の敵を鈍足にするガジェットを、自分のHPが60%未満になるまで温存するようになりました。失ったHPが多いほど鈍足が強くなるため、弱い鈍足で使い切らず、強い鈍足で敵を逃がさないようにします。キャラの数値バランスは変わりません。</li>
         <li><strong>higashisu CPU：ウルトを早めに自衛で使うようになりました</strong>：ノックアウト系higashisuのCPUが、HP65%未満で敵が近づいた時に、不協和音のウルトをこれまでより早めに使って吹き飛ばしとダメージ軽減で身を守るようになりました。キャラの数値バランスは変わりません。</li>
       </ul>
@@ -14804,9 +14805,17 @@ function cpuDecideSpecials(u,c,target,s){
       if(tkLine>=2||cpuHpFrac(e)<0.55||d<620||lgKill||tkVault){
         if(hyperReady&&(tkLine>=2||cpuHpFrac(e)<0.5)) p.hyper=true;
         p.ult=true; p.aim=tkAng; p.aimDist=840;
+        { var tkBest=tkLine,tkBestAng=tkAng;
+          enemiesOf(u).forEach(function(x){ if(!koVisibleTo(x,u.team)||x.isStructure) return;
+            var a2=Math.atan2(x.y-u.y,x.x-u.x),cnt2=0;
+            enemiesOf(u).forEach(function(y){ if(!koVisibleTo(y,u.team)||y.isStructure) return;
+              var dx3=y.x-u.x,dy3=y.y-u.y,lon3=dx3*Math.cos(a2)+dy3*Math.sin(a2),lat3=Math.abs(-dx3*Math.sin(a2)+dy3*Math.cos(a2));
+              if(lon3>60&&lon3<900&&lat3<95) cnt2++; });
+            if(cnt2>tkBest){ tkBest=cnt2; tkBestAng=a2; } });
+          p.aim=tkBestAng; } // 見えている敵の中で直線上に最も多く巻き込める向きへ《赤点》を撃つ
       }
     }
-    if(hyperReady&&!p.hyper&&e&&d<840&&u.ammo>=1) p.hyper=true; // 2連射で固定チャージを稼ぐ
+    if(hyperReady&&!p.hyper&&e&&d<620&&u.ammo>=1) p.hyper=true; // 2連射で固定チャージを稼ぐ（敵がかなり近い時まで温存）
     if(gadgetReady&&e&&d<880&&u.ammo>=1&&(koLosBlocked(u.x,u.y,e.x,e.y)||cpuHpFrac(e)<0.6||e.ult>=KO_CFG.ultMax*0.85)) p.gadget=true; // 壁破壊＋沈黙で仕留める／封じる
   }
   if(u.key==="mio"){
