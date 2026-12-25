@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>K-Tha CPU：敵が少し遠いうちから集中モードへ切り替えるようになりました</strong>：ノックアウト系K-ThaのCPUが、味方が元気で近くにいる時、敵が少し遠い段階からカラオケモードを集中モードに切り替えて、味方全員の加速・火力支援を早めに始めるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio CPU：謝罪モードから早めに戻り、ガジェットで早めに離脱するようになりました</strong>：ノックアウト系Mio「山田」のCPUが、謝罪モードの残り時間が少なくなったら敵を連れて元の場所へ早めに戻るようになりました。また、HPが減って敵が近い時は、ガジェットで飛んでシールドを得て早めに離脱するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Takeshi CPU：《赤点》を複数人に当たる向きへ撃ち、ハイチャーを温存するようになりました</strong>：ノックアウト系Takeshi「安」のCPUが、ウルト《赤点》を撃つ時に、見えている敵の中で直線上に最も多くの敵を巻き込める向きを選ぶようになりました。また、ハイチャー単独では敵がかなり近い時まで温存し、2連射を確実に当てる間合いで切るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：鈍足ガジェットをHPが減ってから使うようになりました</strong>：ノックアウト系dragon1のCPUが、半径500の敵を鈍足にするガジェットを、自分のHPが60%未満になるまで温存するようになりました。失ったHPが多いほど鈍足が強くなるため、弱い鈍足で使い切らず、強い鈍足で敵を逃がさないようにします。キャラの数値バランスは変わりません。</li>
@@ -14647,7 +14648,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(ultReady){
       if(hyperReady&&(allyLow||missingTotal>1200||(e&&d<760&&allyNear))) { p.hyper=true; p.ult=true; } // 覚醒：回復も加速も両方
       else if(u.mode==="focus"&&(missingTotal>550||allyLow)) p.ult=true;             // カラオケへ：全体800回復＋支援射撃で回復
-      else if(u.mode==="karaoke"&&!allyLow&&missingTotal<900&&e&&d<900&&allyNear) p.ult=true; // 集中へ：味方が元気な間は加速・火力支援
+      else if(u.mode==="karaoke"&&!allyLow&&missingTotal<900&&e&&d<1150&&allyNear) p.ult=true; // 集中へ：味方が元気な間は加速・火力支援
     }
     if(hyperReady&&!p.hyper&&e&&d<620&&(allyLow||allyNear)) p.hyper=true;
     if(gadgetReady&&(koSilenced(u)||(e&&d<560&&u.ammo>=1)||(hp<0.78&&e&&d<900))) p.gadget=true; // ガジェット：シールド30＋3秒ATK+50%・SPD+20%。射程内で撃てる時に合わせて使う
