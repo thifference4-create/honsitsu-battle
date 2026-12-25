@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>koiku CPU：ガジェットを敵が遠いうちから使うようになりました</strong>：ノックアウト系koikuのCPUが、敵が見えていない時や敵が少し遠い段階から、両ゲージ+4と速度系+15%のガジェットを早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>okzk CPU：彼女がいない時にガジェットを早めに使うようになりました</strong>：ノックアウト系okzkのCPUが、彼女を召喚する前は、自分のHPが少し減った段階・敵のHPが減った段階から、ガジェットのSPD+15%を早めに使って離脱・追撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：ウルト突進を近づいてから撃つようになりました</strong>：ノックアウト系takahiroのCPUが、ウルト突進を敵に近づいてから撃つようになり、HPが減った敵には少し早めに突っ込んで仕留めに行くようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sohara CPU：ハイチャーを敵が固まった時まで温存するようになりました</strong>：ノックアウト系soharaのCPUが、ウルトと同時にハイチャーを切るのは敵が固まっている時だけにし、自分のHPが減っているだけの時は温存して、後で至近距離で張り付いて撃ち合うために使うようになりました。キャラの数値バランスは変わりません。</li>
@@ -14598,7 +14599,7 @@ function cpuDecideSpecials(u,c,target,s){
       }
     }
     if(hyperReady&&!p.hyper&&e&&d<900&&(cpuHpFrac(e)<0.6||enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=500; }).length>=2)) p.hyper=true;
-    if(gadgetReady&&e&&d<1000) p.gadget=true;
+    if(gadgetReady&&(!e||d<1400)) p.gadget=true;
   } else if(u.key==="dragon1"){
     if(ultReady&&e&&d<860){
       var cluster2=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=380; }).length>=2;
