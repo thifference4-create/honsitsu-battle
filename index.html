@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>WK CPU：雪だるまを早めに置くようになりました</strong>：ノックアウト系WK「渡」のCPUが、敵が少し遠い段階・自分のHPが少し減った段階からガジェットの雪だるまを早めに置くようになりました。半径750以内の味方のSPD+25%を早めに活かして、透明で至近距離まで近づいて一気に攻撃します。キャラの数値バランスは変わりません。</li>
         <li><strong>K-Tha CPU：敵が少し遠いうちから集中モードへ切り替えるようになりました</strong>：ノックアウト系K-ThaのCPUが、味方が元気で近くにいる時、敵が少し遠い段階からカラオケモードを集中モードに切り替えて、味方全員の加速・火力支援を早めに始めるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio CPU：謝罪モードから早めに戻り、ガジェットで早めに離脱するようになりました</strong>：ノックアウト系Mio「山田」のCPUが、謝罪モードの残り時間が少なくなったら敵を連れて元の場所へ早めに戻るようになりました。また、HPが減って敵が近い時は、ガジェットで飛んでシールドを得て早めに離脱するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Takeshi CPU：《赤点》を複数人に当たる向きへ撃ち、ハイチャーを温存するようになりました</strong>：ノックアウト系Takeshi「安」のCPUが、ウルト《赤点》を撃つ時に、見えている敵の中で直線上に最も多くの敵を巻き込める向きを選ぶようになりました。また、ハイチャー単独では敵がかなり近い時まで温存し、2連射を確実に当てる間合いで切るようになりました。キャラの数値バランスは変わりません。</li>
@@ -14853,7 +14854,7 @@ function cpuDecideSpecials(u,c,target,s){
       if(hp<0.38||(d>380&&u.ammo>=2)||(hyperReady&&d>300)){ if(hyperReady&&d>300) p.hyper=true; p.ult=true; }
     }
     if(hyperReady&&!p.hyper&&e&&d<760&&u.ammo>=1) p.hyper=true; // 弾速×2・与ダメージ20%回復で撃ち合う
-    if(gadgetReady&&e&&d<920&&(hp<0.72||allies.some(function(a){ return a!==u&&dist(a.x,a.y,u.x,u.y)<=430; }))) p.gadget=true;
+    if(gadgetReady&&e&&d<1200&&(hp<0.9||allies.some(function(a){ return a!==u&&dist(a.x,a.y,u.x,u.y)<=430; }))) p.gadget=true;
   }
   // 死に際にハイチャーを抱えたまま倒れない
   if(hyperReady&&!p.hyper&&hp<0.3&&e&&d<900&&u.key!=="takahiro"&&u.key!=="cota"&&u.key!=="okzk"&&u.key!=="ayumu") p.hyper=true; // cota／OKZK／ayumuはパターン判断側で切る
