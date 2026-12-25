@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>dragon1 CPU：鈍足ガジェットをHPが減ってから使うようになりました</strong>：ノックアウト系dragon1のCPUが、半径500の敵を鈍足にするガジェットを、自分のHPが60%未満になるまで温存するようになりました。失ったHPが多いほど鈍足が強くなるため、弱い鈍足で使い切らず、強い鈍足で敵を逃がさないようにします。キャラの数値バランスは変わりません。</li>
         <li><strong>higashisu CPU：ウルトを早めに自衛で使うようになりました</strong>：ノックアウト系higashisuのCPUが、HP65%未満で敵が近づいた時に、不協和音のウルトをこれまでより早めに使って吹き飛ばしとダメージ軽減で身を守るようになりました。キャラの数値バランスは変わりません。</li>
       </ul>
       <p class="update-date">2026年12月25日</p>
@@ -14600,7 +14601,7 @@ function cpuDecideSpecials(u,c,target,s){
       }
     }
     if(hyperReady&&!p.hyper&&e&&(d<640||(hp<0.45&&d<780))) p.hyper=true; // 半円810で薙ぐ
-    if(gadgetReady&&e&&d<520&&(d>260||hp<0.5||e.key==="haruki"||e.key==="ayumu")) p.gadget=true; // 逃げる敵を鈍足
+    if(gadgetReady&&e&&d<520&&hp<0.6&&(d>260||hp<0.5||e.key==="haruki"||e.key==="ayumu")) p.gadget=true; // 逃げる敵を鈍足（HPが減るほど鈍足が強いので温存）
   } else if(u.key==="takahashi"){
     if(ultReady){
       var stage=u.stage||1;
