@@ -1482,6 +1482,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月25日（最新）</p>
       <ul class="update-list">
+        <li><strong>Takeshi CPU：横移動を抑えて正確に撃つようになりました</strong>：ノックアウト系Takeshi「安」のCPUが、撃ち合い中の横移動を小さくし、エイムの誤差を半分にして正確に撃つようになりました。キャラの数値バランスは変わりません。</li>
+        <li><strong>takahashi CPU：ステージ6のウルトを逃げに使うのは、HPがかなり減って敵が近い時だけに絞るようになりました</strong>。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio：ハイチャー中はリロード速度がさらに5倍になりました</strong>：ノックアウト系Mio「山田」は、ハイチャー中のリロード速度が5倍になるようになりました。解釈：通常時のリロード速度×1.5に対してさらに×5で、ハイチャー中の実効リロード率は合計×7.5です（リロード間隔は約0.83秒／発から約0.17秒／発）。弾数2は変わりません。その他の数値・仕様は変わりません。</li>
         <li><strong>Takeshi：ハイチャーウルトのダメージ追加を35%にしました</strong>：ノックアウト系Takeshi「安」のハイチャー中のウルト《赤点》のダメージ追加を75%から35%にしました（合計×1.75から×1.35、固定物へは7000から5400）。ハイチャー中の突進・戻り速度1.5倍は変わりません。また、ハイチャー中の通常攻撃2連射（0.08秒間隔）は、1弾目が通常通り（通常ダメージ＋残りHP32%、固定物2000）、2弾目がダメージ50%になりました。解釈：2弾目の通常ダメージ分・残りHP32%分・固定物2000のすべてが半分（固定物は1000）です。チャージは両弾とも可のまま（各命中でウルト+1.25・ハイチャー+2.5、固定物ではチャージなし）です。その他の数値・仕様は変わりません。</li>
         <li><strong>Mio：ハイチャースキル時は染まる間無敵</strong>：ノックアウト系Mio「山田」は、ハイチャー中に最初のスキル（ウルト）《反省しました by ヤマミオ》を使うと、ポイントが染まる1.2秒間（ため時間・自身が沈黙している間）無敵になるようになりました。解釈：無敵が付くのは最初のウルトだけで、謝罪モード中に敵を連れて元の場所へ戻る2回目のウルトには付きません。発動時にハイチャー中だった場合のみで、テレポートした時点で無敵は終わり、謝罪モード中は従来どおりダメージ40%軽減のみです。毒ガスダメージは既存の無敵と同じく貫通します。その他の数値・仕様は変わりません。</li>
@@ -4724,7 +4726,7 @@ function attachHostPeerHandlers(){
       }
       net.code=genCode(); $("room-code").textContent=net.code;
       try{net.peer.destroy();}catch(e){}
-      net.peer=new Peer("tegaki-battle-"+net.code,ICE);
+      net.peer=new Peer("tegaki-battle-"+net.code, ICE);
       attachHostPeerHandlers();
       return;
     }
@@ -4752,7 +4754,7 @@ function createRoom(){
   $("lobby-msg").textContent="このコードを相手に伝えてください。相手が参加するとロビーに表示されます。";
   showLobbyError("");
   show("view-lobby"); renderLobbyHost();
-  net.peer=new Peer("tegaki-battle-"+net.code,ICE);
+  net.peer=new Peer("tegaki-battle-"+net.code, ICE);
   attachHostPeerHandlers();
 }
 function wireHostPeer(){
@@ -4777,7 +4779,7 @@ function joinRoom(){
   $("lobby-msg").textContent="ホストに接続しています…";
   showLobbyError("");
   show("view-lobby"); renderLobbyGuestWaiting();
-  net.peer=new Peer(undefined,ICE);
+  net.peer=new Peer(undefined, ICE);
   net.peer.on("open",function(){
     var conn=net.peer.connect("tegaki-battle-"+code,{reliable:true});
     net.conn=conn; setupConn(conn,false);
@@ -9344,7 +9346,7 @@ function cgCreateRoom(){
   $("cg-pvp-room").classList.remove("hidden");
   cgRenderPvpDecks();
   cgPvpStatus("ルームを作成しました。このコードを相手に伝えてください。");
-  cgNet.peer=new Peer("tegaki-castle-"+code,ICE);
+  cgNet.peer=new Peer("tegaki-castle-"+code, ICE);
   cgNet.peer.on("connection",function(conn){ cgSetupConn(conn,true); });
   cgNet.peer.on("error",function(err){ cgPvpStatus("接続エラー（"+err.type+"）。コードが使用中の場合は別のコードにしてください。"); });
 }
@@ -9357,7 +9359,7 @@ function cgJoinRoom(){
   $("cg-room-code").textContent=code;
   $("cg-pvp-room").classList.remove("hidden");
   cgPvpStatus("ホストに接続しています…");
-  cgNet.peer=new Peer(undefined,ICE);
+  cgNet.peer=new Peer(undefined, ICE);
   cgNet.peer.on("open",function(){
     var conn=cgNet.peer.connect("tegaki-castle-"+code,{reliable:true});
     cgNet.conn=conn; cgSetupConn(conn,false);
@@ -12093,7 +12095,7 @@ var KO_CPU_PROFILE={
   tana:    {desired:940,retreat:0.42,bush:210,ally:450,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：遠距離・草むら好み（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:85,ally:550,strafe:205,aimErr:0.010,lead:0.9,cover:80}, // コントローラー：中距離で感電ポイントと電磁場
   wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:180,aimErr:0.014,lead:0.7,cover:80}, // アサシン：草むらと透明で近づいて9弾を浴びせる
-  takeshi: {desired:760,retreat:0.32,bush:70,ally:0,strafe:190,aimErr:0.008,lead:0.9,cover:70}, // アタッカー：実効射程840の少し内側で金色の弾を撃ち続ける
+  takeshi: {desired:760,retreat:0.32,bush:70,ally:0,strafe:120,aimErr:0.004,lead:0.9,cover:70}, // アタッカー：実効射程840の少し内側で金色の弾を撃ち続ける
   mio:     {desired:300,retreat:0.34,bush:110,ally:0,strafe:300,aimErr:0.010,lead:0,cover:50}, // アサシン：半円半径375の至近距離で薙ぐ
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
@@ -14608,7 +14610,7 @@ function cpuDecideSpecials(u,c,target,s){
             p.aim=Math.atan2(sp.y-u.y,sp.x-u.x); p.aimDist=200;
           } else aimAtTarget(200);
         }
-      } else if(e&&(hp<0.35&&d<520)){                              // ステージ6のウルトは逃げ／追撃用
+      } else if(e&&(hp<0.20&&d<400)){                              // ステージ6のウルトは逃げ／追撃用
         p.ult=true; var sp2=spawnPos(u.team,u.slot,KO.size);
         p.aim=Math.atan2(sp2.y-u.y,sp2.x-u.x); p.aimDist=200;
       }
@@ -19957,7 +19959,7 @@ function koCreateRoom(){
   var st=$("btn-ko-pvp-start"); st.classList.remove("hidden"); st.disabled=false;
   koRenderPvpInfo();
   koPvpStatus("ルームを作成しました。このコードを相手に伝えてください（試合開始前に陣営抽選を行います）。");
-  koNet.peer=new Peer("tegaki-knockout-"+code,ICE);
+  koNet.peer=new Peer("tegaki-knockout-"+code, ICE);
   koNet.peer.on("connection",function(conn){ koSetupConn(conn,true); });
   koNet.peer.on("error",function(err){ koPvpStatus("接続エラー（"+err.type+"）。コードが使用中の場合は別のコードにしてください。"); });
 }
@@ -19971,7 +19973,7 @@ function koJoinRoom(){
   $("ko-pvp-room").classList.remove("hidden");
   $("btn-ko-pvp-start").classList.add("hidden");
   koPvpStatus("ホストに接続しています…");
-  koNet.peer=new Peer(undefined,ICE);
+  koNet.peer=new Peer(undefined, ICE);
   koNet.peer.on("open",function(){
     var conn=koNet.peer.connect("tegaki-knockout-"+code,{reliable:true});
     koNet.conn=conn; koSetupConn(conn,false);
