@@ -1478,6 +1478,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月25日（最新）</p>
       <ul class="update-list">
+        <li><strong>ryo-kun CPU：味方と少し離れて身代わりしやすくなりました</strong>：ノックアウト系ryo-kunのCPUが、味方との理想距離を大きめに取るようになりました。味方と一緒に集中砲火を受けにくくなり、身代わりと半円攻撃を活かしやすくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>K-Tha CPU：先読みを控えめにして正確に撃つようになりました</strong>：ノックアウト系K-ThaのCPUが、敵の動きへの先読みを控えめにし、照準も正確になりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：開けた位置で正確に撃つようになりました</strong>：ノックアウト系kochiのCPUが、壁の陰に寄りすぎず開けた位置で撃ち合うようになり、照準も正確になりました。キャラの数値バランスは変わりません。</li>
         <li><strong>登録画面の入力例の名前を「たかひろ」に変えました</strong>：新規登録・ログイン画面の名前の入力例が「たかひろ」になりました。</li>
@@ -11890,7 +11891,7 @@ var KO_CPU_PROFILE={
   kochi_spy:   {desired:110,retreat:0.25,bush:120,ally:0,strafe:200,aimErr:0.010,lead:0,  cover:40},
   higashisu:   {desired:880,retreat:0.36,bush:150,ally:0,strafe:280,aimErr:0.008,lead:0.95,cover:60},
   minagawa:    {desired:640,retreat:0.30,bush:90,ally:0,strafe:240,aimErr:0.006,lead:0.9,cover:80},
-  "ryo-kun":   {desired:200,retreat:0.18,bush:60,ally:200,strafe:110,aimErr:0.012,lead:0,cover:40}, // タンク：味方の近くで身代わりし、半円225の至近距離で薙ぐ
+  "ryo-kun":   {desired:200,retreat:0.18,bush:60,ally:450,strafe:110,aimErr:0.012,lead:0,cover:40}, // タンク：味方の近くで身代わりし、半円225の至近距離で薙ぐ
   sk:          {desired:760,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：味方のそばで張り付きとホーミング支援
   sohara:      {desired:165,retreat:0.22,bush:60,ally:0,strafe:110,aimErr:0.010,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、味方位置に引っ張られず敵を追う
   tana:    {desired:940,retreat:0.42,bush:210,ally:450,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：遠距離・草むら好み（草むらから撃っても姿が現れない）
