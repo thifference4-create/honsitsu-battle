@@ -1478,6 +1478,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月25日（最新）</p>
       <ul class="update-list">
+        <li><strong>新キャラ Takeshi「安」（アタッカー）をノックアウト系全モードに追加</strong>：HP7500／ATK1200／SPD1200／DFD2000／射程1050（実効840）／射幅2800（実効横幅140）／攻撃速度2000／弾速1400。金色の弾は射幅に合わせた大きさ（直径140・進行方向に長い楕円）で表示されます。通常攻撃が敵キャラにダメージを与えるたび、ダメージ量によらずウルト+1.25・ハイチャー+2.5の固定チャージです（解釈：Kochiの兵士・彼女・ミニオン・モンスター・金庫・タワー等の固定物へは通常ダメージの代わりに固定2000ダメージで、チャージはしません。訓練所の人形は敵キャラ扱いです）。敵キャラへのダメージは通常ダメージ＋相手の残りHPの32%です（割合分はDFDで減らず、シールドでは防げます）。ウルト《赤点》（エイム型・射程1050／実効840・射幅はアイコン直径84×1.2＝100.8）はエイム方向へ速度1200で突進して同じ速度で戻ってきます。突進中は触れた敵に通常ダメージ＋総HP（最大HP）の25%を与えて連れていき（連れられている間は沈黙。建造物・モンスター・人形は連れられません）、射程の最先端か壁に当たると戻りに入ります（解釈：連れた敵は戻り開始時点で解放され、戻りの途中で触れれば戻りのダメージも受けます）。戻り中は触れた敵に同じダメージ＋1秒間SPD-20%です。固定物へは固定4000で、ウルトでダメージを与えた回数×1.25だけウルト、×2.5だけハイチャーがたまります（金庫・タワーへのダメージではたまりません）。ハイチャー中は通常攻撃が0.08秒間隔の2連射になり（両方とも固定チャージできます）、ウルト速度が1800、ウルトダメージが合計×1.75になります（解釈：通常＋総HP25%の合計に×1.75、固定物も7000）。ガジェット（17秒）は次の通常攻撃が壁を破壊し（解釈：最初に当たった壁・草むら・黒い壁を半径90で壊して弾はそのまま進みます。ハイチャー2連射では2弾とも対象）、当たった敵を0.9秒沈黙させます。CPUは実効射程840付近で撃ち、敵が直線上にいる時に《赤点》を使います。通常モードとキャッスルガーディングには入りません。</li>
+        <li><strong>新キャラ Mio「山田」（アサシン）をノックアウト系全モードに追加</strong>：HP6600／ATK2000／SPD1600／DFD2200／半円状攻撃（射程2500で半径375・円周角180度）／チャージ率1.7／攻撃速度2500。水面を渡れ、リロード速度×1.5で弾数は2です。通常攻撃はダメージ＋2秒間DFD-10%（重複可。解釈：既存のDFDデバフと同じく乗算で重なります）。ウルト《反省しました by ヤマミオ》（エイム型。解釈：射程1000＝半径1000以内のポイント指定）は、エイムしたポイントの半径200が1.2秒間、味方視点ではうす青色・敵視点ではピンク色に染まり、直後にそのポイントへテレポートして半径200以内の敵に固定500ダメージを与え、謝罪モードに4秒間入ります。自身はスキルを使ってから1.2秒間沈黙になります（解釈：染まっている間はその場で沈黙し、テレポート後に行動できます）。謝罪モード中はSPD×1.3でウルトが2秒で満タンまでたまり、モード終了後はウルトチャージが0になります。モード中にウルトを使うと（解釈：エイム不要で即発動）半径200以内の敵を連れてスキルを使う前の場所にテレポートし、リロードをすべて再チャージします（連れてこられた敵は相対位置を保ち、固定1000ダメージ＋0.5秒沈黙。解釈：建造物は連れられずダメージも受けません）。謝罪モード中は戻り先が同じ色・半径200で染まって表示されます。ハイチャー中は通常攻撃の円周角が360度（全方向）になり、ウルトのすべての半径が1.5倍（300。解釈：戻りの半径も発動時の300で固定）、謝罪モード中に受けるダメージが40%軽減されます（解釈：ハイチャーが切れたら軽減も終わります）。ガジェット（22秒・エイム型・半径600以内）はエイムした場所へ速度800で飛び（解釈：壁は貫通せず、シールドは発動時に得ます）、シールド1200を得ます。CPUは半円半径375で近接し、ウルトで飛び込んで謝罪モード中に戻ります。通常モードとキャッスルガーディングには入りません。</li>
+        <li><strong>金庫・タワーにダメージを与えてもチャージされなくなりました</strong>：ノックアウト系全モード・全キャラ共通で、金庫とタワー（レジェンド・ノックリアのタワー含む）にダメージを与えてもウルト・ハイチャー両ゲージとも増えなくなりました。Tanaの津波の固定30000など、固定ダメージでも同じです。</li>
+        <li><strong>弾のサイズをすべて射幅に合わせました</strong>：ノックアウト系の弾の表示サイズが射幅基準になりました（解釈：表示の直径＝実効横幅＝射幅×5%。当たり判定は従来どおり射幅×5%のままです。小さすぎる弾は直径30を下限、巨大化防止に直径500＝Soharaの射幅10000相当を上限にしています。cotaの円盤は射幅3000で直径150＝従来の円盤サイズと一致、Tanaの津波は従来どおり射幅幅で表示されます）。</li>
+        <li><strong>WK：雪だるまの味方SPD増加が+25%になりました</strong>：ノックアウト系WKのガジェット（雪だるま半径750）の味方SPD増加が+10%から+25%になりました。その他の数値はそのままです。</li>
         <li><strong>maru CPU：ハイチャーを無駄撃ちしにくくなりました</strong>：ノックアウト系maruのCPUが、ハイチャーを単体で使うのは敵が近く弾が2発以上ある時だけに絞るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa：ウルトの突進速度が700/秒になりました</strong>：ノックアウト系minagawaのウルトの飛び付き（突進）速度を、通常時だけ400/秒から700/秒に上げました。ハイチャー中は800/秒のままです。死の海の展開・即死などの他の仕様は変わりません。通常モードとキャッスルガーディングのminagawaは変わりません。</li>
         <li><strong>SK CPU：ハイチャーを少し早めに使うようになりました</strong>：ノックアウト系SK「政」のCPUが、敵が少し遠くてもハイチャーを発動して支援射撃するようになり、味方の近くに敵がいる場面の判定も少し広くなりました。キャラの数値バランスは変わりません。</li>
@@ -9415,9 +9420,9 @@ function dist(ax,ay,bx,by){ var dx=ax-bx, dy=ay-by; return Math.sqrt(dx*dx+dy*dy
 function angDiff(a,b){ var d=a-b; while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2; return d; }
 var KO_SOLDIER_NAMES={kochi_shield:"盾兵",kochi_bow:"弓兵",kochi_sword:"剣兵",kochi_spy:"暗報者"};
 var KO_SOLDIER_KEYS=["kochi_shield","kochi_bow","kochi_sword","kochi_spy"];
-function koName(k){ if(k==="waseda_dummy") return "早稲田の人形"; if(k==="okzk_gf") return "彼女"; if(k==="higashisu") return "Higashisu"; if(k==="minagawa") return "Minagawa"; if(k==="ryo-kun") return "Ryo-kun"; if(k==="sk") return "SK"; if(k==="tana") return "Tana"; if(k==="maru") return "Maru"; if(k==="wk") return "WK"; if(k==="wk_snowman") return "雪だるま"; if(k==="vault") return "金庫"; if(KO_SOLDIER_NAMES[k]) return KO_SOLDIER_NAMES[k]; return (typeof CHAR_META!=="undefined"&&CHAR_META[k])?CHAR_META[k].displayName:k; }
-function koColor(k){ if(k==="okzk_gf") return "#ff5c8a"; var sc={kochi_shield:"#78909c",kochi_bow:"#8e24aa",kochi_sword:"#c62828",kochi_spy:"#283593",higashisu:"#00b39b",minagawa:"#00b2e0","ryo-kun":"#00897b",sk:"#7e57c2",tana:"#00838f",maru:"#c62828",wk:"#0277bd",wk_snowman:"#b3e5fc",vault:"#455a64",waseda_dummy:"#8e244d",lg_minion_melee:"#8d6e63",lg_minion_caster:"#5e35b1",lg_minion_siege:"#6d4c41",lg_tower:"#546e7a",lg_inhibitor:"#00897b",lg_nexus:"#283593",lg_buff:"#2e7d32",lg_dragon:"#c62828",lg_baron:"#6a1b9a"}; if(sc[k]) return sc[k]; return (typeof CHAR_COLOR!=="undefined"&&CHAR_COLOR[k])?CHAR_COLOR[k]:"#5b6ee1"; }
-function koIconLabel(k){ return k==="sk"?"政":(k==="tana"?"朋":(k==="maru"?"革":(k==="wk"?"渡":(k==="wk_snowman"?"雪":(k==="vault"?"金":(k==="waseda_dummy"?"早稲田":koName(k).charAt(0))))))); } // Tanaは「朋」、Maruは「革」、金庫は「金」 // SKのアイコンは「政」、訓練所の人形は「早稲田」
+function koName(k){ if(k==="waseda_dummy") return "早稲田の人形"; if(k==="okzk_gf") return "彼女"; if(k==="higashisu") return "Higashisu"; if(k==="minagawa") return "Minagawa"; if(k==="ryo-kun") return "Ryo-kun"; if(k==="sk") return "SK"; if(k==="tana") return "Tana"; if(k==="maru") return "Maru"; if(k==="wk") return "WK"; if(k==="takeshi") return "Takeshi"; if(k==="mio") return "Mio"; if(k==="wk_snowman") return "雪だるま"; if(k==="vault") return "金庫"; if(KO_SOLDIER_NAMES[k]) return KO_SOLDIER_NAMES[k]; return (typeof CHAR_META!=="undefined"&&CHAR_META[k])?CHAR_META[k].displayName:k; }
+function koColor(k){ if(k==="okzk_gf") return "#ff5c8a"; var sc={kochi_shield:"#78909c",kochi_bow:"#8e24aa",kochi_sword:"#c62828",kochi_spy:"#283593",higashisu:"#00b39b",minagawa:"#00b2e0","ryo-kun":"#00897b",sk:"#7e57c2",tana:"#00838f",maru:"#c62828",wk:"#0277bd",takeshi:"#c49000",mio:"#d81b60",wk_snowman:"#b3e5fc",vault:"#455a64",waseda_dummy:"#8e244d",lg_minion_melee:"#8d6e63",lg_minion_caster:"#5e35b1",lg_minion_siege:"#6d4c41",lg_tower:"#546e7a",lg_inhibitor:"#00897b",lg_nexus:"#283593",lg_buff:"#2e7d32",lg_dragon:"#c62828",lg_baron:"#6a1b9a"}; if(sc[k]) return sc[k]; return (typeof CHAR_COLOR!=="undefined"&&CHAR_COLOR[k])?CHAR_COLOR[k]:"#5b6ee1"; }
+function koIconLabel(k){ return k==="sk"?"政":(k==="tana"?"朋":(k==="maru"?"革":(k==="wk"?"渡":(k==="takeshi"?"安":(k==="mio"?"山田":(k==="wk_snowman"?"雪":(k==="vault"?"金":(k==="waseda_dummy"?"早稲田":koName(k).charAt(0))))))))); } // Tanaは「朋」、Maruは「革」、金庫は「金」 // SKのアイコンは「政」、訓練所の人形は「早稲田」
 function koEsc(t){ if(typeof esc==="function") return esc(t); return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 
 /* 調整しやすい定数 */
@@ -9491,9 +9496,13 @@ var KO_CHARS={
   maru:{role:"コントローラー・特殊",hp:4845,atk:2000,spd:1100,dfd:1500,range:1155,width:0,widthLabel:"なし",reload:0.7,reloadLabel:"速度×0.7（-30%）",atkSpd:2000,bullet:Infinity,bulletLabel:"なし",gadgetCd:20,waterWalk:true,charge:1.8,chargeLabel:"1.8",
     desc:"アイコンは「革」。HP4845（-5%）・射程1155（+5%）・視界+5%。特殊：リロード速度-30%（リロード率0.7倍）、水面を渡れる。通常攻撃は弾を撃たず、射程内（実効924）でエイムしたポイントの半径67.5（-10%）を赤く染め、0.50秒後にその範囲を感電させてダメージを与える（壁の向こうのポイントも指定できる）。ウルト《革命マルクス派》（特殊エイム型）：自身の位置に半径500の電磁場を生成し、エイム方向へ150/秒で移動させる（8秒持続。味方には青色、敵には赤色に見える）。範囲内の敵は1.25秒ごとに通常攻撃をくらう（ダメージ1/2、チャージは通常の1/3）うえ、SPD-20%になる。ハイチャー中は通常攻撃の半径が112.5（変わらず）になり、ウルトの電磁場は半径1.5倍（750）・持続10秒・移動速度+25%（187.5/秒）・感電間隔1.0秒（攻撃速度+25%）で、マップの端に電磁場の端が触れると反射して移動する。ハイチャー電磁場の中の敵はSPD合計-45%（既存-20%に追加-25%）。電磁場は味方には青紫色、敵には赤紫色に見える。ガジェット（20秒）：次の通常攻撃をした場所へテレポートする。"},
   wk:{role:"アサシン",hp:6600,atk:2000,spd:1500,dfd:1200,range:850,width:1000,reload:1.5,reloadLabel:"速度×1.5",atkSpd:5000,bullet:1600,gadgetCd:15,waterWalk:true,charge:1.3,chargeLabel:"1.3",
-    desc:"アイコンは「渡」。特殊：水面を渡れる、リロード速度×1.5、草むらの中ではSPD×1.1。試合開始時、スキル（ウルト）ゲージが半分（2.5/5）溜まった状態で開始する（復活時は従来どおり）。通常攻撃は3弾を15度間隔で一斉発射し、これを3連続行う（1回の攻撃で3方向×3波＝9弾、1弾あたりのダメージは1/3）。ウルト《忍術・気配消し》（非エイム型）：6.5秒間透明状態になり、透明中はSPD×1.5。攻撃する・ダメージを与える・敵との距離が60以下になると自動解除され、解除後0.5秒間ATK×1.2。SKが張り付いていても両名とも透明状態になる（敵から見えず、味方・本人には半透明で表示される）。ハイチャー中は通常攻撃の弾速×2・与ダメージの20%回復・リロード速度さらに×1.5。ハイチャーウルトは透明9.5秒で、一度解除しても解除条件がなくなってから1秒経ち、透明カウントダウンが残っていれば透明に戻り、透明中は毎秒HP500回復する。ガジェット（15秒）：HP1000の雪だるまを設置し、半径750以内の味方はSPD+10%（範囲内はうすい青色に覆われる）。雪だるまは12秒かけてHPが0になって消滅し、設置物として敵に攻撃されうる。"},
+    desc:"アイコンは「渡」。特殊：水面を渡れる、リロード速度×1.5、草むらの中ではSPD×1.1。試合開始時、スキル（ウルト）ゲージが半分（2.5/5）溜まった状態で開始する（復活時は従来どおり）。通常攻撃は3弾を15度間隔で一斉発射し、これを3連続行う（1回の攻撃で3方向×3波＝9弾、1弾あたりのダメージは1/3）。ウルト《忍術・気配消し》（非エイム型）：6.5秒間透明状態になり、透明中はSPD×1.5。攻撃する・ダメージを与える・敵との距離が60以下になると自動解除され、解除後0.5秒間ATK×1.2。SKが張り付いていても両名とも透明状態になる（敵から見えず、味方・本人には半透明で表示される）。ハイチャー中は通常攻撃の弾速×2・与ダメージの20%回復・リロード速度さらに×1.5。ハイチャーウルトは透明9.5秒で、一度解除しても解除条件がなくなってから1秒経ち、透明カウントダウンが残っていれば透明に戻り、透明中は毎秒HP500回復する。ガジェット（15秒）：HP1000の雪だるまを設置し、半径750以内の味方はSPD+25%（範囲内はうすい青色に覆われる）。雪だるまは12秒かけてHPが0になって消滅し、設置物として敵に攻撃されうる。"},
+  takeshi:{role:"アタッカー",hp:7500,atk:1200,spd:1200,dfd:2000,range:1050,width:2800,reload:1.25,atkSpd:2000,bullet:1400,gadgetCd:17,charge:0,chargeLabel:"通常命中ごとにウルト+1.25／ハイチャ+2.5（固定）",
+    desc:"アイコンは「安」。HP7500／ATK1200／SPD1200／DFD2000／射程1050（実効840）／射幅2800（実効横幅140）／攻撃速度2000／弾速1400。金色の弾は射幅に合わせた大きさ（直径140・進行方向に長い楕円）で表示される。通常攻撃が敵キャラにダメージを与えるたび、ダメージ量によらずウルト+1.25・ハイチャー+2.5の固定チャージ（解釈：固定物＝Kochiの兵士・彼女・ミニオン・モンスター・金庫・タワー等へは通常ダメージの代わりに固定2000ダメージで、チャージはしない。訓練所の人形は敵キャラ扱いで割合ダメージ＋固定チャージ）。敵キャラへのダメージは通常ダメージ（ATK−敵DFD×15%）＋相手の残りHPの32%（割合分はDFDで減らず、シールドで防げる）。ウルト《赤点》（エイム型・射程1050／実効840・射幅はアイコン直径84×1.2＝100.8）：エイム方向へ速度1200で突進して同じ速度で戻ってくる。突進中、触れた敵にダメージを与えて連れていく（連れられている間は沈黙し、Takeshiに追随する。建造物・モンスター・人形は連れられない）。射程の最先端か壁に当たると戻りに入り、連れた敵はその時点で解放される（解釈：解放された敵も、戻りの途中で触れれば戻りのダメージを受ける）。戻り中、触れた敵にダメージ＋1秒間SPD-20%。突進・戻りともダメージは通常ダメージ＋相手の総HP（最大HP）の25%、固定物へは固定4000。ウルトでダメージを与えた回数×1.25だけウルトが、×2.5だけハイチャーがたまる（解釈：金庫・タワーへのダメージではたまらない＝変更①と整合。兵士等の固定物へのダメージではたまる）。ハイチャー中は通常攻撃が0.08秒間隔の2連射になり（両方とも固定チャージできる）、ウルトの突進・戻り速度が1.5倍（1800）、ウルトダメージが合計×1.75になる（解釈：通常＋総HP25%の合計に×1.75、固定物も4000×1.75＝7000）。ガジェット（17秒）：次の通常攻撃が壁を破壊し（解釈：最初に当たった壁・草むら・黒い壁を半径90で壊して弾はそのまま進む。ハイチャー2連射では2弾とも対象）、当たった敵を0.9秒沈黙させる。"},
+  mio:{role:"アサシン",hp:6600,atk:2000,spd:1600,dfd:2200,range:2500,width:0,widthLabel:"半円（半径375）",reload:1.5,reloadLabel:"速度×1.5",atkSpd:2500,bullet:Infinity,gadgetCd:22,waterWalk:true,melee:true,circle:true,ammoMax:2,charge:1.7,chargeLabel:"1.7",
+    desc:"アイコンは「山田」。HP6600／ATK2000／SPD1600／DFD2200／半円状攻撃（射程2500で半径＝射程×15%＝375、円周角＝射程×10%＝250度→上限180度で半円）／チャージ率1.7／攻撃速度2500。水面を渡れる。リロード速度×1.5で、弾数は2（リロード数-1）。通常攻撃はダメージ＋2秒間DFD-10%（重複可。解釈：既存のDFDデバフと同じく乗算で重なる）。ウルト《反省しました by ヤマミオ》（エイム型・解釈：射程1000＝半径1000以内のポイント指定）：エイムしたポイントの半径200が1.2秒間、味方視点ではうす青色・敵視点ではピンク色に染まり、直後にそのポイントへテレポートして半径200以内の敵に固定500ダメージを与え、謝罪モードに4秒間入る。自身はスキルを使ってから1.2秒間沈黙になる（解釈：染まっている1.2秒間はその場で沈黙し、テレポート後に行動できる）。謝罪モード中はSPD×1.3で、ウルトが2秒で満タンまでたまる（謝罪モード終了後はウルトチャージが0になる）。モード中にウルトを使うと（解釈：エイム不要で即発動）、半径200以内の敵を連れてスキルを使う前の場所にテレポートし、リロードをすべて再チャージする（弾数全回復）。連れてこられた敵は相対位置を保ったまま移動し、固定1000ダメージ＋0.5秒沈黙を受ける（解釈：建造物は連れられずダメージも受けない）。謝罪モード中はスキルを使う前の場所が同じ色・半径200で染まって戻り先が表示される。ハイチャー中は通常攻撃の円周角が360度（全方向）になり、ウルトのすべての半径が1.5倍（200→300。解釈：戻りの半径も、ウルト発動時にハイチャーだった場合の300で固定）で、謝罪モード中に受けるダメージが40%軽減される（解釈：ハイチャーが切れたら軽減も終わる）。ガジェット（22秒・エイム型・半径600以内）：エイムした場所へ速度800で飛び（解釈：壁は貫通せず、シールド1200は発動時に得る）、シールド1200を得る。"},
   wk_snowman:{role:"雪だるま（設置物）",hp:1000,atk:0,spd:0,dfd:0,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,
-    desc:"WKのガジェットで設置される雪だるま（HP1000・固定）。半径750以内の味方はSPD+10%。12秒かけてHPが0になって消滅する。敵に攻撃されうる。"},
+    desc:"WKのガジェットで設置される雪だるま（HP1000・固定）。半径750以内の味方はSPD+25%。12秒かけてHPが0になって消滅する。敵に攻撃されうる。"},
   vault:{role:"金庫",hp:200000,atk:0,spd:0,dfd:2000,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,
     desc:"ノックデストロイの金庫（HP200000・DFD2000・固定）。HPが25%削られるごとに半径100以内の敵を200吹き飛ばし、5.5秒間無敵になる。"},
   waseda_dummy:{role:"訓練用人形",hp:999999,atk:0,spd:0,dfd:0,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,waterWalk:true,desc:"訓練所のHP無制限の人形。攻撃しても倒れない。"},
@@ -9508,7 +9517,7 @@ var KO_CHARS={
   lg_baron:{role:"バロン",hp:51000,atk:2100,spd:600,dfd:1300,range:760,width:1300,reload:1,atkSpd:2600,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,desc:"倒したチームのミニオンが強化される。"}
 };
 function koAmmoMax(key){ return KO_CHARS[key].ammoMax||KO_CFG.ammoMax; }
-var KO_CHAR_KEYS=["takahiro","haruki","koiku","dragon1","takahashi","koshii","ayumu","ktha","cota","okzk","kochi","higashisu","sohara","minagawa","ryo-kun","sk","tana","maru","wk"]; // Tana・Maru・WKはノックアウト系のみ（ターン制・キャッスルには入らない）
+var KO_CHAR_KEYS=["takahiro","haruki","koiku","dragon1","takahashi","koshii","ayumu","ktha","cota","okzk","kochi","higashisu","sohara","minagawa","ryo-kun","sk","tana","maru","wk","takeshi","mio"]; // Takeshi・Mioもノックアウト系のみ（ターン制・キャッスルには入らない） // Tana・Maru・WKはノックアウト系のみ（ターン制・キャッスルには入らない）
 var KO_LEGEND_KEYS=KO_CHAR_KEYS.slice(); // Minagawa・Ryo-kun・SK・Tana・Maru・WKも全ノックアウト系モード共通
 /* エイム型ウルトの射程・射幅（実効射程＝射程×80%）。harukiのウルトは半径2300の範囲回復で方向なし */
 var KO_ULT_AIM={
@@ -9522,7 +9531,9 @@ var KO_ULT_AIM={
   "ryo-kun":{range:1050,width:960}, // 台風（3弾）：射程1050・射幅960（-20%）・弾速1000・壁貫通
   tana:{range:2062.5,width:15000}, // 津波：実効射程1650・射幅15000・弾速1100
   maru:{range:1375,width:1000}, // 電磁場：方向エイム（実効1100）
-  sk:{range:1500,width:600} // ポイント型：半径1200以内（実効1500×80%）の場所へ飛び付いて張り付く
+  sk:{range:1500,width:600}, // ポイント型：半径1200以内（実効1500×80%）の場所へ飛び付いて張り付く
+  takeshi:{range:1050,width:2016}, // 《赤点》突進：実効射程840・射幅100.8（アイコン直径84×1.2。表示換算で射幅2016×5%＝100.8）
+  mio:{range:1250,width:400} // ポイント型：半径1000以内（実効1250×80%）の場所を指定し、半径200（ハイチャー300）が染まる
 };
 function koUltRange(key){ return KO_ULT_AIM[key]?KO_ULT_AIM[key].range*0.8:2300; }
 var KO_ULT_DESC={
@@ -9544,7 +9555,9 @@ var KO_ULT_DESC={
  sohara:"ウルト〈常に大原ってせつがいて…〉：半径1000以内の場所を指定。半径250の地面が1.5秒黒く染まった後、範囲内の壁と草むらを壊し敵に固定1500ダメージ＋中断（1秒沈黙）。直後に250×250を囲む黒い壁（各辺HP3000・6秒）が隆起する。黒い壁は通常攻撃では壊れず、壁破壊効果でしか壊れない。ハイチャー中は固定2000＋壁に囲まれた敵に毎秒600ダメージ。",
  tana:"ウルト《ほな、入れるで？》：射程1650・射幅15000・弾速1100の津波。まず範囲内の破壊可能な壁・草むら・黒い壁をすべて破壊し、射幅内の敵を運んで当たった時に固定1000ダメージ（1敵1回）。敵の固定物（タワー・金庫等）にぶつかるとそれ以上移動できず、その固定物に30000の固定ダメージを与えて消える。射程先端か破壊できない壁で消え、その時触れている敵を2秒沈黙。ハイチャー中は射幅×2.5・弾速×2・固定1500ダメージで、与えたダメージによるウルトチャージ獲得が1.1倍。",
  maru:"ウルト《革命マルクス派》：自身の位置に半径500の電磁場を生成し、エイム方向へ150/秒で移動させる（8秒。味方には青、敵には赤）。範囲内の敵は1.25秒ごとに通常攻撃をくらう（ダメージ1/2・チャージ1/3）うえSPD-20%。ハイチャー中は半径750・持続10秒・移動速度187.5/秒（+25%）・感電間隔1.0秒（攻撃速度+25%）で、マップの端に電磁場の端が触れると反射し、中の敵はSPD合計-45%（味方には青紫、敵には赤紫）。",
- wk:"ウルト《忍術・気配消し》（非エイム型）：6.5秒間透明状態（透明中SPD×1.5）。攻撃する・ダメージを与える・敵との距離が60以下で自動解除され、解除後0.5秒間ATK×1.2。SKが張り付いていても両名とも透明になる。ハイチャーウルトは透明9.5秒で、解除条件がなくなってから1秒経ちカウントダウンが残っていれば透明に戻り、透明中は毎秒HP500回復。"
+ wk:"ウルト《忍術・気配消し》（非エイム型）：6.5秒間透明状態（透明中SPD×1.5）。攻撃する・ダメージを与える・敵との距離が60以下で自動解除され、解除後0.5秒間ATK×1.2。SKが張り付いていても両名とも透明になる。ハイチャーウルトは透明9.5秒で、解除条件がなくなってから1秒経ちカウントダウンが残っていれば透明に戻り、透明中は毎秒HP500回復。",
+ takeshi:"ウルト《赤点》：エイム方向へ速度1200で突進して戻ってくる（射程1050・実効840、射幅はアイコン直径84×1.2＝100.8）。突進中は触れた敵に通常ダメージ＋総HP25%を与えて連れていき（連れられている間は沈黙）、戻り中は触れた敵に同じダメージ＋1秒SPD-20%。固定物へは固定4000。ダメージを与えた回数×1.25ウルト・×2.5ハイチャーがたまる（金庫・タワーは除く）。ハイチャー中は速度1800・ダメージ合計×1.75（固定物7000）。",
+ mio:"ウルト《反省しました by ヤマミオ》：半径1000以内のポイントの半径200が1.2秒染まり（味方はうす青・敵はピンク）、直後にそこへテレポートして半径200の敵に固定500、謝罪モード4秒（SPD×1.3、ウルトが2秒で満タン、終了でチャージ0）。発動から1.2秒は自身が沈黙。モード中にウルトを使うと半径200の敵を連れて元の場所へ戻り（敵は固定1000＋0.5秒沈黙）、弾数が全回復する。ハイチャー中は半径300・謝罪モード中ダメージ40%軽減。"
 };
 var KO_GADGET_DESC={
  takahiro:"ガジェット（15秒）：シールド1200＋状態異常解除＋SPD+10%。",
@@ -9565,7 +9578,9 @@ var KO_GADGET_DESC={
  sohara:"ガジェット（10秒）：今の方向へ0.7秒間500/秒で突進する。",
  tana:"ガジェット（13秒）：次の通常攻撃が壁を貫通し、弾速×1.3になる。",
  maru:"ガジェット（20秒）：次の通常攻撃をした場所へテレポートする。自分で使うときは狙った場所へ転移し、CPUは草むらや壁裏など安全な場所へ転移する。",
- wk:"ガジェット（15秒）：HP1000の雪だるまを設置。半径750以内の味方はSPD+10%（範囲内はうすい青色）。雪だるまは12秒かけてHPが0になって消滅し、敵に攻撃されうる。"
+ wk:"ガジェット（15秒）：HP1000の雪だるまを設置。半径750以内の味方はSPD+25%（範囲内はうすい青色）。雪だるまは12秒かけてHPが0になって消滅し、敵に攻撃されうる。",
+ takeshi:"ガジェット（17秒）：次の通常攻撃が壁を破壊し、当たった敵を0.9秒沈黙させる。",
+ mio:"ガジェット（22秒・エイム型・半径600以内）：エイムした場所へ速度800で飛び、シールド1200を得る。"
 };
 function koUltDesc(k){ return KO_ULT_DESC[k]||(KO_CHARS[k]&&KO_CHARS[k].ultDesc)||""; }
 function koGadgetDesc(k){ return KO_GADGET_DESC[k]||(KO_CHARS[k]&&KO_CHARS[k].gadgetDesc)||""; }
@@ -9589,7 +9604,9 @@ var KO_BRIEF_SHORT={
   sk:{ult:"味方に張り付いて回復＋各種バフ",gadget:"近くの敵全員へホーミング弾＋シールド500"},
   tana:{ult:"巨大な津波で敵を運ぶ（固定物には30000）",gadget:"次の通常攻撃が壁貫通・弾速×1.3"},
   maru:{ult:"電磁場を生成して敵集団へ送る",gadget:"次の通常攻撃をした場所へテレポート"},
-  wk:{ult:"《忍術・気配消し》透明になる（攻撃・接近で解除、解除後ATK×1.2）",gadget:"雪だるま設置：半径750の味方SPD+10%"}
+  wk:{ult:"《忍術・気配消し》透明になる（攻撃・接近で解除、解除後ATK×1.2）",gadget:"雪だるま設置：半径750の味方SPD+25%"},
+  takeshi:{ult:"《赤点》突進して敵を連れて戻ってくる（通常＋総HP25%）",gadget:"次の通常攻撃が壁破壊＋0.9秒沈黙"},
+  mio:{ult:"《反省しました by ヤマミオ》染まった場所へテレポート→謝罪モードで敵を連れて戻る",gadget:"エイムした場所へ飛んでシールド1200"}
 };
 function koBriefShort(k){
   var b=KO_BRIEF_SHORT[k], c=KO_CHARS[k];
@@ -10139,7 +10156,7 @@ function makeUnit(id,team,slot,key,control,name){
     attachId:0,attachUntil:0,skAttachedBy:0,carriedBy:0,dfdDebuffs:[],_skHealFloat:0,mineVulnUntil:0,kthaGadgetUntil:0,
     isMinion:false,isStructure:false,isMonster:false,structKind:"",lane:0,wpIdx:0,homeX:0,homeY:0,
     participantId:"",disconnected:false,buffUntil:0,teamBuffDmg:0,
-    isDummy:false,yamatoRide:false,lastActionAt:0}; // res＝リザルト用戦績（全ラウンド通算）。yamatoRide＝大和戦艦に乗船中（レジェンド・ノックリアのTakahiro）
+    isDummy:false,yamatoRide:false,lastActionAt:0,takeshiNextWall:false,mioApologyUntil:0,mioReturnX:0,mioReturnY:0,mioZoneR:200,mioPending:null}; // res＝リザルト用戦績（全ラウンド通算）。yamatoRide＝大和戦艦に乗船中（レジェンド・ノックリアのTakahiro）
 }
 function resetUnitForRound(u,size){
   if(u.isStructure||u.isMonster||u.isDummy) return; // 金庫・タワー等はラウンドリセット対象外
@@ -10163,6 +10180,7 @@ function resetUnitForRound(u,size){
   u.higaGadgetUntil=0; u.higaNextPierce=false; u.higaAuraUntil=0; u.chargeBuffUntil=0; u.dots=[];
   u.attachId=0; u.attachUntil=0; u.skAttachedBy=0; u.carriedBy=0; u.dfdDebuffs=[]; u._skHealFloat=0; u.mineVulnUntil=0; u.kthaGadgetUntil=0;
   u.noAtkUntil=0; u.tanaNextPierce=false; u.maruNextTeleport=false;
+  u.takeshiNextWall=false; u.mioApologyUntil=0; u.mioReturnX=0; u.mioReturnY=0; u.mioZoneR=200; u.mioPending=null;
   u.wkStealthUntil=0; u.wkStealthActive=false; u.wkStealthHyper=false; u.wkStealthClearAt=0; u.wkAtkBuffUntil=0; u.takahashiBuffUntil=0; u.skHyperAttach=false;
   if(!(KO&&(KO.gameMode==="legend"||KO.gameMode==="royale"))){ u.level=1; u.xp=0; u.cubes=0; }
   koApplyScaling(u); u.hp=u.maxHp;
@@ -10269,7 +10287,7 @@ function createMatch(cfg){
     units:units,projectiles:[],floats:[],pendingHits:[],pendingDiscs:[],pendingShots:[],mines:[],signals:[],ghosts:[],effects:[],flowers:[],
     cubes:[],brokenWalls:{},brokenBushes:{},deaths:{},deathSeas:[],over:false,winner:null,reason:"",banner:"",uidC:1,gasWarned:false,gasStarted:false,tempWalls:[],soharaZones:[],announces:[],
     rubies:[],rubyTotals:[0,0],rubyCountdownTeam:null,rubyCountdownRemain:0,rubySpawnIn:0,rubySpawnInterval:0,rubyTotalSpawned:0,rubyCap:21,
-    maruZones:[],maruFields:[],vaultDown:null,
+    maruZones:[],maruFields:[],mioZones:[],vaultDown:null,
     minionTimer:8,waveCount:0,inhibDown:{},teamBuff:[0,0],baronUntil:[0,0],participants:cfg.participants||[]};
   units.forEach(function(u){ resetUnitForRound(u,cfg.size); if(u.key==="cota") u.ult=KO_CFG.ultMax; if(u.key==="wk") u.ult=KO_CFG.ultMax/2; }); // cotaは試合開始時ウルト満タン／WKは試合開始時ウルトゲージ半分（2.5/5）。復活・ラウンド開始では再設定しない（ゲージ持ち越し）
   if(gameMode==="royale"){
@@ -10446,9 +10464,9 @@ function koStats(u){
     if(koInBush(u.x,u.y)) s.spd*=1.1; // 草むらの中SPD×1.1
     if(KO.t<(u.wkAtkBuffUntil||0)) s.atk*=1.2; // 透明解除後0.5秒ATK×1.2
   }
-  // WKの雪だるま：半径750以内の味方はSPD+10%（範囲内のみ）
+  // WKの雪だるま：半径750以内の味方はSPD+25%（範囲内のみ）
   for(var sni=0;sni<KO.units.length;sni++){ var snw=KO.units[sni];
-    if(snw.alive&&snw.structKind==="snowman"&&snw.team===u.team&&dist(u.x,u.y,snw.x,snw.y)<=750){ s.spd*=1.1; break; } }
+    if(snw.alive&&snw.structKind==="snowman"&&snw.team===u.team&&dist(u.x,u.y,snw.x,snw.y)<=750){ s.spd*=1.25; break; } }
   if(u.key==="higashisu"){
     if(hyper) s.range*=1.5; // ハイチャー：射程1.5倍＋追跡
     if(KO.t<u.bassistUntil) s.atk*=1.05; // ベーシスト状態：与ダメージ+5%
@@ -10460,6 +10478,10 @@ function koStats(u){
   if(KO.teamBuff&&u.team<2&&KO.teamBuff[u.team]) s.atk*=1+KO.teamBuff[u.team]; // ドラゴンバフ
   if(hyper&&u.key==="dragon1"){ s.range*=3; s.atkSpd*=1.5; }
   if(u.key==="sk"&&hyper) s.range=30000; // ハイチャー：通常攻撃の射程無限
+  if(u.key==="mio"){
+    if(KO.t<(u.mioApologyUntil||0)) s.spd*=1.3; // 謝罪モード：SPD×1.3
+    if(hyper) s.circleArc=Math.PI*2; // ハイチャー：通常攻撃の円周角360度（全方向）
+  }
   if(u.dfdDebuffs&&u.dfdDebuffs.length){ var dfdMul=1; u.dfdDebuffs.forEach(function(dd){ if(KO.t<dd.until) dfdMul*=1-(dd.pct!=null?dd.pct:5)/100; }); s.dfd*=dfdMul; } // SK通常攻撃：DFD-5%（4秒・重複可）／cota円盤：DFD-10%
   if(u.skAttachedBy){ var skHost=unitById(u.skAttachedBy);
     if(skHost&&skHost.alive&&skHost.attachId===u.id){
@@ -10586,8 +10608,11 @@ function koRooted(u){ return KO.t<u.rootUntil; }
 
 /* ---------- ダメージ・回復 ---------- */
 function addFloat(x,y,text,color,team){ KO.floats.push({x:x,y:y,text:text,color:color,born:KO.t,until:KO.t+0.9,team:(team==null?null:team)}); if(KO.floats.length>24) KO.floats.shift(); } // team指定時はそのチームにだけ表示（帰還の通知が敵に漏れないように）
+function koIsVaultOrTower(u){ return !!u&&(u.structKind==="vault"||u.key==="lg_tower"); } // 金庫・タワー（レジェンド・ノックリアのタワー含む）
 function chargeGauges(src,dmg,target,multExtra){
   if(!src||dmg<=0) return;
+  if(koIsVaultOrTower(target)) return; // 変更①：金庫・タワーにダメージを与えてもウルト・ハイチャーともチャージされない（全キャラ共通）
+  if(src.key==="takeshi") return; // Takeshiは固定チャージのみ（通常命中・ウルト命中で別途加算）
   // レジェンダリア：与ダメージによるチャージは、キャラ（メインキャラ）へは1/2、
   // キャラ以外（ミニオン・建造物・ジャングルモンスター・彼女・兵隊など）へは1/7
   var mult=1;
@@ -10638,6 +10663,8 @@ function applyDamage(src,target,raw,opts){
   if(target.isDummy){
     // 訓練所の人形：HP無制限で倒れず、与えたダメージだけ表示・集計する（チャージは通常どおり溜まる）
     var dummyDmg=opts.fixed?raw:Math.max(1,raw-koStats(target).dfd*0.15);
+    if(opts.extraDmg) dummyDmg+=opts.extraDmg; // Takeshi：残りHP／総HPの割合分
+    if(opts.dmgMult) dummyDmg*=opts.dmgMult;
     if(!opts.gas&&KO.t<target.dmgCutUntil) dummyDmg*=1-(target.dmgCutRate||0);
     target.lastHurtAt=KO.t;
     KO.dummyTotal=(KO.dummyTotal||0)+dummyDmg;
@@ -10661,6 +10688,9 @@ function applyDamage(src,target,raw,opts){
   //   盾兵の身代わり分は追加後の合計を分けるので、再帰側では追加しない）
   if(src&&src.key==="lg_tower"&&src.team!==target.team&&!opts.shoulder&&!opts.gas) dmg+=target.maxHp*KO_CFG.legendTowerBonusPct;
   if(!opts.gas&&KO.t<target.dmgCutUntil) dmg*=1-(target.dmgCutRate||0); // Higashisuウルト：4秒間ダメージ50%軽減
+  if(opts.extraDmg) dmg+=opts.extraDmg; // Takeshi：割合分はDFD・軽減で減らず、そのまま加算（シールドでは防げる）
+  if(opts.dmgMult) dmg*=opts.dmgMult; // Takeshiハイチャーウルト：合計×1.75
+  if(!opts.gas&&target.key==="mio"&&KO.t<(target.mioApologyUntil||0)&&KO.t<target.hyperUntil) dmg*=0.6; // Mioハイチャー：謝罪モード中ダメージ40%軽減
   if(okzkCharm) dmg+=target.hp*0.10; // 魅了状態の相手へ、相手の現HPの10%を追加として与える
   if(!opts.gas&&src&&src.team!==target.team&&KO.t<(target.mineVulnUntil||0)) dmg*=1.3; // koshii地雷：4秒間受けるダメージ+30%
   // Ryo-kun：半径900以内の味方（タワー・金庫も含む）が受けるダメージの25%（ハイチャー中60%）を身代わりする
@@ -10796,6 +10826,8 @@ function applyDamage(src,target,raw,opts){
     if(target.attachId) koSkDetach(target);
     if(target.skAttachedBy){ var skDead=unitById(target.skAttachedBy); if(skDead) koSkDetach(skDead); }
     target.carriedBy=0;
+    if(target.key==="takeshi") KO.units.forEach(function(e){ if(e.carriedBy===target.id) e.carriedBy=0; }); // 連れていた敵を解放
+    target.takeshiNextWall=false; target.mioApologyUntil=0; target.mioPending=null;
     target.wkStealthActive=false; target.wkStealthUntil=0; target.wkStealthClearAt=0;
     target.hp=0; target.alive=false; target.dash=null; target.butterfly=false;
     koOnDeath(src,target);
@@ -11020,7 +11052,7 @@ function resolveAim(u,input,maxDist,auto){
    takahiroの大和魂は射程1150で半径172.5・115度、ハイチャー大和魂は射程2700で半径405・180度（上限）。 */
 function rectHalfWidth(s){ return s.width*0.05/2; }
 function circleAttack(s){
-  return {r:s.range*0.15, arc:Math.min(Math.PI, s.range*0.10*Math.PI/180)};
+  return {r:s.range*0.15, arc:(s.circleArc!=null?s.circleArc:Math.min(Math.PI, s.range*0.10*Math.PI/180))};
 }
 /* 攻撃が実際に届く距離（オートエイム・CPUの発射判断用） */
 function koReach(s){ return s.circle?circleAttack(s).r:(s.disc?s.range:s.range*0.8); } // cotaの円盤は射程620の最先端まで飛ぶ
@@ -11042,7 +11074,11 @@ function meleeHit(u,angle,s){
       if(d>ca.r+e.r*0.82) return;
       if(d>e.r*0.5&&angleDiff(Math.atan2(e.y-u.y,e.x-u.x),angle)>ca.arc/2) return;
       if(!s.wallPierce&&koLosBlocked(u.x,u.y,e.x,e.y,u.team)) return;
-      applyDamage(u,e,s.atk,{}); hit++;
+      var dealtMelee=applyDamage(u,e,s.atk,{}); hit++;
+      if(u.key==="mio"&&dealtMelee>0&&e.alive&&!koInvincible(e)){ // Mio通常攻撃：2秒間DFD-10%（重複可・乗算）
+        e.dfdDebuffs=e.dfdDebuffs||[]; e.dfdDebuffs.push({until:KO.t+2,pct:10});
+        addFloat(e.x,e.y-118,"DFD-10%","#f48fb1");
+      }
       if(u.key==="ryo-kun"&&s.hyper&&e.alive&&(koIsHero(e)||e.isGirlfriend||e.isSoldier)&&e.ammo>=1){
         e.ammo-=1; u.ammo=Math.min(koAmmoMax(u.key),u.ammo+1); // 相手のリロードを1つ奪う（相手が0なら奪えない）
         addFloat(e.x,e.y-118,"リロードを奪った！","#80cbc4");
@@ -11086,7 +11122,7 @@ function koSpawnBullet(u,angle,atk,s,extra){
   var p={id:KO.uidC++,x:u.x+Math.cos(angle)*(u.r+8),y:u.y+Math.sin(angle)*(u.r+8),
     vx:Math.cos(angle)*s.bullet,vy:Math.sin(angle)*s.bullet,team:u.team,ownerId:u.id,atk:atk,
     rangeLeft:s.range*0.8,travelled:0,wallPierce:s.wallPierce,enemyPierce:s.enemyPierce,kind:"normal",
-    hitR0:rectHalfWidth(s),hitRGrow:0,hitIds:{},allyHitIds:{},bounces:0,
+    hitR0:rectHalfWidth(s),hitRGrow:0,hitIds:{},allyHitIds:{},bounces:0,width:s.width||0,
     reflect:u.key==="koshii",allyEffect:u.key==="ktha",allyHitR:u.key==="ktha"?rectHalfWidth(s)*1.4:0,ownerKey:u.key,hyper:!!s.hyper,angle:angle,
     slowPct:(u.key==="takahashi"&&s.hyper)?40:((u.key==="ayumu"&&s.hyper)?20:((u.key==="sohara"&&s.hyper)?70:0)),
     slowDur:2,
@@ -11240,6 +11276,19 @@ function tryFire(u,input){
     }
     return true;
   }
+  if(u.key==="takeshi"){
+    // 金色の弾（射幅2800・実効横幅140）。ハイチャー中は0.08秒間隔の2連射（両方とも固定チャージ可）
+    var tkWall=!!u.takeshiNextWall; u.takeshiNextWall=false;
+    if(s.hyper){
+      for(var tki=0;tki<2;tki++){
+        KO.pendingShots.push({at:KO.t+tki*0.08,unitId:u.id,angle:angle,atk:s.atk,range:s.range,width:s.width,bullet:s.bullet,
+          wallPierce:false,kind:"takeshi",takeshi:true,wallBreak:tkWall,takeshiSilence:tkWall});
+      }
+    } else {
+      koSpawnBullet(u,angle,s.atk,s,{takeshi:true,wallBreak:tkWall,takeshiSilence:tkWall});
+    }
+    return true;
+  }
   var atk=s.atk;
   if(u.key==="haruki"){
     if(s.hyper) atk=KO_CHARS.haruki.atkMax;
@@ -11283,6 +11332,50 @@ function summonSoldier(u,key){
   addFloat(sol.x,sol.y-80,koName(key)+"参上！",koColor(key));
   addSweep(sol.x,sol.y,150,koColor(key),u.facing,0.45);
   return sol;
+}
+/* Takeshi《赤点》：突進・戻りの接触ダメージと連行。射幅はアイコン直径（u.r×2）×1.2 */
+function koTakeshiUltTouch(u){
+  var dsh=u.dash; if(!dsh||dsh.kind!=="takeshi-ult") return;
+  var halfW=u.r*2*1.2/2, mult=dsh.hyper?1.75:1;
+  // 連れている敵を追随させる（相対位置を保つ）
+  (dsh.carried||[]).forEach(function(cid){
+    var ce=unitById(cid);
+    if(ce&&ce.alive&&ce.carriedBy===u.id){
+      var off=(dsh.carryOff||{})[cid]||{x:0,y:0};
+      ce.x=clamp(u.x+off.x,40,KO_CFG.mapW-40); ce.y=clamp(u.y+off.y,40,KO_CFG.mapH-40);
+      ce.dash=null;
+      ce.silenceUntil=Math.max(ce.silenceUntil,KO.t+0.3); // 連れられている間は沈黙
+    }
+  });
+  enemiesOf(u).forEach(function(e){
+    var hitMap=dsh.phase==="back"?dsh.hitBack:dsh.hitOut;
+    if(hitMap[e.id]) return;
+    if(dist(u.x,u.y,e.x,e.y)>halfW+e.r*0.82) return;
+    hitMap[e.id]=1;
+    var dealt;
+    if(koIsHero(e)||e.isDummy){
+      dealt=applyDamage(u,e,koStats(u).atk,{noCharge:true,extraDmg:e.maxHp*0.25,dmgMult:mult});
+    } else {
+      dealt=applyDamage(u,e,4000*mult,{fixed:true,noCharge:true});
+    }
+    if(dealt>0&&!koIsVaultOrTower(e)){ // ダメージを与えた回数×1.25／×2.5（金庫・タワーは変更①で除く）
+      u.ult=clamp(u.ult+1.25,0,KO_CFG.ultMax);
+      u.hyperGauge=clamp(u.hyperGauge+2.5,0,KO_CFG.hyperMax);
+    }
+    if(dsh.phase==="back"){
+      if(dealt>0&&e.alive&&!e.isStructure&&!koInvincible(e)) applySlow(e,20,1); // 戻り：1秒間SPD-20%
+    } else if(e.alive&&!e.isStructure&&!e.isMonster&&!e.isDummy&&!koInvincible(e)){
+      // 突進：触れた敵を連れる（沈黙・追随）
+      e.carriedBy=u.id; e.dash=null;
+      e.silenceUntil=Math.max(e.silenceUntil,KO.t+0.3);
+      dsh.carried=dsh.carried||[]; dsh.carryOff=dsh.carryOff||{};
+      if(dsh.carried.indexOf(e.id)<0){
+        dsh.carried.push(e.id);
+        dsh.carryOff[e.id]={x:e.x-u.x,y:e.y-u.y};
+      }
+      addFloat(e.x,e.y-92,"赤点に連れていかれる！","#ffd54f");
+    }
+  });
 }
 function dashArrive(u,kind,dsh){
   if(kind==="takahiro-ult"){
@@ -11349,6 +11442,18 @@ function dashArrive(u,kind,dsh){
       koLog("SKが"+koName(skBest.key)+"に張り付いた！（毎秒500回復・ATK+5%・SPD／弾速／リロード+15%・DFD／攻撃速度+25%）");
     } else {
       addFloat(u.x,u.y-92,"張り付ける味方がいない","#b39ddb");
+    }
+  } else if(kind==="takeshi-ult"){
+    if(dsh&&dsh.phase!=="back"){
+      // 射程の最先端か壁に当たった：連れた敵を解放して戻りに入る
+      (dsh.carried||[]).forEach(function(cid){ var ce=unitById(cid); if(ce&&ce.carriedBy===u.id) ce.carriedBy=0; });
+      addFloat(u.x,u.y-92,"赤点、戻る！","#ffd54f");
+      addSweep(u.x,u.y,130,"#ffd54f",u.facing,0.4);
+      startDash(u,dsh.sx,dsh.sy,dsh.hyper?1800:1200,"takeshi-ult",false,{hyper:!!dsh.hyper});
+      if(u.dash){ u.dash.phase="back"; u.dash.sx=dsh.sx; u.dash.sy=dsh.sy;
+        u.dash.hitOut=dsh.hitOut||{}; u.dash.hitBack={}; u.dash.carried=[]; u.dash.carryOff={}; }
+    } else {
+      addFloat(u.x,u.y-92,"赤点、帰還","#ffd54f");
     }
   } else if(kind==="dragon-ult"){
     u.dmgCutRate=0.2; u.dmgCutUntil=KO.t+3; // スキル後3秒間ダメージ20%軽減（白い膜で表示）
@@ -11425,7 +11530,7 @@ function tryUlt(u,input){
     var koikuUltTgt=hyper?autoAimTarget(u,1200*0.8+160):null;
     KO.projectiles.push({id:KO.uidC++,x:u.x+Math.cos(angle)*(u.r+8),y:u.y+Math.sin(angle)*(u.r+8),
       vx:Math.cos(angle)*1000,vy:Math.sin(angle)*1000,team:u.team,ownerId:u.id,atk:0,
-      rangeLeft:1200*0.8,travelled:0,wallPierce:true,enemyPierce:true,kind:"koiku-ult",hyper:hyper,
+      rangeLeft:1200*0.8,travelled:0,wallPierce:true,enemyPierce:true,kind:"koiku-ult",hyper:hyper,width:1000,ownerKey:"koiku",
       homing:hyper?3.6:0,targetId:koikuUltTgt?koikuUltTgt.u.id:0,
       hitR0:rectHalfWidth({width:1000}),hitRGrow:0,hitIds:{},allyHitIds:{},bounces:0});
     koLog(koName(u.key)+(hyper?" のハイチャウルト沈黙！":" のウルト！ 攻撃・スキル不可"));
@@ -11638,7 +11743,7 @@ function tryUlt(u,input){
         x:u.x+Math.cos(angle)*(u.r+8)+px2,y:u.y+Math.sin(angle)*(u.r+8)+py2,
         vx:Math.cos(angle)*1000,vy:Math.sin(angle)*1000,team:u.team,ownerId:u.id,atk:1000,
         rangeLeft:1050*0.8,travelled:0,wallPierce:true,enemyPierce:false,
-        hitR0:rectHalfWidth({width:tyW}),hitRGrow:0,hitIds:{},allyHitIds:{},bounces:0,
+        hitR0:rectHalfWidth({width:tyW}),hitRGrow:0,hitIds:{},allyHitIds:{},bounces:0,width:tyW,
         ownerKey:u.key,hyper:hyper,angle:angle,phase:"out",carryId:0,age:0});
     });
     koLog("Ryo-kunのウルト！ 台風（3弾）を発射した");
@@ -11705,6 +11810,67 @@ function tryUlt(u,input){
     koLog("WKのウルト《忍術・気配消し》！ 透明状態になった");
     addFloat(u.x,u.y-92,"忍術・気配消し","#81d4fa",u.team);
     addSweep(u.x,u.y,170,"#81d4fa",u.facing,0.5);
+  } else if(u.key==="takeshi"){
+    // 《赤点》エイム方向へ速度1200（ハイチャー1800）で突進し、射程の最先端か壁で戻る
+    var tkD=resolved.auto?840:(input.aimDist>0?clamp(input.aimDist,0,840):840);
+    var tkTx=clamp(u.x+Math.cos(angle)*tkD,50,KO_CFG.mapW-50), tkTy=clamp(u.y+Math.sin(angle)*tkD,50,KO_CFG.mapH-50);
+    koLog("Takeshiのウルト《赤点》！ 突進して戻ってくる");
+    addFloat(u.x,u.y-92,"赤点！","#ffd54f");
+    var tkSx=u.x, tkSy=u.y;
+    startDash(u,tkTx,tkTy,hyper?1800:1200,"takeshi-ult",false,{hyper:hyper});
+    if(u.dash){ u.dash.phase="out"; u.dash.sx=tkSx; u.dash.sy=tkSy;
+      u.dash.hitOut={}; u.dash.hitBack={}; u.dash.carried=[]; u.dash.carryOff={}; }
+  } else if(u.key==="mio"){
+    if(KO.t<(u.mioApologyUntil||0)){
+      // 謝罪モード中：半径内の敵を連れてスキルを使う前の場所へテレポートし、弾数を全回復する（エイム不要）
+      var mioR=u.mioZoneR||200, mioFromX=u.x, mioFromY=u.y;
+      var mioCarried=enemiesOf(u).filter(function(e){
+        return !e.isStructure&&!e.isDummy&&dist(u.x,u.y,e.x,e.y)<=mioR+e.r*0.82;
+      }).map(function(e){ return {e:e,ox:e.x-mioFromX,oy:e.y-mioFromY}; });
+      addGhost(u,0.6);
+      var mioPlaced=false;
+      for(var mioRing=0;mioRing<5&&!mioPlaced;mioRing++){
+        for(var mioGa=0;mioGa<12&&!mioPlaced;mioGa++){
+          var mioAng=mioGa*Math.PI/6+mioRing*0.26, mioGd=mioRing*55;
+          var mioGx=clamp(u.mioReturnX+Math.cos(mioAng)*mioGd,50,KO_CFG.mapW-50);
+          var mioGy=clamp(u.mioReturnY+Math.sin(mioAng)*mioGd,50,KO_CFG.mapH-50);
+          if(!koBlocked(mioGx,mioGy,u)){ u.x=mioGx; u.y=mioGy; mioPlaced=true; }
+        }
+      }
+      if(!mioPlaced){ u.x=clamp(u.mioReturnX,50,KO_CFG.mapW-50); u.y=clamp(u.mioReturnY,50,KO_CFG.mapH-50); }
+      mioCarried.forEach(function(mc){
+        var e2=mc.e; if(!e2.alive) return;
+        e2.dash=null; e2.carriedBy=0;
+        var nx2=clamp(u.x+mc.ox,50,KO_CFG.mapW-50), ny2=clamp(u.y+mc.oy,50,KO_CFG.mapH-50);
+        if(!koBlocked(nx2,ny2,e2)){ e2.x=nx2; e2.y=ny2; } else { e2.x=u.x; e2.y=u.y; }
+        applyDamage(u,e2,1000,{fixed:true});
+        if(e2.alive&&!koInvincible(e2)) e2.silenceUntil=Math.max(e2.silenceUntil,KO.t+0.5);
+        addFloat(e2.x,e2.y-92,"連れて戻された！ 沈黙0.5秒","#f48fb1");
+      });
+      u.ammo=koAmmoMax(u.key); u.reloadAcc=0; u.nextShotAt=0;
+      u.mioApologyUntil=0; u.ult=0;
+      addSweep(u.x,u.y,mioR,"#f48fb1",u.facing,0.55);
+      koLog("Mioが謝罪モードから元の場所へ戻った！（敵"+mioCarried.length+"人を連行・弾数全回復）");
+      addFloat(u.x,u.y-92,"反省しました by ヤマミオ","#f48fb1");
+    } else {
+      // 《反省しました by ヤマミオ》半径1000以内のポイントが1.2秒染まり、直後にテレポートする。自身は1.2秒沈黙
+      var mioTx,mioTy;
+      if(resolved.target){ mioTx=resolved.target.u.x; mioTy=resolved.target.u.y; }
+      else {
+        var mioD=resolved.auto?600:(input.aimDist>0?clamp(input.aimDist,0,1000):600);
+        mioTx=u.x+Math.cos(angle)*mioD; mioTy=u.y+Math.sin(angle)*mioD;
+      }
+      var mioDist=dist(u.x,u.y,mioTx,mioTy);
+      if(mioDist>1000){ mioTx=u.x+(mioTx-u.x)/mioDist*1000; mioTy=u.y+(mioTy-u.y)/mioDist*1000; }
+      mioTx=clamp(mioTx,50,KO_CFG.mapW-50); mioTy=clamp(mioTy,50,KO_CFG.mapH-50);
+      u.facing=Math.atan2(mioTy-u.y,mioTx-u.x);
+      u.mioPending={x:mioTx,y:mioTy,r:hyper?300:200,at:KO.t+1.2,hyper:hyper,fromX:u.x,fromY:u.y};
+      KO.mioZones=KO.mioZones||[];
+      KO.mioZones.push({x:mioTx,y:mioTy,r:hyper?300:200,team:u.team,ownerId:u.id,at:KO.t+1.2,hyper:hyper});
+      u.silenceUntil=Math.max(u.silenceUntil,KO.t+1.2); // 染まっている1.2秒間はその場で沈黙
+      koLog("Mioのウルト《反省しました by ヤマミオ》！ 場所が染まり始めた（1.2秒後にテレポート）");
+      addFloat(u.x,u.y-92,"反省しました by ヤマミオ…","#f48fb1");
+    }
   } else if(u.key==="kochi"){
     if(hyper){
       // ハイチャウルト：兵隊を4人とも呼び出す（レジェンダリアでは上限6体まで）
@@ -11842,12 +12008,25 @@ function tryGadget(u,input){
     u.maruNextTeleport=true;
     addFloat(u.x,u.y-92,"次の通常攻撃の場所へテレポート","#ef9a9a");
   } else if(u.key==="wk"){
-    // HP1000の雪だるまを設置：半径750以内の味方はSPD+10%。12秒かけてHPが0になって消滅する
+    // HP1000の雪だるまを設置：半径750以内の味方はSPD+25%。12秒かけてHPが0になって消滅する
     var snow=koAddNpcUnit("wk_snowman",u.team,u.x,u.y,{isStructure:true,structKind:"snowman",r:46,name:"雪だるま"});
     snow.ownerId=u.id; snow.snowUntil=KO.t+12; snow.facing=u.facing;
     addSweep(u.x,u.y,750,"#81d4fa",u.facing,0.55);
-    addFloat(u.x,u.y-92,"雪だるま設置！ 半径750の味方SPD+10%","#81d4fa");
+    addFloat(u.x,u.y-92,"雪だるま設置！ 半径750の味方SPD+25%","#81d4fa");
     koLog("WKが雪だるまを設置した（HP1000・12秒で溶ける）");
+  } else if(u.key==="takeshi"){
+    u.takeshiNextWall=true;
+    addFloat(u.x,u.y-92,"次の弾は壁破壊＋沈黙0.9秒","#ffd54f");
+  } else if(u.key==="mio"){
+    // エイム型・半径600以内：エイムした場所へ速度800で飛び、シールド1200を得る（発動時に付与）
+    var mgAngle=(input&&input.aim!=null&&isFinite(input.aim))?input.aim:u.facing;
+    var mgD=(input&&input.aimDist>0)?clamp(input.aimDist,0,600):450;
+    var mgTx=clamp(u.x+Math.cos(mgAngle)*mgD,50,KO_CFG.mapW-50);
+    var mgTy=clamp(u.y+Math.sin(mgAngle)*mgD,50,KO_CFG.mapH-50);
+    u.facing=mgAngle;
+    u.shield+=1200;
+    addFloat(u.x,u.y-92,"シールド1200","#f48fb1");
+    startDash(u,mgTx,mgTy,800,"mio-gadget",false);
   } else if(u.key==="kochi"){
     // 信号機を設置：半径300以内の敵は5秒間スキル（ウルト）を使うことができない
     KO.signals.push({id:KO.uidC++,x:u.x,y:u.y,team:u.team,ownerId:u.id,until:KO.t+5});
@@ -11903,6 +12082,8 @@ var KO_CPU_PROFILE={
   tana:    {desired:940,retreat:0.42,bush:210,ally:450,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：遠距離・草むら好み（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:85,ally:550,strafe:205,aimErr:0.010,lead:0.9,cover:80}, // コントローラー：中距離で感電ポイントと電磁場
   wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:180,aimErr:0.014,lead:0.7,cover:80}, // アサシン：草むらと透明で近づいて9弾を浴びせる
+  takeshi: {desired:760,retreat:0.32,bush:70,ally:0,strafe:190,aimErr:0.008,lead:0.9,cover:70}, // アタッカー：実効射程840の少し内側で金色の弾を撃ち続ける
+  mio:     {desired:300,retreat:0.34,bush:110,ally:0,strafe:300,aimErr:0.010,lead:0,cover:50}, // アサシン：半円半径375の至近距離で薙ぐ
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
   lg_minion_siege:{desired:700,retreat:0,bush:0,ally:0,strafe:30,aimErr:0.02,lead:0.5,cover:0}
@@ -14589,6 +14770,53 @@ function cpuDecideSpecials(u,c,target,s){
       }
     }
   }
+  if(u.key==="takeshi"){
+    // 《赤点》は敵が直線上（突進の射幅100.8＋敵半径）にいる時に撃ち、連れて戻って味方と集中砲火する
+    if(ultReady&&e&&d<900){
+      var tkAng=Math.atan2(e.y-u.y,e.x-u.x);
+      var tkLine=enemiesOf(u).filter(function(x){
+        if(!koVisibleTo(x,u.team)||x.isStructure) return false;
+        var dx2=x.x-u.x, dy2=x.y-u.y;
+        var lon2=dx2*Math.cos(tkAng)+dy2*Math.sin(tkAng);
+        var lat2=Math.abs(-dx2*Math.sin(tkAng)+dy2*Math.cos(tkAng));
+        return lon2>60&&lon2<900&&lat2<95;
+      }).length;
+      var tkVault=KO.gameMode==="destroy"&&e.structKind==="vault"&&d<860;
+      if(tkLine>=2||cpuHpFrac(e)<0.55||d<620||lgKill||tkVault){
+        if(hyperReady&&(tkLine>=2||cpuHpFrac(e)<0.5)) p.hyper=true;
+        p.ult=true; p.aim=tkAng; p.aimDist=840;
+      }
+    }
+    if(hyperReady&&!p.hyper&&e&&d<840&&u.ammo>=1) p.hyper=true; // 2連射で固定チャージを稼ぐ
+    if(gadgetReady&&e&&d<880&&u.ammo>=1&&(koLosBlocked(u.x,u.y,e.x,e.y)||cpuHpFrac(e)<0.6||e.ult>=KO_CFG.ultMax*0.85)) p.gadget=true; // 壁破壊＋沈黙で仕留める／封じる
+  }
+  if(u.key==="mio"){
+    if(KO.t<(u.mioApologyUntil||0)){
+      // 謝罪モード：半径内の敵を連れて戻れる時（敵がいる／危ない／残り1秒を切った）は戻る。いなければ近くの敵へ詰めて薙ぐ
+      var mioNear=enemiesOf(u).filter(function(x){ return !x.isStructure&&dist(u.x,u.y,x.x,x.y)<=(u.mioZoneR||200)+x.r*0.82; }).length;
+      var mioLeft=u.mioApologyUntil-KO.t;
+      if(ultReady&&(mioNear>=1||hp<0.45||mioLeft<0.9)) p.ult=true;
+      if(hyperReady&&!p.hyper&&e&&d<430) p.hyper=true;
+    } else {
+      // 敵の足元へテレポートして謝罪モードで薙ぎ、戻って連行する。低HPの逃げにも使う
+      if(ultReady&&e&&d<1020){
+        var mioCluster=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&dist(x.x,x.y,e.x,e.y)<=260; }).length;
+        if(mioCluster>=2||cpuHpFrac(e)<0.55||d<700||hp<0.35||lgKill){
+          if(hyperReady&&(mioCluster>=2||hp<0.5)) p.hyper=true;
+          p.ult=true; aimAtTarget(1000);
+        }
+      }
+      if(hyperReady&&!p.hyper&&e&&d<430&&u.ammo>=1) p.hyper=true; // 360度で薙ぐ
+      if(gadgetReady&&e){
+        if(hp<0.42&&d<560){ // 飛んで離脱＋シールド
+          var mioSp=spawnPos(u.team,u.slot,KO.size);
+          p.gadget=true; p.aim=Math.atan2(mioSp.y-u.y,mioSp.x-u.x); p.aimDist=600;
+        } else if(cpuHpFrac(e)<0.32&&d>380&&d<640){ // 詰めて仕留める
+          p.gadget=true; p.aim=Math.atan2(e.y-u.y,e.x-u.x); p.aimDist=clamp(d-220,120,600);
+        }
+      }
+    }
+  }
   if(u.key==="wk"){
     // 透明で近づいて9弾を浴びせる。低HPの逃げにも使う。雪だるまは味方と戦う場所に置く
     if(ultReady&&e&&d<980&&!(u.wkStealthUntil>KO.t)){
@@ -15430,7 +15658,7 @@ function cpuInput(u,dt){
   if(c.pending.hyper){ input.hyper=true; c.pending.hyper=false; }
   if(c.pending.gadget){
     input.gadget=true; c.pending.gadget=false;
-    if(c.pending.aim!=null&&(u.key==="haruki"||u.key==="ayumu"||u.key==="sohara")){ input.aim=c.pending.aim; input.gadgetAiming=true; }
+    if(c.pending.aim!=null&&(u.key==="haruki"||u.key==="ayumu"||u.key==="sohara"||u.key==="mio")){ input.aim=c.pending.aim; input.aimDist=c.pending.aimDist||0; input.gadgetAiming=true; }
   }
   if(c.pending.ult){
     input.ult=true; c.pending.ult=false;
@@ -15526,6 +15754,7 @@ function stepUnit(u,input,dt){
       if(wallHit){ u.dash=null; dashArrive(u,dsh.kind,dsh); }
       else { u.x=clamp(nx,40,KO_CFG.mapW-40); u.y=clamp(ny,40,KO_CFG.mapH-40); u.facing=Math.atan2(dy,dx); }
     }
+    if(dsh.kind==="takeshi-ult"&&u.alive) koTakeshiUltTouch(u);
     if(dsh.kind==="cota-butterfly"&&u.alive){
       // 蝶の間は残影を残し、当たった敵に1500ダメージ（1回のダッシュで敵1人につき1回）
       if(KO.t-u.lastGhostAt>=0.05){ u.lastGhostAt=KO.t; addGhost(u,0.42); }
@@ -15570,6 +15799,15 @@ function stepUnit(u,input,dt){
   } else if(u.key==="sk"){
     u.ult=clamp(u.ult+dt*0.5,0,KO_CFG.ultMax);
     u.hyperGauge=clamp(u.hyperGauge+dt*0.75,0,KO_CFG.hyperMax);
+  }
+  // Mio謝罪モード：ウルトが2秒で満タン。モード終了後はウルトチャージが0になる
+  if(u.key==="mio"&&(u.mioApologyUntil||0)>0){
+    if(KO.t>=u.mioApologyUntil){
+      u.mioApologyUntil=0; u.ult=0;
+      addFloat(u.x,u.y-92,"謝罪モード終了（ウルト0）","#f48fb1");
+    } else {
+      u.ult=clamp(u.ult+dt*(KO_CFG.ultMax/2),0,KO_CFG.ultMax);
+    }
   }
   // 時間制チャージ：Ayumuは2秒に1チャージ（ウルト・ハイチャー両ゲージに2秒ごと+1）
   if(u.key==="ayumu"){
@@ -15978,6 +16216,15 @@ function stepProjectiles(dt){
       p.x+=p.vx/speed*step; p.y+=p.vy/speed*step; p.travelled+=step; p.rangeLeft-=step; remain-=step;
       if(p.x<0||p.x>KO_CFG.mapW||p.y<0||p.y>KO_CFG.mapH){ dead=true; break; }
       if(koWallAt(p.x,p.y,6,p.team)){
+        if(p.wallBreak){ // Takeshiガジェット：最初に当たった壁・草むら・黒い壁を半径90で壊して弾はそのまま進む
+          var brkTk=koBreakTerrain(p.x,p.y,90);
+          p.wallBreak=false;
+          addSweep(p.x,p.y,110,"#ffd54f",p.angle||0,0.4);
+          addFloat(p.x,p.y-60,"壁を破壊！","#ffd54f");
+          koLog("Takeshiの弾が壁を破壊した"+((brkTk.walls+brkTk.bushes)?"（壁・草むら"+(brkTk.walls+brkTk.bushes)+"つ）":""));
+          if(koWallAt(p.x,p.y,6,p.team)){ p.x=prevX; p.y=prevY; }
+        }
+        else
         // Soharaの黒い壁は通常弾では壊れない（壁破壊効果でのみ壊れる）
         if(p.reflect){ // koshii：壁で反射し、射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）
           var hitX=koWallAt(p.x,prevY,6,p.team), hitY=koWallAt(prevX,p.y,6,p.team);
@@ -16068,6 +16315,22 @@ function stepProjectiles(dt){
             if(!koInvincible(e)) e.dots.push({srcId:p.ownerId,until:KO.t+4,dps:250}); // 毒：4秒間で合計1000の固定ダメージ（毎秒250。ハイチャーも同じ）
             if(!koInvincible(e)){ addFloat(e.x,e.y-92,p.hyper?"沈黙5秒":"攻撃・スキル不可5秒","#ce93d8");
             koLog(koName(e.key)+(p.hyper?" が沈黙した！":" は攻撃・スキルが使えなくなった！")); }
+          } else if(p.takeshi){
+            // Takeshi通常攻撃：敵キャラへは通常ダメージ＋残りHP32%＋固定チャージ、固定物へは固定2000・チャージなし
+            var dealtTk;
+            if(koIsHero(e)||e.isDummy){
+              dealtTk=applyDamage(owner,e,p.atk,{noCharge:true,extraDmg:e.hp*0.32});
+              if(owner&&dealtTk>0){
+                owner.ult=clamp(owner.ult+1.25,0,KO_CFG.ultMax);
+                owner.hyperGauge=clamp(owner.hyperGauge+2.5,0,KO_CFG.hyperMax);
+              }
+            } else {
+              dealtTk=applyDamage(owner,e,2000,{fixed:true,noCharge:true});
+            }
+            if(p.takeshiSilence&&dealtTk>0&&e.alive&&!e.isStructure&&!koInvincible(e)){
+              e.silenceUntil=Math.max(e.silenceUntil,KO.t+0.9);
+              addFloat(e.x,e.y-118,"沈黙0.9秒","#ffd54f");
+            }
           } else {
             var atk=p.atk;
             if(owner&&owner.key==="koiku"&&p.throughWall) atk*=0.7; // 壁貫通時はダメージ70%
@@ -16103,7 +16366,7 @@ function endRound(winner,reason){
   KO.phase="roundEnd"; KO.phaseT=KO_CFG.roundEndTime; KO.roundWinner=winner;
   KO.banner=winner==null?"引き分け":(winner===KO.myTeam?"ラウンド勝利！":"ラウンド敗北");
   koLog("ラウンド"+KO.round+"終了："+(winner==null?"引き分け":(winner===0?"左チーム":"右チーム")+"の勝ち")+"（"+reason+"） スコア "+KO.score[0]+"-"+KO.score[1]);
-  KO.projectiles=[]; KO.pendingHits=[]; KO.pendingDiscs=[]; KO.mines=[]; KO.signals=[]; KO.ghosts=[]; KO.effects=[]; KO.tempWalls=[]; KO.soharaZones=[]; KO.deathSeas=[]; KO.maruZones=[]; KO.maruFields=[];
+  KO.projectiles=[]; KO.pendingHits=[]; KO.pendingDiscs=[]; KO.mines=[]; KO.signals=[]; KO.ghosts=[]; KO.effects=[]; KO.tempWalls=[]; KO.soharaZones=[]; KO.deathSeas=[]; KO.maruZones=[]; KO.maruFields=[]; KO.mioZones=[];
   KO.units.forEach(function(u){ u.attachId=0; u.attachUntil=0; u.skAttachedBy=0; u.carriedBy=0; u.skHyperAttach=false;
     u.wkStealthActive=false; u.wkStealthUntil=0; });
   KO.units=KO.units.filter(function(u){ return u.structKind!=="snowman"; }); // 雪だるまはラウンド終了で消える
@@ -16130,7 +16393,7 @@ function nextRoundOrEnd(){
     u.gadgetReadyAt=KO.t+9999;
   });
   KO.projectiles=[]; KO.floats=[]; KO.pendingHits=[]; KO.pendingDiscs=[]; KO.mines=[]; KO.signals=[]; KO.ghosts=[]; KO.effects=[];
-  KO.pendingShots=[]; KO.maruZones=[]; KO.maruFields=[]; KO.rubies=[]; KO.rubyTotals=[0,0]; KO.rubyCountdownTeam=null; KO.rubyCountdownRemain=0; KO.tempWalls=[]; KO.soharaZones=[]; KO.deathSeas=[]; KO.announces=[]; koRefreshWalls(); koRefreshBushes(); // マップはそのまま：破壊された壁・草むらは新しいラウンドでも壊れたまま引き継ぐ（試合開始時のみ初期マップに戻る）
+  KO.pendingShots=[]; KO.maruZones=[]; KO.maruFields=[]; KO.mioZones=[]; KO.rubies=[]; KO.rubyTotals=[0,0]; KO.rubyCountdownTeam=null; KO.rubyCountdownRemain=0; KO.tempWalls=[]; KO.soharaZones=[]; KO.deathSeas=[]; KO.announces=[]; koRefreshWalls(); koRefreshBushes(); // マップはそのまま：破壊された壁・草むらは新しいラウンドでも壊れたまま引き継ぐ（試合開始時のみ初期マップに戻る）
   KO.phase="count"; KO.phaseT=KO_CFG.countTime;
   koLog("ラウンド"+KO.round+"開始");
 }
@@ -16193,6 +16456,7 @@ function koRespawn(u){
   u.ammo=koAmmoMax(u.key); u.reloadAcc=0; u.nextShotAt=0; u.dash=null; u.butterfly=false; u.dots=[];
   u.attachId=0; u.attachUntil=0; u.skAttachedBy=0; u.carriedBy=0; u.dfdDebuffs=[]; u.mineVulnUntil=0; u.kthaGadgetUntil=0;
   u.noAtkUntil=0; u.tanaNextPierce=false; u.maruNextTeleport=false;
+  u.takeshiNextWall=false; u.mioApologyUntil=0; u.mioPending=null;
   u.wkStealthUntil=0; u.wkStealthActive=false; u.wkStealthHyper=false; u.wkStealthClearAt=0; u.wkAtkBuffUntil=0; u.takahashiBuffUntil=0; u.skHyperAttach=false;
   u.silenceUntil=0; u.rootUntil=0; u.slowPct=0; u.slowUntil=0; u.respawnAt=0; u.rubies=0;
   u.recallUntil=0; u.recallStartAt=0; u._mvWas=false;
@@ -16283,7 +16547,8 @@ function stepMatch(dt){
         if(koWkStealthOn(su)) koWkStealthBreak(su); // 攻撃（連射の続き）で透明解除
         koReveal(su);
         koSpawnBullet(su,ps.angle,ps.atk,{range:ps.range,width:ps.width,bullet:ps.bullet,wallPierce:ps.wallPierce,enemyPierce:ps.kind==="koshii",hyper:KO.t<su.hyperUntil}, // koshiiの弾は敵を貫通（hitIdsで同じ敵には1弾1回まで・壁反射後も同じ）
-          {higa:ps.kind==="higashisu",homing:ps.homing||0,targetId:ps.targetId||0,wallPierce:ps.wallPierce});
+          {higa:ps.kind==="higashisu",homing:ps.homing||0,targetId:ps.targetId||0,wallPierce:ps.wallPierce,
+           takeshi:!!ps.takeshi,wallBreak:!!ps.wallBreak,takeshiSilence:!!ps.takeshiSilence});
       }
     } else pendS.push(ps);
   });
@@ -16321,6 +16586,36 @@ function stepMatch(dt){
   });
   // Maruの感電ゾーン／電磁場
   koStepMaru(dt);
+  // Mio《反省しました by ヤマミオ》：1.2秒染まった直後にテレポート＋半径内の敵に500＋謝罪モード4秒
+  if(KO.mioZones&&KO.mioZones.length){
+    KO.mioZones=KO.mioZones.filter(function(z){
+      if(KO.t<z.at) return true;
+      var mioOwner=unitById(z.ownerId);
+      if(mioOwner&&mioOwner.alive&&mioOwner.mioPending){
+        var pend=mioOwner.mioPending; mioOwner.mioPending=null;
+        addGhost(mioOwner,0.6);
+        var mioPlaced2=false;
+        for(var mioRing2=0;mioRing2<5&&!mioPlaced2;mioRing2++){
+          for(var mioGa2=0;mioGa2<12&&!mioPlaced2;mioGa2++){
+            var mioAng2=mioGa2*Math.PI/6+mioRing2*0.26, mioGd2=mioRing2*55;
+            var mioGx2=clamp(pend.x+Math.cos(mioAng2)*mioGd2,50,KO_CFG.mapW-50);
+            var mioGy2=clamp(pend.y+Math.sin(mioAng2)*mioGd2,50,KO_CFG.mapH-50);
+            if(!koBlocked(mioGx2,mioGy2,mioOwner)){ mioOwner.x=mioGx2; mioOwner.y=mioGy2; mioPlaced2=true; }
+          }
+        }
+        if(!mioPlaced2){ mioOwner.x=clamp(pend.x,50,KO_CFG.mapW-50); mioOwner.y=clamp(pend.y,50,KO_CFG.mapH-50); }
+        mioOwner.mioReturnX=pend.fromX; mioOwner.mioReturnY=pend.fromY; mioOwner.mioZoneR=pend.r;
+        mioOwner.mioApologyUntil=KO.t+4; mioOwner.ult=0;
+        enemiesOf(mioOwner).forEach(function(e){
+          if(dist(pend.x,pend.y,e.x,e.y)<=pend.r+e.r*0.82) applyDamage(mioOwner,e,500,{fixed:true});
+        });
+        addSweep(mioOwner.x,mioOwner.y,pend.r,"#f48fb1",mioOwner.facing,0.55);
+        koLog("Mioがテレポートして謝罪モードに入った！（4秒・SPD×1.3・ウルト2秒で満タン）");
+        addFloat(mioOwner.x,mioOwner.y-92,"謝罪モード！","#f48fb1");
+      }
+      return false;
+    });
+  }
   // Minagawaの死の海：2.8秒の展開終了時に、範囲内の敵キャラは即死する
   if(KO.deathSeas&&KO.deathSeas.length){
     KO.deathSeas=KO.deathSeas.filter(function(z){
@@ -17002,6 +17297,39 @@ function drawKo(state,now){
       ctx.fillText("♪不協和音♪",u.x,u.y-216); ctx.restore();
     }
   });
+  // Mio《反省しました by ヤマミオ》：染まる予告円と謝罪モード中の戻り先（味方はうす青・敵はピンク）
+  (state.mioZones||[]).forEach(function(z){
+    if(!ptInView(z.x,z.y,z.r+80)) return;
+    var mioMine=z.team===state.myTeam;
+    ctx.save();
+    ctx.fillStyle=mioMine?"rgba(129,212,250,.34)":"rgba(244,143,177,.38)";
+    ctx.strokeStyle=mioMine?"#4fc3f7":"#ec407a"; ctx.lineWidth=6; ctx.setLineDash([26,16]);
+    ctx.beginPath(); ctx.arc(z.x,z.y,z.r,0,7); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font="bold 32px sans-serif"; ctx.textAlign="center";
+    ctx.lineWidth=6; ctx.strokeStyle="rgba(255,255,255,.9)";
+    var mioTxt="反省 "+Math.max(0,z.at-now).toFixed(1);
+    ctx.strokeText(mioTxt,z.x,z.y-z.r-16);
+    ctx.fillStyle=mioMine?"#0277bd":"#c2185b";
+    ctx.fillText(mioTxt,z.x,z.y-z.r-16);
+    ctx.restore();
+  });
+  state.units.forEach(function(u){
+    if(u.key!=="mio"||!u.alive||now>=(u.mioApologyUntil||0)) return;
+    var mioRx=u.mioReturnX||u.x, mioRy=u.mioReturnY||u.y, mioRr=u.mioZoneR||200;
+    if(!ptInView(mioRx,mioRy,mioRr+80)) return;
+    var mioMine2=u.team===state.myTeam;
+    ctx.save();
+    ctx.fillStyle=mioMine2?"rgba(129,212,250,.30)":"rgba(244,143,177,.34)";
+    ctx.strokeStyle=mioMine2?"#4fc3f7":"#ec407a"; ctx.lineWidth=6; ctx.setLineDash([26,16]);
+    ctx.beginPath(); ctx.arc(mioRx,mioRy,mioRr,0,7); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font="bold 32px sans-serif"; ctx.textAlign="center";
+    ctx.lineWidth=6; ctx.strokeStyle="rgba(255,255,255,.9)";
+    var mioTxt2="戻り先 "+Math.max(0,u.mioApologyUntil-now).toFixed(1);
+    ctx.strokeText(mioTxt2,mioRx,mioRy-mioRr-16);
+    ctx.fillStyle=mioMine2?"#0277bd":"#c2185b";
+    ctx.fillText(mioTxt2,mioRx,mioRy-mioRr-16);
+    ctx.restore();
+  });
   // Minagawaの死の海（半径260・青緑色／ハイチャー中は青紫色。終了時に範囲内の敵キャラは即死）
   (state.deathSeas||[]).forEach(function(z){
     if(!ptInView(z.x,z.y,460)) return;
@@ -17390,6 +17718,21 @@ function drawKo(state,now){
       ctx.strokeStyle=now<(me.hyperUntil||0)?"#7e57c2":"#26a69a"; ctx.lineWidth=5; ctx.setLineDash([24,16]);
       ctx.beginPath(); ctx.arc(seaPx,seaPy,260,0,7); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
       aimMarker(seaPx,seaPy,"#ffd54f");
+    } else if(aimIn.ultAiming&&me.key==="mio"){
+      // テレポート先（半径1000以内）と染まる半径200（ハイチャー300）を表示。謝罪モード中は戻り先を表示
+      if(now<(me.mioApologyUntil||0)){
+        var mioAimR=me.mioZoneR||200;
+        ctx.fillStyle="rgba(129,212,250,.30)"; ctx.strokeStyle="#4fc3f7"; ctx.lineWidth=5; ctx.setLineDash([24,16]);
+        ctx.beginPath(); ctx.arc(me.mioReturnX||me.x,me.mioReturnY||me.y,mioAimR,0,7); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+        aimMarker(me.mioReturnX||me.x,me.mioReturnY||me.y,"#ffd54f");
+      } else {
+        var mioAimD=clamp(aimIn.aimDist||600,0,1000);
+        var mioAimX=me.x+ax*mioAimD, mioAimY=me.y+ay*mioAimD;
+        var mioAimR2=now<(me.hyperUntil||0)?300:200;
+        ctx.fillStyle="rgba(129,212,250,.30)"; ctx.strokeStyle="#4fc3f7"; ctx.lineWidth=5; ctx.setLineDash([24,16]);
+        ctx.beginPath(); ctx.arc(mioAimX,mioAimY,mioAimR2,0,7); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+        aimMarker(mioAimX,mioAimY,"#ffd54f");
+      }
     } else if(aimIn.ultAiming&&me.key==="sk"){
       // 張り付き先の場所（半径1200以内）と味方探索の半径300を表示
       var skAimD=clamp(aimIn.aimDist||600,0,1200);
@@ -17433,6 +17776,12 @@ function drawKo(state,now){
         selfRing(600,"rgba(128,203,196,.9)","rgba(0,137,123,.12)"); // 回復・身代わりの半径600
       } else if(me.key==="dragon1"){
         selfRing(500,"rgba(105,240,174,.8)","rgba(22,194,74,.13)"); // 鈍足の半径500
+      } else if(me.key==="mio"){
+        // ガジェットの飛び先（半径600以内）
+        var mgAimD=clamp(aimIn.aimDist||450,0,600);
+        ctx.strokeStyle="rgba(244,143,177,.8)"; ctx.lineWidth=4; ctx.setLineDash([16,12]);
+        ctx.beginPath(); ctx.moveTo(me.x,me.y); ctx.lineTo(me.x+ax*mgAimD,me.y+ay*mgAimD); ctx.stroke(); ctx.setLineDash([]);
+        aimMarker(me.x+ax*mgAimD,me.y+ay*mgAimD,"#f48fb1");
       } else if(me.key==="koshii"){
         selfRing(200,"rgba(105,240,174,.55)","rgba(22,194,74,.10)"); // 地雷の爆発半径200
         selfRing(50,"rgba(105,240,174,.9)","rgba(22,194,74,.18)"); // 地雷の起爆半径50
@@ -17462,6 +17811,7 @@ function drawKo(state,now){
           if(me.key==="koshii") ms.range*=5; // ハイチャー：射程5倍
           if(me.key==="dragon1") ms.range*=3;
         }
+        if(me.key==="mio"&&now<(me.hyperUntil||0)){ ms.melee=true; ms.circle=true; ms.circleArc=Math.PI*2; }
         if(me.key==="takahiro"&&now<(me.yamatoUntil||0)){
           ms.melee=true; ms.circle=true;
           ms.range=now<(me.hyperUntil||0)?2700:1150; ms.width=ms.range;
@@ -17990,8 +18340,11 @@ function drawKo(state,now){
   });
   // 弾
   (state.projectiles||[]).forEach(function(p){
-    if(!ptInView(p.x,p.y,200)) return;
+    if(!ptInView(p.x,p.y,320)) return;
     var own=p.team===state.myTeam;
+    // 変更②：弾の表示サイズは射幅に合わせる（直径＝射幅×5%。小さすぎる弾は下限30、巨大化防止に上限500＝Soharaの射幅10000相当）
+    var bulletW=p.width||(p.ownerKey&&KO_CHARS[p.ownerKey]?KO_CHARS[p.ownerKey].width:0)||1000;
+    var bulletD=clamp(bulletW*0.05,30,500);
     if(p.kind==="cota-disc"){
       ctx.save();
       ctx.translate(p.x,p.y); ctx.rotate(now*11+(p.id||0));
@@ -18026,30 +18379,30 @@ function drawKo(state,now){
       ctx.save(); ctx.translate(p.x,p.y);
       ctx.strokeStyle="rgba(0,137,123,.85)"; ctx.lineWidth=6; ctx.lineCap="round";
       for(var tyi=0;tyi<3;tyi++){
-        var tyr=16+tyi*15, tya=now*14+tyi*2.1+(p.id||0);
+        var tyr=bulletD*(0.18+tyi*0.16), tya=now*14+tyi*2.1+(p.id||0);
         ctx.beginPath(); ctx.arc(0,0,tyr,tya,tya+3.8); ctx.stroke();
       }
       ctx.fillStyle="rgba(178,223,219,.9)";
-      ctx.beginPath(); ctx.arc(0,0,11,0,7); ctx.fill();
+      ctx.beginPath(); ctx.arc(0,0,bulletD*0.12,0,7); ctx.fill();
       ctx.lineCap="butt"; ctx.restore(); return;
     }
     if(p.kind==="sk"){
       ctx.save();
       ctx.fillStyle=p.hyper?"rgba(147,51,234,.45)":"rgba(126,87,194,.40)";
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.hyper?30:24,0,7); ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x,p.y,bulletD/2,0,7); ctx.fill();
       ctx.fillStyle=p.hyper?"#a855f7":"#7e57c2";
-      ctx.beginPath(); ctx.arc(p.x,p.y,14,0,7); ctx.fill();
-      ctx.fillStyle="#fff"; ctx.font="bold 17px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.beginPath(); ctx.arc(p.x,p.y,bulletD*0.32,0,7); ctx.fill();
+      ctx.fillStyle="#fff"; ctx.font="bold "+Math.max(13,Math.round(bulletD*0.42))+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
       ctx.fillText("政",p.x,p.y+1); ctx.textBaseline="alphabetic";
       ctx.restore(); return;
     }
-    if(p.hyper&&p.ownerKey==="haruki"){ koDrawCatFace(ctx,p.x,p.y,14.3,"#a855f7"); return; } // 紫の猫の顔（元の弾より10%大きい）
+    if(p.hyper&&p.ownerKey==="haruki"){ koDrawCatFace(ctx,p.x,p.y,bulletD/2,"#a855f7"); return; } // 紫の猫の顔（射幅1100→直径55）
     if(p.hyper&&p.ownerKey==="koshii"){
       ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle||0);
       ctx.fillStyle="rgba(206,147,216,.45)";
-      ctx.beginPath(); ctx.ellipse(0,0,34,16,0,0,7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0,0,bulletD*0.62,bulletD/2,0,0,7); ctx.fill();
       ctx.fillStyle="#ba68c8";
-      ctx.beginPath(); ctx.ellipse(0,0,24,10,0,0,7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0,0,bulletD*0.45,bulletD*0.34,0,0,7); ctx.fill();
       ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(-6,-3,4,0,7); ctx.fill();
       ctx.restore(); return;
     }
@@ -18105,11 +18458,25 @@ function drawKo(state,now){
       ctx.beginPath(); ctx.ellipse(0,0,26,9,0,0,7); ctx.fill();
       ctx.restore(); return;
     }
+    if(p.ownerKey==="takeshi"){
+      // 金色の弾（射幅2800にぴったり＝横幅140、進行方向に長い楕円）
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle||0);
+      ctx.fillStyle=p.hyper?"rgba(255,193,7,.45)":"rgba(255,213,79,.40)";
+      ctx.beginPath(); ctx.ellipse(0,0,bulletD*0.72,bulletD/2,0,0,7); ctx.fill();
+      var tkGrad=ctx.createLinearGradient(-bulletD*0.6,0,bulletD*0.6,0);
+      tkGrad.addColorStop(0,"#ff8f00"); tkGrad.addColorStop(0.55,"#ffd54f"); tkGrad.addColorStop(1,"#fff8e1");
+      ctx.fillStyle=tkGrad;
+      ctx.beginPath(); ctx.ellipse(0,0,bulletD*0.6,bulletD*0.38,0,0,7); ctx.fill();
+      ctx.strokeStyle="#c49000"; ctx.lineWidth=4; ctx.stroke();
+      ctx.fillStyle="rgba(255,255,255,.9)";
+      ctx.beginPath(); ctx.ellipse(bulletD*0.18,-bulletD*0.14,bulletD*0.2,bulletD*0.09,-0.2,0,7); ctx.fill();
+      ctx.restore(); return;
+    }
     if(!p.hyper&&p.kind!=="koiku-ult"){
       // キャラ専用の弾デザイン（ハイチャー中は従来の色・演出）
       if(p.ownerKey==="takahiro"){
-        // 赤い弾丸型
-        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle||0);
+        // 赤い弾丸型（射幅1400→横幅70に合わせて拡大）
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle||0); ctx.scale(bulletD/22,bulletD/22);
         ctx.fillStyle="#c62828";
         ctx.beginPath();
         ctx.moveTo(30,0); ctx.quadraticCurveTo(18,-13,-16,-11); ctx.lineTo(-22,-11);
@@ -18134,7 +18501,7 @@ function drawKo(state,now){
       if(p.ownerKey==="higashisu"){
         // 水色の音符
         ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(Math.sin(now*9+(p.id||0))*0.22);
-        ctx.fillStyle="#29b6f6"; ctx.font="bold 52px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillStyle="#29b6f6"; ctx.font="bold "+Math.round(bulletD)+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
         ctx.shadowColor="rgba(2,119,189,.65)"; ctx.shadowBlur=7;
         ctx.fillText("♪",0,2); ctx.shadowBlur=0; ctx.textBaseline="alphabetic";
         ctx.restore(); return;
@@ -18162,17 +18529,17 @@ function drawKo(state,now){
       if(p.ownerKey==="minagawa"){
         // 黒い「数」
         ctx.save(); ctx.translate(p.x,p.y);
-        ctx.fillStyle="#111"; ctx.font="bold 50px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillStyle="#111"; ctx.font="bold "+Math.round(bulletD)+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
         ctx.shadowColor="rgba(255,255,255,.75)"; ctx.shadowBlur=6;
         ctx.fillText("数",0,2); ctx.shadowBlur=0; ctx.textBaseline="alphabetic";
         ctx.restore(); return;
       }
     }
     ctx.fillStyle=p.kind==="koiku-ult"?"rgba(206,147,216,.45)":((p.bounces||0)>0?"rgba(206,147,216,.5)":(own?"rgba(80,170,255,.4)":"rgba(255,90,80,.4)"));
-    ctx.beginPath(); ctx.arc(p.x,p.y,p.kind==="koiku-ult"?30:22,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x,p.y,bulletD/2,0,7); ctx.fill();
     ctx.fillStyle=p.kind==="koiku-ult"?"#ce93d8":((p.bounces||0)>0?"#ba68c8":(own?"#64b5f6":"#ff8a80"));
-    ctx.beginPath(); ctx.arc(p.x,p.y,p.kind==="koiku-ult"?17:13,0,7); ctx.fill();
-    ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(p.x-4,p.y-4,5,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x,p.y,bulletD*0.32,0,7); ctx.fill();
+    ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(p.x-bulletD*0.1,p.y-bulletD*0.1,Math.max(3,bulletD*0.11),0,7); ctx.fill();
   });
   // レジェンダリア：視界外を黒に近い暗幕で覆う（地形・建造物はうっすら見え、敵は従来通り非表示）
   if(state.gameMode==="legend"){
@@ -19482,6 +19849,8 @@ function koUnitSnap(u){
     noAtkUntil:u.noAtkUntil||0,tanaNextPierce:!!u.tanaNextPierce,maruNextTeleport:!!u.maruNextTeleport,
     wkStealthActive:!!u.wkStealthActive,wkStealthUntil:u.wkStealthUntil||0,wkStealthHyper:!!u.wkStealthHyper,wkAtkBuffUntil:u.wkAtkBuffUntil||0,
     takahashiBuffUntil:u.takahashiBuffUntil||0,skHyperAttach:!!u.skHyperAttach,
+    takeshiNextWall:!!u.takeshiNextWall,mioApologyUntil:u.mioApologyUntil||0,
+    mioReturnX:Math.round(u.mioReturnX||0),mioReturnY:Math.round(u.mioReturnY||0),mioZoneR:u.mioZoneR||200,
     recallUntil:u.recallUntil||0,recallStartAt:u.recallStartAt||0,
     isMinion:!!u.isMinion,isStructure:!!u.isStructure,isMonster:!!u.isMonster,structKind:u.structKind||"",lane:u.lane||0,
     yamatoRide:!!u.yamatoRide,isDummy:!!u.isDummy,
@@ -19500,6 +19869,7 @@ function koHostSendSnap(onlyParticipantId){
     soharaZones:(KO.soharaZones||[]).map(function(z){ return {x:z.x,y:z.y,team:z.team,phase:z.phase,until:z.until,hyper:!!z.hyper}; }),
     deathSeas:(KO.deathSeas||[]).map(function(z){ return {x:Math.round(z.x),y:Math.round(z.y),team:z.team,ownerId:z.ownerId,until:z.until,hyper:!!z.hyper}; }),
     maruZones:(KO.maruZones||[]).map(function(z){ return {x:Math.round(z.x),y:Math.round(z.y),r:z.r,team:z.team,ownerId:z.ownerId,at:z.at,hyper:!!z.hyper}; }),
+    mioZones:(KO.mioZones||[]).map(function(z){ return {x:Math.round(z.x),y:Math.round(z.y),r:z.r,team:z.team,ownerId:z.ownerId,at:z.at,hyper:!!z.hyper}; }),
     maruFields:(KO.maruFields||[]).map(function(f){ return {x:Math.round(f.x),y:Math.round(f.y),r:f.r,team:f.team,ownerId:f.ownerId,until:f.until,hyper:!!f.hyper}; }),
     announces:(KO.announces||[]).slice(),
     cubes:(KO.cubes||[]).map(function(c){ return {x:Math.round(c.x),y:Math.round(c.y),n:c.n}; }),
@@ -19558,7 +19928,7 @@ function koGuestRenderState(){
       return c;
     }),
     projectiles:s.projectiles||[],floats:s.floats||[],mines:s.mines||[],signals:s.signals||[],
-    ghosts:s.ghosts||[],effects:s.effects||[],flowers:s.flowers||[],cubes:s.cubes||[],rubies:s.rubies||[],tempWalls:s.tempWalls||[],soharaZones:s.soharaZones||[],deathSeas:s.deathSeas||[],maruZones:s.maruZones||[],maruFields:s.maruFields||[],announces:s.announces||[]};
+    ghosts:s.ghosts||[],effects:s.effects||[],flowers:s.flowers||[],cubes:s.cubes||[],rubies:s.rubies||[],tempWalls:s.tempWalls||[],soharaZones:s.soharaZones||[],deathSeas:s.deathSeas||[],maruZones:s.maruZones||[],maruFields:s.maruFields||[],mioZones:s.mioZones||[],announces:s.announces||[]};
 }
 function koCreateRoom(){
   if(koSel.gameMode==="training"){ koPvpStatus("訓練所はソロ練習用です。フレンドバトルでは使えません（上の「訓練所に入る」から入ってください）。"); return; }
@@ -19745,10 +20115,10 @@ koInit();
 
 /* テスト用フック */
 window.KO_TEST={version:3,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
-  charKeys:KO_CHAR_KEYS,legendKeys:KO_LEGEND_KEYS,newChars:["tana","maru","wk"],briefShort:koBriefShort,wkStealthBreak:koWkStealthBreak,wkStealthOn:koWkStealthOn,
+  charKeys:KO_CHAR_KEYS,legendKeys:KO_LEGEND_KEYS,newChars:["tana","maru","wk","takeshi","mio"],briefShort:koBriefShort,wkStealthBreak:koWkStealthBreak,wkStealthOn:koWkStealthOn,
   get maruZones(){ return KO?KO.maruZones:[]; }, get maruFields(){ return KO?KO.maruFields:[]; },
   vaultOf:koVaultOf, vaultPct:koVaultPct, destroyPlan:cpuDestroyPlan, breakTerrainRect:koBreakTerrainRect,
-  get deathSeas(){ return KO?KO.deathSeas:[]; }, detachSk:koSkDetach, iconLabel:koIconLabel,
+  get deathSeas(){ return KO?KO.deathSeas:[]; }, get mioZones(){ return KO?KO.mioZones:[]; }, detachSk:koSkDetach, iconLabel:koIconLabel, isVaultOrTower:koIsVaultOrTower,
   get walls(){ return KO_WALLS; }, get wallsAll(){ return KO_WALLS_ALL; }, get water(){ return KO_WATER; },
   get bushes(){ return KO_BUSHES; }, get bushesAll(){ return KO_BUSHES_ALL; },
   get rubies(){ return KO?KO.rubies:[]; }, get rubyState(){ return koRubyState(); },
