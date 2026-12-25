@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>sohara CPU：ハイチャーを敵が固まった時まで温存するようになりました</strong>：ノックアウト系soharaのCPUが、ウルトと同時にハイチャーを切るのは敵が固まっている時だけにし、自分のHPが減っているだけの時は温存して、後で至近距離で張り付いて撃ち合うために使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：雪だるまを早めに置くようになりました</strong>：ノックアウト系WK「渡」のCPUが、敵が少し遠い段階・自分のHPが少し減った段階からガジェットの雪だるまを早めに置くようになりました。半径750以内の味方のSPD+25%を早めに活かして、透明で至近距離まで近づいて一気に攻撃します。キャラの数値バランスは変わりません。</li>
         <li><strong>K-Tha CPU：敵が少し遠いうちから集中モードへ切り替えるようになりました</strong>：ノックアウト系K-ThaのCPUが、味方が元気で近くにいる時、敵が少し遠い段階からカラオケモードを集中モードに切り替えて、味方全員の加速・火力支援を早めに始めるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio CPU：謝罪モードから早めに戻り、ガジェットで早めに離脱するようになりました</strong>：ノックアウト系Mio「山田」のCPUが、謝罪モードの残り時間が少なくなったら敵を連れて元の場所へ早めに戻るようになりました。また、HPが減って敵が近い時は、ガジェットで飛んでシールドを得て早めに離脱するようになりました。キャラの数値バランスは変わりません。</li>
@@ -14665,7 +14666,7 @@ function cpuDecideSpecials(u,c,target,s){
       var clusterS=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&dist(x.x,x.y,e.x,e.y)<=330; }).length;
       var allyDanger=allies.some(function(a){ return cpuHpFrac(a)<0.42&&dist(a.x,a.y,e.x,e.y)<620; });
       if(clusterS>=2||hp<0.5||allyDanger||(d<460&&(e.ult>=KO_CFG.ultMax*0.85||KO.t<e.hyperUntil))||(hyperReady&&clusterS>=1&&d<760)){
-        if(hyperReady&&(clusterS>=2||hp<0.45)) p.hyper=true;
+        if(hyperReady&&clusterS>=2) p.hyper=true;
         p.ult=true;
         if(hp<0.5&&d<620){ // 自己防御：自分と敵の間に壁を立てて退路を作る
           p.aim=Math.atan2(e.y-u.y,e.x-u.x); p.aimDist=clamp(d*0.55,180,520);
