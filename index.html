@@ -1478,6 +1478,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月25日（最新）</p>
       <ul class="update-list">
+        <li><strong>ayumu CPU：味方支援のウルトと最後の1弾の判断を改善しました</strong>：ノックアウト系ayumuのCPUが、味方を支援できる場面で少し早めにウルトを使うようになり、最後の1弾も中距離では温存しすぎずに撃つようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ryo-kun CPU：味方と少し離れて身代わりしやすくなりました</strong>：ノックアウト系ryo-kunのCPUが、味方との理想距離を大きめに取るようになりました。味方と一緒に集中砲火を受けにくくなり、身代わりと半円攻撃を活かしやすくなります。キャラの数値バランスは変わりません。</li>
         <li><strong>K-Tha CPU：先読みを控えめにして正確に撃つようになりました</strong>：ノックアウト系K-ThaのCPUが、敵の動きへの先読みを控えめにし、照準も正確になりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：開けた位置で正確に撃つようになりました</strong>：ノックアウト系kochiのCPUが、壁の陰に寄りすぎず開けた位置で撃ち合うようになり、照準も正確になりました。キャラの数値バランスは変わりません。</li>
@@ -13591,7 +13592,7 @@ function cpuAyumuSpecials(u,c,ctx){
     var diveEnd=c.pattern==="rewind-dive"&&info.snapMinD>380&&
       ((diveAge>1.02&&info.gain>250)||(diveAge>1.5&&info.gain>70)||
        (u.ammo<1&&info.ammoGain>=2&&info.gain>40));
-    var allyUse=info.allyBuff.count>0&&info.allyBuff.value>=300&&info.gain>-280&&info.snapMinD>330;
+    var allyUse=info.allyBuff.count>0&&info.allyBuff.value>=200&&info.gain>-280&&info.snapMinD>330;
     var phaseUse=hyperNow&&phase<=0&&e&&d<990&&info.gain>-260&&info.snapMinD>300&&
       (p.hyper||hyperLeft>3.4||info.value>240);
     var escapeUse=c.retreating&&e&&d<580&&info.snap&&
@@ -13658,7 +13659,7 @@ function cpuAyumuFire(u,c,input,target,s){
   }
   // 最後の1弾は遠距離で雑に使わない（倒しきり・ピーク・追撃は除く）
   var gAge=cpuAyumuGadgetAge(u);
-  if(u.ammo===1&&foeD>705&&!finishShot&&!(gAge>=2.4&&gAge<8)&&
+  if(u.ammo===1&&foeD>620&&!finishShot&&!(gAge>=2.4&&gAge<8)&&
      c.pattern!=="chase-finish"&&c.pattern!=="rewind-dive"&&!hyperActive) return true;
   input.fire=true;
   return true;
