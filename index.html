@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月25日（最新）</p>
       <ul class="update-list">
+        <li><strong>haruki CPU：ハイチャーを温存して切るようになりました</strong>：ノックアウト系harukiのCPUが、ハイチャーを味方の失ったHPが多い時・自分のHPが半分未満の時に絞って使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Takeshi CPU：横移動を抑えて正確に撃つようになりました</strong>：ノックアウト系Takeshi「安」のCPUが、撃ち合い中の横移動を小さくし、エイムの誤差を半分にして正確に撃つようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：ステージ6のウルトを逃げに使うのは、HPがかなり減って敵が近い時だけに絞るようになりました</strong>。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio：ハイチャー中はリロード速度がさらに5倍になりました</strong>：ノックアウト系Mio「山田」は、ハイチャー中のリロード速度が5倍になるようになりました。解釈：通常時のリロード速度×1.5に対してさらに×5で、ハイチャー中の実効リロード率は合計×7.5です（リロード間隔は約0.83秒／発から約0.17秒／発）。弾数2は変わりません。その他の数値・仕様は変わりません。</li>
@@ -14568,10 +14569,10 @@ function cpuDecideSpecials(u,c,target,s){
     if(gadgetReady&&(koSilenced(u)||(hp<0.52&&e&&d<760))) p.gadget=true;
   } else if(u.key==="haruki"){
     if(ultReady&&(missingTotal>1700||allyLow||hp<0.48)){
-      if(hyperReady&&e&&d<1300) p.hyper=true;                      // ハイチャ回復は超過分がシールドに
+      if(hyperReady&&e&&d<1300&&missingTotal>3000) p.hyper=true;                      // ハイチャ回復は超過分がシールドに
       p.ult=true;
     }
-    if(hyperReady&&!p.hyper&&e&&d<1280&&(hp<0.72||ultReady)) p.hyper=true; // 吸血＋最大ATKで撃ち合う
+    if(hyperReady&&!p.hyper&&e&&d<1280&&(hp<0.72||ultReady)&&(hp<0.50||missingTotal>3000)) p.hyper=true; // 吸血＋最大ATKで撃ち合う
     if(gadgetReady&&(hp<0.48||koSilenced(u)||(e&&d<320&&hp<0.7)||(u.harukiShield<=0&&hp<0.58))){
       p.gadget=true; if(e) p.aim=Math.atan2(e.y-u.y,e.x-u.x);      // 敵を向いて後ろへ跳ぶ
     }
