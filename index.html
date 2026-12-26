@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>koshii CPU：自衛ウルトを早めに切り、ハイチャーを遠距離まで温存するようになりました</strong>：ノックアウト系koshiiのCPUが、HPが減って敵が近い時は早めにシールドのウルトで身を守り、ハイチャーは敵が遠い時に切って長射程を活かすようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：召喚の間合いとハイチャーの切り時を調整しました</strong>：ノックアウト系kochiのCPUが、兵隊がそろっていてHPも余裕がある時は敵に近づいてから兵隊を召喚するようになり、ハイチャーは敵が少し遠い段階から早めに切って命中時の透明を活かすようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>cota CPU：円盤の先端で当てられる敵を優先するようになりました</strong>：ノックアウト系cotaのCPUが、円盤の先端寄り（460〜620）の距離にいる敵を優先して狙い、先端に届かない距離では円盤を投げずに間合いを取り直すようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：死の海の入りと飛び付き先を調整しました</strong>：ノックアウト系minagawaのCPUが、単独の敵にも少し離れた位置から死の海で飛び付くようになり、飛び付き先の先読みを控えめにして敵の足元へより正確に着地するようになりました。キャラの数値バランスは変わりません。</li>
@@ -14639,9 +14640,9 @@ function cpuDecideSpecials(u,c,target,s){
   } else if(u.key==="koshii"){
     if(ultReady){
       if(hyperReady&&e&&d<250){ p.hyper=true; p.ult=true; }        // ハイチャ吹き飛ばし固定3000
-      else if((e&&d<360)||koSilenced(u)||(hp<0.55&&e&&d<800)) p.ult=true; // 自衛シールド
+      else if((e&&d<360)||koSilenced(u)||(hp<0.70&&e&&d<800)) p.ult=true; // 自衛シールド
     }
-    if(hyperReady&&!p.hyper&&e&&d>520) p.hyper=true;               // 射程5倍（実効5520）＋攻撃速度2倍で遠距離狙撃
+    if(hyperReady&&!p.hyper&&e&&d>760) p.hyper=true;               // 射程5倍（実効5520）＋攻撃速度2倍で遠距離狙撃
     if(gadgetReady){
       var myMines=KO.mines.filter(function(m){ return m.ownerId===u.id; });
       var nearMine=myMines.some(function(m){ return dist(m.x,m.y,u.x,u.y)<280; });
