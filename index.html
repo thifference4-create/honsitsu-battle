@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>ryo-kun CPU：台風ウルトを引きつけてから使うようになりました</strong>：ノックアウト系ryo-kunのCPUが、台風のウルトを敵に700未満まで近づいてから使うようになり、敵のウルトが溜まってきた段階でも早めに台風で潰しにいくようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii CPU：自衛ウルトを早めに切り、ハイチャーを遠距離まで温存するようになりました</strong>：ノックアウト系koshiiのCPUが、HPが減って敵が近い時は早めにシールドのウルトで身を守り、ハイチャーは敵が遠い時に切って長射程を活かすようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：召喚の間合いとハイチャーの切り時を調整しました</strong>：ノックアウト系kochiのCPUが、兵隊がそろっていてHPも余裕がある時は敵に近づいてから兵隊を召喚するようになり、ハイチャーは敵が少し遠い段階から早めに切って命中時の透明を活かすようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>cota CPU：円盤の先端で当てられる敵を優先するようになりました</strong>：ノックアウト系cotaのCPUが、円盤の先端寄り（460〜620）の距離にいる敵を優先して狙い、先端に届かない距離では円盤を投げずに間合いを取り直すようになりました。キャラの数値バランスは変わりません。</li>
@@ -14728,9 +14729,9 @@ function cpuDecideSpecials(u,c,target,s){
   }
   if(u.key==="ryo-kun"){
     // 台風で敵を引き寄せて味方と集中砲火する。身代わり圏内の味方が狙われている時も使う
-    if(ultReady&&e&&d<860){
+    if(ultReady&&e&&d<700){
       var allyNearE=allies.some(function(a){ return a!==u&&dist(a.x,a.y,e.x,e.y)<760; });
-      if(allyNearE||cpuHpFrac(e)<0.5||e.ult>=KO_CFG.ultMax*0.85||KO.t<e.hyperUntil||lgKill){
+      if(allyNearE||cpuHpFrac(e)<0.5||e.ult>=KO_CFG.ultMax*0.65||KO.t<e.hyperUntil||lgKill){
         if(hyperReady&&d<700) p.hyper=true;
         p.ult=true; aimAtTarget(840);
       }
