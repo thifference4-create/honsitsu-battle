@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>cota CPU：草むらを活かして身を隠しながら戦うようになりました</strong>：ノックアウト系cotaのCPUが、草むらを活かして身を隠しながら円盤の先端当てを狙って戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ryo-kun CPU：味方位置に引っ張られず敵に張り付くようになりました</strong>：ノックアウト系ryo-kunのCPUが、味方の位置に引っ張られずに敵に張り付き、身代わりと半円攻撃を活かして戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sohara CPU：HPが減ったら早めに引いて回復するようになりました</strong>：ノックアウト系soharaのCPUが、HPが減ったら早めに引いて回復し、倒されずに黒壁と沈黙で制圧を続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：味方から離れすぎず連携して戦うようになりました</strong>：ノックアウト系minagawaのCPUが、味方から離れすぎずに連携して撃ち合い、死の海の機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
@@ -12218,7 +12219,7 @@ var KO_CPU_PROFILE={
   koshii:  {desired:850,retreat:0.56,bush:80,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90},
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:440,aimErr:0.008,lead:0.98,cover:90},
   ktha:    {desired:460,retreat:0.32,bush:70,ally:300,strafe:150,aimErr:0.008,lead:0.65,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）。引き際を少し遅らせて支援を続ける
-  cota:    {desired:480,retreat:0.32,bush:115,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95},
+  cota:    {desired:480,retreat:0.32,bush:180,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95}, // 草むらを活かして身を隠しながら円盤の先端当てを狙う
   okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:160,aimErr:0.010,lead:0.95,cover:85}, // 味方から離れすぎず、横移動を抑えて撃ち合う
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
   kochi:   {desired:620,retreat:0.32,bush:160,ally:0,strafe:220,aimErr:0.007,lead:0.95,cover:20}, // 草むらを活かして身を隠しながら兵隊と連携して戦う
