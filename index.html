@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>kochi CPU：召喚の間合いとハイチャーの切り時を調整しました</strong>：ノックアウト系kochiのCPUが、兵隊がそろっていてHPも余裕がある時は敵に近づいてから兵隊を召喚するようになり、ハイチャーは敵が少し遠い段階から早めに切って命中時の透明を活かすようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>cota CPU：円盤の先端で当てられる敵を優先するようになりました</strong>：ノックアウト系cotaのCPUが、円盤の先端寄り（460〜620）の距離にいる敵を優先して狙い、先端に届かない距離では円盤を投げずに間合いを取り直すようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：死の海の入りと飛び付き先を調整しました</strong>：ノックアウト系minagawaのCPUが、単独の敵にも少し離れた位置から死の海で飛び付くようになり、飛び付き先の先読みを控えめにして敵の足元へより正確に着地するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：ステージ6で弱った敵をテレポートで追うようになりました</strong>：ノックアウト系takahashiのCPUが、ステージ6の時にHP45%未満の敵が少し離れた位置にいると、ウルトのテレポートで敵へ近づいて追撃するようになりました。HPがかなり減って敵が近い時の逃げテレポートは従来どおりです。キャラの数値バランスは変わりません。</li>
@@ -14689,9 +14690,9 @@ function cpuDecideSpecials(u,c,target,s){
     var mySoldiers=KO.units.filter(function(a){ return a.alive&&a.isSoldier&&a.ownerId===u.id; }).length;
     if(ultReady&&e&&d<1150){
       if(hyperReady&&d<1050){ p.hyper=true; p.ult=true; }          // ハイチャウルトで兵隊4人とも呼ぶ
-      else if(mySoldiers<2||hp<0.55||d<760) p.ult=true;            // 兵隊が少ない／危ない時に呼ぶ
+      else if(mySoldiers<2||hp<0.55||d<560) p.ult=true;            // 兵隊が少ない／危ない時に呼ぶ
     } else if(ultReady&&hp<0.4&&e&&d<1400) p.ult=true;
-    if(hyperReady&&!p.hyper&&e&&d<780&&u.ammo>=1) p.hyper=true;   // 命中で透明になって撃ち合う
+    if(hyperReady&&!p.hyper&&e&&d<980&&u.ammo>=1) p.hyper=true;   // 命中で透明になって撃ち合う
     if(gadgetReady&&e&&d<430){
       var cluster=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,u.x,u.y)<=300; }).length;
       if(cluster>=2||e.ult>=KO_CFG.ultMax*0.85||KO.t<e.hyperUntil||d<330) p.gadget=true; // 信号機でスキル封じ
