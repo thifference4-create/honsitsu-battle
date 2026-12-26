@@ -1502,7 +1502,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月26日（最新）</p>
+      <p class="update-date">2026年12月27日（最新）</p>
+      <ul class="update-list">
+        <li><strong>okzk CPU：味方から離れすぎず横移動を抑えて撃ち合うようになりました</strong>：ノックアウト系okzkのCPUが、味方との理想距離を保って連携しながら、横移動を抑えて撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
+      </ul>
+      <p class="update-date">2026年12月26日</p>
       <ul class="update-list">
         <li><strong>takahiro CPU：味方から離れすぎないようになりました</strong>：ノックアウト系takahiroのCPUが、味方との理想距離を保って連携しながら撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：射程の内側で撃ち合うようになりました</strong>：ノックアウト系takahashiのCPUが、実効射程の少し外側ではなく内側（実効射程の0.84倍）を理想の間合いにして、弾を当ててステージを上げやすくなりました。キャラの数値バランスは変わりません。</li>
@@ -12208,7 +12212,7 @@ var KO_CPU_PROFILE={
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:440,aimErr:0.008,lead:0.98,cover:90},
   ktha:    {desired:460,retreat:0.38,bush:70,ally:300,strafe:150,aimErr:0.008,lead:0.65,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:115,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95},
-  okzk:    {desired:620,retreat:0.30,bush:85,ally:0,strafe:220,aimErr:0.010,lead:0.95,cover:85},
+  okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:160,aimErr:0.010,lead:0.95,cover:85}, // 味方から離れすぎず、横移動を抑えて撃ち合う
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
   kochi:   {desired:620,retreat:0.32,bush:80,ally:0,strafe:220,aimErr:0.007,lead:0.95,cover:20},
   kochi_shield:{desired:220,retreat:0,   bush:0, ally:170,strafe:60, aimErr:0,    lead:0,   cover:0},
