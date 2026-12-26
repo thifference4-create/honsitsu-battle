@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>sohara CPU：HPが減ったら早めに引いて回復するようになりました</strong>：ノックアウト系soharaのCPUが、HPが減ったら早めに引いて回復し、倒されずに黒壁と沈黙で制圧を続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：味方から離れすぎず連携して戦うようになりました</strong>：ノックアウト系minagawaのCPUが、味方から離れすぎずに連携して撃ち合い、死の海の機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>K-Tha CPU：引き際を少し遅らせて支援を続けるようになりました</strong>：ノックアウト系K-ThaのCPUが、HPが減ってもすぐには下がらず、味方の後ろから支援射撃を続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：草むらを活かして戦うようになりました</strong>：ノックアウト系kochiのCPUが、草むらを活かして身を隠しながら兵隊と連携して戦うようになりました。キャラの数値バランスは変わりません。</li>
@@ -12228,7 +12229,7 @@ var KO_CPU_PROFILE={
   minagawa:    {desired:640,retreat:0.30,bush:90,ally:550,strafe:240,aimErr:0.006,lead:0.9,cover:80}, // 味方から離れすぎず、連携して死の海の機会をうかがう
   "ryo-kun":   {desired:200,retreat:0.18,bush:60,ally:450,strafe:110,aimErr:0.012,lead:0,cover:40}, // タンク：味方の近くで身代わりし、半円225の至近距離で薙ぐ
   sk:          {desired:760,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：味方のそばで張り付きとホーミング支援
-  sohara:      {desired:165,retreat:0.22,bush:60,ally:0,strafe:110,aimErr:0.010,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、味方位置に引っ張られず敵を追う
+  sohara:      {desired:165,retreat:0.40,bush:60,ally:0,strafe:110,aimErr:0.010,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付くが、HPが減ったら早めに引いて回復し、倒されずに制圧を続ける
   tana:    {desired:940,retreat:0.42,bush:210,ally:450,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：遠距離・草むら好み（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:85,ally:550,strafe:205,aimErr:0.010,lead:0.9,cover:80}, // コントローラー：中距離で感電ポイントと電磁場
   wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:180,aimErr:0.014,lead:0.7,cover:80}, // アサシン：草むらと透明で近づいて9弾を浴びせる
