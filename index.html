@@ -1504,6 +1504,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>CPU：相手にkoshiiとmaruがいると壁を壊しにいくようになりました</strong>：相手チームにkoshiiとmaruの両方がいる場合、壁を壊せるCPU（higashisu・sohara・Takeshi・tana）はkoshiiの跳ね返りに使われそうな壁を積極的に壊すようになりました。ただし味方にタンクがいる場合や、相手にkoshii以外のスナイパーがいる場合は通常の判断に戻ります。キャラの数値バランスは変わりません。</li>
+        <li><strong>弾速の上限が2400になりました</strong>：ノックアウト系の全キャラ共通で、ハイチャーやバフ、koshiiの壁反射などで弾速が上がっても2400を超えなくなりました（takahiro・koikuのハイチャー弾速3600やWKのハイチャー弾速×2なども2400で頭打ちです）。移動・突進の速度は対象外です。</li>
+        <li><strong>koshii：ATKを2700に調整しました</strong>：ノックアウト系koshiiのATKが3588から2700になりました。通常攻撃は9弾・各、本来ダメージ（ATK−敵DFD×15%）の1/5のままです（DFD1000の相手には1弾約510、9弾全部当てると約4590）。その他の数値・仕様は変わりません。</li>
         <li><strong>壁・草むらは破壊した部分だけなくなるようになりました</strong>：ノックアウト系で壁破壊効果（Higashisu・Sohara・Tanaのウルト、Takeshiのガジェットなど）が壁・草むらに当たった時、全体が消えるのではなく、当たった範囲の部分だけがなくなり、残りは壁・草むらとして残るようになりました。Soharaの黒い壁も同じです。壊れた部分は新しいラウンドでも壊れたままです。</li>
         <li><strong>Mio：謝罪モード中の戻りウルトが0.5秒でたまるようになりました</strong>：ノックアウト系Mio「山田」は、謝罪モードに入ってから戻りウルトが0.5秒で満タンまでたまるようになりました（これまでは2秒）。謝罪モード自体の長さ4秒や回復35%など、その他の数値・仕様は変わりません。</li>
         <li><strong>複数弾キャラのダメージ計算を変更しました</strong>：ノックアウト系で通常攻撃が複数弾に分かれるキャラ（WK・koshii・higashisu・sohara・ayumu、cotaのハイチャー2枚目の円盤）は、1弾ごとにDFDを引くのではなく、本来のダメージ（ATK−敵DFD×15%）を出してから1弾分の割合（WK・higashisuは1/3、koshiiは1/5、soharaは1/4、ayumuは60%、cotaの2枚目は50%）をかけるようになりました。DFDの高い相手にも複数弾が通るようになります。ATKや弾数などの数値は変わりません。</li>
@@ -1605,7 +1608,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <li><strong>Tanaのチャージ分離・弾速・ウルト変更</strong>：チャージ率がウルト1.7・ハイチャー3に分離され、通常弾速が1000から1150（×1.15、通常のみ。ウルト弾速1100は不変）になりました。ウルトの固定ダメージが通常500から1000、ハイチャー1000から1500になり、射程が1500から1650（1.1倍）、射幅が20000から12500（実効625。ハイチャー×1.7で21250・実効1062.5）になりました。津波はタワー・金庫等の敵の固定物にぶつかるとそれ以上移動できず、その固定物に30000の固定ダメージを与えて消えます（1回。そのダメージではチャージされません）。ハイチャーウルトで与えたダメージによるウルトチャージ獲得は1.1倍です。ハイチャー中は視界×1.5、通常弾速×1.5（1150→1725）になります。</li>
         <li><strong>Dragon1の射程・突進・軽減変更</strong>：射程が1530から1301（-15%。半円の半径・角度は射程連動のまま）になりました。ウルトの突進速度が-25%（通常750→562.5/秒、ハイチャーも-25%）になり、スキル後3秒間ダメージ20%軽減（白い膜で表示）が付きました。</li>
         <li><strong>Higashisuのチャージ・弾速変更</strong>：チャージ率が1.7から2.55（×1.5）、弾速が1800から1674（-7%）になりました。</li>
-        <li><strong>KoshiiのATK・射幅・チャージ・ハイチャー追跡</strong>：ATKが2760から3588（×1.3、1弾552→717.6相当）、射幅が1200から1500（×1.25）、チャージ率が1.25から2.5（×2）になりました。ハイチャー中の通常攻撃はほんの少しだけ敵を追跡します（弱いホーミング。全方向32弾は対象外です）。</li>
+        <li><strong>KoshiiのATK・射幅・チャージ・ハイチャー追跡</strong>：ATKが2700（1弾540相当）、射幅が1200から1500（×1.25）、チャージ率が1.25から2.5（×2）になりました。ハイチャー中の通常攻撃はほんの少しだけ敵を追跡します（弱いホーミング。全方向32弾は対象外です）。</li>
         <li><strong>レジェンド・ノックリアのタワー射程変更</strong>：タワーの射程が1000から1400（実効800→1120）になりました。</li>
         <li><strong>Ryo-kunのリロード・肩代わり変更</strong>：リロード速度が-20%（リロード率1.25→1.0）になりました。スキル分散率（肩代わり率）が通常25%から28.75%（+15%）になりました（ハイチャー時の60%は変更なし）。</li>
         <li><strong>MaruのHP・射程・視界・感電半径・ハイチャー電磁場変更</strong>：HPが5100から4845（-5%）、射程が1100から1155（+5%）、視界が+5%になりました。通常攻撃の感電円の半径が75から67.5（-10%。ハイチャー時の112.5は変わりません）になりました。ハイチャーウルトの電磁場は移動速度+25%（150→187.5/秒）、攻撃速度+25%（感電間隔1.25→1.0秒）で、マップの端に電磁場の端が触れると反射して移動します。中にいる敵のSPDは追加で-25%（既存-20%と合わせて合計-45%。ハイチャー電磁場のみ）です。</li>
@@ -9523,17 +9526,17 @@ var KO_CFG={
 };
 var KO_CHARS={
   takahiro:{role:"アサシン",hp:7500,atk:1600,spd:1050,dfd:1000,range:1150,width:1400,reload:1.25,atkSpd:650,bullet:2400,gadgetCd:15,charge:1.7,chargeLabel:"1.7",
-    desc:"射程1150／射幅1400。チャージ率1.7（ウルト・ハイチャー両方。ただし《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍）になる）。SPD1050、通常攻撃の弾速2400（1.2倍。ハイチャー中は弾速+1200で3600）。ウルトでエイム先へ速度700/秒で突進し、突進中は軍艦大和に変身して無敵。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走する。突進先の敵に固定2000・周囲に固定1000ダメージ。突進が当たった敵には沈黙1.5秒を与える（沈黙中は移動も含めて何もできず、常時発動型のみ発動できる）。スキル（ウルト）を使うと通常攻撃のリロード（弾）が満タンにリセットされる。突進後は10秒間《大和魂モード》（実効ATK1487.5・SPD2000）になり、通常攻撃が半円攻撃（円形状攻撃：射程1150で半径＝射程×15%＝172.5、円周角＝射程×10%＝115度。即時判定で、攻撃範囲を横に払うエフェクトが出る）の2連射になる（大和魂中の通常攻撃1回のダメージは従来の70%、大和魂中はリロード速度が25%アップする）。ハイチャー中の大和魂は実効ATK1785・射程2700で半径405・円周角180度（半円、SPD2500）になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
+    desc:"射程1150／射幅1400。チャージ率1.7（ウルト・ハイチャー両方。ただし《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍）になる）。SPD1050、通常攻撃の弾速2400（弾速の上限。ハイチャー中も2400）。ウルトでエイム先へ速度700/秒で突進し、突進中は軍艦大和に変身して無敵。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走する。突進先の敵に固定2000・周囲に固定1000ダメージ。突進が当たった敵には沈黙1.5秒を与える（沈黙中は移動も含めて何もできず、常時発動型のみ発動できる）。スキル（ウルト）を使うと通常攻撃のリロード（弾）が満タンにリセットされる。突進後は10秒間《大和魂モード》（実効ATK1487.5・SPD2000）になり、通常攻撃が半円攻撃（円形状攻撃：射程1150で半径＝射程×15%＝172.5、円周角＝射程×10%＝115度。即時判定で、攻撃範囲を横に払うエフェクトが出る）の2連射になる（大和魂中の通常攻撃1回のダメージは従来の70%、大和魂中はリロード速度が25%アップする）。ハイチャー中の大和魂は実効ATK1785・射程2700で半径405・円周角180度（半円、SPD2500）になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
   haruki:{role:"サポート",hp:4000,atk:1100,atkMax:2000,spd:1540,dfd:1100,range:1700,width:1100,reload:1.5,atkSpd:1150,bullet:1900,gadgetCd:14,charge:1,chargeLabel:"1",
     desc:"SPD1540（-30%）／リロード速度1.2倍。通常攻撃で与えたダメージの50%分、半径75以内の味方（自身含む）を回復する。エイム中ATKが1100から最大2000まで上昇し、離すと発射。開始時シールド2000（毎秒400回復）。ウルト：半径2300以内の味方を2000回復（リロード1消費）。ガジェット（14秒・常時発動型。沈黙中でも発動できる）：後ろへ450ジャンプしHPとシールドを全回復、デバフ解除。"},
   koiku:{role:"コントローラー",hp:5500,atk:2100,spd:1200,dfd:1000,range:1150,width:1500,reload:1.30,atkSpd:1500,bullet:1200,gadgetCd:10,pierce:true,waterWalk:true,charge:1.4,chargeHyper:2.4,chargeLabel:"ウルト1.4／ハイチャ2.4",
-    desc:"HP5500（+500）／射程1150（+50）／ATK2100／弾速1200。通常攻撃は敵と壁を貫通し（壁を貫通した場合は与ダメージ70%）、水面を渡れる。ハイチャー中は視界（カメラ表示範囲とレジェンド・ノックリアの視界半径）×1.2倍、弾速3倍（3600）、射程1.1倍（1265）になる。ウルト：エイム方向の敵は5秒間、通常攻撃とウルト（スキル）が使えなくなる（移動とガジェットは使える）。ハイチャー中のウルトは代わりに5秒間沈黙させる（移動も含めて何もできず、常時発動型のウルト／ガジェットのみ発動できる）。ハイチャー中のウルト弾は見えている敵を追跡する（通常ウルトは直進）。どちらも4秒間で合計1000の固定ダメージ（毎秒250）も与え、状態異常として解除の対象になる。ガジェット（10秒）：両ゲージ+4、SPD・弾速・攻撃速度・リロード速度が4秒間15%上昇。"},
+    desc:"HP5500（+500）／射程1150（+50）／ATK2100／弾速1200。通常攻撃は敵と壁を貫通し（壁を貫通した場合は与ダメージ70%）、水面を渡れる。ハイチャー中は視界（カメラ表示範囲とレジェンド・ノックリアの視界半径）×1.2倍、弾速3倍（上限2400）、射程1.1倍（1265）になる。ウルト：エイム方向の敵は5秒間、通常攻撃とウルト（スキル）が使えなくなる（移動とガジェットは使える）。ハイチャー中のウルトは代わりに5秒間沈黙させる（移動も含めて何もできず、常時発動型のウルト／ガジェットのみ発動できる）。ハイチャー中のウルト弾は見えている敵を追跡する（通常ウルトは直進）。どちらも4秒間で合計1000の固定ダメージ（毎秒250）も与え、状態異常として解除の対象になる。ガジェット（10秒）：両ゲージ+4、SPD・弾速・攻撃速度・リロード速度が4秒間15%上昇。"},
   dragon1:{role:"タンク",hp:10000,atk:2500,atkMax:4000,spd:1200,dfd:2000,range:1301,width:1500,reload:1,atkSpd:1000,bullet:Infinity,gadgetCd:20,melee:true,circle:true,charge:1,chargeLabel:"1＋被ダメージ2000ごとに両ゲージ+1",
     desc:"HPが減るほどATK上昇（最大4000）。2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1される（累積ダメージで判定し、2000未満の端数は持ち越す。シールドで受けた分と毒ガスのダメージも数える）。HP10000。通常攻撃は半円攻撃（円形状攻撃：射程1301（1530から-15%）で半径＝射程×15%＝195.15、円周角＝射程×10%＝130.1度。即時判定で、攻撃範囲を横に払うエフェクトが出る）。ハイチャー中は射程3倍（3903）で半径585.45・円周角180度（上限・半円）になる。ウルト：射程0〜1000をエイムで調整して突進し（突進スピードは562.5/秒。ハイチャー中も突進速度-25%）、半径350以内の敵に固定2500ダメージ＋SPD10%減少（4秒）。突進後は3秒間ダメージ20%軽減（白い膜で表示）。ガジェット（20秒）：残りHPに応じて半径500以内の敵のSPDを10〜70%減少（4秒）。"},
   takahashi:{role:"アタッカー",hp:7500,atk:2000,atkMax:3100,spd:1150,spdMax:1300,dfd:1700,range:810,rangeMax:1080,width:1300,reload:1.25,atkSpd:1000,bullet:1150,gadgetCd:15,waterWalk:true,enemyPierce:true,charge:2.5,chargeLabel:"命中で両ゲージ+2.5／毎秒+1",
     desc:"水面を渡れる。射程810（-10%）・弾速1150（+15%）。通常攻撃の弾は敵を貫通する（同じ敵には1弾につき1回まで）。1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージ+1。ウルト（エイム型・半径200以内。ハイチャー中は半径400以内）：ステージが1つ上がり、エイム位置へ残影を残してテレポートする（テレポート前と後がうすい太い線でつながって短時間表示される。味方は水色・敵はピンク色）。ステージ1〜6で1段ごとにATK+220・SPD+30・射程+54（射程上限1080）。ウルト発動後1.2秒間は攻撃速度×2.1・弾速×1.2。ハイチャー中は通常攻撃の射幅2倍＋命中で相手SPD-40%（2秒）、ウルトでステージ+3。ガジェット（15秒）：HP1500回復。"},
-  koshii:{role:"スナイパー",hp:7200,atk:3588,spd:1155,dfd:1300,range:1380,width:1500,reload:1,atkSpd:1200,bullet:1035,gadgetCd:9,enemyPierce:true,charge:2.5,chargeLabel:"2.5",
-    desc:"射程1380／射幅1500（×1.25）／ATK3588（×1.3）／チャージ率2.5（×2）／SPD1155（×1.1）／弾速1035（-10%）。通常攻撃は連続した9弾のバースト射撃で、1弾あたりのダメージは本来ダメージ（ATK−敵DFD×15%）の1/5（合計は本来ダメージの1.8倍）。弾は敵を貫通し、複数の敵にダメージを与えられる（同じ敵には1弾につき1回までで、壁反射して戻ってきても同じ敵には当たらない。ハイチャーウルトの全方向32弾も同じ）。弾が壁に当たると反射し、射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型。沈黙中でも発動できる）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程5倍（1380→6900、実効1104→5520）＋攻撃速度2倍（1200→2400）で、通常攻撃の弾はほんの少しだけ敵を追跡する（弱いホーミング）。ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可。地雷は相手には見えず、味方にだけ見える。起爆の点滅も相手には見えない）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。地雷によりダメージを受けた敵は4秒間、受けるダメージ+30%。自分の弾が自分の地雷に触れるたび、その弾の弾速+5%（累積）し、その地雷の爆発ダメージ+10%（最大+400%まで累積）になる。"},
+  koshii:{role:"スナイパー",hp:7200,atk:2700,spd:1155,dfd:1300,range:1380,width:1500,reload:1,atkSpd:1200,bullet:1035,gadgetCd:9,enemyPierce:true,charge:2.5,chargeLabel:"2.5",
+    desc:"射程1380／射幅1500（×1.25）／ATK2700／チャージ率2.5（×2）／SPD1155（×1.1）／弾速1035（-10%）。通常攻撃は連続した9弾のバースト射撃で、1弾あたりのダメージは本来ダメージ（ATK−敵DFD×15%）の1/5（合計は本来ダメージの1.8倍）。弾は敵を貫通し、複数の敵にダメージを与えられる（同じ敵には1弾につき1回までで、壁反射して戻ってきても同じ敵には当たらない。ハイチャーウルトの全方向32弾も同じ）。弾が壁に当たると反射し、射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型。沈黙中でも発動できる）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程5倍（1380→6900、実効1104→5520）＋攻撃速度2倍（1200→2400）で、通常攻撃の弾はほんの少しだけ敵を追跡する（弱いホーミング）。ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可。地雷は相手には見えず、味方にだけ見える。起爆の点滅も相手には見えない）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。地雷によりダメージを受けた敵は4秒間、受けるダメージ+30%。自分の弾が自分の地雷に触れるたび、その弾の弾速+5%（累積）し、その地雷の爆発ダメージ+10%（最大+400%まで累積）になる。"},
   ayumu:{role:"サポート",hp:6200,atk:1391,spd:2050,dfd:1000,range:828,width:1100,reload:1.56,atkSpd:1300,bullet:2000,gadgetCd:7,ammoMax:4,waterWalk:true,charge:1.5,chargeHyper:2.5,chargeLabel:"ウルト1.5／ハイチャ2.5＋2秒ごとに両ゲージ+1",
     desc:"水面を渡れる。リロードは4つ（弾数4）。ATK1391（+7%）。通常時リロード速度1.2倍で、2秒ごとにウルト・ハイチャー両ゲージが+1チャージされる。ハイチャー中は弾速×1.3、攻撃速度×1.2、リロード速度×1.2（通常時比）。射程828（-8%）・弾速2000（×1.6）。通常攻撃はKoshiiと同じ短間隔で弾を2連射し、1弾あたりのダメージは本来ダメージの60%（合計は本来ダメージの120%）。移動時に残影を残し（草むらの中では敵から見えない。ハイチャー中は残影が紫色になり長く残る）、ダメージを与えると1.5秒間SPD+450。ウルト（非エイム型）：自分と半径200以内の味方のSPD+20%（4秒）、自身はさらにSPD+400。その後、自身は2秒前のHP・リロードに戻る（位置のテレポートはなし）。ハイチャー中は通常攻撃で相手SPD-20%（2秒）、ウルトで6秒間あらゆる障害物を無視して移動でき、通常攻撃が壁を貫通する。ガジェット（7秒）：今の方向へ500/秒で0.7秒ダッシュし、ダッシュ中は無敵。ダッシュ後5秒間SPD+5%・ATK+10%。"},
   ktha:{role:"サポート",hp:8200,atk:1700,spd:1440,dfd:1600,range:600,width:1600,reload:1.1,atkSpd:4400,bullet:1100,gadgetCd:15,pierce:true,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒）",
@@ -10560,7 +10563,7 @@ function koStats(u){
     if(hyper){ s.bullet*=1.3; s.atkSpd*=1.2; s.reload*=1.2; } // ハイチャー：弾速×1.3・攻撃速度×1.2・リロード速度×1.2（通常時リロードも1.2倍済み）
   }
   if(u.key==="koiku"&&hyper){ s.range*=1.1; s.bullet*=3; }
-  if(u.key==="tana"&&hyper){ s.spd*=1.35; s.bullet*=1.5; } // ハイチャー：SPD+35%・通常弾速×1.5（1150→1725。追跡はtryFire側・視界×1.5はカメラ／フォグ側） // ハイチャー：射程1.1倍（1150→1265）・弾速3倍（1200→3600）。視界×1.2はカメラ／フォグ側
+  if(u.key==="tana"&&hyper){ s.spd*=1.35; s.bullet*=1.5; } // ハイチャー：SPD+35%・通常弾速×1.5（1150→1725。追跡はtryFire側・視界×1.5はカメラ／フォグ側） // ハイチャー：射程1.1倍（1150→1265）・弾速3倍（1200→上限2400）。視界×1.2はカメラ／フォグ側
   if(u.key==="ktha"){
     if(KO.t<(u.kthaGadgetUntil||0)) s.atk*=1.5; // ガジェット：3秒間ATK+50%
     if(hyper) s.atk*=1.10; // ハイチャー：通常攻撃ダメージ+10%
@@ -10581,7 +10584,7 @@ function koStats(u){
     if(hyper){ s.atk=1785; s.spd=2500; s.dfd=1200; s.range=2700; s.width=2700; s.reload=0.9375; s.atkSpd=2200; s.wallPierce=true; }
     else { s.atk=1487.5; s.spd=2000; s.dfd=1200; s.range=1150; s.width=1150; s.reload=0.9375; s.atkSpd=1200; }
   }
-  if(hyper&&u.key==="takahiro"&&!s.yamato){ s.atkSpd+=150; s.bullet+=1200; } // 弾速2400→ハイチャー3600
+  if(hyper&&u.key==="takahiro"&&!s.yamato){ s.atkSpd+=150; s.bullet+=1200; } // 弾速2400→ハイチャー+1200（上限2400で頭打ち）
   if(u.key==="wk"){
     if(hyper){ s.bullet*=2; s.reload*=1.5; } // ハイチャー：弾速×2・リロード速度さらに×1.5（与ダメージ20%回復はapplyDamage側）
     if(koWkStealthOn(u)) s.spd*=1.5; // 透明中SPD×1.5
@@ -10616,6 +10619,7 @@ function koStats(u){
   if(u.key==="minagawa"&&KO.deathSeas&&KO.deathSeas.some(function(z){ return z.ownerId===u.id; })) s.dfd*=2.5; // 死の海展開中：自身のDFD2.5倍
   if(KO.t<u.bulletBuffUntil&&isFinite(s.bullet)) s.bullet*=1+u.bulletBuffPct/100;
   if(u.key==="koiku"&&KO.t<(u.koikuGadgetUntil||0)){ s.atkSpd*=1.15; s.reload*=1.15; } // ガジェット：4秒間、攻撃速度・リロード速度+15%（SPD・弾速+15%と同じ割合）
+  if(isFinite(s.bullet)) s.bullet=Math.min(2400,s.bullet); // 弾速の上限2400（バフ・ハイチャーでも超えない）
   s.pierce=s.wallPierce; // 旧参照互換（壁貫通）
   return s;
 }
@@ -12188,7 +12192,7 @@ var KO_CPU_PROFILE={
   // strafe: 横移動の大きさ / aimErr: エイム誤差(rad) / lead: 先読みの強さ / cover: 壁の陰の好み
   takahiro:{desired:820,retreat:0.30,bush:30,ally:0,strafe:150,aimErr:0.006,lead:0.85,cover:60},
   haruki:  {desired:800,retreat:0.20,bush:90,ally:1100,strafe:230,aimErr:0.011,lead:0.95,cover:130},
-  koiku:   {desired:800,retreat:0.36,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:90}, // 射程1150（実効920）・ハイチャー射程1265（実効1012）・弾速3600に合わせた間合い
+  koiku:   {desired:800,retreat:0.36,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:90}, // 射程1150（実効920）・ハイチャー射程1265（実効1012）・弾速上限2400に合わせた間合い
   dragon1: {desired:150,retreat:0.16,bush:120,ally:850,strafe:220,aimErr:0.010,lead:0,cover:30},
   takahashi:{desired:580,retreat:0.30,bush:140,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
   koshii:  {desired:850,retreat:0.56,bush:80,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90},
@@ -14652,6 +14656,32 @@ function cpuMinagawaSeaChase(u,c,input){
   input.mx=mx; input.my=my;
   return true;
 }
+/* 相手にkoshii＋maruがいて、味方にタンクがおらず、相手にkoshii以外のスナイパーがいない時、
+   壁を壊せるCPUが狙う壁の点（敵koshiiに近い壁）を返す。条件外はnull。数値は変えず判断のみ */
+function cpuWallBreakPlan(u,maxDist){
+  var foes=enemiesOf(u).filter(function(x){ return koIsHero(x); });
+  var koshii=null, hasMaru=false, otherSniper=false;
+  foes.forEach(function(x){
+    if(x.key==="koshii") koshii=x;
+    if(x.key==="maru") hasMaru=true;
+    var role=(KO_CHARS[x.key]||{}).role||"";
+    if(x.key!=="koshii"&&role.indexOf("スナイパー")===0) otherSniper=true;
+  });
+  if(!koshii||!hasMaru||otherSniper) return null;
+  var allyTank=alliesOf(u).some(function(a){
+    return koIsHero(a)&&((KO_CHARS[a.key]||{}).role||"")==="タンク";
+  });
+  if(allyTank) return null;
+  var best=null, bestScore=1e18;
+  KO_WALLS.forEach(function(w){
+    var px=clamp(koshii.x,w.x,w.x+w.w), py=clamp(koshii.y,w.y,w.y+w.h);
+    var dMe=dist(u.x,u.y,px,py);
+    if(dMe>maxDist) return;
+    var score=dist(koshii.x,koshii.y,px,py)*2+dMe; // koshiiに近い壁を優先
+    if(score<bestScore){ bestScore=score; best={x:px,y:py,d:dMe}; }
+  });
+  return best;
+}
 function cpuDecideSpecials(u,c,target,s){
   var p=c.pending, hp=cpuHpFrac(u), hyperReady=u.hyperGauge>=KO_CFG.hyperMax;
   var hyperActive=KO.t<u.hyperUntil, ultReady=u.ult>=KO_CFG.ultMax;
@@ -14778,6 +14808,10 @@ function cpuDecideSpecials(u,c,target,s){
         } else aimAtTarget(1000);
       }
     }
+    if(ultReady&&!p.ult){ // 相手koshii＋maruの壁破壊判断（sohara自身がタンクなので通常は味方タンク例外で入らない）
+      var wbS=cpuWallBreakPlan(u,1000);
+      if(wbS){ p.ult=true; p.aim=Math.atan2(wbS.y-u.y,wbS.x-u.x); p.aimDist=clamp(wbS.d,180,1000); }
+    }
     if(hyperReady&&!p.hyper&&e&&d<420&&u.ammo>=1) p.hyper=true; // SPD-70%で張り付く
     if(gadgetReady&&e){
       if(hp<0.45&&d<520){ p.gadget=true; p.aim=Math.atan2(u.y-e.y,u.x-e.x); } // 突進で離脱
@@ -14799,7 +14833,7 @@ function cpuDecideSpecials(u,c,target,s){
     var nearCount=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&dist(u.x,u.y,x.x,x.y)<=260; }).length;
     if(ultReady){
       if(hyperReady&&e&&d<980){ p.hyper=true; p.ult=true; }        // ハイチャ不協和音＋追跡弾
-      else if(nearCount>=1||(hp<0.65&&e&&d<560)) p.ult=true;       // 近づかれたら不協和音で吹き飛ばす
+      else if(nearCount>=1||(hp<0.65&&e&&d<560)||cpuWallBreakPlan(u,260)) p.ult=true; // 近づかれたら不協和音で吹き飛ばす／相手koshii＋maru時は近くの壁を壊す（半径200）
     }
     if(hyperReady&&!p.hyper&&e&&d>560&&d<1500) p.hyper=true;       // 射程1.5倍＋追跡で遠距離から
     if(gadgetReady&&e&&d<1150&&u.ammo>=1&&(koLosBlocked(u.x,u.y,e.x,e.y)||cpuHpFrac(e)<0.55)) p.gadget=true; // 壁貫通追跡で仕留める
@@ -14873,6 +14907,10 @@ function cpuDecideSpecials(u,c,target,s){
         p.ult=true; aimAtTarget(1650);
       }
     }
+    if(ultReady&&!p.ult){ // 相手koshii＋maruの壁破壊判断：津波でkoshii近くの壁を壊す
+      var wbT=cpuWallBreakPlan(u,1550);
+      if(wbT){ p.ult=true; p.aim=Math.atan2(wbT.y-u.y,wbT.x-u.x); p.aimDist=clamp(wbT.d,300,1650); }
+    }
     if(hyperReady&&!p.hyper&&e&&d>620&&d<1150&&u.ammo>=1) p.hyper=true; // 追跡＋SPD+35%で遠距離から
     if(gadgetReady&&e&&d<1100&&u.ammo>=1&&(koLosBlocked(u.x,u.y,e.x,e.y)||cpuHpFrac(e)<0.5)) p.gadget=true; // 壁貫通で仕留める
   }
@@ -14925,7 +14963,11 @@ function cpuDecideSpecials(u,c,target,s){
       }
     }
     if(hyperReady&&!p.hyper&&e&&d<620&&u.ammo>=1) p.hyper=true; // 2連射で固定チャージを稼ぐ（敵がかなり近い時まで温存）
-    if(gadgetReady&&e&&d<880&&u.ammo>=1&&(koLosBlocked(u.x,u.y,e.x,e.y)||cpuHpFrac(e)<0.6||e.ult>=KO_CFG.ultMax*0.85)) p.gadget=true; // 壁破壊＋沈黙で仕留める／封じる
+    if(gadgetReady){ // 相手koshii＋maruの壁破壊判断：ガジェット＋次の通常攻撃でkoshii近くの壁を壊す
+      var wbK=cpuWallBreakPlan(u,840);
+      if(wbK){ p.gadget=true; p.aim=Math.atan2(wbK.y-u.y,wbK.x-u.x); p.aimDist=wbK.d; c.wallBreakAim={x:wbK.x,y:wbK.y,at:KO.t}; }
+      else if(e&&d<880&&u.ammo>=1&&(koLosBlocked(u.x,u.y,e.x,e.y)||cpuHpFrac(e)<0.6||e.ult>=KO_CFG.ultMax*0.85)) p.gadget=true; // 壁破壊＋沈黙で仕留める／封じる
+    }
   }
   if(u.key==="mio"){
     if(KO.t<(u.mioApologyUntil||0)){
@@ -15153,6 +15195,7 @@ function cpuBankSim(u,c,angle,e,s){
       var hitX=inAny(x,prevY,KO_WALLS,6), hitY=inAny(prevX,y,KO_WALLS,6);
       if(hitX&&!hitY) vx=-vx; else if(hitY&&!hitX) vy=-vy; else { vx=-vx; vy=-vy; }
       vx*=1.3; vy*=1.3; speed*=1.3; // 反射ごとに弾速×130%（累積）
+      if(speed>2400){ var capS=2400/speed; vx*=capS; vy*=capS; speed=2400; } // 弾速上限2400
       x=prevX+vx/speed*step; y=prevY+vy/speed*step;
       if(inAny(x,y,KO_WALLS,6)){ x=prevX; y=prevY; }
       bounces++; rangeLeft+=250; // 反射で射程+250（ダメージ+10%は採点側で数える）
@@ -15822,6 +15865,16 @@ function cpuInput(u,dt){
   } else if(u.key==="maru"&&c.maruTeleportDest){
     c.maruTeleportDest=null; // 転移が終わったら転移先を忘れる（通常の感電攻撃は従来どおり敵を狙う）
   }
+  if(u.key==="takeshi"&&c.wallBreakAim&&(u.takeshiNextWall||input.gadget)){
+    // 壁破壊ガジェット使用後は、次の通常攻撃を敵ではなく狙いの壁（最新位置で再判定）へ撃つ
+    var wbPlan=cpuWallBreakPlan(u,840);
+    if(!wbPlan||KO.t-c.wallBreakAim.at>4) c.wallBreakAim=null; // 条件が外れた／古くなったら通常判断に戻る
+    else if(!input.ult){
+      input.aim=Math.atan2(wbPlan.y-u.y,wbPlan.x-u.x); input.aimDist=wbPlan.d;
+      input.fire=u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)&&!u.dash&&KO.t>=(u.noAtkUntil||0);
+      if(input.fire) c.wallBreakAim=null;
+    }
+  }
   return koGasSteer(u,input);
 }
 
@@ -16369,6 +16422,7 @@ function stepProjectiles(dt){
           else if(hitY&&!hitX) p.vy=-p.vy;
           else { p.vx=-p.vx; p.vy=-p.vy; }
           p.vx*=1.3; p.vy*=1.3; speed*=1.3; remain*=1.3; // 反射ごとに弾速×130%（累積）。このフレームの残り移動距離も新しい弾速に合わせる
+          if(speed>2400){ var capK=2400/speed; p.vx*=capK; p.vy*=capK; remain*=capK; speed=2400; } // 弾速上限2400
           p.x=prevX+p.vx/speed*step; p.y=prevY+p.vy/speed*step;
           if(koWallAt(p.x,p.y,6,p.team)){ p.x=prevX; p.y=prevY; }
           p.bounces=(p.bounces||0)+1; p.rangeLeft+=250; p.atk*=1.1;
@@ -16389,6 +16443,7 @@ function stepProjectiles(dt){
             p.mineTouchIds[mine2.id]=1;
             mine2.dmgBonusPct=Math.min(400,(mine2.dmgBonusPct||0)+10);
             p.vx*=1.05; p.vy*=1.05; speed*=1.05; remain*=1.05;
+            if(speed>2400){ var capK2=2400/speed; p.vx*=capK2; p.vy*=capK2; remain*=capK2; speed=2400; } // 弾速上限2400
             addFloat(mine2.x,mine2.y-60,"地雷強化+"+mine2.dmgBonusPct+"%","#ce93d8");
           }
         }
@@ -20254,7 +20309,7 @@ window.KO_TEST={version:3,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
   get rubies(){ return KO?KO.rubies:[]; }, get rubyState(){ return koRubyState(); },
   rubyTotals:koRubyTotals, spawnRuby:koSpawnRuby, dropRubies:koDropRubies,
   stepRubies:koStepRubies, updateRubyCountdown:koUpdateRubyCountdown,
-  collectPlan:cpuCollectPlan, breakTerrain:koBreakTerrain,
+  collectPlan:cpuCollectPlan, breakTerrain:koBreakTerrain, wallBreakPlan:cpuWallBreakPlan,
   get net(){ return koNet; }, get draft(){ return koDraft; },
   get state(){ return KO; }, get guest(){ return koGuest; }, get sel(){ return koSel; }, get secretCpu(){ return koSecretCpu; },
   startCpu:function(opts){
