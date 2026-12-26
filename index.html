@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahiro CPU：味方から離れすぎないようになりました</strong>：ノックアウト系takahiroのCPUが、味方との理想距離を保って連携しながら撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：射程の内側で撃ち合うようになりました</strong>：ノックアウト系takahashiのCPUが、実効射程の少し外側ではなく内側（実効射程の0.84倍）を理想の間合いにして、弾を当ててステージを上げやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>haruki CPU：味方が減っている時はそばに寄って回復するようになりました</strong>：ノックアウト系harukiのCPUが、味方のHPが減っている時は味方のそばに寄って通常攻撃の味方回復が届く位置を取り、味方が元気な時は少し離れて集中砲火を避けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio：通常攻撃が2連続ダメージになりました</strong>：ノックアウト系Mio「山田」の通常攻撃（半円）は、ダメージ判定が0.08秒間隔で2連続で入り、1回あたり本来のダメージ（ATK−敵DFD×15%）の60%になりました（合計120%）。DFD-10%デバフは1回の攻撃につき1回のままです。その他の数値・仕様は変わりません。</li>
@@ -12198,7 +12199,7 @@ function tryHyper(u){
 var KO_CPU_PROFILE={
   // desired: 基本の間合い / retreat: 引き際のHP割合 / bush: 草むら好み / ally: 味方との理想距離(0=自由)
   // strafe: 横移動の大きさ / aimErr: エイム誤差(rad) / lead: 先読みの強さ / cover: 壁の陰の好み
-  takahiro:{desired:820,retreat:0.30,bush:30,ally:0,strafe:150,aimErr:0.006,lead:0.85,cover:60},
+  takahiro:{desired:820,retreat:0.30,bush:30,ally:550,strafe:150,aimErr:0.006,lead:0.85,cover:60}, // 味方から離れすぎず、連携して撃ち合う
   haruki:  {desired:800,retreat:0.20,bush:90,ally:1100,strafe:230,aimErr:0.011,lead:0.95,cover:130},
   koiku:   {desired:800,retreat:0.36,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:90}, // 射程1150（実効920）・ハイチャー射程1265（実効1012）・弾速上限2400に合わせた間合い
   dragon1: {desired:150,retreat:0.16,bush:120,ally:850,strafe:220,aimErr:0.010,lead:0,cover:30},
