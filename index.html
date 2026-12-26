@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>壁・草むらは破壊した部分だけなくなるようになりました</strong>：ノックアウト系で壁破壊効果（Higashisu・Sohara・Tanaのウルト、Takeshiのガジェットなど）が壁・草むらに当たった時、全体が消えるのではなく、当たった範囲の部分だけがなくなり、残りは壁・草むらとして残るようになりました。Soharaの黒い壁も同じです。壊れた部分は新しいラウンドでも壊れたままです。</li>
         <li><strong>Mio：謝罪モード中の戻りウルトが0.5秒でたまるようになりました</strong>：ノックアウト系Mio「山田」は、謝罪モードに入ってから戻りウルトが0.5秒で満タンまでたまるようになりました（これまでは2秒）。謝罪モード自体の長さ4秒や回復35%など、その他の数値・仕様は変わりません。</li>
         <li><strong>複数弾キャラのダメージ計算を変更しました</strong>：ノックアウト系で通常攻撃が複数弾に分かれるキャラ（WK・koshii・higashisu・sohara・ayumu、cotaのハイチャー2枚目の円盤）は、1弾ごとにDFDを引くのではなく、本来のダメージ（ATK−敵DFD×15%）を出してから1弾分の割合（WK・higashisuは1/3、koshiiは1/5、soharaは1/4、ayumuは60%、cotaの2枚目は50%）をかけるようになりました。DFDの高い相手にも複数弾が通るようになります。ATKや弾数などの数値は変わりません。</li>
         <li><strong>ノックデストロイのマップを設計図どおりに直しました</strong>：中央に壁・草むら・壁の横三層帯が上下2組、四隅寄りの上下端に壁と草むらの組、金庫は左右の中央という、設計シートの図とまったく同じ点対称の配置になりました。</li>
@@ -9554,25 +9555,25 @@ var KO_CHARS={
   kochi_spy:{role:"暗報者（NPC）",hp:5000,atk:4000,spd:2600,dfd:0,range:1000,width:1000,reload:1,atkSpd:700,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,
     desc:"Kochiのウルトで呼ばれる暗報者（NPC）。半円状攻撃（射程1000で半径150・円周角100度）。半径200以内に敵がいない時、透明状態になる。1回ダメージを与えたら死ぬ。"},
   higashisu:{role:"スナイパー・特殊",hp:6700,atk:2400,spd:1050,dfd:1800,range:1250,width:1050,reload:1.25,atkSpd:600,bullet:1674,gadgetCd:20,charge:2.55,chargeLabel:"2.55",
-    ultDesc:"半径200以内に不協和音を響かせ2500ダメージ。範囲内の壁と草むらを破壊し（新しいラウンドでも壊れたまま。壊れた草むらは隠れる効果もなくなります）、敵を範囲外までノックバック。自身は4秒間ダメージ50%軽減。ハイチャー中は半径200の不協和音を発信し続け、入った敵は毎秒1500ダメージ＋沈黙。不協和音を通過した自分の弾は4秒かけて1000の毒ダメージ（重複可）。",
+    ultDesc:"半径200以内に不協和音を響かせ2500ダメージ。範囲内の壁と草むらをその部分だけ破壊し（残りは残る）（新しいラウンドでも壊れたまま。壊れた草むらは隠れる効果もなくなります）、敵を範囲外までノックバック。自身は4秒間ダメージ50%軽減。ハイチャー中は半径200の不協和音を発信し続け、入った敵は毎秒1500ダメージ＋沈黙。不協和音を通過した自分の弾は4秒かけて1000の毒ダメージ（重複可）。",
     gadgetDesc:"2秒間ATK2.0倍。次の攻撃（3弾とも）は壁を貫通し、少しだけ敵を追跡する。",
-    desc:"チャージ率2.55（×1.5）・弾速1674（-7%）。特殊：半径500以内の草むらが見える（草むら内の敵が見える）。通常攻撃は連続した3弾で、1弾あたりのダメージは本来ダメージの1/3。当たると相手のSPD-20%（1秒）、自身の次の3弾が打てるまでの時間が0.9秒短縮され、リロードが0.4増える。ダメージを与えることに成功するとベーシスト状態（8秒、与ダメージ+5%）に入る。ウルト：半径200以内に不協和音を響かせ2500ダメージ、範囲内の壁と草むらを破壊し（新しいラウンドでも壊れたまま。壊れた草むらは隠れる効果もなくなる）、敵を範囲外までノックバック、自身は4秒間ダメージ50%軽減。ハイチャー中は通常攻撃の射程1.5倍＋敵を追跡し、ウルトは半径200の不協和音を発信し続けて入った敵に毎秒1500ダメージ＋沈黙、不協和音を通過した弾は4秒かけて1000の毒ダメージ（重複可）。ガジェット（20秒・非エイム型）：2秒間ATK2.0倍、次の攻撃（3弾とも）は壁貫通＋少しだけ敵を追跡。"},
+    desc:"チャージ率2.55（×1.5）・弾速1674（-7%）。特殊：半径500以内の草むらが見える（草むら内の敵が見える）。通常攻撃は連続した3弾で、1弾あたりのダメージは本来ダメージの1/3。当たると相手のSPD-20%（1秒）、自身の次の3弾が打てるまでの時間が0.9秒短縮され、リロードが0.4増える。ダメージを与えることに成功するとベーシスト状態（8秒、与ダメージ+5%）に入る。ウルト：半径200以内に不協和音を響かせ2500ダメージ、範囲内の壁と草むらをその部分だけ破壊し（残りは残る）（新しいラウンドでも壊れたまま。壊れた草むらは隠れる効果もなくなる）、敵を範囲外までノックバック、自身は4秒間ダメージ50%軽減。ハイチャー中は通常攻撃の射程1.5倍＋敵を追跡し、ウルトは半径200の不協和音を発信し続けて入った敵に毎秒1500ダメージ＋沈黙、不協和音を通過した弾は4秒かけて1000の毒ダメージ（重複可）。ガジェット（20秒・非エイム型）：2秒間ATK2.0倍、次の攻撃（3弾とも）は壁貫通＋少しだけ敵を追跡。"},
   minagawa:{role:"アサシン",hp:7200,atk:2000,spd:1030,dfd:3000,range:903,width:1600,reload:1.3,reloadLabel:"速度×1.3",atkSpd:1200,bullet:1700,gadgetCd:15,waterWalk:true,enemyPierce:true,charge:1.25,chargeLabel:"1.25＋2秒ごとにウルト+0.5・ハイチャ+0.25",
     desc:"水面を渡れる。射程903（950から-5%）。通常攻撃の弾は敵を貫通し、リロード速度×1.3。死の海の展開中は通常攻撃ができない。2秒ごとにウルトゲージ+0.5・ハイチャーゲージ+0.25チャージする。ウルト（エイム型・半径1000以内）：エイムした場所へ700/秒で飛び付き、到達地点に死の海（半径260・青緑色）を2.8秒間展開し、展開中は海の中心がずっと自分についてくる（自分が倒れた場合はその場に残る）。展開終了後、範囲内にいるすべての敵キャラは即死する（兵士・ミニオンも即死。タワー等の建造物とモンスターは最大HPの20%ダメージ）。即死させたキャラ1体につきウルト・ハイチャー両ゲージが+2チャージされる。死の海に入った敵キャラはSPD-40%。展開中、自身のDFDは2.5倍。ハイチャー中は通常攻撃で追加2.5チャージ（両ゲージ）し1秒間透明になる。ハイチャーウルトは飛び付くスピードが800/秒に上がり、到達時に半径300以内の敵を1.5秒間沈黙させる。死の海展開中は自身SPD+30%で、死の海は青紫色になる。ガジェット（15秒・常時発動型。沈黙中でも発動できる）：1000＋失ったHPの20%を回復し、1000のシールドを得る。"},
   sohara:{role:"タンク",hp:11000,atk:2500,spd:1100,dfd:3000,range:300,width:10000,reload:1.25,atkSpd:2100,bullet:1875,gadgetCd:10,enemyPierce:true,charge:1.7,chargeLabel:"1.7＋被ダメージ2000ごとに両ゲージ+1",
-    desc:"HP11000。弾速1875（×0.75）。通常攻撃は4弾を同時に発射し、1弾あたりのダメージは本来ダメージの1/4で、弾は敵を貫通する（同じ敵には1弾につき1回まで）。2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1される（累積・端数持ち越し）。ウルト〈常に大原ってせつがいて…〉（エイム型・半径1000以内）：エイムした場所の半径250以内の地面が1.5秒間黒色に染まり、その後範囲内のすべての壁と草むらを壊し（壊れた草むらはその試合中消えたままで、隠れる効果もなくなります）、敵に固定1500ダメージを与えて行動を中断させる（1秒沈黙）。その直後、その場所に250×250の空間を囲むように黒い壁が隆起する（各辺HP3000、壊されなければ6秒継続。敵味方とも通行・弾を遮るが、通常攻撃・近接・円盤では壊れず、壁破壊効果でしか壊れない）。ハイチャー中は通常攻撃が当たった敵のSPD-70%（2秒）、ハイチャーウルトは固定2000ダメージ＋壁に囲まれた敵に毎秒600ダメージ。ガジェット（10秒）：今の方向へ0.7秒間500/秒で突進する。"},
+    desc:"HP11000。弾速1875（×0.75）。通常攻撃は4弾を同時に発射し、1弾あたりのダメージは本来ダメージの1/4で、弾は敵を貫通する（同じ敵には1弾につき1回まで）。2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1される（累積・端数持ち越し）。ウルト〈常に大原ってせつがいて…〉（エイム型・半径1000以内）：エイムした場所の半径250以内の地面が1.5秒間黒色に染まり、その後範囲内のすべての壁と草むらをその部分だけ壊し（残りは残る。壊れた部分の草むらはその試合中消えたままで、隠れる効果もなくなります）、敵に固定1500ダメージを与えて行動を中断させる（1秒沈黙）。その直後、その場所に250×250の空間を囲むように黒い壁が隆起する（各辺HP3000、壊されなければ6秒継続。敵味方とも通行・弾を遮るが、通常攻撃・近接・円盤では壊れず、壁破壊効果でしか壊れない）。ハイチャー中は通常攻撃が当たった敵のSPD-70%（2秒）、ハイチャーウルトは固定2000ダメージ＋壁に囲まれた敵に毎秒600ダメージ。ガジェット（10秒）：今の方向へ0.7秒間500/秒で突進する。"},
   "ryo-kun":{role:"タンク",hp:12000,atk:2000,spd:1000,dfd:6000,range:1500,width:1500,reload:1.0,atkSpd:2500,bullet:Infinity,gadgetCd:20,melee:true,circle:true,charge:1,chargeLabel:"1（獲得量ウルト×0.75・ハイチャ×0.5）＋被ダメージ2000ごとに両ゲージ+1（同じ倍率）",
     desc:"通常攻撃は半円状攻撃（円形状攻撃：射程1500で半径＝射程×15%＝225、中心角＝射程×10%＝150度。即時判定で、攻撃範囲を横に払うエフェクトが出る）。HP12000。リロード速度-20%（リロード率1.25→1.0）。半径900以内の味方（タワー・金庫も含む）が受けるダメージの28.75%を身代わりする（通常時のみ25%から+15%。ハイチャー中は60%のまま）。2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1チャージされる（端数持ち越し）。チャージ獲得量はウルト×0.75・ハイチャー×0.5で、被ダメージの分にも同じ倍率がかかる。ウルト（エイム型・射程1050／射幅960／弾速1000／壁貫通）：台風（3弾・サイズ-20%）を発射し、敵キャラに当たったら1000ダメージを与えてそのキャラを連れて同じスピードで自身の元に戻ってくる。台風に運ばれている間、その敵は沈黙になる。ハイチャー中は通常攻撃で相手のリロードを1つ奪う（相手の残弾-1、自分の残弾+1。相手が0なら奪えない）。ハイチャーウルトは連れてきた後2秒間沈黙させ、射幅が2倍になる。ガジェット（20秒・常時発動型。沈黙中でも発動できる）：自身と半径600以内の味方のHPを1000＋失ったHPの21%回復する。"},
   sk:{role:"サポート",hp:5100,atk:1050,spd:1200,dfd:1000,range:1250,width:600,reload:1.25,atkSpd:1700,bullet:400,gadgetCd:15,waterWalk:true,wallPierceOnly:true,charge:0.5,chargeLabel:"0.5＋2秒ごとにウルト+1・ハイチャ+1.5",
     desc:"アイコンは「政」。水面を移動でき、弾とウルト《張り付きモード》の飛び付きダッシュは壁を貫通できるが、通常の移動では壁を貫通できない。2秒ごとにウルトを1、ハイチャーを1.5チャージする。通常攻撃は射程の許される限り敵を追跡（ホーミング）し、敵に当たると半径50以内の範囲ダメージを与える。ダメージを与えると対象のDFD-5%（4秒間、重複可）。ウルト《張り付きモード》（エイム型・半径1200以内。オートエイムは一番近い味方）：エイムした場所へ壁を貫通して800/秒で飛び付き（壁の向こうの味方にも張り付ける）、到達後、半径300以内に味方キャラがいる場合そのキャラに張り付く（8秒）。張り付き中は自分のアイコンが1/10の大きさになりゲージは表示されず、味方を毎秒500回復させ、ATK+5%・SPD／弾速／リロード速度+15%・DFD／攻撃速度+25%させる。自分は通常攻撃ができるが移動できない（味方と一緒に移動する）。張り付きモード中は自分はダメージを受けない（無敵。HPもシールドも減らない。毒ガスだけは既存の無敵と同じく貫通する）。スキルボタンを押すと味方から降りる。張り付かれている味方は青白く発光し、SKがハイチャー中は紫白く発光する。ハイチャー中は通常攻撃の射程が無限になり、ダメージを与えると0.5秒間沈黙させる。ハイチャーウルトは飛び付くスピードが2倍（1600/秒）になり、張り付いた味方は1秒間無敵になり、張り付き中ずっとSPD+10%・攻撃速度+15%が通常の張り付きバフに加算される。ハイチャーエフェクトは紫の炎が大きくなる。ガジェット（15秒・張り付きモード中も発動可）：半径500以内のすべての敵に向けて射程無限の通常攻撃を発射し、500のシールドを得る。"},
   tana:{role:"スナイパー",hp:6900,atk:3000,spd:1000,dfd:1000,range:1280,width:2800,reload:1,atkSpd:1000,bullet:1150,gadgetCd:13,charge:1.7,chargeHyper:3,chargeLabel:"ウルト1.7／ハイチャ3",
-    desc:"アイコンは「朋」。チャージ率はウルト1.7／ハイチャー3。通常弾速1150（×1.15）。特殊：草むらから攻撃しても姿を現さない（通常攻撃・ウルト・ガジェット・ハイチャーのどれでも草むらの中で姿が現れない）、視界1.2倍（カメラ表示範囲とレジェンド・ノックリアの視界半径）。通常攻撃は単発で、弾が自身から遠いほどダメージが上がる（飛距離0で1/3倍、実効射程1024の端で4/3倍へ線形に上昇）。ウルト《ほな、入れるで？》（エイム型・射程1650／射幅12500／弾速1100）：まず射程・射幅の範囲内にある破壊可能な壁・草むら・黒い壁をすべて破壊し、巨大な津波を発射する。津波は射幅内の敵を運び、敵に当たった時に固定1000ダメージ（1敵1回）を与える。津波はタワー・金庫等の敵の固定物にぶつかるとそれ以上移動できず、その固定物に30000の固定ダメージを与えて消える（1回）。射程先端または破壊できない壁で消え、その時触れている敵を2秒間沈黙させる。ハイチャー中は通常攻撃が少しだけ敵を追跡し、SPD+35%・視界×1.5・通常弾速×1.5（1725）。ハイチャーウルトは射幅×1.7（21250）・弾速×2・固定1500ダメージで、与えたダメージによるウルトチャージ獲得が1.1倍になる。ガジェット（13秒）：次の通常攻撃が壁を貫通し、弾速×1.3になる。"},
+    desc:"アイコンは「朋」。チャージ率はウルト1.7／ハイチャー3。通常弾速1150（×1.15）。特殊：草むらから攻撃しても姿を現さない（通常攻撃・ウルト・ガジェット・ハイチャーのどれでも草むらの中で姿が現れない）、視界1.2倍（カメラ表示範囲とレジェンド・ノックリアの視界半径）。通常攻撃は単発で、弾が自身から遠いほどダメージが上がる（飛距離0で1/3倍、実効射程1024の端で4/3倍へ線形に上昇）。ウルト《ほな、入れるで？》（エイム型・射程1650／射幅12500／弾速1100）：まず射程・射幅の範囲内にある破壊可能な壁・草むら・黒い壁をその部分だけ破壊し（残りは残る）、巨大な津波を発射する。津波は射幅内の敵を運び、敵に当たった時に固定1000ダメージ（1敵1回）を与える。津波はタワー・金庫等の敵の固定物にぶつかるとそれ以上移動できず、その固定物に30000の固定ダメージを与えて消える（1回）。射程先端または破壊できない壁で消え、その時触れている敵を2秒間沈黙させる。ハイチャー中は通常攻撃が少しだけ敵を追跡し、SPD+35%・視界×1.5・通常弾速×1.5（1725）。ハイチャーウルトは射幅×1.7（21250）・弾速×2・固定1500ダメージで、与えたダメージによるウルトチャージ獲得が1.1倍になる。ガジェット（13秒）：次の通常攻撃が壁を貫通し、弾速×1.3になる。"},
   maru:{role:"コントローラー・特殊",hp:4845,atk:2000,spd:1100,dfd:1500,range:1155,width:0,widthLabel:"なし",reload:0.7,reloadLabel:"速度×0.7（-30%）",atkSpd:2000,bullet:Infinity,bulletLabel:"なし",gadgetCd:20,waterWalk:true,charge:1.8,chargeLabel:"1.8",
     desc:"アイコンは「革」。HP4845（-5%）・射程1155（+5%）・視界+5%。特殊：リロード速度-30%（リロード率0.7倍）、水面を渡れる。通常攻撃は弾を撃たず、射程内（実効924）でエイムしたポイントの半径67.5（-10%）を赤く染め、0.50秒後にその範囲を感電させてダメージを与える（壁の向こうのポイントも指定できる）。ウルト《革命マルクス派》（特殊エイム型）：自身の位置に半径500の電磁場を生成し、エイム方向へ150/秒で移動させる（8秒持続。味方には青色、敵には赤色に見える）。範囲内の敵は1.25秒ごとに通常攻撃をくらう（ダメージ1/2、チャージは通常の1/3）うえ、SPD-20%になる。ハイチャー中は通常攻撃の半径が112.5（変わらず）になり、ウルトの電磁場は半径1.5倍（750）・持続10秒・移動速度+25%（187.5/秒）・感電間隔1.0秒（攻撃速度+25%）で、マップの端に電磁場の端が触れると反射して移動する。ハイチャー電磁場の中の敵はSPD合計-45%（既存-20%に追加-25%）。電磁場は味方には青紫色、敵には赤紫色に見える。ガジェット（20秒）：次の通常攻撃をした場所へテレポートする。"},
   wk:{role:"アサシン",hp:6600,atk:2000,spd:1500,dfd:1200,range:850,width:1000,reload:1.5,reloadLabel:"速度×1.5",atkSpd:5000,bullet:1600,gadgetCd:15,waterWalk:true,charge:1.3,chargeLabel:"1.3",
     desc:"アイコンは「渡」。特殊：水面を渡れる、リロード速度×1.5、草むらの中ではSPD×1.1。試合開始時、スキル（ウルト）ゲージが半分（2.5/5）溜まった状態で開始する（復活時は従来どおり）。通常攻撃は3弾を15度間隔で一斉発射し、これを3連続行う（1回の攻撃で3方向×3波＝9弾、1弾あたりのダメージは本来ダメージの1/3）。ウルト《忍術・気配消し》（非エイム型）：6.5秒間透明状態になり、透明中はSPD×1.5。攻撃する・ダメージを与える・敵との距離が60以下になると自動解除され、解除後0.5秒間ATK×1.2。SKが張り付いていても両名とも透明状態になる（敵から見えず、味方・本人には半透明で表示される）。ハイチャー中は通常攻撃の弾速×2・与ダメージの20%回復・リロード速度さらに×1.5。ハイチャーウルトは透明9.5秒で、一度解除しても解除条件がなくなってから1秒経ち、透明カウントダウンが残っていれば透明に戻り、透明中は毎秒HP500回復する。ガジェット（15秒）：HP1000の雪だるまを設置し、半径750以内の味方はSPD+25%（範囲内はうすい青色に覆われる）。雪だるまは12秒かけてHPが0になって消滅し、設置物として敵に攻撃されうる。"},
   takeshi:{role:"アタッカー",hp:7500,atk:1100,spd:1200,dfd:2000,range:1050,width:2800,reload:1.25,atkSpd:2000,bullet:1400,gadgetCd:17,charge:0,chargeLabel:"通常命中ごとにウルト+1.25／ハイチャ+2.5（固定）",
-    desc:"アイコンは「安」。HP7500／ATK1100／SPD1200／DFD2000／射程1050（実効840）／射幅2800（実効横幅140）／攻撃速度2000／弾速1400。金色の弾は射幅に合わせた大きさ（直径140・進行方向に長い楕円）で表示される。通常攻撃が敵キャラにダメージを与えるたび、ダメージ量によらずウルト+1.25・ハイチャー+2.5の固定チャージ（解釈：固定物＝Kochiの兵士・彼女・ミニオン・モンスター・金庫・タワー等へは通常ダメージの代わりに固定2000ダメージで、チャージはしない。訓練所の人形は敵キャラ扱いで割合ダメージ＋固定チャージ）。敵キャラへのダメージは通常ダメージ（ATK−敵DFD×15%）＋相手の残りHPの27%（割合分はDFDで減らず、シールドで防げる）。ウルト《赤点》（エイム型・射程1050／実効840・射幅はアイコン直径84×1.2＝100.8）：エイム方向へ速度1200で突進して同じ速度で戻ってくる。突進中、触れた敵にダメージを与えて連れていく（連れられている間は沈黙し、Takeshiに追随する。建造物・モンスター・人形は連れられない）。射程の最先端か壁に当たると戻りに入り、連れた敵はその時点で解放される（解釈：解放された敵も、戻りの途中で触れれば戻りのダメージを受ける）。戻り中、触れた敵にダメージ＋1秒間SPD-20%。突進・戻りともダメージは通常ダメージ＋相手の総HP（最大HP）の25%、固定物へは固定4000。ダッシュ（突進・戻り）中は受けるダメージが30%軽減される（毒ガスダメージは対象外）。ウルトでダメージを与えた回数×1.25だけウルトが、×2.5だけハイチャーがたまる（解釈：金庫・タワーへのダメージではたまらない＝変更①と整合。兵士等の固定物へのダメージではたまる）。ハイチャー中は通常攻撃が0.08秒間隔の2連射になり（1弾目は通常通り、2弾目はダメージ50%。解釈：2弾目の通常ダメージ分・残りHP27%分・固定物2000のすべてが半分で固定物は1000。チャージは両弾とも可で各命中でウルト+1.25・ハイチャー+2.5、固定物ではチャージなし）、ウルトの突進・戻り速度が1.5倍（1800）、ウルトダメージが合計×1.35になる（ダメージ追加35%。解釈：通常＋総HP25%の合計に×1.35、固定物も4000×1.35＝5400）。ガジェット（17秒）：次の通常攻撃が壁を破壊し（解釈：最初に当たった壁・草むら・黒い壁を半径90で壊して弾はそのまま進む。ハイチャー2連射では2弾とも対象）、当たった敵を0.9秒沈黙させる。"},
+    desc:"アイコンは「安」。HP7500／ATK1100／SPD1200／DFD2000／射程1050（実効840）／射幅2800（実効横幅140）／攻撃速度2000／弾速1400。金色の弾は射幅に合わせた大きさ（直径140・進行方向に長い楕円）で表示される。通常攻撃が敵キャラにダメージを与えるたび、ダメージ量によらずウルト+1.25・ハイチャー+2.5の固定チャージ（解釈：固定物＝Kochiの兵士・彼女・ミニオン・モンスター・金庫・タワー等へは通常ダメージの代わりに固定2000ダメージで、チャージはしない。訓練所の人形は敵キャラ扱いで割合ダメージ＋固定チャージ）。敵キャラへのダメージは通常ダメージ（ATK−敵DFD×15%）＋相手の残りHPの27%（割合分はDFDで減らず、シールドで防げる）。ウルト《赤点》（エイム型・射程1050／実効840・射幅はアイコン直径84×1.2＝100.8）：エイム方向へ速度1200で突進して同じ速度で戻ってくる。突進中、触れた敵にダメージを与えて連れていく（連れられている間は沈黙し、Takeshiに追随する。建造物・モンスター・人形は連れられない）。射程の最先端か壁に当たると戻りに入り、連れた敵はその時点で解放される（解釈：解放された敵も、戻りの途中で触れれば戻りのダメージを受ける）。戻り中、触れた敵にダメージ＋1秒間SPD-20%。突進・戻りともダメージは通常ダメージ＋相手の総HP（最大HP）の25%、固定物へは固定4000。ダッシュ（突進・戻り）中は受けるダメージが30%軽減される（毒ガスダメージは対象外）。ウルトでダメージを与えた回数×1.25だけウルトが、×2.5だけハイチャーがたまる（解釈：金庫・タワーへのダメージではたまらない＝変更①と整合。兵士等の固定物へのダメージではたまる）。ハイチャー中は通常攻撃が0.08秒間隔の2連射になり（1弾目は通常通り、2弾目はダメージ50%。解釈：2弾目の通常ダメージ分・残りHP27%分・固定物2000のすべてが半分で固定物は1000。チャージは両弾とも可で各命中でウルト+1.25・ハイチャー+2.5、固定物ではチャージなし）、ウルトの突進・戻り速度が1.5倍（1800）、ウルトダメージが合計×1.35になる（ダメージ追加35%。解釈：通常＋総HP25%の合計に×1.35、固定物も4000×1.35＝5400）。ガジェット（17秒）：次の通常攻撃が壁を破壊し（壊れるのは当たった部分だけで、残りは残る。解釈：最初に当たった壁・草むら・黒い壁を半径90でその部分だけ壊して弾はそのまま進む。ハイチャー2連射では2弾とも対象）、当たった敵を0.9秒沈黙させる。"},
   mio:{role:"アサシン",hp:6600,atk:2000,spd:1600,dfd:2200,range:2500,width:0,widthLabel:"半円（半径375）",reload:1.5,reloadLabel:"速度×1.5",atkSpd:2500,bullet:Infinity,gadgetCd:22,waterWalk:true,melee:true,circle:true,ammoMax:2,charge:1.7,chargeLabel:"1.7",
     desc:"アイコンは「山田」。HP6600／ATK2000／SPD1600／DFD2200／半円状攻撃（射程2500で半径＝射程×15%＝375、円周角＝射程×10%＝250度→上限180度で半円）／チャージ率1.7／攻撃速度2500。水面を渡れる。リロード速度×1.5で、弾数は2（リロード数-1）。通常攻撃はダメージ＋2秒間DFD-10%（重複可。解釈：既存のDFDデバフと同じく乗算で重なる）。試合開始時はスキル（ウルト）ゲージ満タン（5/5）で始まる。どちらのウルトでも使用時に失ったHPの35%を回復する。ウルト《反省しました by ヤマミオ》（エイム型・解釈：射程1000＝半径1000以内のポイント指定）：エイムしたポイントの半径200が1.2秒間、味方視点ではうす青色・敵視点ではピンク色に染まり、直後にそのポイントへテレポートして半径200以内の敵に固定500ダメージを与え、謝罪モードに4秒間入る。自身はスキルを使ってから1.2秒間沈黙になる（解釈：染まっている1.2秒間はその場で沈黙し、テレポート後に行動できる）。謝罪モード中はSPD×1.3で、ウルトが0.5秒で満タンまでたまる（謝罪モード終了後はウルトチャージが0になる）。モード中にウルトを使うと（解釈：エイム不要で即発動）、半径200以内の敵を連れてスキルを使う前の場所にテレポートし、リロードをすべて再チャージする（弾数全回復）。連れてこられた敵は相対位置を保ったまま移動し、固定1000ダメージ＋0.5秒沈黙を受ける（解釈：建造物は連れられずダメージも受けない）。謝罪モード中はスキルを使う前の場所が同じ色・半径200で染まって戻り先が表示される。ハイチャー中は通常攻撃の円周角が360度（全方向）になり、リロード速度がさらに5倍（通常の×1.5と合わせて合計×7.5）になり、ウルトのすべての半径が1.5倍（200→300。解釈：戻りの半径も、ウルト発動時にハイチャーだった場合の300で固定）で、最初のウルトでポイントが染まる1.2秒間（ため時間）は無敵になり（解釈：謝罪モードから戻る2回目のウルトには付かず、テレポート時点で終わる。毒ガスは貫通）、謝罪モード中に受けるダメージが40%軽減される（解釈：ハイチャーが切れたら軽減も終わる）。ガジェット（22秒・エイム型・半径600以内）：エイムした場所へ速度800で飛び（解釈：壁は貫通せず、シールド1200は発動時に得る）、シールド1200を得る。"},
   wk_snowman:{role:"雪だるま（設置物）",hp:1000,atk:0,spd:0,dfd:0,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,
@@ -9860,38 +9861,108 @@ function koApplyModeMap(mode){
   KO_BUSHES=KO_BUSHES_ALL.slice();
   if(typeof KO_BANK_FACES!=="undefined") KO_BANK_FACES=null;
 }
+/* 壁・草むらの部分破壊：壊れた部分（cut）のリストを保持し、残りの矩形片で地形を表す。
+   cutは円 {k:"c",x,y,r} か帯 {k:"s",x1,y1,x2,y2,hw}。壊れた部分は新しいラウンドでも引き継ぐ。 */
+function koCutNearDist(cut,x,y,w,h){
+  if(cut.k==="c"){ var px=clamp(cut.x,x,x+w), py=clamp(cut.y,y,y+h); return dist(cut.x,cut.y,px,py)-cut.r; }
+  var r={x:x,y:y,w:w,h:h};
+  if(koSegHitsRect(cut.x1,cut.y1,cut.x2,cut.y2,r,0)) return -cut.hw;
+  var d=Math.min(koSegPointDist(x,y,cut.x1,cut.y1,cut.x2,cut.y2),koSegPointDist(x+w,y,cut.x1,cut.y1,cut.x2,cut.y2),koSegPointDist(x,y+h,cut.x1,cut.y1,cut.x2,cut.y2),koSegPointDist(x+w,y+h,cut.x1,cut.y1,cut.x2,cut.y2));
+  [[cut.x1,cut.y1],[cut.x2,cut.y2]].forEach(function(p){ var px2=clamp(p[0],x,x+w), py2=clamp(p[1],y,y+h); d=Math.min(d,dist(p[0],p[1],px2,py2)); });
+  return d-cut.hw;
+}
+function koCutFarDist(cut,x,y,w,h){
+  var pts=[[x,y],[x+w,y],[x,y+h],[x+w,y+h]], m=-1e18;
+  pts.forEach(function(p){ var d=cut.k==="c"?dist(p[0],p[1],cut.x,cut.y)-cut.r:koSegPointDist(p[0],p[1],cut.x1,cut.y1,cut.x2,cut.y2)-cut.hw; if(d>m)m=d; });
+  return m;
+}
+function koRectMinusCuts(r,cuts){
+  var out=[];
+  function rec(x,y,w,h){
+    var state=0; // 0=そのまま残す 1=全部消える 2=分割して判定
+    for(var i=0;i<cuts.length;i++){
+      if(koCutFarDist(cuts[i],x,y,w,h)<=0){ state=1; break; }
+      if(koCutNearDist(cuts[i],x,y,w,h)<=0) state=2;
+    }
+    if(state===1) return;
+    if(state===0||(w<=28&&h<=28)){
+      if(state===2){ // 小さい片は中心で判定（境界は約28px単位）
+        var cx=x+w/2, cy=y+h/2;
+        for(var j=0;j<cuts.length;j++){ var d=cuts[j].k==="c"?dist(cx,cy,cuts[j].x,cuts[j].y)-cuts[j].r:koSegPointDist(cx,cy,cuts[j].x1,cuts[j].y1,cuts[j].x2,cuts[j].y2)-cuts[j].hw; if(d<=0) return; }
+      }
+      out.push({x:x,y:y,w:w,h:h}); return;
+    }
+    if(w>=h){ var hw2=w/2; rec(x,y,hw2,h); rec(x+hw2,y,w-hw2,h); }
+    else { var hh2=h/2; rec(x,y,w,hh2); rec(x,y+hh2,w,h-hh2); }
+  }
+  rec(r.x,r.y,r.w,r.h);
+  var merged=true;
+  while(merged){ merged=false;
+    for(var i=0;i<out.length&&!merged;i++) for(var j=0;j<out.length;j++){ if(i===j) continue; var a=out[i],b=out[j];
+      if(Math.abs(a.y-b.y)<0.01&&Math.abs(a.h-b.h)<0.01&&Math.abs(a.x+a.w-b.x)<0.01){ a.w+=b.w; out.splice(j,1); merged=true; break; }
+      if(Math.abs(a.x-b.x)<0.01&&Math.abs(a.w-b.w)<0.01&&Math.abs(a.y+a.h-b.y)<0.01){ a.h+=b.h; out.splice(j,1); merged=true; break; }
+    }
+  }
+  return out.filter(function(p){ return p.w>1&&p.h>1; });
+}
+function koTerrainPieces(all,broken){
+  var out=[];
+  all.forEach(function(r,i){
+    var cuts=broken?broken[i]:null;
+    if(!cuts){ out.push(r); return; }
+    if(cuts===true) return; // 旧形式：全体破壊
+    koRectMinusCuts(r,cuts).forEach(function(p){
+      var q={x:p.x,y:p.y,w:p.w,h:p.h};
+      if(r.gateTeam!=null) q.gateTeam=r.gateTeam;
+      if(r.base) q.base=true;
+      out.push(q);
+    });
+  });
+  return out;
+}
+function koAddTerrainCut(store,i,r,cut){
+  if(store[i]===true) return false;
+  var cur=store[i]?koRectMinusCuts(r,store[i]):[r];
+  var hit=cur.some(function(p){ return koCutNearDist(cut,p.x,p.y,p.w,p.h)<=0; });
+  if(!hit) return false;
+  if(!store[i]) store[i]=[];
+  store[i].push(cut);
+  return true;
+}
+function koCutTempWalls(cut){
+  if(!KO.tempWalls||!KO.tempWalls.length) return 0;
+  var changed=0, next=[];
+  KO.tempWalls.forEach(function(w){
+    if(koCutNearDist(cut,w.x,w.y,w.w,w.h)>0){ next.push(w); return; }
+    changed++;
+    koRectMinusCuts(w,[cut]).forEach(function(p){
+      next.push({id:w.id,x:p.x,y:p.y,w:p.w,h:p.h,hp:w.hp,maxHp:w.maxHp,team:w.team,ownerId:w.ownerId,until:w.until,sohara:w.sohara});
+    });
+  });
+  if(changed){ KO.tempWalls=next; addFloat(cut.k==="c"?cut.x:(cut.x1+cut.x2)/2,(cut.k==="c"?cut.y:(cut.y1+cut.y2)/2)-40,"黒い壁を破壊！","#bdbdbd"); }
+  return changed;
+}
 function koRefreshWalls(brokenOverride){
   var broken=brokenOverride||(KO&&KO.brokenWalls)||{};
-  KO_WALLS=KO_WALLS_ALL.filter(function(w,i){ return !broken[i]; });
+  KO_WALLS=koTerrainPieces(KO_WALLS_ALL,broken);
   if(typeof KO_BANK_FACES!=="undefined") KO_BANK_FACES=null;
 }
 function koRefreshBushes(brokenOverride){
   var broken=brokenOverride||(KO&&KO.brokenBushes)||{};
-  KO_BUSHES=KO_BUSHES_ALL.filter(function(b,i){ return !broken[i]; });
+  KO_BUSHES=koTerrainPieces(KO_BUSHES_ALL,broken);
 }
-/* 壁破壊効果（Higashisu／Soharaのウルト等）：半径内の壁と草むらを壊す（全モード共通）。
-   壊れた壁・草むらはその試合中（新しいラウンドでも）壊れたままで、隠れる効果もなくなる。試合開始時のみ初期マップに戻る。 */
+/* 壁破壊効果（Higashisu／Soharaのウルト、Takeshiガジェット等）：半径内の壁と草むらを、その部分だけ壊す（全モード共通）。
+   壊れた部分はその試合中（新しいラウンドでも）壊れたままで、残りの部分は壁・草むらとして残る。試合開始時のみ初期マップに戻る。 */
 function koBreakTerrain(cx,cy,radius){
-  var brokenW=0,brokenB=0;
+  var cut={k:"c",x:cx,y:cy,r:radius}, brokenW=0,brokenB=0;
   KO_WALLS_ALL.forEach(function(w,i){
-    if(KO.brokenWalls[i]||w.base||w.gateTeam!=null) return;
-    var px=clamp(cx,w.x,w.x+w.w), py=clamp(cy,w.y,w.y+w.h);
-    if(dist(cx,cy,px,py)<=radius){ KO.brokenWalls[i]=true; brokenW++; }
+    if(w.base||w.gateTeam!=null) return;
+    if(koAddTerrainCut(KO.brokenWalls,i,w,cut)) brokenW++;
   });
   KO_BUSHES_ALL.forEach(function(b,i){
-    if(KO.brokenBushes[i]) return;
-    var px2=clamp(cx,b.x,b.x+b.w), py2=clamp(cy,b.y,b.y+b.h);
-    if(dist(cx,cy,px2,py2)<=radius){ KO.brokenBushes[i]=true; brokenB++; }
+    if(koAddTerrainCut(KO.brokenBushes,i,b,cut)) brokenB++;
   });
-  // Soharaの黒い壁も壁破壊効果で壊れる（通常攻撃では壊れない）
-  if(KO.tempWalls&&KO.tempWalls.length){
-    var beforeTw2=KO.tempWalls.length;
-    KO.tempWalls=KO.tempWalls.filter(function(w){
-      var px3=clamp(cx,w.x,w.x+w.w), py3=clamp(cy,w.y,w.y+w.h);
-      return dist(cx,cy,px3,py3)>radius;
-    });
-    if(KO.tempWalls.length!==beforeTw2){ brokenW+=beforeTw2-KO.tempWalls.length; addFloat(cx,cy-40,"黒い壁を破壊！","#bdbdbd"); }
-  }
+  brokenW+=koCutTempWalls(cut); // Soharaの黒い壁も当たった部分だけ壊れる（通常攻撃では壊れない）
   if(brokenW) koRefreshWalls();
   if(brokenB) koRefreshBushes();
   if((brokenW||brokenB)&&KO._nav) KO._nav={};
@@ -9974,36 +10045,17 @@ function koVaultPct(team){
   var v=koVaultOf(team);
   return v?clamp(v.hp/Math.max(1,v.maxHp),0,1):0;
 }
-/* 矩形範囲（中心線＋半幅）の破壊可能な壁・草むら・黒い壁をすべて壊す（Tanaウルト）。
-   壁矩形と中心線分の距離が半幅以内なら範囲内とみなす。 */
+/* 帯状の範囲（中心線＋半幅）の破壊可能な壁・草むら・黒い壁を、その部分だけ壊す（Tanaウルト）。 */
 function koBreakTerrainRect(x1,y1,x2,y2,halfW){
-  var brokenW=0,brokenB=0;
-  function rectNear(r){
-    // 矩形の4辺・中心と線分の距離の最小で近似（大きな矩形でも中心線が通れば当たる）
-    var pts=[[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h],[r.x+r.w/2,r.y+r.h/2],
-             [r.x+r.w/2,r.y],[r.x+r.w/2,r.y+r.h],[r.x,r.y+r.h/2],[r.x+r.w,r.y+r.h/2]];
-    for(var i=0;i<pts.length;i++) if(koSegPointDist(pts[i][0],pts[i][1],x1,y1,x2,y2)<=halfW) return true;
-    // 線分の端点が矩形の半幅以内にある場合
-    var ends=[[x1,y1],[x2,y2]];
-    for(var j=0;j<2;j++){
-      var px=clamp(ends[j][0],r.x,r.x+r.w), py=clamp(ends[j][1],r.y,r.y+r.h);
-      if(dist(ends[j][0],ends[j][1],px,py)<=halfW) return true;
-    }
-    return false;
-  }
+  var cut={k:"s",x1:x1,y1:y1,x2:x2,y2:y2,hw:halfW}, brokenW=0,brokenB=0;
   KO_WALLS_ALL.forEach(function(w,i){
-    if(KO.brokenWalls[i]||w.base||w.gateTeam!=null) return;
-    if(rectNear(w)){ KO.brokenWalls[i]=true; brokenW++; }
+    if(w.base||w.gateTeam!=null) return;
+    if(koAddTerrainCut(KO.brokenWalls,i,w,cut)) brokenW++;
   });
   KO_BUSHES_ALL.forEach(function(b,i){
-    if(KO.brokenBushes[i]) return;
-    if(rectNear(b)){ KO.brokenBushes[i]=true; brokenB++; }
+    if(koAddTerrainCut(KO.brokenBushes,i,b,cut)) brokenB++;
   });
-  if(KO.tempWalls&&KO.tempWalls.length){
-    var beforeTw3=KO.tempWalls.length;
-    KO.tempWalls=KO.tempWalls.filter(function(w){ return !rectNear(w); });
-    brokenW+=beforeTw3-KO.tempWalls.length;
-  }
+  brokenW+=koCutTempWalls(cut);
   if(brokenW) koRefreshWalls();
   if(brokenB) koRefreshBushes();
   if((brokenW||brokenB)&&KO._nav) KO._nav={};
@@ -16771,10 +16823,6 @@ function stepMatch(dt){
       if(z.phase==="warn"&&KO.t>=z.until){
         var brokenTerrain2=koBreakTerrain(z.x,z.y,250); // 範囲内の壁と草むらを壊す（全モード）
         var brokenN2=brokenTerrain2.walls+brokenTerrain2.bushes;
-        (KO.tempWalls||[]).slice().forEach(function(w){
-          var cx3=clamp(z.x,w.x,w.x+w.w), cy3=clamp(z.y,w.y,w.y+w.h);
-          if(dist(z.x,z.y,cx3,cy3)<=250) koDamageTempWall(w,1e9,owner&&owner.team!==w.team?owner:{team:1-w.team});
-        });
         enemiesOf(owner||{team:z.team}).forEach(function(e){
           if(dist(z.x,z.y,e.x,e.y)>250+e.r*0.82) return;
           applyDamage(owner,e,z.hyper?2000:1500,{fixed:true});
@@ -17270,27 +17318,23 @@ function drawKo(state,now){
     for(var j=1;j<cols;j++){ ctx.moveTo(r.x+r.w*j/cols,r.y+6); ctx.lineTo(r.x+r.w*j/cols,r.y+r.h-6); }
     ctx.stroke();
   });
-  // 破壊された壁（Higashisuウルト）の瓦礫
-  if(state.brokenWalls) KO_WALLS_ALL.forEach(function(r,i){
-    if(!state.brokenWalls[i]||!rectInView(r,60)) return;
-    ctx.save(); ctx.globalAlpha=0.5; ctx.fillStyle="#8d8378";
-    rr(r.x,r.y+r.h-26,r.w,26,8); ctx.fill();
-    ctx.fillStyle="#6d6357";
-    for(var di=0;di<Math.max(2,Math.floor(r.w/70));di++){ ctx.beginPath(); ctx.arc(r.x+30+di*66,r.y+r.h-30,15,0,7); ctx.fill(); }
-    ctx.restore();
-  });
-  // 破壊された草むら（壁破壊効果・全モード）：踏み荒らされた跡
-  if(state.brokenBushes) KO_BUSHES_ALL.forEach(function(r,i){
-    if(!state.brokenBushes[i]||!rectInView(r,60)) return;
-    ctx.save(); ctx.globalAlpha=0.55;
-    ctx.fillStyle="#8a7a4a"; rr(r.x+8,r.y+r.h-34,r.w-16,26,10); ctx.fill();
-    ctx.strokeStyle="#6d5c2e"; ctx.lineWidth=5; ctx.lineCap="round";
-    for(var bi=0;bi<Math.max(3,Math.floor(r.w/72));bi++){
-      var bx2=r.x+34+bi*68, by2=r.y+r.h-24;
-      ctx.beginPath(); ctx.moveTo(bx2,by2); ctx.lineTo(bx2+18,by2-26); ctx.stroke();
-    }
-    ctx.lineCap="butt"; ctx.restore();
-  });
+  // 壁・草むらの壊れた部分の跡（部分破壊）
+  function drawBrokenCuts(all,broken,color){
+    if(!broken) return;
+    all.forEach(function(r,i){
+      var cuts=broken[i]; if(!cuts||!rectInView(r,60)) return;
+      ctx.save(); ctx.beginPath(); ctx.rect(r.x,r.y,r.w,r.h); ctx.clip();
+      ctx.globalAlpha=0.45; ctx.fillStyle=color;
+      if(cuts===true){ ctx.fillRect(r.x,r.y+r.h-26,r.w,26); }
+      else cuts.forEach(function(cut){
+        if(cut.k==="c"){ ctx.beginPath(); ctx.arc(cut.x,cut.y,cut.r,0,7); ctx.fill(); }
+        else { ctx.strokeStyle=color; ctx.lineWidth=cut.hw*2; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(cut.x1,cut.y1); ctx.lineTo(cut.x2,cut.y2); ctx.stroke(); ctx.lineCap="butt"; }
+      });
+      ctx.restore();
+    });
+  }
+  drawBrokenCuts(KO_WALLS_ALL,state.brokenWalls,"#8d8378");
+  drawBrokenCuts(KO_BUSHES_ALL,state.brokenBushes,"#8a7a4a");
   // Soharaウルト：黒く染まる予告円と隆起した黒い壁
   (state.soharaZones||[]).forEach(function(z){
     if(z.phase!=="warn"||!ptInView(z.x,z.y,420)) return;
