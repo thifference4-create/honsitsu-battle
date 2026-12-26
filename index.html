@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahashi CPU：射程の内側で撃ち合うようになりました</strong>：ノックアウト系takahashiのCPUが、実効射程の少し外側ではなく内側（実効射程の0.84倍）を理想の間合いにして、弾を当ててステージを上げやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>haruki CPU：味方が減っている時はそばに寄って回復するようになりました</strong>：ノックアウト系harukiのCPUが、味方のHPが減っている時は味方のそばに寄って通常攻撃の味方回復が届く位置を取り、味方が元気な時は少し離れて集中砲火を避けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio：通常攻撃が2連続ダメージになりました</strong>：ノックアウト系Mio「山田」の通常攻撃（半円）は、ダメージ判定が0.08秒間隔で2連続で入り、1回あたり本来のダメージ（ATK−敵DFD×15%）の60%になりました（合計120%）。DFD-10%デバフは1回の攻撃につき1回のままです。その他の数値・仕様は変わりません。</li>
         <li><strong>CPU：相手にkoshiiとmaruがいると壁を壊しにいくようになりました</strong>：相手チームにkoshiiとmaruの両方がいる場合、壁を壊せるCPU（higashisu・sohara・Takeshi・tana）はkoshiiの跳ね返りに使われそうな壁を積極的に壊すようになりました。ただし味方にタンクがいる場合や、相手にkoshii以外のスナイパーがいる場合は通常の判断に戻ります。キャラの数値バランスは変わりません。</li>
@@ -14270,7 +14271,7 @@ function cpuDesiredDist(u,s,target,c){
     else if(u.ult>=KO_CFG.ultMax) want=650;                        // ウルト突進の間合いまで詰める
   }
   if(u.key==="dragon1") want=hyper?430:150;                       // 半円270（ハイチャ810）に貼る
-  if(u.key==="takahashi") want=koReach(s)*1.02;                    // ステージで伸びる射程の少し遠めの間合いを保つ
+  if(u.key==="takahashi") want=koReach(s)*0.84;                    // 実効射程の内側（0.84倍）で撃ち合い、弾を当ててステージを上げる
   if(u.key==="koshii") want=hyper?1900:860;                        // 射程1380（実効1104）／ハイチャ射程6900（実効5520）・攻撃速度2倍で遠くから狙撃
   if(u.key==="ktha"){
     // サポート：味方がいる間は敵から520の距離を保って味方の後ろから支援し、前に出過ぎない。
