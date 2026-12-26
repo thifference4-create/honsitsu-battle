@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>cota CPU：円盤の先端で当てられる敵を優先するようになりました</strong>：ノックアウト系cotaのCPUが、円盤の先端寄り（460〜620）の距離にいる敵を優先して狙い、先端に届かない距離では円盤を投げずに間合いを取り直すようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：死の海の入りと飛び付き先を調整しました</strong>：ノックアウト系minagawaのCPUが、単独の敵にも少し離れた位置から死の海で飛び付くようになり、飛び付き先の先読みを控えめにして敵の足元へより正確に着地するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：ステージ6で弱った敵をテレポートで追うようになりました</strong>：ノックアウト系takahashiのCPUが、ステージ6の時にHP45%未満の敵が少し離れた位置にいると、ウルトのテレポートで敵へ近づいて追撃するようになりました。HPがかなり減って敵が近い時の逃げテレポートは従来どおりです。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku CPU：ガジェットを敵が遠いうちから使うようになりました</strong>：ノックアウト系koikuのCPUが、敵が見えていない時や敵が少し遠い段階から、両ゲージ+4と速度系+15%のガジェットを早めに使うようになりました。キャラの数値バランスは変わりません。</li>
@@ -12817,7 +12818,7 @@ function cpuPatternTarget(u,c,target){
     if(target&&target.u.id===e.id) score+=55;             // 狙いをコロコロ変えない
     if(u.key==="cota"){
       var dmg=cpuDmgVs(u,e);
-      if(d<=675) score+=180;                              // 円盤が届く
+      if(d<=675) score+=180; if(d>=460&&d<=620) score+=120; // 円盤が届く・先端寄りの敵を優先
       if(d<300) score+=70;                                // 近い敵は戻りも速い／脅威でもある
       score+=cpuClusterNear(u,e,300)*85;                  // 固まった敵は円盤が複数に当たる
       if(KO.t<e.slowUntil||koRooted(e)||koSilenced(e)) score+=90;
@@ -14006,7 +14007,7 @@ function cpuPatternFire(u,c,input,target,s){
     input.aim=shot?shot.angle+(Math.random()-0.5)*0.008
                   :Math.atan2(e.y-u.y,e.x-u.x);
     if(u.ammo<1||KO.t<u.nextShotAt||koSilenced(u)||u.dash||c.pending.ult) return true;
-    if(!shot||td>712) return true;                         // 円盤の先端620＋半径ぶんまで
+    if(!shot||td>645) return true;                         // 円盤の先端620＋半径ぶんまで（先端に届かない距離では投げない）
     var threshold=92;
     if(c.pattern==="bush-ambush"||c.pattern==="hyper-burst"||c.pattern==="chase-finish") threshold=58;
     else if(c.pattern==="poke-outrange"||c.pattern==="water-bait"||c.pattern==="wall-short") threshold=76;
