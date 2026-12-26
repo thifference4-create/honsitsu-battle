@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>Takeshi CPU：先読みを抑えて素直に狙うようになりました</strong>：ノックアウト系TakeshiのCPUが、相手の動きの先読みを抑えて素直に狙うようになり、金色の弾を当て続けやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku CPU：壁の陰を活かして戦うようになりました</strong>：ノックアウト系koikuのCPUが、壁の陰を活かして敵の弾を避けながら、壁貫通の弾で撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>higashisu CPU：HPが減ったら早めに引いて回復するようになりました</strong>：ノックアウト系higashisuのCPUが、HPが減ったら早めに引いて回復し、倒されずに遠距離から撃ち続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>cota CPU：草むらを活かして身を隠しながら戦うようになりました</strong>：ノックアウト系cotaのCPUが、草むらを活かして身を隠しながら円盤の先端当てを狙って戦うようになりました。キャラの数値バランスは変わりません。</li>
@@ -12237,7 +12238,7 @@ var KO_CPU_PROFILE={
   tana:    {desired:940,retreat:0.42,bush:210,ally:450,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：遠距離・草むら好み（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:85,ally:550,strafe:205,aimErr:0.010,lead:0.9,cover:80}, // コントローラー：中距離で感電ポイントと電磁場
   wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:180,aimErr:0.014,lead:0.7,cover:80}, // アサシン：草むらと透明で近づいて9弾を浴びせる
-  takeshi: {desired:760,retreat:0.32,bush:70,ally:0,strafe:120,aimErr:0.004,lead:0.9,cover:70}, // アタッカー：実効射程840の少し内側で金色の弾を撃ち続ける
+  takeshi: {desired:760,retreat:0.32,bush:70,ally:0,strafe:120,aimErr:0.004,lead:0.5,cover:70}, // 先読みを抑えて素直に狙い、金色の弾を当て続ける（アタッカー：実効射程840の少し内側）
   mio:     {desired:300,retreat:0.34,bush:110,ally:0,strafe:180,aimErr:0.010,lead:0,cover:110}, // アサシン：壁の陰を活かして近づき、半円半径375の至近距離で薙ぐ
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
