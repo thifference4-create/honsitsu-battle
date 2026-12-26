@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>kochi CPU：草むらを活かして戦うようになりました</strong>：ノックアウト系kochiのCPUが、草むらを活かして身を隠しながら兵隊と連携して戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio CPU：壁の陰を活かして近づくようになりました</strong>：ノックアウト系MioのCPUが、壁の陰を活かして敵の弾を避けながら近づいて半円攻撃を当てるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：横移動を大きくして弾をかわしながら戦うようになりました</strong>：ノックアウト系dragon1のCPUが、横移動を大きくして敵の弾をかわしながら半円攻撃を当てるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>okzk CPU：味方から離れすぎず横移動を抑えて撃ち合うようになりました</strong>：ノックアウト系okzkのCPUが、味方との理想距離を保って連携しながら、横移動を抑えて撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
@@ -12216,7 +12217,7 @@ var KO_CPU_PROFILE={
   cota:    {desired:480,retreat:0.32,bush:115,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95},
   okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:160,aimErr:0.010,lead:0.95,cover:85}, // 味方から離れすぎず、横移動を抑えて撃ち合う
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
-  kochi:   {desired:620,retreat:0.32,bush:80,ally:0,strafe:220,aimErr:0.007,lead:0.95,cover:20},
+  kochi:   {desired:620,retreat:0.32,bush:160,ally:0,strafe:220,aimErr:0.007,lead:0.95,cover:20}, // 草むらを活かして身を隠しながら兵隊と連携して戦う
   kochi_shield:{desired:220,retreat:0,   bush:0, ally:170,strafe:60, aimErr:0,    lead:0,   cover:0},
   kochi_bow:   {desired:1050,retreat:0.45,bush:90,ally:0,strafe:180,aimErr:0.012,lead:0.95,cover:60},
   kochi_sword: {desired:150,retreat:0.15,bush:60,ally:0,strafe:120,aimErr:0.010,lead:0,   cover:20},
