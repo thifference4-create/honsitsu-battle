@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>fuji CPU：シュンモードを温存し、ハイチャー中は攻撃するようになりました</strong>：ターン制fujiのCPUが、シュンモードを味方がいなくなった時かHPが60%未満になった時まで温存し、ハイチャー中はハイチャウルを使わずバフィー攻撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>SK CPU：張り付きを降りるタイミングを調整しました</strong>：ノックアウト系SKのCPUが、味方に張り付いている間にウルトが溜まり直し、味方のHPも十分回復していたら、一度降りて次の張り付きに備えるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>自動でフルスクリーンになるようになりました</strong>：画面を最初にタップ／クリックしたタイミングで、自動的にフルスクリーン表示に入るようになりました。ホーム画面右上の「⛶ フルスクリーン」ボタンで解除・再入場もできます。フルスクリーンに対応していない環境では従来どおりの表示になります。</li>
         <li><strong>キャッスルガーディング：ハイチャーのキャラを使うと試合が止まるバグを修正しました</strong>：ハイチャー（紫炎札）のキャラを配置すると試合が止まってしまう不具合を直しました。ハイチャ状態のキャラも通常どおり移動・攻撃・スキルを使えます。キャラの数値バランスは変わりません。</li>
@@ -3391,6 +3392,11 @@ function cpuChoose(c, enemies, allies){
       var desired=needFocus?"focus":"karaoke";
       if((c.awakenLeft||0)<=0 && c.mode!==desired) return {type:"skill",target:null};
     }
+    return {type:"attack",target:rndPick(alive)};
+  }
+  if(c.key==="fuji"&&c.canSkill()){
+    // fuji CPU: ハイチャー中はハイチャウル（固定15）よりバフィー攻撃を優先し、シュンモードは単独時かHP60%未満まで温存する
+    if(c.hyperLeft<=0&&(living(allies).length<=1||c.hp/c.maxHp<0.60)) return {type:"skill",target:rndPick(alive)};
     return {type:"attack",target:rndPick(alive)};
   }
   if(c.canSkill()){
