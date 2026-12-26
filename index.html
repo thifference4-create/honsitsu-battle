@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>haruki CPU：味方が減っている時はそばに寄って回復するようになりました</strong>：ノックアウト系harukiのCPUが、味方のHPが減っている時は味方のそばに寄って通常攻撃の味方回復が届く位置を取り、味方が元気な時は少し離れて集中砲火を避けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio：通常攻撃が2連続ダメージになりました</strong>：ノックアウト系Mio「山田」の通常攻撃（半円）は、ダメージ判定が0.08秒間隔で2連続で入り、1回あたり本来のダメージ（ATK−敵DFD×15%）の60%になりました（合計120%）。DFD-10%デバフは1回の攻撃につき1回のままです。その他の数値・仕様は変わりません。</li>
         <li><strong>CPU：相手にkoshiiとmaruがいると壁を壊しにいくようになりました</strong>：相手チームにkoshiiとmaruの両方がいる場合、壁を壊せるCPU（higashisu・sohara・Takeshi・tana）はkoshiiの跳ね返りに使われそうな壁を積極的に壊すようになりました。ただし味方にタンクがいる場合や、相手にkoshii以外のスナイパーがいる場合は通常の判断に戻ります。キャラの数値バランスは変わりません。</li>
         <li><strong>弾速の上限が2400になりました</strong>：ノックアウト系の全キャラ共通で、ハイチャーやバフ、koshiiの壁反射などで弾速が上がっても2400を超えなくなりました（takahiro・koikuのハイチャー弾速3600やWKのハイチャー弾速×2なども2400で頭打ちです）。移動・突進の速度は対象外です。</li>
@@ -14371,7 +14372,7 @@ function cpuScorePoint(u,c,x,y,target,want,s){
   var nearAlly=null, nd=1e18;
   alliesOf(u).forEach(function(a){ if(a!==u){ var d2=dist(x,y,a.x,a.y); if(d2<nd){ nd=d2; nearAlly=a; } } });
   if(nearAlly){
-    if(p.ally>0) score-=Math.abs(nd-p.ally)*0.34;
+    if(p.ally>0) score-=Math.abs(nd-(u.key==="haruki"?(cpuHpFrac(nearAlly)<0.85?250:800):p.ally))*0.34; // haruki：味方が減っている時は近く（通常攻撃の味方回復半径75に入りやすく）、元気な時は800で集中砲火を避ける
     else if(nd<185) score-=(185-nd)*0.8;
   }
   // OKZK＋彼女の距離1250未満（ATK+25%）・交叉角度などはパターン採点側で見る
