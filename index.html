@@ -1482,6 +1482,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>maru CPU：感電の当て方と電磁場の支援判断を調整しました</strong>：ノックアウト系maruのCPUが、感電攻撃を敵の現在位置寄りに当てるようになり、味方が敵の近くで戦っている時は遠めでも電磁場のウルトを送って支援するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>fuji CPU：シュンモードを温存し、ハイチャー中は攻撃するようになりました</strong>：ターン制fujiのCPUが、シュンモードを味方がいなくなった時かHPが60%未満になった時まで温存し、ハイチャー中はハイチャウルを使わずバフィー攻撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>SK CPU：張り付きを降りるタイミングを調整しました</strong>：ノックアウト系SKのCPUが、味方に張り付いている間にウルトが溜まり直し、味方のHPも十分回復していたら、一度降りて次の張り付きに備えるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>自動でフルスクリーンになるようになりました</strong>：画面を最初にタップ／クリックしたタイミングで、自動的にフルスクリーン表示に入るようになりました。ホーム画面右上の「⛶ フルスクリーン」ボタンで解除・再入場もできます。フルスクリーンに対応していない環境では従来どおりの表示になります。</li>
@@ -14795,7 +14796,7 @@ function cpuDecideSpecials(u,c,target,s){
     // 電磁場は敵集団の方向へ。ガジェットは逃げ・安全な位置取り直し専用で、草むら／壁裏／味方寄りへだけテレポートする（敵陣へ詰める使い方はしない）
     if(ultReady&&e&&d<1250){
       var clusterMa=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&dist(x.x,x.y,e.x,e.y)<=560; }).length;
-      if(clusterMa>=2||d<820||lgKill||(hyperReady&&clusterMa>=1)){
+      if(clusterMa>=2||d<820||lgKill||(hyperReady&&clusterMa>=1)||allies.some(function(a){ return a!==u&&dist(a.x,a.y,e.x,e.y)<700; })){
         if(hyperReady&&clusterMa>=2) p.hyper=true;
         p.ult=true; aimAtTarget(1100);
       }
@@ -15608,7 +15609,7 @@ function cpuInput(u,dt){
     if(cpuPatternUnit(u)){
       cpuPatternFire(u,c,input,target,s);
     }else{
-    var lead=u.key==="maru"?0.5*p.lead:(isFinite(s.bullet)?clamp(td/Math.max(300,s.bullet),0,0.65)*p.lead:0); // Maruは感電まで0.50秒の先読み
+    var lead=u.key==="maru"?0.16*p.lead:(isFinite(s.bullet)?clamp(td/Math.max(300,s.bullet),0,0.65)*p.lead:0); // Maruは感電まで0.50秒の先読み
     var pp=u.key==="koshii"?cpuPredDamped(c,e,td/Math.max(300,s.bullet)*1.35+0.32):cpuPredictedPos(c,e,lead); // 9弾バースト（0.08秒間隔）の中心弾が届く時刻まで先読みする
     input.aim=Math.atan2(pp.y-u.y,pp.x-u.x)+(Math.random()-0.5)*2*p.aimErr;
     input.aimDist=td;
