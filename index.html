@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>Mio CPU：壁の陰を活かして近づくようになりました</strong>：ノックアウト系MioのCPUが、壁の陰を活かして敵の弾を避けながら近づいて半円攻撃を当てるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：横移動を大きくして弾をかわしながら戦うようになりました</strong>：ノックアウト系dragon1のCPUが、横移動を大きくして敵の弾をかわしながら半円攻撃を当てるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>okzk CPU：味方から離れすぎず横移動を抑えて撃ち合うようになりました</strong>：ノックアウト系okzkのCPUが、味方との理想距離を保って連携しながら、横移動を抑えて撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
       </ul>
@@ -12229,7 +12230,7 @@ var KO_CPU_PROFILE={
   maru:    {desired:700,retreat:0.40,bush:85,ally:550,strafe:205,aimErr:0.010,lead:0.9,cover:80}, // コントローラー：中距離で感電ポイントと電磁場
   wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:180,aimErr:0.014,lead:0.7,cover:80}, // アサシン：草むらと透明で近づいて9弾を浴びせる
   takeshi: {desired:760,retreat:0.32,bush:70,ally:0,strafe:120,aimErr:0.004,lead:0.9,cover:70}, // アタッカー：実効射程840の少し内側で金色の弾を撃ち続ける
-  mio:     {desired:300,retreat:0.34,bush:110,ally:0,strafe:180,aimErr:0.010,lead:0,cover:50}, // アサシン：半円半径375の至近距離で薙ぐ
+  mio:     {desired:300,retreat:0.34,bush:110,ally:0,strafe:180,aimErr:0.010,lead:0,cover:110}, // アサシン：壁の陰を活かして近づき、半円半径375の至近距離で薙ぐ
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
   lg_minion_siege:{desired:700,retreat:0,bush:0,ally:0,strafe:30,aimErr:0.02,lead:0.5,cover:0}
