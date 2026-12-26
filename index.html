@@ -391,7 +391,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   @media (prefers-reduced-motion: reduce){ .tw-cell.now{animation:none} .tw-cell.glow{animation-duration:.01s} .tw-allglow .tw-cell{animation-duration:.01s} #shadow-veil{animation:none} .tower-card-inner{animation:none} }
 
   /* ===== 新デザイン：鮮明な配色／HP鮮明さ表示／カードタップ対象選択 ===== */
-  .home-topbar{display:flex;justify-content:flex-end;margin-bottom:6px}
+  .home-topbar{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:6px}
   .home-topbar button.ghost{display:inline-flex;align-items:center;gap:6px}
   .home-topbar svg{width:18px;height:18px}
   /* キャラカルーセル（右→左へ自動スクロール＋ドラッグ可） */
@@ -742,7 +742,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <!-- ===== 画面2：メイン画面（ログイン後） ===== -->
   <section id="view-home" class="hidden">
     <div class="panel">
-      <div class="home-topbar"><button class="ghost" id="btn-settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.28.4-1.51 1z"/></svg>設定</button></div>
+      <div class="home-topbar"><button class="ghost" id="btn-fullscreen-toggle" type="button" aria-pressed="false">⛶ フルスクリーン</button><button class="ghost" id="btn-settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.28.4-1.51 1z"/></svg>設定</button></div>
       <div id="home-account-bar" class="home-account-bar">
         <span id="home-account-text">ゲストとしてプレイ中（ローカル保存のみ）</span>
         <button class="ghost home-account-btn hidden" id="btn-home-logout" type="button">ログアウト</button>
@@ -1482,6 +1482,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>SK CPU：張り付きを降りるタイミングを調整しました</strong>：ノックアウト系SKのCPUが、味方に張り付いている間にウルトが溜まり直し、味方のHPも十分回復していたら、一度降りて次の張り付きに備えるようになりました。キャラの数値バランスは変わりません。</li>
+        <li><strong>自動でフルスクリーンになるようになりました</strong>：画面を最初にタップ／クリックしたタイミングで、自動的にフルスクリーン表示に入るようになりました。ホーム画面右上の「⛶ フルスクリーン」ボタンで解除・再入場もできます。フルスクリーンに対応していない環境では従来どおりの表示になります。</li>
+        <li><strong>キャッスルガーディング：ハイチャーのキャラを使うと試合が止まるバグを修正しました</strong>：ハイチャー（紫炎札）のキャラを配置すると試合が止まってしまう不具合を直しました。ハイチャ状態のキャラも通常どおり移動・攻撃・スキルを使えます。キャラの数値バランスは変わりません。</li>
         <li><strong>ryo-kun CPU：台風ウルトを引きつけてから使うようになりました</strong>：ノックアウト系ryo-kunのCPUが、台風のウルトを敵に700未満まで近づいてから使うようになり、敵のウルトが溜まってきた段階でも早めに台風で潰しにいくようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii CPU：自衛ウルトを早めに切り、ハイチャーを遠距離まで温存するようになりました</strong>：ノックアウト系koshiiのCPUが、HPが減って敵が近い時は早めにシールドのウルトで身を守り、ハイチャーは敵が遠い時に切って長射程を活かすようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：召喚の間合いとハイチャーの切り時を調整しました</strong>：ノックアウト系kochiのCPUが、兵隊がそろっていてHPも余裕がある時は敵に近づいてから兵隊を召喚するようになり、ハイチャーは敵が少し遠い段階から早めに切って命中時の透明を活かすようになりました。キャラの数値バランスは変わりません。</li>
@@ -6965,6 +6968,7 @@ var CG_CROSS={koiku:1,haruki:1,ktha:1,okzk:1,ayumu:1};
 // ハイチャ札で登場したキャラの特別効果（ハイチャ中＝20秒間。ryoは既存効果のみ）
 var CG_HYPER_DESC={takahiro:"《軍艦大和》一番近い敵（タワー含む）へ速度1000＋残影で走って沈黙4秒・成功でタワーを含む一番近い沈黙でない敵へ連鎖（タワーへの沈黙でも連鎖継続）・タワーへはダメージ+100・倒すとスキル即再チャージ",koiku:"ハイチャ中は射程4倍（50→200）・敵が射程より近いと通常速度で後退して距離を取る・スキル沈黙成功で半径20へ連鎖沈黙（1ターン・累積なし・タワーにも効く）",dragon1:"出現時半径50以内の敵に120ダメージ＋ハイチャ中は半径50の炎の海で中の敵（タワー含む）に毎秒50の固定ダメージ",haruki:"回復範囲80・20/2秒・溢れはシールド（射程100は通常時も）",koshii:"出現時半径30以内の敵（タワー除く）を速度40で2秒後退させ、移動速度を8秒かけて40%減少させる",minagawa:"《数学研究会》速度500＋残影で走り、紫の火の海（半径30・2秒）を展開。展開中は無敵・移動速度2倍・チャージ率2倍。終了時に領域内の敵は即死、タワーは最大HPの20%ダメージ",cota:"ハイチャ中は移動速度・攻撃頻度+30%・範囲攻撃（半径110・上限18%）＋スキル発動時に半径70の敵（タワー含む）を3秒沈黙",ryo:"HP2.5倍・肩代わり65%・範囲拡大・被ダメージ20%軽減＋スキルで失ったHPの60%回復・身替わり中の味方・タワーは5秒間DFD+80+20%",fuji:"シュンモード固定15ダメージ",takahashi:"出現時にステージ6《零レジェンド》・ハイチャ終了後も永続",higashisu:"%ダメージ+5ポイント",ktha:"覚醒（カラオケ＋イースト両方）",ayumu:"回避奪取2倍",okzk:"《すいとう》2.5秒ごと・回避-25",sohara:"ハイチャ中は通常ダメージ+20%・スキルが敵全員ATK-30%・DFD-20%（4秒）になる"};
 var CG_COLORS={takahiro:"#2563eb",koiku:"#db2777",dragon1:"#dc2626",haruki:"#f59e0b",koshii:"#0891b2",minagawa:"#7c3aed",cota:"#0d9488",ryo:"#16a34a",fuji:"#ea580c",takahashi:"#4f46e5",higashisu:"#059669",ktha:"#be185d",ayumu:"#0284c7",okzk:"#9333ea",sohara:"#212121"};
+var CG_HYPER_LABEL={takahiro:"たか",koiku:"残",dragon1:"Dra",haruki:"ハ",koshii:"コシ",minagawa:"ヒ",cota:"コタ",ryo:"リョ",fuji:"フ",takahashi:"タ",higashisu:"Hi",ktha:"K",ayumu:"あ",okzk:"OK",sohara:"S"};
 var CG_DIFFS={
   yowai:{name:"よわい",react:1.8,decks:[["takahiro","ayumu","okzk","haruki","koshii","takahashi","fuji","dragon1"],["koiku","haruki","koshii","takahashi","okzk","ayumu","takahiro","cota"]]},
   futsuu:{name:"ふつう",react:1.1,decks:[["ryo","koiku","haruki","koshii","takahashi","higashisu","sohara","okzk"],["dragon1","minagawa","cota","ktha","takahiro","haruki","koshii","ayumu"]]},
@@ -8807,7 +8811,7 @@ function drawArena(ctx,W,H,state,now){
     ctx.lineWidth=2.5; ctx.strokeStyle=own?"#bcd8ff":"#ffc4bd"; ctx.beginPath(); ctx.arc(u.x,y,u.r*scale-1.5,0,7); ctx.stroke();
     if(u.shield>0){ ctx.lineWidth=2; ctx.strokeStyle="#4dd0e1"; ctx.beginPath(); ctx.arc(u.x,y,u.r*scale+6,0,7); ctx.stroke(); }
     ctx.save(); ctx.shadowColor="rgba(0,0,0,.5)"; ctx.shadowBlur=3;
-    var cgLabel=cgHyper?(KO_HYPER_LABEL[u.key]||cgName(u.key).charAt(0)):cgName(u.key).charAt(0);
+    var cgLabel=cgHyper?(CG_HYPER_LABEL[u.key]||cgName(u.key).charAt(0)):cgName(u.key).charAt(0);
     ctx.fillStyle="#fff"; ctx.font="bold "+Math.round(u.r*(cgLabel.length>=3?0.72:(cgLabel.length===2?0.84:0.95)))+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
     ctx.fillText(cgLabel,u.x,y+1); ctx.restore(); ctx.textBaseline="alphabetic";
     if(u.silenceUntil&&now<u.silenceUntil){ ctx.fillStyle="#616161"; ctx.font="bold 11px sans-serif"; ctx.textAlign="center"; ctx.fillText("沈黙",u.x,y-u.r-20); }
@@ -14744,7 +14748,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(u.attachId){
       var skHost3=unitById(u.attachId);
       // 味方が全快で敵も遠ければ降りて、次の張り付き先を探す
-      if(skHost3&&cpuHpFrac(skHost3)>0.97&&(!e||d>1400)) p.ult=true;
+      if(skHost3&&((cpuHpFrac(skHost3)>0.97&&(!e||d>1400))||(ultReady&&cpuHpFrac(skHost3)>0.90))) p.ult=true;
       if(hyperReady&&!p.hyper&&e&&d<1250) p.hyper=true; // 射程無限＋沈黙で支援射撃
       if(gadgetReady&&skFoesNear>=1&&(hp<0.72||skFoesNear>=2)) p.gadget=true;
     } else {
@@ -20195,5 +20199,39 @@ window.KO_TEST={version:3,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
 })();
 </script>
 
+<script>
+(function(){
+  var btn=document.getElementById("btn-fullscreen-toggle");
+  var root=document.documentElement;
+  var req=root.requestFullscreen||root.webkitRequestFullscreen;
+  var exitFn=document.exitFullscreen||document.webkitExitFullscreen;
+  if(!req||!exitFn){ if(btn) btn.style.display="none"; return; }
+  function fsEl(){ return document.fullscreenElement||document.webkitFullscreenElement||null; }
+  var wasFs=false, autoDone=false;
+  function sync(){
+    var on=!!fsEl();
+    if(btn){ btn.textContent=on?"⛶ フルスクリーン解除":"⛶ フルスクリーン"; btn.setAttribute("aria-pressed",on?"true":"false"); }
+    if(on) wasFs=true; else if(wasFs) autoDone=true;
+  }
+  function enter(){
+    if(fsEl()) return;
+    try{ var p=req.call(root); if(p&&p.catch) p.catch(function(){}); }catch(e){}
+  }
+  function exit(){
+    try{ var p=exitFn.call(document); if(p&&p.catch) p.catch(function(){}); }catch(e){}
+  }
+  function autoEnter(e){
+    if(autoDone||fsEl()) return;
+    if(btn&&e&&e.target&&(e.target===btn||(btn.contains&&btn.contains(e.target)))) return;
+    enter();
+  }
+  document.addEventListener("pointerdown",autoEnter,{passive:true});
+  document.addEventListener("keydown",autoEnter);
+  document.addEventListener("fullscreenchange",sync);
+  document.addEventListener("webkitfullscreenchange",sync);
+  if(btn) btn.addEventListener("click",function(){ if(fsEl()) exit(); else enter(); });
+  sync();
+})();
+</script>
 </body>
 </html>
