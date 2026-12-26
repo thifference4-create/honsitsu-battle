@@ -599,6 +599,23 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .ko-wrap{position:relative;width:100%;border-radius:12px;overflow:hidden;border:3px solid #4e342e;background:#5da244;box-shadow:0 6px 18px rgba(0,0,0,.35)}
   #ko-canvas{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 210px);min-height:260px;touch-action:none;cursor:crosshair}
   @media (orientation:portrait){ #ko-canvas{aspect-ratio:4/5;max-height:calc(100dvh - 230px)} }
+  .ko-rotate-hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:9;background:rgba(18,20,38,.78);color:#fff;border:2px solid #ffd54f;border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:bold;pointer-events:none;white-space:nowrap}
+  body.ko-phone-fit main{max-width:none;padding:0}
+  body.ko-phone-fit .ko-battle-panel{padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));margin-bottom:0;border-radius:0}
+  body.ko-phone-fit .ko-topbar{margin-bottom:4px;flex-wrap:nowrap}
+  body.ko-phone-fit .ko-log{display:none}
+  body.ko-phone-fit .ko-stick{bottom:max(12px,env(safe-area-inset-bottom))}
+  body.ko-phone-fit .ko-stick.left{left:max(10px,env(safe-area-inset-left))}
+  body.ko-phone-fit .ko-stick.right{right:max(10px,env(safe-area-inset-right))}
+  @media (orientation:portrait){ body.ko-phone-fit .ko-btns{right:max(12px,env(safe-area-inset-right))} }
+  @media (orientation:landscape){
+    body.ko-phone-fit{overflow:hidden}
+    body.ko-phone-fit #ko-canvas{height:calc(var(--ko-vh,100dvh) - 66px);max-height:none;min-height:0;aspect-ratio:auto}
+    body.ko-phone-fit .ko-stick{width:104px;height:104px;bottom:max(10px,env(safe-area-inset-bottom))}
+    body.ko-phone-fit .ko-btns{right:calc(126px + env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));gap:8px}
+    body.ko-phone-fit .ko-cbtn{width:54px;height:54px;font-size:.66rem;line-height:1.15;padding:2px}
+    body.ko-phone-fit .ko-gauges{left:max(8px,env(safe-area-inset-left));transform:none;width:min(235px,40%);bottom:auto;top:8px}
+  }
   .ko-banner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:6}
   .ko-banner span{font-size:clamp(1.6rem,6vw,3rem);font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45),0 6px 22px rgba(0,0,0,.6);letter-spacing:.06em;text-align:center;padding:0 12px}
   .ko-gauges{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:5;width:min(430px,58%);background:rgba(18,20,38,.62);border-radius:10px;padding:6px 10px 7px;color:#fff;pointer-events:none}
@@ -1482,6 +1499,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月26日（最新）</p>
       <ul class="update-list">
+        <li><strong>Tana CPU：通常攻撃の当て方を調整しました</strong>：ノックアウト系TanaのCPUが、通常攻撃を敵の現在位置寄りに当てるようになりました。遠距離で強い弾を当てやすくなります。キャラの数値バランスは変わりません。</li>
+        <li><strong>ノックアウトはスマホで自動で横画面になるようになりました</strong>：スマホでノックアウト系モードを始めると、自動でフルスクリーン＋横画面表示になり、画面の大きさに合わせて表示が広がります。横画面にできない環境では「横画面にしてください」と案内が出ます。試合を出ると横画面の固定は解除されます。</li>
         <li><strong>maru CPU：感電の当て方と電磁場の支援判断を調整しました</strong>：ノックアウト系maruのCPUが、感電攻撃を敵の現在位置寄りに当てるようになり、味方が敵の近くで戦っている時は遠めでも電磁場のウルトを送って支援するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>fuji CPU：シュンモードを温存し、ハイチャー中は攻撃するようになりました</strong>：ターン制fujiのCPUが、シュンモードを味方がいなくなった時かHPが60%未満になった時まで温存し、ハイチャー中はハイチャウルを使わずバフィー攻撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>SK CPU：張り付きを降りるタイミングを調整しました</strong>：ノックアウト系SKのCPUが、味方に張り付いている間にウルトが溜まり直し、味方のHPも十分回復していたら、一度降りて次の張り付きに備えるようになりました。キャラの数値バランスは変わりません。</li>
@@ -15609,7 +15628,7 @@ function cpuInput(u,dt){
     if(cpuPatternUnit(u)){
       cpuPatternFire(u,c,input,target,s);
     }else{
-    var lead=u.key==="maru"?0.16*p.lead:(isFinite(s.bullet)?clamp(td/Math.max(300,s.bullet),0,0.65)*p.lead:0); // Maruは感電まで0.50秒の先読み
+    var lead=u.key==="maru"?0.16*p.lead:(isFinite(s.bullet)?clamp(td/Math.max(300,s.bullet),0,0.65)*p.lead*(u.key==="tana"?0.42:1):0); // Maruは感電まで0.50秒の先読み
     var pp=u.key==="koshii"?cpuPredDamped(c,e,td/Math.max(300,s.bullet)*1.35+0.32):cpuPredictedPos(c,e,lead); // 9弾バースト（0.08秒間隔）の中心弾が届く時刻まで先読みする
     input.aim=Math.atan2(pp.y-u.y,pp.x-u.x)+(Math.random()-0.5)*2*p.aimErr;
     input.aimDist=td;
@@ -20212,32 +20231,96 @@ window.KO_TEST={version:3,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
   var root=document.documentElement;
   var req=root.requestFullscreen||root.webkitRequestFullscreen;
   var exitFn=document.exitFullscreen||document.webkitExitFullscreen;
-  if(!req||!exitFn){ if(btn) btn.style.display="none"; return; }
+  if((!req||!exitFn)&&btn) btn.style.display="none";
   function fsEl(){ return document.fullscreenElement||document.webkitFullscreenElement||null; }
   var wasFs=false, autoDone=false;
-  function sync(){
-    var on=!!fsEl();
-    if(btn){ btn.textContent=on?"⛶ フルスクリーン解除":"⛶ フルスクリーン"; btn.setAttribute("aria-pressed",on?"true":"false"); }
-    if(on) wasFs=true; else if(wasFs) autoDone=true;
+  var koView=document.getElementById("view-ko-battle");
+  var koWrap=document.getElementById("ko-wrap");
+  var koActive=false, koSuppress=false, hint=null;
+  function isPhone(){
+    try{ return window.matchMedia("(pointer:coarse)").matches && Math.min(window.screen.width||9999,window.screen.height||9999)<=560; }catch(e){ return false; }
+  }
+  function isPortrait(){ return window.innerHeight>window.innerWidth; }
+  function ensureHint(){
+    if(hint||!koWrap) return hint;
+    hint=document.createElement("div");
+    hint.className="ko-rotate-hint hidden";
+    hint.textContent="📱 横画面にしてください";
+    koWrap.appendChild(hint);
+    return hint;
+  }
+  function updateHint(){
+    var h=ensureHint(); if(!h) return;
+    h.classList.toggle("hidden",!(koActive&&isPhone()&&isPortrait()));
+  }
+  function fit(){
+    var vv=window.visualViewport;
+    var h=vv?vv.height:window.innerHeight;
+    var w=vv?vv.width:window.innerWidth;
+    root.style.setProperty("--ko-vh",h+"px");
+    root.style.setProperty("--ko-vw",w+"px");
+    if(document.body) document.body.classList.toggle("ko-phone-fit",koActive&&isPhone());
+    updateHint();
+  }
+  function lockLandscape(){
+    try{
+      if(screen.orientation&&screen.orientation.lock){
+        var p=screen.orientation.lock("landscape");
+        if(p&&p.catch) p.catch(function(){ updateHint(); });
+      }
+    }catch(e){}
+  }
+  function unlockOrientation(){
+    try{ if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock(); }catch(e){}
   }
   function enter(){
-    if(fsEl()) return;
-    try{ var p=req.call(root); if(p&&p.catch) p.catch(function(){}); }catch(e){}
+    if(fsEl()||!req) return;
+    try{
+      var p=req.call(root);
+      if(p&&p.then) p.then(function(){ if(koActive&&isPhone()) lockLandscape(); }).catch(function(){});
+      else if(p&&p.catch) p.catch(function(){});
+    }catch(e){}
   }
   function exit(){
+    if(!exitFn) return;
     try{ var p=exitFn.call(document); if(p&&p.catch) p.catch(function(){}); }catch(e){}
   }
+  function koEnter(){
+    if(!koActive||!isPhone()||koSuppress) return;
+    if(fsEl()) lockLandscape(); else enter();
+  }
+  function sync(){
+    var on=!!fsEl();
+    if(btn&&req&&exitFn){ btn.textContent=on?"⛶ フルスクリーン解除":"⛶ フルスクリーン"; btn.setAttribute("aria-pressed",on?"true":"false"); }
+    if(on){ wasFs=true; if(koActive&&isPhone()) lockLandscape(); }
+    else if(wasFs){ autoDone=true; if(koActive) koSuppress=true; }
+    fit(); setTimeout(fit,60);
+  }
   function autoEnter(e){
-    if(autoDone||fsEl()) return;
     if(btn&&e&&e.target&&(e.target===btn||(btn.contains&&btn.contains(e.target)))) return;
+    if(koActive&&isPhone()){ koEnter(); return; }
+    if(autoDone||fsEl()) return;
     enter();
+  }
+  function koVisibility(){
+    var now=!!(koView&&!koView.classList.contains("hidden"));
+    if(now===koActive){ fit(); return; }
+    koActive=now;
+    if(now){ koSuppress=false; fit(); koEnter(); }
+    else { koSuppress=false; unlockOrientation(); fit(); }
   }
   document.addEventListener("pointerdown",autoEnter,{passive:true});
   document.addEventListener("keydown",autoEnter);
   document.addEventListener("fullscreenchange",sync);
   document.addEventListener("webkitfullscreenchange",sync);
+  window.addEventListener("resize",fit);
+  window.addEventListener("orientationchange",function(){ fit(); setTimeout(fit,60); setTimeout(fit,300); });
+  if(window.visualViewport) window.visualViewport.addEventListener("resize",fit);
   if(btn) btn.addEventListener("click",function(){ if(fsEl()) exit(); else enter(); });
-  sync();
+  if(koView&&window.MutationObserver){
+    new MutationObserver(koVisibility).observe(koView,{attributes:true,attributeFilter:["class"]});
+  }
+  fit(); koVisibility(); sync();
 })();
 </script>
 </body>
