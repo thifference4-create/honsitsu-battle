@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>haruki CPU：ガジェットを早めに使うようになりました</strong>：ノックアウト系harukiのCPUが、ガジェットをHPが減り切る前に早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>cota CPU：ガジェットを温存せず常時使うようになりました</strong>：ノックアウト系cotaのCPUが、シールドのガジェットを、敵が近くにいてシールドが減っている時は条件を待たずに常時使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>cota CPU：攻めの蝶ダッシュを早めに使うようになりました</strong>：ノックアウト系cotaのCPUが、敵との距離が560を超えたあたりから、円盤の先端が当たりやすい間合いへ降りる攻めの蝶ダッシュを使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio：リロード奪取が0.5になりました</strong>：ノックアウト系Mio「山田」の通常攻撃が命中した時に奪う敵のリロードが、敵1体あたり0.7から0.5になりました（通常攻撃1回につき敵1体あたり1回までで、複数敵に当たればそれぞれから0.5ずつ奪います）。</li>
@@ -14871,7 +14872,7 @@ function cpuDecideSpecials(u,c,target,s){
       p.ult=true;
     }
     if(hyperReady&&!p.hyper&&e&&d<1280&&(hp<0.72||ultReady)&&(hp<0.50||missingTotal>3000)) p.hyper=true; // 吸血＋最大ATKで撃ち合う
-    if(gadgetReady&&(hp<0.48||koSilenced(u)||(e&&d<320&&hp<0.7)||(u.harukiShield<=0&&hp<0.58))){
+    if(gadgetReady&&(hp<0.66||koSilenced(u)||(e&&d<320&&hp<0.7)||(u.harukiShield<=0&&hp<0.80))){ // ガジェットは早めに使って被ダメージを抑える
       p.gadget=true; if(e) p.aim=Math.atan2(e.y-u.y,e.x-u.x);      // 敵を向いて後ろへ跳ぶ
     }
   } else if(u.key==="koiku"){
