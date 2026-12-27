@@ -1508,7 +1508,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月27日（最新）</p>
+      <p class="update-date">2026年12月28日（最新）</p>
+      <ul class="update-list">
+        <li><strong>higashisu CPU：ガジェットを温存せず常時使い、ハイチャーも早めに使うようになりました</strong>：ノックアウト系higashisuのCPUが、ATK2倍・壁貫通追跡のガジェットを、敵が1150以内で弾がある時は条件を待たず常時使うようになりました。あわせてハイチャーも、敵が1200以内なら距離を待たずに使うようになりました。キャラの数値バランスは変わりません。</li>
+      </ul>
+      <p class="update-date">2026年12月27日</p>
       <ul class="update-list">
         <li><strong>dragon1 CPU：鈍足ガジェットをHP40%未満まで温存するようになりました</strong>：ノックアウト系dragon1のCPUが、半径500の敵を鈍足にするガジェットを、自分のHPが40%未満になるまで温存するようになりました。失ったHPが多いほど鈍足が強くなるため、弱い鈍足で使い切らず、強い鈍足で敵を逃がさないようにします。キャラの数値バランスは変わりません。</li>
         <li><strong>okzk CPU：彼女を守るガジェットと、彼女がいない時のガジェット・ハイチャーを早めに使うようになりました</strong>：ノックアウト系okzkのCPUが、彼女が狙われている時は早めにガジェットで彼女を引き寄せて守り、彼女を召喚する前はガジェットのSPDアップとハイチャーを早めに使って離脱・追撃するようになりました。キャラの数値バランスは変わりません。</li>
@@ -15004,8 +15008,8 @@ function cpuDecideSpecials(u,c,target,s){
       if(hyperReady&&e&&d<980){ p.hyper=true; p.ult=true; }        // ハイチャ不協和音＋追跡弾
       else if(nearCount>=1||(hp<0.65&&e&&d<560)||cpuWallBreakPlan(u,260)) p.ult=true; // 近づかれたら不協和音で吹き飛ばす／相手koshii＋maru時は近くの壁を壊す（半径200）
     }
-    if(hyperReady&&!p.hyper&&e&&d>560&&d<1500) p.hyper=true;       // 射程1.5倍＋追跡で遠距離から
-    if(gadgetReady&&e&&d<1150&&u.ammo>=1&&(koLosBlocked(u.x,u.y,e.x,e.y)||cpuHpFrac(e)<0.55)) p.gadget=true; // 壁貫通追跡で仕留める
+    if(hyperReady&&!p.hyper&&e&&d<1200) p.hyper=true;       // 敵が1200以内なら距離を待たずハイチャー（射程1.5倍＋追跡）
+    if(gadgetReady&&e&&d<1150&&u.ammo>=1) p.gadget=true; // ATK2倍・壁貫通追跡のガジェットは温存せず、敵が1150以内で弾がある時は常時使う
   }
   if(u.key==="minagawa"){
     // 死の海は敵が固まった／低HPの好機に、敵の足元へ飛び付いて展開する
