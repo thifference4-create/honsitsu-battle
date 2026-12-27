@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>cota CPU：攻めの蝶ダッシュを早めに使うようになりました</strong>：ノックアウト系cotaのCPUが、敵との距離が560を超えたあたりから、円盤の先端が当たりやすい間合いへ降りる攻めの蝶ダッシュを使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio：リロード奪取が0.5になりました</strong>：ノックアウト系Mio「山田」の通常攻撃が命中した時に奪う敵のリロードが、敵1体あたり0.7から0.5になりました（通常攻撃1回につき敵1体あたり1回までで、複数敵に当たればそれぞれから0.5ずつ奪います）。</li>
         <li><strong>Mio：弾かすりでハイチャーゲージもたまるようになりました</strong>：ノックアウト系Mio「山田」の特殊効果で、敵の弾が自身から半径187.5以内を通過すると、1弾につき1回だけウルトゲージ+0.6に加えてハイチャーゲージも+0.9たまるようになりました（上限20。ハイチャー発動中はハイチャーゲージは増えません）。</li>
         <li><strong>Takeshi CPU：ガジェットを温存せず常時使うようになりました</strong>：ノックアウト系Takeshi「安」のCPUが、壁破壊＋沈黙のガジェットを、敵が射程内にいて弾がある時は条件を待たずに常時使うようになりました。キャラの数値バランスは変わりません。</li>
@@ -13479,7 +13480,7 @@ function cpuCotaSpecials(u,c,ctx){
       return;
     }
     // 攻めの蝶：逃げ用に1回残し、円盤の甘い間合いへ降りてATK1.5倍で投げる
-    if(charges>=2&&u.ammo>=1&&hp>0.55&&!c.retreating&&d>690&&d<1180&&
+    if(charges>=2&&u.ammo>=1&&hp>0.55&&!c.retreating&&d>560&&d<1180&&
        !koLosBlocked(u.x,u.y,e.x,e.y)){
       p.ult=true; cpuAimPoint(p,u,cpuCotaDest(u,c,e,"sweet"));
       return;
