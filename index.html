@@ -1512,6 +1512,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahiro CPU：ガジェットを早めに使うようになりました</strong>：ノックアウト系takahiroのCPUが、HPが減ってきたら早めにガジェット（シールド＋状態異常解除＋SPDアップ）を使って撃ち合いを続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu CPU：味方から離れすぎず連携するようになりました</strong>：ノックアウト系ayumuのCPUが、味方から離れすぎずに連携して戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii CPU：草むらを活かして狙撃するようになりました</strong>：ノックアウト系koshiiのCPUが、草むらに身を隠しながら遠距離から狙撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：雪だるまを早めに置き、透明中はより近づいてから撃つようになりました</strong>：ノックアウト系WKのCPUが、敵が近いうちに雪だるまを早めに置くようになり、透明中はより至近距離まで近づいてから通常攻撃を撃つようになりました。キャラの数値バランスは変わりません。</li>
@@ -14805,7 +14806,7 @@ function cpuDecideSpecials(u,c,target,s){
       }
     }
     if(hyperReady&&!p.hyper&&yamato&&e&&d<800) p.hyper=true;      // ハイチャ大和魂：半円405で薙ぐ間合い
-    if(gadgetReady&&(koSilenced(u)||(hp<0.52&&e&&d<760))) p.gadget=true;
+    if(gadgetReady&&(koSilenced(u)||(hp<0.70&&e&&d<900))) p.gadget=true; // シールド＋状態異常解除＋SPDアップを早めに使って撃ち合いを続ける
   } else if(u.key==="haruki"){
     if(ultReady&&(missingTotal>1700||allyLow||hp<0.48)){
       if(hyperReady&&e&&d<1300&&missingTotal>3000) p.hyper=true;                      // ハイチャ回復は超過分がシールドに
