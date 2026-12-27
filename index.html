@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>minagawa CPU：死の海の飛び付き先を多めに先読みするようになりました</strong>：ノックアウト系minagawaのCPUが、ウルト「死の海」で飛び付くとき、到達するまでの敵の移動を多めに先読みして、逃げる敵の先へ着地して死の海の範囲内に捉え続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ktha CPU：集中モードへ早めに切り替え、ガジェットも早めに使うようになりました</strong>：ノックアウト系kthaのCPUが、味方のHPの欠けが1300未満なら集中モードへ早めに切り替えて加速・火力支援するようになりました。あわせてガジェット（シールド＋ATK・SPDアップ）も、敵が800以内で弾がある時や自分のHPが90%未満で敵が1100以内の時に早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sohara CPU：ウルトを温存し、弱った敵へ突進で詰めるようになりました</strong>：ノックアウト系soharaのCPUが、黒い壁のウルトを自分のHPが35%未満になるまで温存して敵が固まった時や味方が危ない時に使うようになりました。あわせて、HP45%未満の敵にはガジェットの突進で距離700未満から詰めて仕留めにいくようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku CPU：沈黙ウルトを早めに使うようになりました</strong>：ノックアウト系koikuのCPUが、沈黙ウルトを敵が少し遠い段階（距離1060未満）から早めに使うようになりました。キャラの数値バランスは変わりません。</li>
@@ -15023,7 +15024,7 @@ function cpuDecideSpecials(u,c,target,s){
         if(hyperReady) p.hyper=true; // ハイチャー：到達時沈黙で海から逃がさない
         p.ult=true;
         // 突進速度（通常700/秒・ハイチャー800/秒）で到達するまでの時間分、敵の移動を先読みして狙う
-        var mLead=clamp(d/(hyperReady?800:700),0,1.6)*0.35;
+        var mLead=clamp(d/(hyperReady?800:700),0,1.6)*0.75; // 死の海の飛び付き先は、到達までの敵の移動を多めに先読みして逃げ先へ着地する
         var mPp=cpuPredictedPos(c,e,mLead);
         p.aim=Math.atan2(mPp.y-u.y,mPp.x-u.x);
         p.aimDist=clamp(dist(u.x,u.y,mPp.x,mPp.y),0,1000);
