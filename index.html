@@ -1377,7 +1377,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2>ルールメモ</h2>
       <p class="small">試合時間は1ラウンド2分です。開始から30秒経過したところで、マップの外側から毒ガス（緑色の霧）が内側に向かって侵食し始めます。安全地帯はマップの縦横に比例して縮み続け、2分ちょうどでマップ全体が毒ガスに侵食されます（安全地帯は中心で閉じます）。毒ガスの中にいるキャラ（彼女・兵隊も含む）は毎秒最大HPの15%の継続ダメージを受けます。毒ガスのダメージはシールドでは防げず、受けている間は自然回復も始まりません。CPUは毒ガスを避けて安全地帯の内側へ移動します。フレンドバトルでもホスト権威で毒ガスの侵食とダメージが同期されます。</p>
       <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程判定は長方形で、縦＝射程×80%、横＝射幅×5%です（エイム表示も長方形）。ただし円形状攻撃（dragon1の通常攻撃と、takahiro《大和魂モード》の通常攻撃）は扇形で、半径＝射程×15%、円周角＝射程×10%（上限180度）です。dragon1は射程1530なので半径229.5・円周角153度で、ハイチャー中は射程3倍（4590）で半径688.5・円周角180度（上限・半円）になります。takahiroの大和魂は射程1150なので半径172.5・円周角115度で、ハイチャー中の大和魂は射程2700で半径405・円周角180度（半円）になります。エイム表示も扇形で、攻撃時は範囲を横に払うエフェクトが出ます。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。画面下のゲージ欄の「次の攻撃」ゲージは、次の通常攻撃を打てるまでの時間（攻撃速度のクールダウンと、弾0の時のリロード残り）を表し、満タンで「攻撃OK」になります（cotaは円盤が戻るまでの目安です）。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
-      <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiroが1.7（《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍））、haruki・dragon1が1、koikuがウルト1.4／ハイチャ2.4、koshiiが2.5、ayumuがウルト1.5／ハイチャ2.5、Higashisuが2.55、Tanaがウルト1.7／ハイチャ3、WKが1.3。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。dragon1はさらに、2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1されます（累積ダメージで判定し、2000未満の端数は持ち越します。シールドで受けた分と毒ガスのダメージも数えます）。ハイチャーは7秒持続します。ガジェットは使用回数制限なしのクールタイム制です。沈黙中は、常時発動型（koshiiのウルト、harukiとK-Thaのガジェット）のみ発動でき、それ以外は通常攻撃・スキル・ハイチャーはもちろん移動もできなくなります（その場で止まります。帰還も開始できず、詠唱中なら中断します）。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの9.75%です（従来13%から-25%。自然回復のみで、他の回復効果は変わりません。通常攻撃をすると、ダメージを受けた時と同様に自然回復タイマーがリセットされて止まります）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒400回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン、PCのスペースとQ）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
+      <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiroが1.7（《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍））、haruki・dragon1が1、koikuがウルト1.4／ハイチャ2.4、koshiiが2.5、ayumuがウルト1.5／ハイチャ2.5、Higashisuが2.55、Tanaがウルト1.7／ハイチャ3、WKが1.3。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。dragon1はさらに、2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1されます（累積ダメージで判定し、2000未満の端数は持ち越します。シールドで受けた分と毒ガスのダメージも数えます）。ハイチャーは7秒持続し、ハイチャー発動中（7秒間）はハイチャーゲージがたまりません（与ダメージ・被ダメージ・時間制・固定チャージ・ガジェットなど全ての経路で停止します。ウルトゲージは通常どおりたまります）。ガジェットは使用回数制限なしのクールタイム制です。沈黙中は、常時発動型（koshiiのウルト、harukiとK-Thaのガジェット）のみ発動でき、それ以外は通常攻撃・スキル・ハイチャーはもちろん移動もできなくなります（その場で止まります。帰還も開始できず、詠唱中なら中断します）。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの9.75%です（従来13%から-25%。自然回復のみで、他の回復効果は変わりません。通常攻撃をすると、ダメージを受けた時と同様に自然回復タイマーがリセットされて止まります）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒400回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン、PCのスペースとQ）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
       <p class="small">takahiroのウルト突進は速度700/秒で、突進中は軍艦大和に変身して無敵になります。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走します。《大和魂モード》は突進が終わったあと10秒間発動し、通常攻撃は半円攻撃（射程1350で半径202.5・円周角135度、ハイチャー中は射程2700で半径405・円周角180度）の2連射で、ダメージを2回与えます。Kochiのウルトでは兵隊（盾兵・弓兵・剣兵・暗報者）が呼ばれ、ガジェットの信号機の半径300以内では敵はスキル（ウルト）を使えません。koshiiを操作する時は視野が通常の1.2倍になります。</p>
       <p class="small">新キャラのチャージはキャラごとに違います。takahashiは1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージが+1されます（ウルトはステージ上昇＋半径200以内のエイム位置へテレポート）。koshiiは射程1380（実効1104、ハイチャー中は射程5倍の6900・実効5520＋攻撃速度2倍の2400）・弾速1150・チャージ率1.25で、弾は壁で反射して射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）になります。koshiiのCPUは鏡像法で1〜3回反射の角度を計算し、敵の移動先読み・反射ごとの射程延長とダメージ上昇・倒しきれるかどうかまで採点して、壁の向こうや角の敵を反射で狙います。ayumuはチャージ率がウルト1.5・ハイチャ2.5で、さらに2秒ごとにウルト・ハイチャー両ゲージが+1チャージされます。K-Thaは与ダメージではチャージせず、ウルトは5秒・ハイチャーは20秒で時間経過により満タンになります（通常攻撃は敵を貫通し、味方に当たるとモードに応じた効果。ウルトでカラオケ⇔集中を切り替え、現在のモードは画面に表示されます）。「常時発動型」（harukiのガジェット、koshiiのウルト、K-Thaのガジェット）は沈黙・拘束中でも発動できますが、それ以外の通常攻撃・スキル・ハイチャーと移動は沈黙中は一切できません。</p>
     </div>
@@ -1512,6 +1512,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>ノックアウト：ハイチャー発動中はハイチャーゲージがたまらなくなりました</strong>：ノックアウト系全モード・全キャラ共通で、ハイチャー発動中（7秒間）はハイチャーゲージが一切たまらなくなりました。与ダメージ・被ダメージ（dragon1／Sohara／Ryo-kun）・時間制チャージ（takahashi・K-Tha・Minagawa・SK・ayumu）・固定チャージ（takahashi命中・Takeshi通常／ウルト命中・Minagawaの死の海の即死・Minagawaハイチャー通常攻撃の追加分）・koikuガジェットの+4など、全ての経路で止まります。ウルトゲージはハイチャー中も通常どおりたまります。通常モード（ターン制）とキャッスルガーディングは変わりません。</li>
         <li><strong>キャッスルガーディング：デッキ枚数を4〜8枚から選べるようになりました</strong>：デッキ編成画面でデッキ枚数（4〜8枚）を選んで、その枚数ちょうどでデッキを作れるようになりました。手札は4枚のままです。デッキ4枚のときは次札がなく、置いた札がそのまま手札に戻ります。CPU戦・フレンドバトルどちらでも使えます。</li>
         <li><strong>dragon1：ウルトの射程が1000から1050になりました</strong>：ノックアウト系dragon1のウルトで突進先を指定できる距離が0〜1000から0〜1050になりました。通常攻撃の射程1301と、突進先の半径350の効果範囲は変わりません。</li>
         <li><strong>takahiro：ハイチャウルトの沈黙が連鎖するようになりました</strong>：ノックアウト系takahiroのハイチャー中のウルトは、キャッスルガーディングと同様に、突進先で沈黙付与に成功すると一番近い沈黙でない敵キャラへ壁貫通で連鎖し、連鎖先にも固定2000ダメージ＋沈黙1.5秒を与えます。沈黙が付く限り連鎖は続き、距離制限はありません（透明中の敵と固定物は連鎖先になりません）。</li>
@@ -9611,7 +9612,7 @@ var KO_CHARS={
     gadgetDesc:"2秒間ATK2.0倍。次の攻撃（3弾とも）は壁を貫通し、少しだけ敵を追跡する。",
     desc:"チャージ率2.55（×1.5）・弾速1674（-7%）。特殊：半径500以内の草むらが見える（草むら内の敵が見える）。通常攻撃は連続した3弾で、1弾あたりのダメージは本来ダメージの1/3。当たると相手のSPD-20%（1秒）、自身の次の3弾が打てるまでの時間が0.9秒短縮され、リロードが0.4増える。ダメージを与えることに成功するとベーシスト状態（8秒、与ダメージ+5%）に入る。ウルト：半径200以内に不協和音を響かせ2500ダメージ、範囲内の壁と草むらをその部分だけ破壊し（残りは残る）（新しいラウンドでも壊れたまま。壊れた草むらは隠れる効果もなくなる）、敵を範囲外までノックバック、自身は4秒間ダメージ50%軽減。ハイチャー中は通常攻撃の射程1.5倍＋敵を追跡し、ウルトは半径200の不協和音を発信し続けて入った敵に毎秒1500ダメージ＋沈黙、不協和音を通過した弾は4秒かけて1000の毒ダメージ（重複可）。ガジェット（20秒・非エイム型）：2秒間ATK2.0倍、次の攻撃（3弾とも）は壁貫通＋少しだけ敵を追跡。"},
   minagawa:{role:"アサシン",hp:7200,atk:2000,spd:1030,dfd:3000,range:903,width:1600,reload:1.3,reloadLabel:"速度×1.3",atkSpd:1200,bullet:1700,gadgetCd:15,waterWalk:true,enemyPierce:true,charge:1.25,chargeLabel:"1.25＋2秒ごとにウルト+0.5・ハイチャ+0.25",
-    desc:"水面を渡れる。射程903（950から-5%）。通常攻撃の弾は敵を貫通し、リロード速度×1.3。死の海の展開中は通常攻撃ができない。2秒ごとにウルトゲージ+0.5・ハイチャーゲージ+0.25チャージする。ウルト（エイム型・半径1000以内）：エイムした場所へ700/秒で飛び付き、到達地点に死の海（半径260・青緑色）を2.8秒間展開し、展開中は海の中心がずっと自分についてくる（自分が倒れた場合はその場に残る）。展開終了後、範囲内にいるすべての敵キャラは即死する（兵士・ミニオンも即死。タワー等の建造物とモンスターは最大HPの20%ダメージ）。即死させたキャラ1体につきウルト・ハイチャー両ゲージが+2チャージされる。死の海に入った敵キャラはSPD-40%。展開中、自身のDFDは2.5倍。ハイチャー中は通常攻撃で追加2.5チャージ（両ゲージ）し1秒間透明になる。ハイチャーウルトは飛び付くスピードが800/秒に上がり、到達時に半径300以内の敵を1.5秒間沈黙させる。死の海展開中は自身SPD+30%で、死の海は青紫色になる。ガジェット（15秒・常時発動型。沈黙中でも発動できる）：1000＋失ったHPの20%を回復し、1000のシールドを得る。"},
+    desc:"水面を渡れる。射程903（950から-5%）。通常攻撃の弾は敵を貫通し、リロード速度×1.3。死の海の展開中は通常攻撃ができない。2秒ごとにウルトゲージ+0.5・ハイチャーゲージ+0.25チャージする。ウルト（エイム型・半径1000以内）：エイムした場所へ700/秒で飛び付き、到達地点に死の海（半径260・青緑色）を2.8秒間展開し、展開中は海の中心がずっと自分についてくる（自分が倒れた場合はその場に残る）。展開終了後、範囲内にいるすべての敵キャラは即死する（兵士・ミニオンも即死。タワー等の建造物とモンスターは最大HPの20%ダメージ）。即死させたキャラ1体につきウルト・ハイチャー両ゲージが+2チャージされる。死の海に入った敵キャラはSPD-40%。展開中、自身のDFDは2.5倍。ハイチャー中は通常攻撃で追加2.5チャージ（ウルトゲージのみ。ハイチャーゲージはハイチャー発動中はたまらない）し1秒間透明になる。ハイチャーウルトは飛び付くスピードが800/秒に上がり、到達時に半径300以内の敵を1.5秒間沈黙させる。死の海展開中は自身SPD+30%で、死の海は青紫色になる。ガジェット（15秒・常時発動型。沈黙中でも発動できる）：1000＋失ったHPの20%を回復し、1000のシールドを得る。"},
   sohara:{role:"タンク",hp:11000,atk:2500,spd:1100,dfd:3000,range:300,width:10000,reload:1.25,atkSpd:2100,bullet:1875,gadgetCd:10,enemyPierce:true,charge:1.7,chargeLabel:"1.7＋被ダメージ2000ごとに両ゲージ+1",
     desc:"HP11000。弾速1875（×0.75）。通常攻撃は4弾を同時に発射し、1弾あたりのダメージは本来ダメージの1/4で、弾は敵を貫通する（同じ敵には1弾につき1回まで）。2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1される（累積・端数持ち越し）。ウルト〈常に大原ってせつがいて…〉（エイム型・半径1000以内）：エイムした場所の半径250以内の地面が1.5秒間黒色に染まり、その後範囲内のすべての壁と草むらをその部分だけ壊し（残りは残る。壊れた部分の草むらはその試合中消えたままで、隠れる効果もなくなります）、敵に固定1500ダメージを与えて行動を中断させる（1秒沈黙）。その直後、その場所に250×250の空間を囲むように黒い壁が隆起する（各辺HP3000、壊されなければ6秒継続。敵味方とも通行・弾を遮るが、通常攻撃・近接・円盤では壊れず、壁破壊効果でしか壊れない）。ハイチャー中は通常攻撃が当たった敵のSPD-70%（2秒）、ハイチャーウルトは固定2000ダメージ＋壁に囲まれた敵に毎秒600ダメージ。ガジェット（10秒）：今の方向へ0.7秒間500/秒で突進する。"},
   "ryo-kun":{role:"タンク",hp:12000,atk:2000,spd:1000,dfd:8000,range:1500,width:1500,reload:1.0,atkSpd:2500,bullet:Infinity,gadgetCd:20,melee:true,circle:true,charge:1,chargeLabel:"1（獲得量ウルト×0.75・ハイチャ×0.5）＋被ダメージ2000ごとに両ゲージ+1（同じ倍率）",
@@ -10807,7 +10808,7 @@ function chargeGauges(src,dmg,target,multExtra){
   if(src.key==="takahiro"&&KO.t<src.yamatoUntil) mult*=0.325; // 《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍。ウルト・ハイチャー両方。レジェンダリア倍率とも重なる）
   if(src.key==="takahashi"){ // 1発当てると両ゲージ+2.5（ダメージ量によらない。レジェンダリアの倍率もかかる）
     src.ult=clamp(src.ult+2.5*mult*(multExtra!=null?multExtra:1),0,KO_CFG.ultMax);
-    src.hyperGauge=clamp(src.hyperGauge+2.5*mult*(multExtra!=null?multExtra:1),0,KO_CFG.hyperMax);
+    if(KO.t>=src.hyperUntil) src.hyperGauge=clamp(src.hyperGauge+2.5*mult*(multExtra!=null?multExtra:1),0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない
     return;
   }
   if(src.key==="ktha") return; // チャージ率なし（時間制のみ）
@@ -10820,7 +10821,7 @@ function chargeGauges(src,dmg,target,multExtra){
   var ultGain=gain*rateUlt, hyperGain=gain*rateHyper;
   if(src.key==="ryo-kun"){ ultGain*=0.75; hyperGain*=0.5; } // Ryo-kun：チャージ獲得量ウルト×0.75・ハイチャー×0.5
   src.ult=clamp(src.ult+ultGain,0,KO_CFG.ultMax);
-  src.hyperGauge=clamp(src.hyperGauge+hyperGain,0,KO_CFG.hyperMax);
+  if(KO.t>=src.hyperUntil) src.hyperGauge=clamp(src.hyperGauge+hyperGain,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない
 }
 /* リザルト戦績の帰属先：彼女・兵隊の与ダメージ／キル／回復は召喚したキャラに含める */
 function koResOwner(u){
@@ -10938,7 +10939,7 @@ function applyDamage(src,target,raw,opts){
       var takenUlt=dragonCharge, takenHyper=dragonCharge;
       if(target.key==="ryo-kun"){ takenUlt*=0.75; takenHyper*=0.5; } // Ryo-kunは被ダメージのチャージも同じ倍率
       target.ult=clamp(target.ult+takenUlt,0,KO_CFG.ultMax);
-      target.hyperGauge=clamp(target.hyperGauge+takenHyper,0,KO_CFG.hyperMax);
+      if(KO.t>=target.hyperUntil) target.hyperGauge=clamp(target.hyperGauge+takenHyper,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない
       addFloat(target.x,target.y-118,"被ダメージで+"+dragonCharge+"チャージ","#ffb74d");
     }
   }
@@ -11362,7 +11363,7 @@ function tryFire(u,input){
   koReveal(u); // Tanaは草むらから攻撃しても姿を現さない
   if(u.key==="minagawa"&&s.hyper){ // ハイチャー：通常攻撃で追加2.5チャージ（両ゲージ）＋1秒間透明
     u.ult=clamp(u.ult+2.5,0,KO_CFG.ultMax);
-    u.hyperGauge=clamp(u.hyperGauge+2.5,0,KO_CFG.hyperMax);
+    if(KO.t>=u.hyperUntil) u.hyperGauge=clamp(u.hyperGauge+2.5,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない
     u.invisUntil=KO.t+1;
     addFloat(u.x,u.y-92,"透明＋2.5チャージ","#80deea");
   }
@@ -11553,7 +11554,7 @@ function koTakeshiUltTouch(u){
     }
     if(dealt>0&&!koIsVaultOrTower(e)){ // ダメージを与えた回数×1.25／×2.5（金庫・タワーは変更①で除く）
       u.ult=clamp(u.ult+1.25,0,KO_CFG.ultMax);
-      u.hyperGauge=clamp(u.hyperGauge+2.5,0,KO_CFG.hyperMax);
+      if(KO.t>=u.hyperUntil) u.hyperGauge=clamp(u.hyperGauge+2.5,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない
     }
     if(dsh.phase==="back"){
       if(dealt>0&&e.alive&&!e.isStructure&&!koInvincible(e)) applySlow(e,20,1); // 戻り：1秒間SPD-20%
@@ -12137,7 +12138,7 @@ function tryGadget(u,input){
     addFloat(u.x,u.y-92,"全回復ジャンプ","#69f0ae");
   } else if(u.key==="koiku"){
     u.ult=clamp(u.ult+4,0,KO_CFG.ultMax);
-    u.hyperGauge=clamp(u.hyperGauge+4,0,KO_CFG.hyperMax);
+    if(KO.t>=u.hyperUntil) u.hyperGauge=clamp(u.hyperGauge+4,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない
     u.spdBuffPct=Math.max(u.spdBuffPct,15); u.spdBuffUntil=KO.t+4;
     u.bulletBuffPct=15; u.bulletBuffUntil=KO.t+4;
     u.koikuGadgetUntil=KO.t+4; // 4秒間、攻撃速度・リロード速度も+15%（koStats側）
@@ -16070,15 +16071,15 @@ function stepUnit(u,input,dt){
   // 時間制チャージ：takahashiは毎秒両ゲージ+1、K-Thaはウルト5秒・ハイチャ20秒で満タン（毎秒+1ずつ）
   if(u.key==="takahashi"||u.key==="ktha"){
     u.ult=clamp(u.ult+dt,0,KO_CFG.ultMax);
-    u.hyperGauge=clamp(u.hyperGauge+dt,0,KO_CFG.hyperMax);
+    if(KO.t>=u.hyperUntil) u.hyperGauge=clamp(u.hyperGauge+dt,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない（時間制）
   }
   // 時間制チャージ：Minagawaは2秒ごとにウルト+0.5・ハイチャ+0.25、SKは2秒ごとにウルト+1・ハイチャ+1.5
   if(u.key==="minagawa"){
     u.ult=clamp(u.ult+dt*0.25,0,KO_CFG.ultMax);
-    u.hyperGauge=clamp(u.hyperGauge+dt*0.125,0,KO_CFG.hyperMax);
+    if(KO.t>=u.hyperUntil) u.hyperGauge=clamp(u.hyperGauge+dt*0.125,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない（時間制）
   } else if(u.key==="sk"){
     u.ult=clamp(u.ult+dt*0.5,0,KO_CFG.ultMax);
-    u.hyperGauge=clamp(u.hyperGauge+dt*0.75,0,KO_CFG.hyperMax);
+    if(KO.t>=u.hyperUntil) u.hyperGauge=clamp(u.hyperGauge+dt*0.75,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない（時間制）
   }
   // Mio謝罪モード：ウルトが0.5秒で満タン。モード終了後はウルトチャージが0になる
   if(u.key==="mio"&&(u.mioApologyUntil||0)>0){
@@ -16092,7 +16093,7 @@ function stepUnit(u,input,dt){
   // 時間制チャージ：Ayumuは2秒に1チャージ（ウルト・ハイチャー両ゲージに2秒ごと+1）
   if(u.key==="ayumu"){
     u.ult=clamp(u.ult+dt*0.5,0,KO_CFG.ultMax);
-    u.hyperGauge=clamp(u.hyperGauge+dt*0.5,0,KO_CFG.hyperMax);
+    if(KO.t>=u.hyperUntil) u.hyperGauge=clamp(u.hyperGauge+dt*0.5,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない（時間制）
   }
   // SK《張り付きモード》：味方と一緒に移動し、毎秒500回復させる（8秒で終了）
   if(u.key==="sk"&&u.attachId){
@@ -16605,7 +16606,7 @@ function stepProjectiles(dt){
               dealtTk=applyDamage(owner,e,p.atk,{noCharge:true,extraDmg:e.hp*0.27,dmgMult:tkMul});
               if(owner&&dealtTk>0){
                 owner.ult=clamp(owner.ult+1.25,0,KO_CFG.ultMax);
-                owner.hyperGauge=clamp(owner.hyperGauge+2.5,0,KO_CFG.hyperMax);
+                if(KO.t>=owner.hyperUntil) owner.hyperGauge=clamp(owner.hyperGauge+2.5,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない
               }
             } else {
               dealtTk=applyDamage(owner,e,2000*tkMul,{fixed:true,noCharge:true});
@@ -16917,7 +16918,7 @@ function stepMatch(dt){
       });
       if(seaOwner&&seaOwner.alive&&seaKills>0){ // 即死させたキャラ1体につき両ゲージ+2
         seaOwner.ult=clamp(seaOwner.ult+2*seaKills,0,KO_CFG.ultMax);
-        seaOwner.hyperGauge=clamp(seaOwner.hyperGauge+2*seaKills,0,KO_CFG.hyperMax);
+        if(KO.t>=seaOwner.hyperUntil) seaOwner.hyperGauge=clamp(seaOwner.hyperGauge+2*seaKills,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない
         addFloat(seaOwner.x,seaOwner.y-118,"即死×"+seaKills+"で+"+(2*seaKills)+"チャージ","#80deea");
       }
       addSweep(z.x,z.y,260,z.hyper?"#7e57c2":"#26a69a",0,0.6);
