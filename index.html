@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>Mio CPU：ガジェットで早めに離脱し、弱った敵へ飛んで詰めるようになりました</strong>：ノックアウト系Mio「山田」のCPUが、HPが75%未満で敵が近い時にガジェットで早めに飛んで離脱してシールドを得るようになり、敵のHPが50%未満の時はガジェットで飛んで詰めて仕留めにいくようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックアウト：キャラ選択ではアイコンと名前だけ表示するようになりました</strong>：ノックアウト系のキャラ選択画面で、各キャラのカードにはキャラアイコンとキャラ名だけを表示するようになりました。ロールやステータスは表示されません。</li>
         <li><strong>Mio：弾かすりの半径が187.5になりました</strong>：ノックアウト系Mio「山田」の特殊効果で、敵の弾が自身から半径187.5以内（従来の75の2.5倍）を通過すると、1弾につき1回だけウルトゲージが+0.6されるようになりました。本人にだけ見える範囲の円も半径187.5になりました。</li>
         <li><strong>WK：弾速が1600から2000になりました</strong>：ノックアウト系WKの通常攻撃の弾速が1600から2000になりました。ハイチャー中は弾速が2倍になりますが、弾速上限2400で頭打ちになります。</li>
@@ -15151,10 +15152,10 @@ function cpuDecideSpecials(u,c,target,s){
       }
       if(hyperReady&&!p.hyper&&e&&d<430&&u.ammo>=1) p.hyper=true; // 360度で薙ぐ
       if(gadgetReady&&e){
-        if(hp<0.55&&d<640){ // 飛んで離脱＋シールド
+        if(hp<0.75&&d<640){ // 飛んで離脱＋シールド（早めに離脱してシールドを得る）
           var mioSp=spawnPos(u.team,u.slot,KO.size);
           p.gadget=true; p.aim=Math.atan2(mioSp.y-u.y,mioSp.x-u.x); p.aimDist=600;
-        } else if(cpuHpFrac(e)<0.32&&d>380&&d<640){ // 詰めて仕留める
+        } else if(cpuHpFrac(e)<0.50&&d>380&&d<640){ // 詰めて仕留める（敵HP半分未満から飛んで詰める）
           p.gadget=true; p.aim=Math.atan2(e.y-u.y,e.x-u.x); p.aimDist=clamp(d-220,120,600);
         }
       }
