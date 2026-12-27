@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>koshii CPU：地雷を壁から少し離れた場所にも置くようになりました</strong>：ノックアウト系koshiiのCPUが、地雷を置く場所の判定を壁から110以内→220以内に広げ、草むら・壁際・退路だけでなく壁の近くの開けた場所にも地雷を置くようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ryo-kun CPU：台風を早めに使い、回復ガジェットは温存するようになりました</strong>：ノックアウト系ryo-kunのCPUが、台風のウルトを敵が距離850未満の段階から早めに使うようになり、回復ガジェットは自分のHPが50%未満になるか味方が危なくなるまで温存するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sk CPU：張り付きを長く続けるようになりました</strong>：ノックアウト系skのCPUが、味方への張り付きを、味方がほぼ全快（HP99%超）で敵も十分遠い（距離1800超）時だけ降りるようになりました。毎秒500回復とDFD+50%を長く味方に付け続けます。キャラの数値バランスは変わりません。</li>
         <li><strong>maru CPU：電磁場ウルトはハイチャーと常時併用し、ガジェットの離脱も早めにするようになりました</strong>：ノックアウト系maruのCPUが、電磁場のウルトを使う時は敵の固まり具合を待たず、ハイチャーがあれば常時併用して半径750・持続10秒の強い電磁場にするようになりました。あわせて、ガジェットのテレポート離脱は、安全な転移先がある時は危なくなり切る前に早めに使うようになりました。キャラの数値バランスは変わりません。</li>
@@ -14955,7 +14956,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(gadgetReady){
       var myMines=KO.mines.filter(function(m){ return m.ownerId===u.id; });
       var nearMine=myMines.some(function(m){ return dist(m.x,m.y,u.x,u.y)<280; });
-      var goodSpot=koInBush(u.x,u.y)||inAny(u.x,u.y,KO_WALLS,110)||c.retreating;
+      var goodSpot=koInBush(u.x,u.y)||inAny(u.x,u.y,KO_WALLS,220)||c.retreating; // 地雷は草むら・退路だけでなく、壁から220以内の開けた場所にも置く
       if(!nearMine&&myMines.length<5&&goodSpot&&((e&&d<1020)||!e)) p.gadget=true; // 草むら・壁際・退路に地雷
     }
   } else if(u.key==="ayumu"){
