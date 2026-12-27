@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>tana CPU：単体ハイチャーは弾が2発以上ある時まで温存するようになりました</strong>：ノックアウト系tanaのCPUが、ウルトと合わせない単体ハイチャーを、敵が800超1150未満で弾が2発以上ある時まで温存して、追跡弾を撃ち切れる間合いで使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：ハイチャウルトは少し遠くから呼び、単体ハイチャーは近距離まで温存するようになりました</strong>：ノックアウト系kochiのCPUが、ハイチャーとウルトがそろった時は敵が1250未満の少し遠い段階から兵隊4人を呼ぶようになりました。あわせて、ウルトと合わせない単体ハイチャーは、敵が700未満で弾が2発以上ある時まで温存して、命中時の透明を活かして撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu CPU：弱った敵へ広い間合いから詰め、味方支援のウルトも早めに使うようになりました</strong>：ノックアウト系ayumuのCPUが、HP60%未満の敵へは距離340超980未満の広い間合いから無敵ダッシュ（ガジェット）で詰めて仕留めるようになりました。あわせて、半径200以内の味方へ速度バフを渡せる場面では、ウルトを抱え込まず早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：死の海の飛び付き先を多めに先読みするようになりました</strong>：ノックアウト系minagawaのCPUが、ウルト「死の海」で飛び付くとき、到達するまでの敵の移動を多めに先読みして、逃げる敵の先へ着地して死の海の範囲内に捉え続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -15090,7 +15091,7 @@ function cpuDecideSpecials(u,c,target,s){
       var wbT=cpuWallBreakPlan(u,1550);
       if(wbT){ p.ult=true; p.aim=Math.atan2(wbT.y-u.y,wbT.x-u.x); p.aimDist=clamp(wbT.d,300,1650); }
     }
-    if(hyperReady&&!p.hyper&&e&&d>620&&d<1150&&u.ammo>=1) p.hyper=true; // 追跡＋SPD+35%で遠距離から
+    if(hyperReady&&!p.hyper&&e&&d>800&&d<1150&&u.ammo>=2) p.hyper=true; // 単体ハイチャーは敵が800超1150未満で弾が2発以上ある時まで温存し、追跡弾を撃ち切る間合いで使う
     if(gadgetReady&&e&&d<1100&&u.ammo>=1&&(koLosBlocked(u.x,u.y,e.x,e.y)||cpuHpFrac(e)<0.5)) p.gadget=true; // 壁貫通で仕留める
   }
   if(u.key==="maru"){
