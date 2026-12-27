@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>sk CPU：張り付きを長く続けるようになりました</strong>：ノックアウト系skのCPUが、味方への張り付きを、味方がほぼ全快（HP99%超）で敵も十分遠い（距離1800超）時だけ降りるようになりました。毎秒500回復とDFD+50%を長く味方に付け続けます。キャラの数値バランスは変わりません。</li>
         <li><strong>maru CPU：電磁場ウルトはハイチャーと常時併用し、ガジェットの離脱も早めにするようになりました</strong>：ノックアウト系maruのCPUが、電磁場のウルトを使う時は敵の固まり具合を待たず、ハイチャーがあれば常時併用して半径750・持続10秒の強い電磁場にするようになりました。あわせて、ガジェットのテレポート離脱は、安全な転移先がある時は危なくなり切る前に早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>tana CPU：単体ハイチャーは弾が2発以上ある時まで温存するようになりました</strong>：ノックアウト系tanaのCPUが、ウルトと合わせない単体ハイチャーを、敵が800超1150未満で弾が2発以上ある時まで温存して、追跡弾を撃ち切れる間合いで使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：ハイチャウルトは少し遠くから呼び、単体ハイチャーは近距離まで温存するようになりました</strong>：ノックアウト系kochiのCPUが、ハイチャーとウルトがそろった時は敵が1250未満の少し遠い段階から兵隊4人を呼ぶようになりました。あわせて、ウルトと合わせない単体ハイチャーは、敵が700未満で弾が2発以上ある時まで温存して、命中時の透明を活かして撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
@@ -15054,7 +15055,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(u.attachId){
       var skHost3=unitById(u.attachId);
       // 味方が全快で敵も遠ければ降りて、次の張り付き先を探す
-      if(skHost3&&((cpuHpFrac(skHost3)>0.97&&(!e||d>1400))||(ultReady&&cpuHpFrac(skHost3)>0.90))) p.ult=true;
+      if(skHost3&&(cpuHpFrac(skHost3)>0.99&&(!e||d>1800))) p.ult=true; // 張り付きは味方がほぼ全快で敵も十分遠い時だけ降り、回復とDFD+50%を長く味方に付ける
       if(hyperReady&&!p.hyper&&e&&d<1250) p.hyper=true; // 射程無限＋沈黙で支援射撃
       if(gadgetReady&&skFoesNear>=1&&(hp<0.72||skFoesNear>=2)) p.gadget=true;
     } else {
