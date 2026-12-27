@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>Takeshi CPU：ガジェットを温存せず常時使うようになりました</strong>：ノックアウト系Takeshi「安」のCPUが、壁破壊＋沈黙のガジェットを、敵が射程内にいて弾がある時は条件を待たずに常時使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio CPU：ガジェットで早めに離脱し、弱った敵へ飛んで詰めるようになりました</strong>：ノックアウト系Mio「山田」のCPUが、HPが75%未満で敵が近い時にガジェットで早めに飛んで離脱してシールドを得るようになり、敵のHPが50%未満の時はガジェットで飛んで詰めて仕留めにいくようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ノックアウト：キャラ選択ではアイコンと名前だけ表示するようになりました</strong>：ノックアウト系のキャラ選択画面で、各キャラのカードにはキャラアイコンとキャラ名だけを表示するようになりました。ロールやステータスは表示されません。</li>
         <li><strong>Mio：弾かすりの半径が187.5になりました</strong>：ノックアウト系Mio「山田」の特殊効果で、敵の弾が自身から半径187.5以内（従来の75の2.5倍）を通過すると、1弾につき1回だけウルトゲージが+0.6されるようになりました。本人にだけ見える範囲の円も半径187.5になりました。</li>
@@ -15129,7 +15130,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(gadgetReady){ // 相手koshii＋maruの壁破壊判断：ガジェット＋次の通常攻撃でkoshii近くの壁を壊す
       var wbK=cpuWallBreakPlan(u,840);
       if(wbK){ p.gadget=true; p.aim=Math.atan2(wbK.y-u.y,wbK.x-u.x); p.aimDist=wbK.d; c.wallBreakAim={x:wbK.x,y:wbK.y,at:KO.t}; }
-      else if(e&&d<880&&u.ammo>=1&&(koLosBlocked(u.x,u.y,e.x,e.y)||cpuHpFrac(e)<0.6||e.ult>=KO_CFG.ultMax*0.85)) p.gadget=true; // 壁破壊＋沈黙で仕留める／封じる
+      else if(e&&d<880&&u.ammo>=1) p.gadget=true; // 壁破壊＋沈黙のガジェットは、敵が射程内（880以内）にいて弾がある時は温存せず常時使う
     }
   }
   if(u.key==="mio"){
