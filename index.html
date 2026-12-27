@@ -1512,6 +1512,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>koshii CPU：草むらを活かして狙撃するようになりました</strong>：ノックアウト系koshiiのCPUが、草むらに身を隠しながら遠距離から狙撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：雪だるまを早めに置き、透明中はより近づいてから撃つようになりました</strong>：ノックアウト系WKのCPUが、敵が近いうちに雪だるまを早めに置くようになり、透明中はより至近距離まで近づいてから通常攻撃を撃つようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro：ハイチャーチャージ率が3.4になりました</strong>：ノックアウト系takahiroのハイチャーゲージのチャージ率が1.7から3.4（2倍）になりました。ウルトゲージのチャージ率1.7は変わりません。</li>
         <li><strong>ノックアウト：ハイチャー発動中はハイチャーゲージがたまらなくなりました</strong>：ノックアウト系全モード・全キャラ共通で、ハイチャー発動中（7秒間）はハイチャーゲージが一切たまらなくなりました。与ダメージ・被ダメージ（dragon1／Sohara／Ryo-kun）・時間制チャージ（takahashi・K-Tha・Minagawa・SK・ayumu）・固定チャージ（takahashi命中・Takeshi通常／ウルト命中・Minagawaの死の海の即死・Minagawaハイチャー通常攻撃の追加分）・koikuガジェットの+4など、全ての経路で止まります。ウルトゲージはハイチャー中も通常どおりたまります。通常モード（ターン制）とキャッスルガーディングは変わりません。</li>
@@ -12288,7 +12289,7 @@ var KO_CPU_PROFILE={
   koiku:   {desired:800,retreat:0.36,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:170}, // 壁の陰を活かして敵の弾を避けながら撃ち合う（射程1150・実効920）
   dragon1: {desired:150,retreat:0.16,bush:120,ally:850,strafe:320,aimErr:0.010,lead:0,cover:30}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる
   takahashi:{desired:580,retreat:0.30,bush:140,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
-  koshii:  {desired:850,retreat:0.56,bush:80,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90},
+  koshii:  {desired:850,retreat:0.56,bush:160,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90}, // 草むらを活かして身を隠しながら遠距離から狙撃する
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:0,strafe:440,aimErr:0.008,lead:0.98,cover:90},
   ktha:    {desired:460,retreat:0.32,bush:70,ally:300,strafe:150,aimErr:0.008,lead:0.65,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）。引き際を少し遅らせて支援を続ける
   cota:    {desired:480,retreat:0.32,bush:180,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95}, // 草むらを活かして身を隠しながら円盤の先端当てを狙う
