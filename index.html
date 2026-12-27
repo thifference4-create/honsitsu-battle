@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>ayumu CPU：弱った敵へ広い間合いから詰め、味方支援のウルトも早めに使うようになりました</strong>：ノックアウト系ayumuのCPUが、HP60%未満の敵へは距離340超980未満の広い間合いから無敵ダッシュ（ガジェット）で詰めて仕留めるようになりました。あわせて、半径200以内の味方へ速度バフを渡せる場面では、ウルトを抱え込まず早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：死の海の飛び付き先を多めに先読みするようになりました</strong>：ノックアウト系minagawaのCPUが、ウルト「死の海」で飛び付くとき、到達するまでの敵の移動を多めに先読みして、逃げる敵の先へ着地して死の海の範囲内に捉え続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ktha CPU：集中モードへ早めに切り替え、ガジェットも早めに使うようになりました</strong>：ノックアウト系kthaのCPUが、味方のHPの欠けが1300未満なら集中モードへ早めに切り替えて加速・火力支援するようになりました。あわせてガジェット（シールド＋ATK・SPDアップ）も、敵が800以内で弾がある時や自分のHPが90%未満で敵が1100以内の時に早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sohara CPU：ウルトを温存し、弱った敵へ突進で詰めるようになりました</strong>：ノックアウト系soharaのCPUが、黒い壁のウルトを自分のHPが35%未満になるまで温存して敵が固まった時や味方が危ない時に使うようになりました。あわせて、HP45%未満の敵にはガジェットの突進で距離700未満から詰めて仕留めにいくようになりました。キャラの数値バランスは変わりません。</li>
@@ -14035,7 +14036,7 @@ function cpuAyumuSpecials(u,c,ctx){
     var threatNow=info.incoming>520;
     if((hp<0.5&&d<640)||c.retreating&&d<560||threatNow){
       p.gadget=true; p.aim=Math.atan2(u.y-e.y,u.x-e.x)+(threatNow?0.7*c.strafeDir:0); // 無敵で離脱
-    } else if(u.ammo>=1&&d>420&&d<860&&(cpuHpFrac(e)<0.42||KO.t<e.slowUntil||koRooted(e)||c.pattern==="chase-finish")){
+    } else if(u.ammo>=1&&d>340&&d<980&&(cpuHpFrac(e)<0.60||KO.t<e.slowUntil||koRooted(e)||c.pattern==="chase-finish")){ // 弱った敵へは広い間合いから無敵ダッシュで詰めて仕留める
       p.gadget=true; p.aim=Math.atan2(e.y-u.y,e.x-u.x); // 詰めて仕留める
     } else if(u.ammo>=2&&d<720&&hp>0.55&&!finishable){
       p.gadget=true; p.aim=Math.atan2(e.y-u.y,e.x-u.x)+0.9*c.strafeDir; // 横へずれて撃ち合う（バフ付き）
@@ -14075,7 +14076,7 @@ function cpuAyumuSpecials(u,c,ctx){
     var diveEnd=c.pattern==="rewind-dive"&&info.snapMinD>380&&
       ((diveAge>1.02&&info.gain>250)||(diveAge>1.5&&info.gain>70)||
        (u.ammo<1&&info.ammoGain>=2&&info.gain>40));
-    var allyUse=info.allyBuff.count>0&&info.allyBuff.value>=200&&info.gain>-280&&info.snapMinD>330;
+    var allyUse=info.allyBuff.count>0&&info.allyBuff.value>=120&&info.gain>-420&&info.snapMinD>330; // 味方への速度バフが得られる場面では抱え込まず早めに使う
     var phaseUse=hyperNow&&phase<=0&&e&&d<990&&info.gain>-260&&info.snapMinD>300&&
       (p.hyper||hyperLeft>3.4||info.value>240);
     var escapeUse=c.retreating&&e&&d<580&&info.snap&&
