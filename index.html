@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>maru CPU：電磁場ウルトはハイチャーと常時併用し、ガジェットの離脱も早めにするようになりました</strong>：ノックアウト系maruのCPUが、電磁場のウルトを使う時は敵の固まり具合を待たず、ハイチャーがあれば常時併用して半径750・持続10秒の強い電磁場にするようになりました。あわせて、ガジェットのテレポート離脱は、安全な転移先がある時は危なくなり切る前に早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>tana CPU：単体ハイチャーは弾が2発以上ある時まで温存するようになりました</strong>：ノックアウト系tanaのCPUが、ウルトと合わせない単体ハイチャーを、敵が800超1150未満で弾が2発以上ある時まで温存して、追跡弾を撃ち切れる間合いで使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：ハイチャウルトは少し遠くから呼び、単体ハイチャーは近距離まで温存するようになりました</strong>：ノックアウト系kochiのCPUが、ハイチャーとウルトがそろった時は敵が1250未満の少し遠い段階から兵隊4人を呼ぶようになりました。あわせて、ウルトと合わせない単体ハイチャーは、敵が700未満で弾が2発以上ある時まで温存して、命中時の透明を活かして撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu CPU：弱った敵へ広い間合いから詰め、味方支援のウルトも早めに使うようになりました</strong>：ノックアウト系ayumuのCPUが、HP60%未満の敵へは距離340超980未満の広い間合いから無敵ダッシュ（ガジェット）で詰めて仕留めるようになりました。あわせて、半径200以内の味方へ速度バフを渡せる場面では、ウルトを抱え込まず早めに使うようになりました。キャラの数値バランスは変わりません。</li>
@@ -15099,7 +15100,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(ultReady&&e&&d<1250){
       var clusterMa=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&dist(x.x,x.y,e.x,e.y)<=560; }).length;
       if(clusterMa>=2||d<820||lgKill||(hyperReady&&clusterMa>=1)||allies.some(function(a){ return a!==u&&dist(a.x,a.y,e.x,e.y)<700; })){
-        if(hyperReady&&clusterMa>=2) p.hyper=true;
+        if(hyperReady) p.hyper=true; // 電磁場ウルトは敵の固まり具合を待たず、ハイチャーがあれば常時併用して半径750・持続10秒の強い電磁場にする
         p.ult=true; aimAtTarget(1100);
       }
     }
@@ -15109,7 +15110,7 @@ function cpuDecideSpecials(u,c,target,s){
       var refreshDest=cpuMaruSafeTeleport(u,c,1);
       if(refreshDest) c.maruTeleportDest=refreshDest;
     } else if(gadgetReady&&e&&u.ammo>=1){
-      var wantEscape=(hp<0.42&&d<640)||(c.retreating&&d<780)||(hp<0.65&&d<390)||(u.ammo<2&&hp<0.55&&d<560);
+      var wantEscape=(hp<0.55&&d<760)||(c.retreating&&d<900)||(hp<0.75&&d<500)||(u.ammo<2&&hp<0.65&&d<680); // 安全な転移先がある時は、危なくなり切る前に早めにテレポートで離脱する
       if(wantEscape){
         var safeDest=cpuMaruSafeTeleport(u,c,0);
         if(safeDest){ p.gadget=true; p.ult=false; c.maruTeleportDest=safeDest; } // ウルトは転移後に改めて判断する
