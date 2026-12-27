@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahashi CPU：薄い膜シールドは敵弾が向かってくる時だけ展開するようになりました</strong>：ノックアウト系takahashiのCPUが、ガジェットの薄い膜シールドを、敵が近いというだけで展開せず、敵弾が自分へ向かって近づいている時だけ展開するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：大和魂中は半円の端近くで薙ぐようになりました</strong>：ノックアウト系takahiroのCPUが、《大和魂モード》中の理想の間合いを150から200に広げ、半円攻撃（半径172.5）の端近くで薙いで、貼り付きすぎて被弾しないようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii CPU：地雷を壁から少し離れた場所にも置くようになりました</strong>：ノックアウト系koshiiのCPUが、地雷を置く場所の判定を壁から110以内→220以内に広げ、草むら・壁際・退路だけでなく壁の近くの開けた場所にも地雷を置くようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ryo-kun CPU：台風を早めに使い、回復ガジェットは温存するようになりました</strong>：ノックアウト系ryo-kunのCPUが、台風のウルトを敵が距離850未満の段階から早めに使うようになり、回復ガジェットは自分のHPが50%未満になるか味方が危なくなるまで温存するようになりました。キャラの数値バランスは変わりません。</li>
@@ -14946,7 +14947,7 @@ function cpuDecideSpecials(u,c,target,s){
         var closest=Math.abs(pdx*pr.vy-pdy*pr.vx)/pv; // 弾の進路と自分の最接近距離の見込み
         return toward>0.55&&closest<130;
       });
-      if(tkIncoming||(e&&d<760&&(u.ammo<=(u.ammoMax||3)-1||hp<0.72))||(e&&d<520)) p.gadget=true;
+      if(tkIncoming) p.gadget=true; // 薄い膜シールドは、敵弾が自分へ向かって近づいている時だけ展開する（近さだけで展開して5秒で消える無駄をなくす）
     }
   } else if(u.key==="koshii"){
     if(ultReady){
