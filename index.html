@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>kochi CPU：ハイチャウルトは少し遠くから呼び、単体ハイチャーは近距離まで温存するようになりました</strong>：ノックアウト系kochiのCPUが、ハイチャーとウルトがそろった時は敵が1250未満の少し遠い段階から兵隊4人を呼ぶようになりました。あわせて、ウルトと合わせない単体ハイチャーは、敵が700未満で弾が2発以上ある時まで温存して、命中時の透明を活かして撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu CPU：弱った敵へ広い間合いから詰め、味方支援のウルトも早めに使うようになりました</strong>：ノックアウト系ayumuのCPUが、HP60%未満の敵へは距離340超980未満の広い間合いから無敵ダッシュ（ガジェット）で詰めて仕留めるようになりました。あわせて、半径200以内の味方へ速度バフを渡せる場面では、ウルトを抱え込まず早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：死の海の飛び付き先を多めに先読みするようになりました</strong>：ノックアウト系minagawaのCPUが、ウルト「死の海」で飛び付くとき、到達するまでの敵の移動を多めに先読みして、逃げる敵の先へ着地して死の海の範囲内に捉え続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ktha CPU：集中モードへ早めに切り替え、ガジェットも早めに使うようになりました</strong>：ノックアウト系kthaのCPUが、味方のHPの欠けが1300未満なら集中モードへ早めに切り替えて加速・火力支援するようになりました。あわせてガジェット（シールド＋ATK・SPDアップ）も、敵が800以内で弾がある時や自分のHPが90%未満で敵が1100以内の時に早めに使うようになりました。キャラの数値バランスは変わりません。</li>
@@ -14997,11 +14998,11 @@ function cpuDecideSpecials(u,c,target,s){
     }
   } else if(u.key==="kochi"){
     var mySoldiers=KO.units.filter(function(a){ return a.alive&&a.isSoldier&&a.ownerId===u.id; }).length;
-    if(ultReady&&e&&d<1150){
-      if(hyperReady&&d<1050){ p.hyper=true; p.ult=true; }          // ハイチャウルトで兵隊4人とも呼ぶ
+    if(ultReady&&e&&d<1350){
+      if(hyperReady&&d<1250){ p.hyper=true; p.ult=true; }          // ハイチャウルトで兵隊4人とも呼ぶ（敵が1250未満なら少し遠くからでも呼ぶ）
       else if(mySoldiers<2||hp<0.55||d<560) p.ult=true;            // 兵隊が少ない／危ない時に呼ぶ
     } else if(ultReady&&hp<0.4&&e&&d<1400) p.ult=true;
-    if(hyperReady&&!p.hyper&&e&&d<980&&u.ammo>=1) p.hyper=true;   // 命中で透明になって撃ち合う
+    if(hyperReady&&!p.hyper&&e&&d<700&&u.ammo>=2) p.hyper=true;   // 単体ハイチャーは敵が700未満で弾が2発以上ある時まで温存し、命中で透明になって撃ち合う
     if(gadgetReady&&e&&d<430){
       var cluster=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,u.x,u.y)<=300; }).length;
       if(cluster>=2||e.ult>=KO_CFG.ultMax*0.85||KO.t<e.hyperUntil||d<330) p.gadget=true; // 信号機でスキル封じ
