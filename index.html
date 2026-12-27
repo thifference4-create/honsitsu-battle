@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>ryo-kun CPU：台風を早めに使い、回復ガジェットは温存するようになりました</strong>：ノックアウト系ryo-kunのCPUが、台風のウルトを敵が距離850未満の段階から早めに使うようになり、回復ガジェットは自分のHPが50%未満になるか味方が危なくなるまで温存するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sk CPU：張り付きを長く続けるようになりました</strong>：ノックアウト系skのCPUが、味方への張り付きを、味方がほぼ全快（HP99%超）で敵も十分遠い（距離1800超）時だけ降りるようになりました。毎秒500回復とDFD+50%を長く味方に付け続けます。キャラの数値バランスは変わりません。</li>
         <li><strong>maru CPU：電磁場ウルトはハイチャーと常時併用し、ガジェットの離脱も早めにするようになりました</strong>：ノックアウト系maruのCPUが、電磁場のウルトを使う時は敵の固まり具合を待たず、ハイチャーがあれば常時併用して半径750・持続10秒の強い電磁場にするようになりました。あわせて、ガジェットのテレポート離脱は、安全な転移先がある時は危なくなり切る前に早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>tana CPU：単体ハイチャーは弾が2発以上ある時まで温存するようになりました</strong>：ノックアウト系tanaのCPUが、ウルトと合わせない単体ハイチャーを、敵が800超1150未満で弾が2発以上ある時まで温存して、追跡弾を撃ち切れる間合いで使うようになりました。キャラの数値バランスは変わりません。</li>
@@ -15040,15 +15041,15 @@ function cpuDecideSpecials(u,c,target,s){
   }
   if(u.key==="ryo-kun"){
     // 台風で敵を引き寄せて味方と集中砲火する。身代わり圏内の味方が狙われている時も使う
-    if(ultReady&&e&&d<700){
+    if(ultReady&&e&&d<850){ // 台風は敵が850未満の段階から早めに使い、敵を引き寄せて集中砲火する
       var allyNearE=allies.some(function(a){ return a!==u&&dist(a.x,a.y,e.x,e.y)<760; });
       if(allyNearE||cpuHpFrac(e)<0.5||e.ult>=KO_CFG.ultMax*0.65||KO.t<e.hyperUntil||lgKill){
-        if(hyperReady&&d<700) p.hyper=true;
+        if(hyperReady&&d<850) p.hyper=true;
         p.ult=true; aimAtTarget(840);
       }
     }
     if(hyperReady&&!p.hyper&&e&&d<340&&u.ammo>=1) p.hyper=true; // 身代わり60%＋リロード奪取で張り付く
-    if(gadgetReady&&(hp<0.65||allyLow)&&allies.some(function(a){ return dist(u.x,u.y,a.x,a.y)<=600; })) p.gadget=true;
+    if(gadgetReady&&(hp<0.50||allyLow)&&allies.some(function(a){ return dist(u.x,u.y,a.x,a.y)<=600; })) p.gadget=true; // 回復ガジェットは自分のHP50%未満か味方が危ない時まで温存する
   }
   if(u.key==="sk"){
     var skFoesNear=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&dist(u.x,u.y,x.x,x.y)<=500; }).length;
