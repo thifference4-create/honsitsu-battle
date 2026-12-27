@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>sohara CPU：ウルトを温存し、弱った敵へ突進で詰めるようになりました</strong>：ノックアウト系soharaのCPUが、黒い壁のウルトを自分のHPが35%未満になるまで温存して敵が固まった時や味方が危ない時に使うようになりました。あわせて、HP45%未満の敵にはガジェットの突進で距離700未満から詰めて仕留めにいくようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku CPU：沈黙ウルトを早めに使うようになりました</strong>：ノックアウト系koikuのCPUが、沈黙ウルトを敵が少し遠い段階（距離1060未満）から早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>higashisu CPU：ガジェットを温存せず常時使い、ハイチャーも早めに使うようになりました</strong>：ノックアウト系higashisuのCPUが、ATK2倍・壁貫通追跡のガジェットを、敵が1150以内で弾がある時は条件を待たず常時使うようになりました。あわせてハイチャーも、敵が1200以内なら距離を待たずに使うようになりました。キャラの数値バランスは変わりません。</li>
       </ul>
@@ -14974,7 +14975,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(ultReady&&e&&d<980){
       var clusterS=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&dist(x.x,x.y,e.x,e.y)<=330; }).length;
       var allyDanger=allies.some(function(a){ return cpuHpFrac(a)<0.42&&dist(a.x,a.y,e.x,e.y)<620; });
-      if(clusterS>=2||hp<0.5||allyDanger||(d<460&&(e.ult>=KO_CFG.ultMax*0.85||KO.t<e.hyperUntil))||(hyperReady&&clusterS>=1&&d<760)){
+      if(clusterS>=2||hp<0.35||allyDanger||(d<460&&(e.ult>=KO_CFG.ultMax*0.85||KO.t<e.hyperUntil))){ // ウルトは自分のHP35%未満まで温存し、敵が固まった時・味方が危ない時に使う
         if(hyperReady&&clusterS>=2) p.hyper=true;
         p.ult=true;
         if(hp<0.5&&d<620){ // 自己防御：自分と敵の間に壁を立てて退路を作る
@@ -14989,7 +14990,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(hyperReady&&!p.hyper&&e&&d<420&&u.ammo>=1) p.hyper=true; // SPD-70%で張り付く
     if(gadgetReady&&e){
       if(hp<0.45&&d<520){ p.gadget=true; p.aim=Math.atan2(u.y-e.y,u.x-e.x); } // 突進で離脱
-      else if(cpuHpFrac(e)<0.3&&d>300&&d<560){ p.gadget=true; p.aim=Math.atan2(e.y-u.y,e.x-u.x); } // 詰めて仕留める
+      else if(cpuHpFrac(e)<0.45&&d>260&&d<700){ p.gadget=true; p.aim=Math.atan2(e.y-u.y,e.x-u.x); } // 弱った敵（HP45%未満）には距離700未満から突進で詰めて仕留める
     }
   } else if(u.key==="kochi"){
     var mySoldiers=KO.units.filter(function(a){ return a.alive&&a.isSoldier&&a.ownerId===u.id; }).length;
