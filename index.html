@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>okzk CPU：彼女を守るガジェットと、彼女がいない時のガジェット・ハイチャーを早めに使うようになりました</strong>：ノックアウト系okzkのCPUが、彼女が狙われている時は早めにガジェットで彼女を引き寄せて守り、彼女を召喚する前はガジェットのSPDアップとハイチャーを早めに使って離脱・追撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>haruki CPU：ガジェットを早めに使うようになりました</strong>：ノックアウト系harukiのCPUが、ガジェットをHPが減り切る前に早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>cota CPU：ガジェットを温存せず常時使うようになりました</strong>：ノックアウト系cotaのCPUが、シールドのガジェットを、敵が近くにいてシールドが減っている時は条件を待たずに常時使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>cota CPU：攻めの蝶ダッシュを早めに使うようになりました</strong>：ノックアウト系cotaのCPUが、敵との距離が560を超えたあたりから、円盤の先端が当たりやすい間合いへ降りる攻めの蝶ダッシュを使うようになりました。キャラの数値バランスは変わりません。</li>
@@ -13508,10 +13509,10 @@ function cpuOkzkSpecials(u,c,ctx){
       p.ult=true;                                          // 彼女は永久・身代わり保険。温存しない
       return;
     }
-    if(ctx.gadgetReady&&e&&((hp<0.85&&d<850)||(cpuHpFrac(e)<0.55&&d<850)||
+    if(ctx.gadgetReady&&e&&((hp<0.95&&d<980)||(cpuHpFrac(e)<0.70&&d<980)||
        (u.ammo>=2&&d>560&&d<980&&hp>0.5)))
       p.gadget=true;                                       // SPD+15%で離脱／追撃／詰めて魅了を当てる
-    if(ctx.hyperReady&&e&&d<800&&(cpuHpFrac(e)<0.5||hp<0.42)) p.hyper=true;
+    if(ctx.hyperReady&&e&&d<950&&(cpuHpFrac(e)<0.70||hp<0.60)) p.hyper=true;
     return;
   }
   var gfFrac=cpuHpFrac(gf), pairDist=dist(u.x,u.y,gf.x,gf.y);
@@ -13536,9 +13537,9 @@ function cpuOkzkSpecials(u,c,ctx){
   // ガジェット：彼女引き寄せ＋半径100沈黙（18秒）。空振りさせない
   if(ctx.gadgetReady){
     var enemyNearMe=cpuVisibleEnemies(u).some(function(f){
-      return dist(f.x,f.y,u.x,u.y)<=148; });               // 沈黙半径100＋敵の半径ぶん
-    var gfDanger=gfFrac<0.42&&cpuVisibleEnemies(u).some(function(f){
-      return dist(f.x,f.y,gf.x,gf.y)<440; });
+      return dist(f.x,f.y,u.x,u.y)<=210; });               // 沈黙半径100＋敵の半径ぶん
+    var gfDanger=gfFrac<0.60&&cpuVisibleEnemies(u).some(function(f){
+      return dist(f.x,f.y,gf.x,gf.y)<600; });
     if(enemyNearMe) p.gadget=true;                         // 詰めた敵を沈黙させて剥がす
     else if(gfDanger&&pairDist>250) p.gadget=true;         // 危ない彼女を自分の側へ引き寄せる
     else if(pairDist>1120&&e&&d<980) p.gadget=true;        // 絆（ATK+25%）の修復
