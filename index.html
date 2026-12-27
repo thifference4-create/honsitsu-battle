@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>dragon1 CPU：鈍足ガジェットをHP40%未満まで温存するようになりました</strong>：ノックアウト系dragon1のCPUが、半径500の敵を鈍足にするガジェットを、自分のHPが40%未満になるまで温存するようになりました。失ったHPが多いほど鈍足が強くなるため、弱い鈍足で使い切らず、強い鈍足で敵を逃がさないようにします。キャラの数値バランスは変わりません。</li>
         <li><strong>okzk CPU：彼女を守るガジェットと、彼女がいない時のガジェット・ハイチャーを早めに使うようになりました</strong>：ノックアウト系okzkのCPUが、彼女が狙われている時は早めにガジェットで彼女を引き寄せて守り、彼女を召喚する前はガジェットのSPDアップとハイチャーを早めに使って離脱・追撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>haruki CPU：ガジェットを早めに使うようになりました</strong>：ノックアウト系harukiのCPUが、ガジェットをHPが減り切る前に早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>cota CPU：ガジェットを温存せず常時使うようになりました</strong>：ノックアウト系cotaのCPUが、シールドのガジェットを、敵が近くにいてシールドが減っている時は条件を待たずに常時使うようになりました。キャラの数値バランスは変わりません。</li>
@@ -14896,7 +14897,7 @@ function cpuDecideSpecials(u,c,target,s){
       }
     }
     if(hyperReady&&!p.hyper&&e&&(d<640||(hp<0.45&&d<780))) p.hyper=true; // 半円810で薙ぐ
-    if(gadgetReady&&e&&d<520&&hp<0.6&&(d>260||hp<0.5||e.key==="haruki"||e.key==="ayumu")) p.gadget=true; // 逃げる敵を鈍足（HPが減るほど鈍足が強いので温存）
+    if(gadgetReady&&e&&d<520&&hp<0.40&&(d>260||hp<0.5||e.key==="haruki"||e.key==="ayumu")) p.gadget=true; // 逃げる敵を鈍足（HPが減るほど鈍足が強いので、HP40%未満まで温存して強い鈍足で使う）
   } else if(u.key==="takahashi"){
     if(ultReady){
       var stage=u.stage||1;
