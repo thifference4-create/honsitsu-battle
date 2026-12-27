@@ -807,7 +807,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <div class="panel">
       <button class="castle-hero" id="btn-castle-home" type="button">
         <span class="castle-hero-title">キャッスルガーディング</span>
-        <span class="castle-hero-desc">クラッシュ・ロワイヤル風のリアルタイムレーン対戦（CPU戦＋ルームコード対人戦）。8体のデッキでタワーを守り、敵のキングタワーを落とそう。試合10分＋延長120秒</span>
+        <span class="castle-hero-desc">クラッシュ・ロワイヤル風のリアルタイムレーン対戦（CPU戦＋ルームコード対人戦）。4〜8体のデッキでタワーを守り、敵のキングタワーを落とそう。試合10分＋延長120秒</span>
       </button>
     </div>
     <div class="panel">
@@ -1181,8 +1181,16 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <section id="view-castle-deck" class="hidden">
     <div class="panel">
       <h2>キャッスルガーディング：デッキ編成</h2>
-      <p class="small">15キャラから8体選んでデッキを作ります。選んだデッキはこの端末に保存されます。各キャラの数字は配置コスト（エリクサー）です。</p>
+      <p class="small">15キャラから4〜8体選んでデッキを作ります。デッキ枚数を選んで、その枚数ちょうど選んでください。選んだデッキはこの端末に保存されます。各キャラの数字は配置コスト（エリクサー）です。</p>
       <p>選択中：<span class="cg-deck-count" id="cg-deck-count">0 / 8</span></p>
+      <h3 style="margin-top:12px">デッキ枚数</h3>
+      <div class="ko-seg" id="cg-decksize-seg">
+        <button type="button" data-cgdecksize="4">4枚</button>
+        <button type="button" data-cgdecksize="5">5枚</button>
+        <button type="button" data-cgdecksize="6">6枚</button>
+        <button type="button" data-cgdecksize="7">7枚</button>
+        <button type="button" data-cgdecksize="8" class="on">8枚</button>
+      </div>
       <h3 style="margin-top:12px">人数</h3>
       <div class="ko-seg" id="cg-size-seg">
         <button type="button" data-cgsize="1" class="on">1対1</button>
@@ -1230,7 +1238,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <section id="view-castle-pvp" class="hidden">
     <div class="panel">
       <h2>キャッスルガーディング：フレンドバトル</h2>
-      <p class="small">ルームコードで友達と対戦します（1対1／2対2／3対3。人数はデッキ編成画面で選択）。ホストが対戦を進行し（ホスト権威）、参加者の配置はホストが検証してから反映されます。入力遅延200msは全員共通です。デッキは各自の保存デッキ（8体）を使い、不足分はCPUが担当します。試合開始前に陣営抽選を行い、結果を表示してからデッキの確認・変更に進みます。再戦時も抽選をやり直します。途中で抜けた参加者の担当はCPUに代わり、同じ名前で再参加すると本人が戻ります。</p>
+      <p class="small">ルームコードで友達と対戦します（1対1／2対2／3対3。人数はデッキ編成画面で選択）。ホストが対戦を進行し（ホスト権威）、参加者の配置はホストが検証してから反映されます。入力遅延200msは全員共通です。デッキは各自の保存デッキ（4〜8体）を使い、不足分はCPUが担当します。試合開始前に陣営抽選を行い、結果を表示してからデッキの確認・変更に進みます。再戦時も抽選をやり直します。途中で抜けた参加者の担当はCPUに代わり、同じ名前で再参加すると本人が戻ります。</p>
       <div class="field">
         <label class="flabel" for="cg-host-code">ルームコード（任意：自分で決められます）</label>
         <input type="text" id="cg-host-code" class="code-input" maxlength="16" placeholder="空欄ならランダムなコードになります" autocomplete="off" autocapitalize="off" spellcheck="false" />
@@ -1504,7 +1512,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
-        <li><strong>dragon1：ウルトの射程が1000から1050になりました</strong>：ノックアウト系dragon1のウルトで突進先を指定できる範囲が、射程0〜1000から0〜1050になりました。通常攻撃の射程1301と半径350の効果範囲など、他の数値は変わりません。</li>
+        <li><strong>キャッスルガーディング：デッキ枚数を4〜8枚から選べるようになりました</strong>：デッキ編成画面でデッキ枚数（4〜8枚）を選んで、その枚数ちょうどでデッキを作れるようになりました。手札は4枚のままです。デッキ4枚のときは次札がなく、置いた札がそのまま手札に戻ります。CPU戦・フレンドバトルどちらでも使えます。</li>
+        <li><strong>dragon1：ウルトの射程が1000から1050になりました</strong>：ノックアウト系dragon1のウルトで突進先を指定できる距離が0〜1000から0〜1050になりました。通常攻撃の射程1301と、突進先の半径350の効果範囲は変わりません。</li>
         <li><strong>takahiro：ハイチャウルトの沈黙が連鎖するようになりました</strong>：ノックアウト系takahiroのハイチャー中のウルトは、キャッスルガーディングと同様に、突進先で沈黙付与に成功すると一番近い沈黙でない敵キャラへ壁貫通で連鎖し、連鎖先にも固定2000ダメージ＋沈黙1.5秒を与えます。沈黙が付く限り連鎖は続き、距離制限はありません（透明中の敵と固定物は連鎖先になりません）。</li>
         <li><strong>Ryo-kun：DFDが6000から8000に戻りました</strong>：ノックアウト系Ryo-kunのDFDが6000から8000に戻りました。他の数値は変わりません。</li>
         <li><strong>Kochi：影の兵士は暗報者以外見えるようになりました</strong>：ノックアウト系Kochiの影の兵士のうち、盾兵・弓兵・剣兵は敵からも常時見えるようになりました。透明になるのは暗報者だけです。</li>
@@ -7058,21 +7067,24 @@ function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
 /* ---------- デッキ編成 ---------- */
 var CG_LS="tegaki-castle-deck";
 var cgDeckSel=[];
-function cgLoadDeck(){ try{ var d=lsParse(CG_LS, null); if(Array.isArray(d)&&d.length===8&&d.every(function(k){return CG_CHAR_KEYS.indexOf(k)>=0;})) return d.slice(); }catch(e){} return ["takahiro","koiku","haruki","ryo","takahashi","higashisu","ayumu","okzk"]; }
+var cgDeckSize=8;
+function cgValidDeck(d){ return Array.isArray(d)&&d.length>=4&&d.length<=8&&d.every(function(k){return CG_CHAR_KEYS.indexOf(k)>=0;})&&new Set(d).size===d.length; }
+function cgLoadDeck(){ try{ var d=lsParse(CG_LS, null); if(cgValidDeck(d)) return d.slice(); }catch(e){} return ["takahiro","koiku","haruki","ryo","takahashi","higashisu","ayumu","okzk"]; }
 function cgRenderDeck(){
   var list=$("cg-deck-list"); if(!list) return; list.innerHTML="";
   CG_CHAR_KEYS.forEach(function(k){
     var st=cgStats(k), sel=cgDeckSel.indexOf(k)>=0;
     var b=document.createElement("button"); b.type="button"; b.className="card"+(sel?" selected":"");
     b.innerHTML='<span class="sel-ava" style="background:'+CG_COLORS[k]+'">'+cgName(k).charAt(0)+'</span><span class="name">'+cgName(k)+'</span><br><span class="stat">コスト '+CG_COST[k]+' ／ HP'+st.hp+' ATK'+st.atk+' JST'+st.jst+' DFD'+st.dfd+'</span><br><span class="tag">'+(sel?"デッキ入り":"タップで追加")+'</span>';
-    b.onclick=function(){ var i=cgDeckSel.indexOf(k); if(i>=0) cgDeckSel.splice(i,1); else { if(cgDeckSel.length>=8){ $("cg-deck-msg").textContent="デッキは8体までです。"; return; } cgDeckSel.push(k); } $("cg-deck-msg").textContent=""; cgRenderDeck(); };
+    b.onclick=function(){ var i=cgDeckSel.indexOf(k); if(i>=0) cgDeckSel.splice(i,1); else { if(cgDeckSel.length>=cgDeckSize){ $("cg-deck-msg").textContent="デッキは"+cgDeckSize+"体までです。"; return; } cgDeckSel.push(k); } $("cg-deck-msg").textContent=""; cgRenderDeck(); };
     list.appendChild(b);
   });
-  $("cg-deck-count").textContent=cgDeckSel.length+" / 8";
-  $("btn-cg-deck-next").disabled=cgDeckSel.length!==8;
-  var pv=$("btn-cg-to-pvp"); if(pv) pv.disabled=cgDeckSel.length!==8;
+  document.querySelectorAll("[data-cgdecksize]").forEach(function(x){ x.classList.toggle("on",+x.getAttribute("data-cgdecksize")===cgDeckSize); });
+  $("cg-deck-count").textContent=cgDeckSel.length+" / "+cgDeckSize;
+  $("btn-cg-deck-next").disabled=cgDeckSel.length!==cgDeckSize;
+  var pv=$("btn-cg-to-pvp"); if(pv) pv.disabled=cgDeckSel.length!==cgDeckSize;
 }
-function openCastleDeck(){ cgDeckSel=cgLoadDeck(); cgRenderDeck(); cgShow("view-castle-deck"); }
+function openCastleDeck(){ cgDeckSel=cgLoadDeck(); cgDeckSize=cgDeckSel.length; cgRenderDeck(); cgShow("view-castle-deck"); }
 
 /* ---------- 対戦状態 ---------- */
 var G=null;
@@ -7150,7 +7162,7 @@ function cgStartMatch(mode,participants){
   G.raf=requestAnimationFrame(loop);
 }
 function startCastleBattle(){
-  if(cgDeckSel.length!==8) cgDeckSel=cgLoadDeck();
+  if(cgDeckSel.length!==cgDeckSize) cgDeckSel=cgLoadDeck();
   var diff=CG_DIFFS[cgDiffKey];
   cgStartMatch("cpu",[{id:"host",name:"あなた",deck:cgDeckSel.slice(),team:"P",secretCpu:cgSecretCodeMatches()}]);
   cgLog("対戦開始！ "+cgTeamSize+"対"+cgTeamSize+"・難易度："+diff.name);
@@ -9300,10 +9312,10 @@ function cgHostHello(conn,m){
     cgNet.drawn=false; cgNet.drawList=null;
     var pCount=cgNet.participants.filter(function(x){return x.team==="P";}).length;
     var cCount=cgNet.participants.filter(function(x){return x.team==="C";}).length;
-    pt={id:id,name:name,team:cCount<=pCount?"C":"P",deck:(m.deck||[]).slice(),secretCpu:!!m.secretCpu,connected:true};
+    pt={id:id,name:name,team:cCount<=pCount?"C":"P",deck:cgValidDeck(m.deck)?m.deck.slice():cgRandomDeck(),secretCpu:!!m.secretCpu,connected:true};
     cgNet.participants.push(pt);
   } else {
-    pt.connected=true; pt.deck=(m.deck||pt.deck||[]).slice(); pt.secretCpu=!!m.secretCpu;
+    pt.connected=true; pt.deck=cgValidDeck(m.deck)?m.deck.slice():(cgValidDeck(pt.deck)?pt.deck.slice():cgRandomDeck()); pt.secretCpu=!!m.secretCpu;
   }
   cgNet.conns[id]=conn; cgNet.connected=true;
   cgNet.guestDeck=pt.deck; cgNet.guestName=name;
@@ -9324,7 +9336,7 @@ function cgHostHello(conn,m){
 function cgHostOnMsg(m,participantId){
   if(m.k==="cg-deck"){
     var dpt=cgNet.participants.filter(function(x){return x.id===participantId;})[0];
-    if(dpt&&Array.isArray(m.deck)&&m.deck.length===8){ dpt.deck=m.deck.slice(); cgRenderPvpDecks(); cgBroadcastLobby(); }
+    if(dpt&&cgValidDeck(m.deck)){ dpt.deck=m.deck.slice(); cgRenderPvpDecks(); cgBroadcastLobby(); }
     return;
   }
   if(m.k==="cg-deploy"){
@@ -9466,7 +9478,7 @@ function cgJoinRoom(){
   cgNet.peer.on("error",function(err){ cgPvpStatus(err.type==="peer-unavailable"?"そのコードのルームが見つかりませんでした。":"接続エラー（"+err.type+"）"); });
 }
 /* ---------- 画面遷移・配線 ---------- */
-function cgSaveDeck(){ lsSet(CG_LS,JSON.stringify(cgDeckSel),"キャッスルガーディングのデッキ"); if(!cgNet.isHost&&cgNet.connected&&cgDeckSel.length===8) cgSend({k:"cg-deck",deck:cgDeckSel.slice()}); }
+function cgSaveDeck(){ lsSet(CG_LS,JSON.stringify(cgDeckSel),"キャッスルガーディングのデッキ"); if(!cgNet.isHost&&cgNet.connected&&cgDeckSel.length>=4&&cgDeckSel.length<=8) cgSend({k:"cg-deck",deck:cgDeckSel.slice()}); }
 function cgStopBattle(){
   if(G){ G.over=true; if(G.raf) cancelAnimationFrame(G.raf); }
   if(cgGuest.raf) cancelAnimationFrame(cgGuest.raf);
@@ -9477,6 +9489,12 @@ $("btn-cg-deck-back").onclick=function(){ cgShow("view-home"); };
 $("btn-cg-deck-next").onclick=function(){ cgSaveDeck(); cgShow("view-castle-diff"); };
 $("btn-cg-to-pvp").onclick=function(){ cgSaveDeck(); if(cgNet.isHost){ cgNet.participants.forEach(function(pt){ if(pt.id==="host") pt.deck=cgDeckSel.slice(); }); cgRenderPvpDecks(); cgBroadcastLobby(); } cgShow("view-castle-pvp"); };
 $("btn-cg-diff-back").onclick=function(){ cgShow("view-castle-deck"); };
+document.querySelectorAll("[data-cgdecksize]").forEach(function(b){
+  b.onclick=function(){
+    cgDeckSize=+b.getAttribute("data-cgdecksize");
+    cgRenderDeck();
+  };
+});
 document.querySelectorAll("[data-cgsize]").forEach(function(b){
   b.onclick=function(){
     cgTeamSize=+b.getAttribute("data-cgsize");
@@ -9632,7 +9650,7 @@ var KO_LEGEND_KEYS=KO_CHAR_KEYS.slice(); // Minagawa・Ryo-kun・SK・Tana・Mar
 var KO_ULT_AIM={
   takahiro:{range:1350,width:2000},
   koiku:{range:1200,width:1000},
-  dragon1:{range:1312.5,width:1000}, // 実効射程1312.5×80%＝1050
+  dragon1:{range:1312.5,width:1000}, // 突進先指定0〜1050（実効1312.5×80%＝1050）
   takahashi:{range:250,width:400}, // 実効射程250×80%＝半径200以内のテレポート
   cota:{range:1050,width:1000}, // ポイント型：エイムした場所へ蝶ダッシュ（射程1050・実効1050×80%＝840）
   sohara:{range:1250,width:500}, // ポイント型：半径1000以内（実効1250×80%）の場所を指定
