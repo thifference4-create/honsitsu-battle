@@ -1512,6 +1512,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月27日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahashi CPU：ウルトで敵の真ん中へ跳び込まなくなりました</strong>：ノックアウト系takahashiのCPUが、ステージを上げるウルトを使う時、敵が近くに1人でもいたら後ろへ跳んで距離を取りながらステージを上げるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：ガジェットを早めに使うようになりました</strong>：ノックアウト系takahiroのCPUが、HPが減ってきたら早めにガジェット（シールド＋状態異常解除＋SPDアップ）を使って撃ち合いを続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu CPU：味方から離れすぎず連携するようになりました</strong>：ノックアウト系ayumuのCPUが、味方から離れすぎずに連携して戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii CPU：草むらを活かして狙撃するようになりました</strong>：ノックアウト系koshiiのCPUが、草むらに身を隠しながら遠距離から狙撃するようになりました。キャラの数値バランスは変わりません。</li>
@@ -14846,7 +14847,7 @@ function cpuDecideSpecials(u,c,target,s){
         if((e&&d<1150)||!e||danger>0){
           if(hyperReady&&stage<=3&&e&&d<1050) p.hyper=true;        // ハイチャでステージ+3
           p.ult=true;
-          if(hp<0.38||danger>=2){                                  // 危ない時は後ろへ跳ぶ
+          if(hp<0.38||danger>=1){                                  // 敵が1人でも近く(330以内)にいたら後ろへ跳んでステージを上げる
             var sp=spawnPos(u.team,u.slot,KO.size);
             p.aim=Math.atan2(sp.y-u.y,sp.x-u.x); p.aimDist=200;
           } else aimAtTarget(200);
