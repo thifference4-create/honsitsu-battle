@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>koiku CPU：沈黙ウルトを早めに使うようになりました</strong>：ノックアウト系koikuのCPUが、沈黙ウルトを敵が少し遠い段階（距離1060未満）から早めに使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>higashisu CPU：ガジェットを温存せず常時使い、ハイチャーも早めに使うようになりました</strong>：ノックアウト系higashisuのCPUが、ATK2倍・壁貫通追跡のガジェットを、敵が1150以内で弾がある時は条件を待たず常時使うようになりました。あわせてハイチャーも、敵が1200以内なら距離を待たずに使うようになりました。キャラの数値バランスは変わりません。</li>
       </ul>
       <p class="update-date">2026年12月27日</p>
@@ -14882,10 +14883,10 @@ function cpuDecideSpecials(u,c,target,s){
       p.gadget=true; if(e) p.aim=Math.atan2(e.y-u.y,e.x-u.x);      // 敵を向いて後ろへ跳ぶ
     }
   } else if(u.key==="koiku"){
-    if(ultReady&&e&&d<940){
+    if(ultReady&&e&&d<1060){ // 沈黙ウルトは敵が少し遠い段階から早めに使う
       var valuable=e.ult>=KO_CFG.ultMax*0.8||KO.t<e.hyperUntil||KO.t<e.yamatoUntil
         ||((e.key==="dragon1"||e.key==="takahiro")&&d<720)||e.ammo>=2;
-      if(valuable||d<900||lgKill){
+      if(valuable||d<1020||lgKill){
         if(hyperReady) p.hyper=true;                               // ハイチャ沈黙は拘束付き
         p.ult=true; aimAtTarget(960);
       }
