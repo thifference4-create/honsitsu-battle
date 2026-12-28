@@ -1376,7 +1376,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <p class="small">試合時間は1ラウンド2分です。開始から30秒経過したところで、マップの外側から毒ガス（緑色の霧）が内側に向かって侵食し始めます。安全地帯はマップの縦横に比例して縮み続け、2分ちょうどでマップ全体が毒ガスに侵食されます（安全地帯は中心で閉じます）。毒ガスの中にいるキャラ（彼女・兵隊も含む）は毎秒最大HPの15%の継続ダメージを受けます。毒ガスのダメージはシールドでは防げず、受けている間は自然回復も始まりません。CPUは毒ガスを避けて安全地帯の内側へ移動します。フレンドバトルでもホスト権威で毒ガスの侵食とダメージが同期されます。</p>
       <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程判定は長方形で、縦＝射程×80%、横＝射幅×5%です（エイム表示も長方形）。ただし円形状攻撃（dragon1の通常攻撃と、takahiro《大和魂モード》の通常攻撃）は扇形で、半径＝射程×15%、円周角＝射程×10%（上限180度）です。dragon1は射程1530なので半径229.5・円周角153度で、ハイチャー中は射程3倍（4590）で半径688.5・円周角180度（上限・半円）になります。takahiroの大和魂は射程1150なので半径172.5・円周角115度で、ハイチャー中の大和魂は射程2700で半径405・円周角180度（半円）になります。エイム表示も扇形で、攻撃時は範囲を横に払うエフェクトが出ます。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。画面下のゲージ欄の「次の攻撃」ゲージは、次の通常攻撃を打てるまでの時間（攻撃速度のクールダウンと、弾0の時のリロード残り）を表し、満タンで「攻撃OK」になります（cotaは円盤が戻るまでの目安です）。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
       <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiroがウルト1.7／ハイチャ2.38（《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍））、haruki・dragon1が1、koikuがウルト1.4／ハイチャ2.4、koshiiが2.5、ayumuがウルト1.5／ハイチャ2.5、Higashisuが2.55、Tanaがウルト1.7／ハイチャ3、WKが1.3。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。dragon1はさらに、2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1されます（累積ダメージで判定し、2000未満の端数は持ち越します。シールドで受けた分と毒ガスのダメージも数えます）。ハイチャーは7秒持続し、ハイチャー発動中（7秒間）はハイチャーゲージがたまりません（与ダメージ・被ダメージ・時間制・固定チャージ・ガジェットなど全ての経路で停止します。ウルトゲージは通常どおりたまります）。ガジェットは使用回数制限なしのクールタイム制です。沈黙中は、常時発動型（koshiiのウルト、harukiとK-Thaのガジェット）のみ発動でき、それ以外は通常攻撃・スキル・ハイチャーはもちろん移動もできなくなります（その場で止まります。帰還も開始できず、詠唱中なら中断します）。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの9.75%です（従来13%から-25%。自然回復のみで、他の回復効果は変わりません。通常攻撃をすると、ダメージを受けた時と同様に自然回復タイマーがリセットされて止まります）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒400回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン）や、PCのスペース／Q（押している間オートエイムで照準し、離した瞬間に通常攻撃を発射）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
-      <p class="small">takahiroのウルト突進は通常が速度700/秒で、突進中は軍艦大和に変身して受けるダメージが30%軽減されます（毒ガスは貫通で軽減対象外）。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走します。ハイチャーウルトの突進は速度1200/秒・壁貫通で、突進中は無敵です（毒ガスは貫通）。《大和魂モード》は突進が終わったあと通常ウルトで4秒、ハイチャーウルトで7秒発動し、通常攻撃は半円攻撃（射程1150で半径172.5・円周角115度、ハイチャー中は射程2700で半径405・円周角180度）の2連射で、ダメージを2回与えます。Kochiのウルトでは兵隊（盾兵・弓兵・剣兵・暗報者）が呼ばれ、ガジェットの信号機の半径300以内では敵はスキル（ウルト）を使えません。koshiiとharukiを操作する時は視野が通常の1.2倍になります。</p>
+      <p class="small">takahiroのウルト突進は通常が速度700/秒で、突進中は軍艦大和に変身して受けるダメージが30%軽減されます（毒ガスは貫通で軽減対象外）。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走します。ハイチャーウルトの突進は速度1200/秒・壁貫通で、突進中は無敵です（毒ガスは貫通）。ハイチャーは突進先で沈黙付与に成功すると、takahiro本人が同じ速度1200/秒で一番近い未沈黙の敵へ壁貫通・無敵で突進し続け、当たるたびに固定2000ダメージ＋沈黙1.5秒を与えて次の未沈黙の敵へ向かいます。移動中に沈黙が切れた敵は再び対象になるので敵の間を回り続け、未沈黙の敵がいなくなったら連鎖は終わって大和魂7秒に入ります。突進のダメージ（通常・ハイチャー・連鎖のいずれでも）で敵を倒すと、ウルトゲージが再度満タンまでチャージされます。《大和魂モード》は突進が終わったあと（ハイチャーは連鎖終了後）通常ウルトで4秒、ハイチャーウルトで7秒発動し、通常攻撃は半円攻撃（射程1150で半径172.5・円周角115度、ハイチャー中は射程2700で半径405・円周角180度）の2連射で、ダメージを2回与えます。Kochiのウルトでは兵隊（盾兵・弓兵・剣兵・暗報者）が呼ばれ、ガジェットの信号機の半径300以内では敵はスキル（ウルト）を使えません。koshiiとharukiを操作する時は視野が通常の1.2倍になります。</p>
       <p class="small">新キャラのチャージはキャラごとに違います。takahashiは1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージが+1されます（ウルトはステージ上昇＋半径200以内のエイム位置へテレポート）。koshiiは射程1380（実効1104、ハイチャー中は射程5倍の6900・実効5520＋攻撃速度2倍の2400）・弾速1150・チャージ率1.25で、弾は壁で反射して射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）になります。koshiiのCPUは鏡像法で1〜3回反射の角度を計算し、敵の移動先読み・反射ごとの射程延長とダメージ上昇・倒しきれるかどうかまで採点して、壁の向こうや角の敵を反射で狙います。ayumuはチャージ率がウルト1.5・ハイチャ2.5で、さらに2秒ごとにウルト・ハイチャー両ゲージが+1チャージされます。K-Thaは与ダメージではチャージせず、ウルトは5秒・ハイチャーは20秒で時間経過により満タンになります（通常攻撃は敵を貫通し、味方に当たるとモードに応じた効果。ウルトでカラオケ⇔集中を切り替え、現在のモードは画面に表示されます）。「常時発動型」（harukiのガジェット、koshiiのウルト、K-Thaのガジェット）は沈黙・拘束中でも発動できますが、それ以外の通常攻撃・スキル・ハイチャーと移動は沈黙中は一切できません。</p>
     </div>
   </section>
@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahiro：ハイチャウルトの沈黙連鎖が、本人の突進で敵の間を回り続けるようになりました</strong>：ノックアウト系takahiroのハイチャーウルトは、突進先で沈黙付与に成功すると、即時連鎖ではなくtakahiro本人がまったく同じ突進速度1200/秒で一番近い未沈黙の敵へ壁貫通・無敵で突進し続け、当たるたびに固定2000ダメージ＋沈黙1.5秒を与えて次の未沈黙の敵へ向かうようになりました。移動中に沈黙が切れた敵は再び対象になるので、敵の間を回り続けます（透明中の敵と固定物・兵士・ミニオン・モンスターは対象になりません）。未沈黙の敵がいなくなったら連鎖は終わり、その時点で大和魂モード7秒に入ります。あわせて、突進のダメージ（通常ウルト・ハイチャウルト・連鎖突進のいずれでも）で敵を倒すと、ウルトゲージが再度満タンまでチャージされるようになりました。</li>
         <li><strong>dragon1 CPU：敵に貼り付いて薙ぎ、味方とは離れて圧をかけるようになりました</strong>：ノックアウト系dragon1のCPUが、通常時の理想の間合いを150から100に詰めて半円攻撃を敵の至近距離で当て続け、味方との理想距離を大きめに取って別の敵へ圧をかけながら戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>okzk CPU：横移動を抑えて味方と彼女の近くで安定して戦うようになりました</strong>：ノックアウト系okzkのCPUが、横移動を小さくして味方と彼女の近くで安定して撃ち合うようになりました。キャラの数値は変わっていません。</li>
         <li><strong>takahiro：通常ATK1800・攻撃速度1050、大和魂は通常4秒／ハイチャー7秒、突進とハイチャーチャージを変更しました</strong>：ノックアウト系takahiroの通常時ATKが1600から1800、通常時攻撃速度が650から1050になりました（大和魂中1200・ハイチャー大和魂2200、ハイチャー通常時の攻撃速度+150はそのままです）。ハイチャーチャージ率は3.4の0.7倍で2.38になりました（ウルト1.7はそのまま。大和魂中の0.325倍とも重なります）。ウルト突進は通常が速度700/秒・壁バウンド・突進中は受けるダメージ30%軽減（毒ガスは貫通で軽減対象外）になり、ハイチャーウルトは速度1200/秒・壁貫通・突進中無敵（毒ガスは貫通）になりました。《大和魂モード》の継続時間は通常ウルトで4秒、ハイチャーウルトで7秒になりました。</li>
@@ -9627,7 +9628,7 @@ var KO_CFG={
 };
 var KO_CHARS={
   takahiro:{role:"アサシン",hp:7500,atk:1800,spd:1050,dfd:1000,range:1150,width:1400,reload:1.25,atkSpd:1050,bullet:2400,gadgetCd:15,charge:1.7,chargeHyper:2.38,chargeLabel:"ウルト1.7／ハイチャ2.38",
-    desc:"通常ATK1800・通常時攻撃速度1050（大和魂中1200・ハイチャー大和魂2200。ハイチャー通常時は攻撃速度+150）。射程1150／射幅1400。チャージ率はウルト1.7／ハイチャー2.38（ただし《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍）になる）。SPD1050、通常攻撃の弾速2400（弾速の上限。ハイチャー中も2400）。ウルトでエイム先へ速度700/秒で突進し、突進中は軍艦大和に変身して受けるダメージが30%軽減される（毒ガスは貫通で軽減対象外）。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走する。ハイチャーウルトの突進は速度1200/秒・壁貫通（バウンドしない）で、突進中は無敵（毒ガスは貫通）。突進先の敵に固定2000・周囲に固定1000ダメージ。突進が当たった敵には沈黙1.5秒を与える（沈黙中は移動も含めて何もできず、常時発動型のみ発動できる）。ハイチャー中のウルトは、キャッスルガーディングと同様に、沈黙付与に成功する限り一番近い沈黙でない敵キャラへ壁貫通で連鎖し、連鎖先にも固定2000ダメージ＋沈黙1.5秒を与える（距離制限なし。透明中の敵・固定物は連鎖先にならない。倒れたり無敵で沈黙が付かなかったら連鎖は止まる）。スキル（ウルト）を使うと通常攻撃のリロード（弾）が満タンにリセットされる。突進後は通常ウルトで4秒、ハイチャーウルトで7秒《大和魂モード》（実効ATK1487.5・SPD2000）になり、通常攻撃が半円攻撃（円形状攻撃：射程1150で半径＝射程×15%＝172.5、円周角＝射程×10%＝115度。即時判定で、攻撃範囲を横に払うエフェクトが出る）の2連射になる（大和魂中の通常攻撃1回のダメージは従来の70%、大和魂中はリロード速度が25%アップする）。ハイチャー中の大和魂は実効ATK1785・射程2700で半径405・円周角180度（半円、SPD2500）になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
+    desc:"通常ATK1800・通常時攻撃速度1050（大和魂中1200・ハイチャー大和魂2200。ハイチャー通常時は攻撃速度+150）。射程1150／射幅1400。チャージ率はウルト1.7／ハイチャー2.38（ただし《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍）になる）。SPD1050、通常攻撃の弾速2400（弾速の上限。ハイチャー中も2400）。ウルトでエイム先へ速度700/秒で突進し、突進中は軍艦大和に変身して受けるダメージが30%軽減される（毒ガスは貫通で軽減対象外）。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走する。ハイチャーウルトの突進は速度1200/秒・壁貫通（バウンドしない）で、突進中は無敵（毒ガスは貫通）。突進先の敵に固定2000・周囲に固定1000ダメージ。突進が当たった敵には沈黙1.5秒を与える（沈黙中は移動も含めて何もできず、常時発動型のみ発動できる）。ハイチャー中のウルトは、突進先で沈黙付与に成功すると、takahiro本人が同じ突進速度1200/秒で一番近い沈黙でない敵キャラへ壁貫通・無敵で突進し続け、当たるたびに固定2000ダメージ＋沈黙1.5秒を与えて次の未沈黙の敵へ向かう（距離制限なし。移動中に沈黙が切れた敵は再び対象になるので、敵の間を回り続ける。透明中の敵と固定物・兵士・ミニオン・モンスターは対象にならない。未沈黙の敵がいなくなったら連鎖は終わって大和魂モード7秒に入る。連鎖先で敵が倒れたり無敵で沈黙が付かなかったら連鎖は止まる）。突進のダメージ（通常・ハイチャー・連鎖のいずれでも）で敵を倒すと、ウルトゲージが再度満タンまでチャージされる。スキル（ウルト）を使うと通常攻撃のリロード（弾）が満タンにリセットされる。突進後（ハイチャーは連鎖終了後）は通常ウルトで4秒、ハイチャーウルトで7秒《大和魂モード》（実効ATK1487.5・SPD2000）になり、通常攻撃が半円攻撃（円形状攻撃：射程1150で半径＝射程×15%＝172.5、円周角＝射程×10%＝115度。即時判定で、攻撃範囲を横に払うエフェクトが出る）の2連射になる（大和魂中の通常攻撃1回のダメージは従来の70%、大和魂中はリロード速度が25%アップする）。ハイチャー中の大和魂は実効ATK1785・射程2700で半径405・円周角180度（半円、SPD2500）になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
   haruki:{role:"サポート",hp:4000,atk:1100,atkMax:2400,spd:1540,dfd:1100,range:1500,width:1100,reload:1.5,atkSpd:1150,bullet:1900,gadgetCd:14,charge:1,chargeLabel:"1",
     desc:"射程1500（実効1200）・視界1.2倍（カメラ表示範囲とレジェンド・ノックリアの視界半径）。SPD1540（-30%）／リロード速度1.2倍。通常攻撃で与えたダメージの50%分、半径75以内の味方（自身含む）を回復する。通常攻撃が味方に当たると、その味方に自然消耗しないシールド1500を付与する（最大1500で補充）。そのシールドがダメージを受けると、累積2000ダメージごとにharukiのウルト・ハイチャー両ゲージが+1（端数持ち越し）。エイム中ATKが1100から最大2400まで上昇し、離すと発射。開始時シールド2000（毎秒400回復）。ウルト：半径2300以内の味方を2000回復（リロード1消費）。ガジェット（14秒・常時発動型。沈黙中でも発動できる）：後ろへ450を速度600/秒でジャンプし（ジャンプ中は無敵。毒ガスは貫通）、失ったHPの60%を回復し、シールドとリロード（弾数）を全回復、デバフ解除。"},
   koiku:{role:"コントローラー",hp:5500,atk:2100,spd:1200,dfd:1000,range:1150,width:1500,reload:1.30,atkSpd:1500,bullet:1200,gadgetCd:10,pierce:true,waterWalk:true,charge:1.4,chargeHyper:2.4,chargeLabel:"ウルト1.4／ハイチャ2.4",
@@ -9716,7 +9717,7 @@ var KO_ULT_AIM={
 };
 function koUltRange(key){ return KO_ULT_AIM[key]?KO_ULT_AIM[key].range*0.8:2300; }
 var KO_ULT_DESC={
- takahiro:"ウルト：エイム先へ速度700/秒で突進（軍艦大和でダメージ30%軽減・壁バウンド。毒ガスは貫通で軽減対象外）。突進先の敵に固定2000・周囲に固定1000、沈黙1.5秒。突進後4秒《大和魂モード》（大和魂中の通常攻撃ダメージは70%、リロード速度+25%）。スキルを使うとリロード（弾）が満タンにリセットされる。ハイチャーウルトは突進速度1200/秒・壁貫通・突進中無敵（毒ガスは貫通）で大和魂は7秒、沈黙成功で一番近い沈黙でない敵キャラへ壁貫通連鎖（連鎖先も固定2000＋沈黙1.5秒）。",
+ takahiro:"ウルト：エイム先へ速度700/秒で突進（軍艦大和でダメージ30%軽減・壁バウンド。毒ガスは貫通で軽減対象外）。突進先の敵に固定2000・周囲に固定1000、沈黙1.5秒。突進後4秒《大和魂モード》（大和魂中の通常攻撃ダメージは70%、リロード速度+25%）。スキルを使うとリロード（弾）が満タンにリセットされる。ハイチャーウルトは突進速度1200/秒・壁貫通・突進中無敵（毒ガスは貫通）。沈黙成功で、takahiro本人が同じ速度1200/秒で一番近い未沈黙の敵へ突進し続け、当たるたびに固定2000＋沈黙1.5秒を与えて次へ向かう（沈黙が切れた敵は再び対象になり回り続ける。未沈黙の敵がいなくなったら終了して大和魂7秒）。突進ダメージで敵を倒すとウルトが再度満タンになる。",
  haruki:"ウルト：半径2300以内の味方を2000回復（リロード1消費）。ハイチャー中は失ったHPの30%も追加回復し、超過分はシールド。",
  koiku:"ウルト：エイム方向の敵は5秒間、通常攻撃とウルトが使えなくなる（移動・ガジェットは可）。ハイチャー中は代わりに5秒沈黙（移動も不可。常時発動型のみ発動できる）で、ウルト弾が見えている敵を追跡する（通常ウルトは直進）。どちらも4秒間で合計1000の固定ダメージ（毎秒250）も与え、状態異常として解除できる。",
  dragon1:"ウルト：エイム距離へ突進し（突進速度-25%）、半径350以内の敵に固定2500ダメージ＋SPD-10%（4秒）。突進後3秒間ダメージ20%軽減（白い膜）。ハイチャー中は発動時に半径500の敵を沈黙。",
@@ -9765,7 +9766,7 @@ function koUltDesc(k){ return KO_ULT_DESC[k]||(KO_CHARS[k]&&KO_CHARS[k].ultDesc)
 function koGadgetDesc(k){ return KO_GADGET_DESC[k]||(KO_CHARS[k]&&KO_CHARS[k].gadgetDesc)||""; }
 /* 試合開始前ブリーフィング用：ウルトとガジェットとHPだけをめっちゃ簡単に（各キャラ1〜2行） */
 var KO_BRIEF_SHORT={
-  takahiro:{ult:"軍艦大和で突進（通常は速度700・30%軽減・壁バウンド→大和魂4秒／ハイチャーは速度1200・壁貫通・無敵→大和魂7秒、沈黙が壁貫通で連鎖）で半円2連射",gadget:"シールド1200＋状態異常解除＋SPD+10%"},
+  takahiro:{ult:"軍艦大和で突進（通常は速度700・30%軽減・壁バウンド→大和魂4秒／ハイチャーは速度1200・壁貫通・無敵で、沈黙成功後は本人が同じ速度で未沈黙の敵へ突進し続けて回り、終わったら大和魂7秒。突進で倒すとウルト再チャージ）で半円2連射",gadget:"シールド1200＋状態異常解除＋SPD+10%"},
   haruki:{ult:"射程1500（実効1200）・ATK1100から最大2400・視界1.2倍。半径2300の味方を2000回復。通常攻撃が味方に当たるとシールド1500付与（自然消耗なし、そのシールドが2000ダメージ受けるごとに両ゲージ+1）",gadget:"後ろへジャンプ（速度600・無敵）して失ったHPの60%回復＋シールド・リロード全回復"},
   koiku:{ult:"敵は5秒間、通常攻撃とウルトが使えない（ハイチャーは沈黙＋ウルト弾が敵を追跡）",gadget:"両ゲージ+4、SPD・弾速・攻撃速度・リロード速度+15%（4秒）"},
   dragon1:{ult:"突進して半径350に固定2500、後3秒ダメージ20%軽減",gadget:"半径500の敵を鈍足（残りHPで10〜70%）"},
@@ -11612,7 +11613,9 @@ function tryFire(u,input){
 function startDash(u,tx,ty,speed,kind,wallPierce,opts){
   var d=dist(u.x,u.y,tx,ty);
   u.dash={tx:tx,ty:ty,speed:Math.max(1,speed),kind:kind,wallPierce:!!wallPierce,hitIds:{},flower:!!(opts&&opts.flower),
-    bounce:!!(opts&&opts.bounce),hyper:!!(opts&&opts.hyper),keepFacing:!!(opts&&opts.keepFacing),remain:d,dx:d>0.01?(tx-u.x)/d:Math.cos(u.facing),dy:d>0.01?(ty-u.y)/d:Math.sin(u.facing)};
+    bounce:!!(opts&&opts.bounce),hyper:!!(opts&&opts.hyper),keepFacing:!!(opts&&opts.keepFacing),
+    chain:!!(opts&&opts.chain),chainTargetId:(opts&&opts.chainTargetId)||0,chainN:(opts&&opts.chainN)||0,chainUntil:(opts&&opts.chainUntil)||0,
+    remain:d,dx:d>0.01?(tx-u.x)/d:Math.cos(u.facing),dy:d>0.01?(ty-u.y)/d:Math.sin(u.facing)};
   if(d<4){ var dsh=u.dash; u.dash=null; dashArrive(u,kind,dsh); }
 }
 /* Kochiの影の兵士の現在数（生存中） */
@@ -11686,44 +11689,84 @@ function koTakeshiUltTouch(u){
     }
   });
 }
+/* takahiro突進ダメージ：倒したらウルトゲージを再度満タンまでチャージする
+   （通常ウルト・ハイチャウルト・ハイチャ連鎖突進のいずれでも。ハイチャーゲージは対象外） */
+function takaDashDamage(u,e,amt){
+  var wasAlive=!!(e&&e.alive);
+  var dealt=applyDamage(u,e,amt,{fixed:true});
+  if(wasAlive&&e&&!e.alive){
+    u.ult=KO_CFG.ultMax;
+    addFloat(u.x,u.y-118,"ウルト再チャージ！","#ffd54f");
+    koLog(koName(u.key)+" が突進で敵を倒し、ウルトが再度満タンになった！");
+  }
+  return dealt;
+}
+/* ハイチャウルト沈黙連鎖の次の対象：一番近い未沈黙の敵の主力キャラ／彼女
+   （透明中の敵と固定物・兵士・ミニオン・モンスターは対象外。距離制限なし） */
+function takaChainTarget(u){
+  var best=null,bd=1e18;
+  enemiesOf(u).forEach(function(e){
+    if(!(koIsHero(e)||e.isGirlfriend)) return;
+    if(KO.t<e.silenceUntil||koInvisible(e)) return;
+    var d=dist(u.x,u.y,e.x,e.y);
+    if(d<bd){ bd=d; best=e; }
+  });
+  return best;
+}
+/* 連鎖終了：その時点で大和魂モード7秒に入る */
+function takaChainFinish(u,chainN){
+  if(chainN>0) koLog(koName(u.key)+" のハイチャウルト沈黙連鎖が"+chainN+"体へ回った！（壁貫通）");
+  addSweep(u.x,u.y,460,"#ffd54f",u.facing,0.45);
+  u.yamatoUntil=KO.t+7; // ハイチャーウルトの大和魂は連鎖終了後7秒
+  koLog(koName(u.key)+" が《大和魂モード》に入った！");
+  addFloat(u.x,u.y-92,"大和魂モード","#ffd54f");
+}
+/* 次の未沈黙の敵へ、最初の突進とまったく同じ速度1200/秒で本人が突進する。
+   上限（連鎖ヒット60回・総時間30秒）や対象なしなら false（呼び出し側で大和魂へ）。 */
+function takaChainStart(u,chainN,chainUntil){
+  if(chainN>=60||KO.t>chainUntil) return false;
+  var target=takaChainTarget(u);
+  if(!target) return false;
+  startDash(u,target.x,target.y,1200,"takahiro-ult",true,
+    {hyper:true,chain:true,chainTargetId:target.id,chainN:chainN,chainUntil:chainUntil});
+  return true;
+}
 function dashArrive(u,kind,dsh){
   if(kind==="takahiro-ult"){
+    if(dsh&&dsh.chain){
+      // ハイチャウルト連鎖突進の到達：対象に固定2000＋沈黙1.5秒を与え、
+      // 次の一番近い未沈黙の敵へ本人が同じ速度1200/秒で突進し続ける（以下ループ）。
+      // 移動中に沈黙が切れた敵は再び対象になる。未沈黙の敵がいなくなったら
+      // 連鎖を終えて大和魂7秒に入る。対象が倒れた／無敵で沈黙が付かなかったら連鎖は止まる。
+      var ct=unitById(dsh.chainTargetId);
+      if(ct&&ct.alive&&ct.team!==u.team){
+        takaDashDamage(u,ct,2000); // 倒したらウルト再チャージ（連鎖は止まる）
+        if(ct.alive&&!koInvincible(ct)){
+          ct.silenceUntil=Math.max(ct.silenceUntil,KO.t+1.5);
+          addFloat(ct.x,ct.y-92,"沈黙連鎖","#ce93d8");
+          if(takaChainStart(u,(dsh.chainN||0)+1,dsh.chainUntil||(KO.t+30))) return; // 次の未沈黙の敵へ突進
+        }
+      }
+      takaChainFinish(u,(dsh.chainN||0)+((ct&&ct.alive&&KO.t<ct.silenceUntil)?1:0));
+      return;
+    }
     var near=null,bd=1e18,chainFrom=null;
     enemiesOf(u).forEach(function(e){ var d=dist(u.x,u.y,e.x,e.y); if(d<bd){bd=d;near=e;} });
     enemiesOf(u).forEach(function(e){
       var d=dist(u.x,u.y,e.x,e.y);
-      if(near&&e===near&&bd<=300){ applyDamage(u,e,2000,{fixed:true});
+      if(near&&e===near&&bd<=300){ takaDashDamage(u,e,2000);
         if(e.alive&&!koInvincible(e)){ e.silenceUntil=Math.max(e.silenceUntil,KO.t+1.5); addFloat(e.x,e.y-92,"沈黙","#ce93d8"); chainFrom=e; } }
-      else if(d<=460) applyDamage(u,e,1000,{fixed:true});
+      else if(d<=460) takaDashDamage(u,e,1000);
     });
-    // ハイチャーウルト：キャッスルガーディングと同様に、沈黙付与に成功する限り
-    // 一番近い沈黙でない敵キャラへ連鎖する（距離制限なし・壁貫通。壁や草むらで遮られない。
-    // 透明中の敵は連鎖先にならない。固定物・兵士・ミニオン・モンスターは対象外）。
-    // 連鎖先には固定2000ダメージ＋沈黙1.5秒。倒れたり無敵で沈黙が付かなかったら連鎖は止まる。
-    if(dsh&&dsh.hyper&&chainFrom){
-      var node=chainFrom,chainN=0,guard=0;
-      while(node&&guard++<24){
-        var best=null,bd2=1e18;
-        enemiesOf(u).forEach(function(e){
-          if(!(koIsHero(e)||e.isGirlfriend)) return;
-          if(KO.t<e.silenceUntil||koInvisible(e)) return;
-          var d=dist(node.x,node.y,e.x,e.y);
-          if(d<bd2){ bd2=d; best=e; }
-        });
-        if(!best) break;
-        KO.effects.push({kind:"teleport-line",x:node.x,y:node.y,x2:best.x,y2:best.y,team:u.team,born:KO.t,until:KO.t+0.45,r:0,color:"#ce93d8",angle:0,arc:0});
-        if(KO.effects.length>24) KO.effects.shift();
-        applyDamage(u,best,2000,{fixed:true});
-        if(best.alive&&!koInvincible(best)){
-          best.silenceUntil=Math.max(best.silenceUntil,KO.t+1.5);
-          addFloat(best.x,best.y-92,"沈黙連鎖","#ce93d8");
-          chainN++; node=best;
-        } else break;
-      }
-      if(chainN>0) koLog(koName(u.key)+" のハイチャウルト沈黙が"+chainN+"体へ連鎖した！（壁貫通）");
-    }
+    // ハイチャーウルト：突進先で沈黙付与に成功したら、即時連鎖ではなく
+    // takahiro本人がまったく同じ突進速度1200/秒で一番近い未沈黙の敵キャラへ
+    // 壁貫通・無敵で突進し続け、当たるたびに固定2000＋沈黙1.5秒を与えて次へ向かう。
+    // 移動中に沈黙が切れた敵は再び対象になるので敵の間を回り続ける（距離制限なし。
+    // 透明中の敵と固定物・兵士・ミニオン・モンスターは対象外）。
+    // 未沈黙の敵がいなくなったら連鎖を終えて大和魂7秒に入る。
+    if(dsh&&dsh.hyper&&chainFrom&&takaChainStart(u,0,KO.t+30)) return; // 連鎖突進へ（大和魂にはまだ入らない）
     addSweep(u.x,u.y,460,"#ffd54f",u.facing,0.45);
-    u.yamatoUntil=KO.t+((dsh&&dsh.hyper)?7:KO_CFG.yamatoDur); // 大和魂：通常ウルト4秒・ハイチャーウルト7秒
+    u.yamatoUntil=KO.t+((dsh&&dsh.hyper)?7:KO_CFG.yamatoDur); // 大和魂：通常ウルト4秒・ハイチャーウルト7秒（ハイチャーは連鎖終了後）
     koLog(koName(u.key)+" が《大和魂モード》に入った！");
     addFloat(u.x,u.y-92,"大和魂モード","#ffd54f");
   } else if(kind==="cota-butterfly"){
@@ -16183,7 +16226,39 @@ function stepUnit(u,input,dt){
   // ノックバックなど相手に押し出される移動は従来どおり受ける。
   if(u.dash&&KO.t>=u.silenceUntil){
     var dsh=u.dash, dx=dsh.tx-u.x, dy=dsh.ty-u.y, d=Math.sqrt(dx*dx+dy*dy), step=dsh.speed*dt;
-    if(dsh.bounce||(dsh.kind==="takahiro-ult"&&dsh.hyper)){
+    if(dsh.kind==="takahiro-ult"&&dsh.chain){
+      // ハイチャウルト沈黙連鎖：対象の現在位置へ速度1200/秒で追尾突進する（壁貫通・無敵）。
+      // 対象が沈黙・透明・死亡などで無効になったら、その時点で一番近い別の未沈黙敵へ切り替え、
+      // 切り替え先がなければ連鎖を終えて大和魂7秒に入る。
+      if(KO.t>(dsh.chainUntil||0)){ u.dash=null; takaChainFinish(u,dsh.chainN||0); }
+      else {
+        var ctgt=unitById(dsh.chainTargetId);
+        var ctValid=ctgt&&ctgt.alive&&ctgt.team!==u.team&&(koIsHero(ctgt)||ctgt.isGirlfriend)
+          &&KO.t>=ctgt.silenceUntil&&!koInvisible(ctgt);
+        if(!ctValid){
+          ctgt=takaChainTarget(u);
+          if(!ctgt){ u.dash=null; takaChainFinish(u,dsh.chainN||0); }
+          else { dsh.chainTargetId=ctgt.id; ctValid=true; }
+        }
+        if(ctValid&&u.dash===dsh){
+          dsh.tx=ctgt.x; dsh.ty=ctgt.y;
+          var remainStepC=step, movedC=0, arrivedC=dist(u.x,u.y,ctgt.x,ctgt.y)<=u.r+ctgt.r*0.9;
+          while(!arrivedC&&movedC<remainStepC){
+            var subC=Math.min(remainStepC-movedC,14);
+            var cdx=ctgt.x-u.x, cdy=ctgt.y-u.y, cd=Math.sqrt(cdx*cdx+cdy*cdy);
+            if(cd<0.01){ arrivedC=true; break; }
+            u.x=clamp(u.x+cdx/cd*subC,40,KO_CFG.mapW-40);
+            u.y=clamp(u.y+cdy/cd*subC,40,KO_CFG.mapH-40);
+            u.facing=Math.atan2(cdy,cdx);
+            dsh.dx=cdx/cd; dsh.dy=cdy/cd;
+            movedC+=subC;
+            if(dist(u.x,u.y,ctgt.x,ctgt.y)<=u.r+ctgt.r*0.9) arrivedC=true;
+          }
+          if(arrivedC&&u.dash===dsh){ u.dash=null; dashArrive(u,dsh.kind,dsh); }
+        }
+      }
+    }
+    else if(dsh.bounce||(dsh.kind==="takahiro-ult"&&dsh.hyper)){
       // takahiro突進：通常は壁でバウンドし、ハイチャーは壁を貫通する（壁判定を無効化）。
       // どちらも敵にぶつかる時以外はエイムした距離を完走する
       var remainStep=Math.min(step,dsh.remain), moved=0, hitEnemy=false;
@@ -20388,7 +20463,7 @@ function koUnitSnap(u){
     yamatoUntil:u.yamatoUntil,revealedUntil:u.revealedUntil,stage:u.stage,mode:u.mode,
     awakenUntil:u.awakenUntil,phaseUntil:u.phaseUntil,slowUntil:u.slowUntil,skillLockUntil:u.skillLockUntil||0,
     butterfly:!!u.butterfly,ultCharges:u.ultCharges||0,flowerPending:!!u.flowerPending,
-    charmUntil:u.charmUntil||0,isGirlfriend:!!u.isGirlfriend,isSoldier:!!u.isSoldier,ownerId:u.ownerId||0,invisUntil:u.invisUntil||0,dashKind:u.dash?u.dash.kind:null,dashHyper:!!(u.dash&&u.dash.hyper),
+    charmUntil:u.charmUntil||0,isGirlfriend:!!u.isGirlfriend,isSoldier:!!u.isSoldier,ownerId:u.ownerId||0,invisUntil:u.invisUntil||0,dashKind:u.dash?u.dash.kind:null,dashHyper:!!(u.dash&&u.dash.hyper),dashChain:!!(u.dash&&u.dash.chain),dashChainTargetId:(u.dash&&u.dash.chainTargetId)||0,
     mineVulnUntil:u.mineVulnUntil||0,kthaGadgetUntil:u.kthaGadgetUntil||0,
     level:u.level||1,cubes:u.cubes||0,rubies:u.rubies||0,bassistUntil:u.bassistUntil||0,higaAuraUntil:u.higaAuraUntil||0,
     attachId:u.attachId||0,attachUntil:u.attachUntil||0,skAttachedBy:u.skAttachedBy||0,carriedBy:u.carriedBy||0,
