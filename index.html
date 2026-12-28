@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>Takeshi CPU：ハイチャーを早めに使い、壁の陰を活かすようになりました</strong>：ノックアウト系TakeshiのCPUが、敵が820以内にいる時に単体ハイチャーを使って2連射を回すようになり、壁の陰を活かして立ち回るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio CPU：ガジェット離脱を早め、横移動を抑えるようになりました</strong>：ノックアウト系MioのCPUが、HP75%未満で敵が900以内にいる時に飛んで離脱してシールドを得るようになり、横移動を抑えて半円攻撃を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：薄い膜シールドは敵弾が向かってくる時だけ展開するようになりました</strong>：ノックアウト系takahashiのCPUが、ガジェットの薄い膜シールドを、敵が近いというだけで展開せず、敵弾が自分へ向かって近づいている時だけ展開するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：大和魂中は半円の端近くで薙ぐようになりました</strong>：ノックアウト系takahiroのCPUが、《大和魂モード》中の理想の間合いを150から200に広げ、半円攻撃（半径172.5）の端近くで薙いで、貼り付きすぎて被弾しないようになりました。キャラの数値バランスは変わりません。</li>
@@ -12391,7 +12392,7 @@ var KO_CPU_PROFILE={
   tana:    {desired:940,retreat:0.42,bush:210,ally:175,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：味方位置に引っ張られすぎず、遠距離・草むらから撃ち続ける（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:85,ally:550,strafe:80,aimErr:0.010,lead:0.9,cover:80}, // 横移動を抑えて感電ポイントと電磁場を当て続ける（コントローラー：中距離）
   wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:180,aimErr:0.014,lead:0.7,cover:80}, // アサシン：草むらと透明で近づいて9弾を浴びせる
-  takeshi: {desired:760,retreat:0.32,bush:70,ally:0,strafe:120,aimErr:0.004,lead:0.5,cover:70}, // 先読みを抑えて素直に狙い、金色の弾を当て続ける（アタッカー：実効射程840の少し内側）
+  takeshi: {desired:760,retreat:0.32,bush:70,ally:0,strafe:120,aimErr:0.004,lead:0.5,cover:140}, // 先読みを抑えて素直に狙い、金色の弾を当て続ける（アタッカー：実効射程840の少し内側）
   mio:     {desired:300,retreat:0.34,bush:110,ally:0,strafe:90,aimErr:0.010,lead:0,cover:110}, // アサシン：壁の陰を活かして近づき、半円半径375の至近距離で薙ぐ
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
@@ -15149,7 +15150,7 @@ function cpuDecideSpecials(u,c,target,s){
           p.aim=tkBestAng; } // 見えている敵の中で直線上に最も多く巻き込める向きへ《赤点》を撃つ
       }
     }
-    if(hyperReady&&!p.hyper&&e&&d<620&&u.ammo>=1) p.hyper=true; // 2連射で固定チャージを稼ぐ（敵がかなり近い時まで温存）
+    if(hyperReady&&!p.hyper&&e&&d<820&&u.ammo>=1) p.hyper=true; // 2連射で固定チャージを稼ぐ（敵が820以内なら早めにハイチャーして2連射を回す）
     if(gadgetReady){ // 相手koshii＋maruの壁破壊判断：ガジェット＋次の通常攻撃でkoshii近くの壁を壊す
       var wbK=cpuWallBreakPlan(u,840);
       if(wbK){ p.gadget=true; p.aim=Math.atan2(wbK.y-u.y,wbK.x-u.x); p.aimDist=wbK.d; c.wallBreakAim={x:wbK.x,y:wbK.y,at:KO.t}; }
