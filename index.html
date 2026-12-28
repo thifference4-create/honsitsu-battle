@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>cota CPU：横移動を大きくして弾をかわすようになりました</strong>：ノックアウト系cotaのCPUが、横移動を大きくして敵の弾をかわしながら円盤の先端当てを狙うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Takeshi CPU：ハイチャーを早めに使い、壁の陰を活かすようになりました</strong>：ノックアウト系TakeshiのCPUが、敵が820以内にいる時に単体ハイチャーを使って2連射を回すようになり、壁の陰を活かして立ち回るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Mio CPU：ガジェット離脱を早め、横移動を抑えるようになりました</strong>：ノックアウト系MioのCPUが、HP75%未満で敵が900以内にいる時に飛んで離脱してシールドを得るようになり、横移動を抑えて半円攻撃を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：薄い膜シールドは敵弾が向かってくる時だけ展開するようになりました</strong>：ノックアウト系takahashiのCPUが、ガジェットの薄い膜シールドを、敵が近いというだけで展開せず、敵弾が自分へ向かって近づいている時だけ展開するようになりました。キャラの数値バランスは変わりません。</li>
@@ -12376,7 +12377,7 @@ var KO_CPU_PROFILE={
   koshii:  {desired:850,retreat:0.56,bush:160,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90}, // 草むらを活かして身を隠しながら遠距離から狙撃する
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:700,strafe:440,aimErr:0.008,lead:0.98,cover:90}, // 味方から離れすぎず連携して戦う
   ktha:    {desired:460,retreat:0.32,bush:70,ally:300,strafe:150,aimErr:0.008,lead:0.65,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）。引き際を少し遅らせて支援を続ける
-  cota:    {desired:480,retreat:0.32,bush:180,ally:0,strafe:265,aimErr:0.012,lead:0.95,cover:95}, // 草むらを活かして身を隠しながら円盤の先端当てを狙う
+  cota:    {desired:480,retreat:0.32,bush:180,ally:0,strafe:380,aimErr:0.012,lead:0.95,cover:95}, // 草むらを活かして身を隠しながら、横移動を大きくして弾をかわしつつ円盤の先端当てを狙う
   okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:160,aimErr:0.010,lead:0.95,cover:85}, // 味方から離れすぎず、横移動を抑えて撃ち合う
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
   kochi:   {desired:620,retreat:0.32,bush:160,ally:0,strafe:220,aimErr:0.007,lead:0.95,cover:20}, // 草むらを活かして身を隠しながら兵隊と連携して戦う
