@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月29日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahiro CPU：横移動を大きくして弾をかわしながら撃ち合う判断に変更</strong>：takahiroのCPUは、横移動の大きさ（strafe）を150から230に上げ、敵の弾をかわしながら味方と連携して撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>higashisu CPU：横移動を抑えて遠距離から撃ち続ける判断に変更</strong>：higashisuのCPUは、横移動の大きさ（strafe）を280から220に抑え、大きく振れずに遠距離から撃ち続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sohara CPU：至近距離で正確に当てて制圧する判断に変更</strong>：soharaのCPUは、通常攻撃の狙いの誤差（aimErr）を0.010から0.004に下げ、張り付いた敵へ正確に当てて制圧し続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ktha CPU：敵の動きを先読みして支援射撃を当てる判断に変更</strong>：kthaのCPUは、通常攻撃の先読み係数（lead）を0.65から0.80に上げ、移動する敵の先へ狙って支援射撃を当てるようになりました。キャラの数値バランスは変わりません。</li>
@@ -12598,7 +12599,7 @@ function tryHyper(u){
 var KO_CPU_PROFILE={
   // desired: 基本の間合い / retreat: 引き際のHP割合 / bush: 草むら好み / ally: 味方との理想距離(0=自由)
   // strafe: 横移動の大きさ / aimErr: エイム誤差(rad) / lead: 先読みの強さ / cover: 壁の陰の好み
-  takahiro:{desired:820,retreat:0.30,bush:30,ally:550,strafe:150,aimErr:0.006,lead:0.85,cover:60}, // 味方から離れすぎず、連携して撃ち合う
+  takahiro:{desired:820,retreat:0.30,bush:30,ally:550,strafe:230,aimErr:0.006,lead:0.85,cover:60}, // 横移動を大きくして弾をかわしながら、味方から離れすぎず連携して撃ち合う
   haruki:  {desired:800,retreat:0.20,bush:90,ally:1100,strafe:140,aimErr:0.011,lead:0.95,cover:130}, // 横移動を抑えて味方の近くで安定して回復・射撃する
   koiku:   {desired:800,retreat:0.36,bush:80,ally:450,strafe:200,aimErr:0.010,lead:0.85,cover:170}, // 味方の近くで連携し、壁の陰を活かして敵の弾を避けながら撃ち合う（射程1150・実効920）
   dragon1: {desired:150,retreat:0.16,bush:120,ally:1200,strafe:320,aimErr:0.010,lead:0,cover:30}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる。味方とは離れて別の敵へ圧をかける
