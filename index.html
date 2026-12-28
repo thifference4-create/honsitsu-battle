@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月29日（最新）</p>
       <ul class="update-list">
+        <li><strong>ktha CPU：敵の動きを先読みして支援射撃を当てる判断に変更</strong>：kthaのCPUは、通常攻撃の先読み係数（lead）を0.65から0.80に上げ、移動する敵の先へ狙って支援射撃を当てるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：味方の近くで連携し、草むらと壁の陰を活かす判断に変更</strong>：takahashiのCPUは、味方との連携距離（ally）を0から450に、草むらへの寄り（bush）を140から240に、壁の陰の利用（cover）を80から170に変更しました。単独で前に出ず、味方と一緒に戦って生き残る判断です。キャラの数値バランスは変わりません。</li>
         <li><strong>cota CPU：間合いを広げて円盤の先端当てを狙う判断に変更</strong>：cotaのCPUは、通常パターン（orbit）の理想間合いを430から540に広げ、草むらへの寄り（bush）を180から90に抑えるようになりました。円盤の先端で当てるほどダメージが高い仕様に合わせ、先端が届く距離から投げる判断です。キャラの数値バランスは変わりません。</li>
       </ul>
@@ -12602,7 +12603,7 @@ var KO_CPU_PROFILE={
   takahashi:{desired:580,retreat:0.30,bush:240,ally:450,strafe:210,aimErr:0.024,lead:0.9,cover:170}, // 味方の近くで連携し、草むらと壁の陰を活かして生き残る
   koshii:  {desired:850,retreat:0.56,bush:160,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90}, // 草むらを活かして身を隠しながら遠距離から狙撃する
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:700,strafe:440,aimErr:0.008,lead:0.98,cover:90}, // 味方から離れすぎず連携して戦う
-  ktha:    {desired:460,retreat:0.32,bush:150,ally:300,strafe:150,aimErr:0.004,lead:0.65,cover:95}, // サポート：草むらを活かして身を隠しながら、正確な支援射撃で味方を支える（実効射程480）
+  ktha:    {desired:460,retreat:0.32,bush:150,ally:300,strafe:150,aimErr:0.004,lead:0.80,cover:95}, // サポート：草むらを活かして身を隠しながら、敵の動きを先読みして正確に支援射撃で味方を支える（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:90,ally:0,strafe:380,aimErr:0.012,lead:0.95,cover:95}, // 草むらに寄りすぎず、横移動を大きくして弾をかわしつつ円盤の先端当てを狙う
   okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:110,aimErr:0.010,lead:0.95,cover:85}, // 横移動をさらに抑えて味方と彼女の近くで安定して撃ち合う
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
