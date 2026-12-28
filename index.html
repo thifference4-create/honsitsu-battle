@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>dragon1 CPU：敵に貼り付いて薙ぎ、味方とは離れて圧をかけるようになりました</strong>：ノックアウト系dragon1のCPUが、通常時の理想の間合いを150から100に詰めて半円攻撃を敵の至近距離で当て続け、味方との理想距離を大きめに取って別の敵へ圧をかけながら戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>okzk CPU：横移動を抑えて味方と彼女の近くで安定して戦うようになりました</strong>：ノックアウト系okzkのCPUが、横移動を小さくして味方と彼女の近くで安定して撃ち合うようになりました。キャラの数値は変わっていません。</li>
         <li><strong>takahiro：通常ATK1800・攻撃速度1050、大和魂は通常4秒／ハイチャー7秒、突進とハイチャーチャージを変更しました</strong>：ノックアウト系takahiroの通常時ATKが1600から1800、通常時攻撃速度が650から1050になりました（大和魂中1200・ハイチャー大和魂2200、ハイチャー通常時の攻撃速度+150はそのままです）。ハイチャーチャージ率は3.4の0.7倍で2.38になりました（ウルト1.7はそのまま。大和魂中の0.325倍とも重なります）。ウルト突進は通常が速度700/秒・壁バウンド・突進中は受けるダメージ30%軽減（毒ガスは貫通で軽減対象外）になり、ハイチャーウルトは速度1200/秒・壁貫通・突進中無敵（毒ガスは貫通）になりました。《大和魂モード》の継続時間は通常ウルトで4秒、ハイチャーウルトで7秒になりました。</li>
         <li><strong>PCキー操作：押している間エイム、離して発動に統一しました</strong>：PC操作では、スペースキーとQキーは押している間オートエイムで照準し（harukiの溜めATKも進みます）、離した瞬間に通常攻撃を発射するようになりました。Qは従来のオートエイムウルトからオートエイム通常攻撃に変更です。E（ガジェット）とR（ウルト）は従来どおり長押しエイムから離して発動（R単体離しはオートエイムウルト、R＋左クリックはマウス方向）で、F（ハイチャー）は押した瞬間ではなく離した瞬間に発動するようになりました。WASD移動・クリック通常攻撃・右クリックウルト・スマホ操作は変わりません。</li>
@@ -12404,7 +12405,7 @@ var KO_CPU_PROFILE={
   takahiro:{desired:820,retreat:0.30,bush:30,ally:550,strafe:150,aimErr:0.006,lead:0.85,cover:60}, // 味方から離れすぎず、連携して撃ち合う
   haruki:  {desired:800,retreat:0.20,bush:90,ally:1100,strafe:140,aimErr:0.011,lead:0.95,cover:130}, // 横移動を抑えて味方の近くで安定して回復・射撃する
   koiku:   {desired:800,retreat:0.36,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:170}, // 壁の陰を活かして敵の弾を避けながら撃ち合う（射程1150・実効920）
-  dragon1: {desired:150,retreat:0.16,bush:120,ally:850,strafe:320,aimErr:0.010,lead:0,cover:30}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる
+  dragon1: {desired:150,retreat:0.16,bush:120,ally:1200,strafe:320,aimErr:0.010,lead:0,cover:30}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる。味方とは離れて別の敵へ圧をかける
   takahashi:{desired:580,retreat:0.30,bush:140,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
   koshii:  {desired:850,retreat:0.56,bush:160,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90}, // 草むらを活かして身を隠しながら遠距離から狙撃する
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:700,strafe:440,aimErr:0.008,lead:0.98,cover:90}, // 味方から離れすぎず連携して戦う
@@ -14488,7 +14489,7 @@ function cpuDesiredDist(u,s,target,c){
     if(KO.t<u.yamatoUntil) want=hyper?320:200;                     // 大和魂：半円172.5の端近くで薙ぎ、貼り付きすぎて被弾しない間合い
     else if(u.ult>=KO_CFG.ultMax) want=650;                        // ウルト突進の間合いまで詰める
   }
-  if(u.key==="dragon1") want=hyper?430:150;                       // 半円270（ハイチャ810）に貼る
+  if(u.key==="dragon1") want=hyper?430:100;                       // 半円270（ハイチャ810）の至近距離に貼り付いて薙ぐ
   if(u.key==="takahashi") want=koReach(s)*0.84;                    // 実効射程の内側（0.84倍）で撃ち合い、弾を当ててステージを上げる
   if(u.key==="koshii") want=hyper?1900:860;                        // 射程1380（実効1104）／ハイチャ射程6900（実効5520）・攻撃速度2倍で遠くから狙撃
   if(u.key==="ktha"){
