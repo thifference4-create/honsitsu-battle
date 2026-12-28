@@ -1508,7 +1508,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月28日（最新）</p>
+      <p class="update-date">2026年12月29日（最新）</p>
+      <ul class="update-list">
+        <li><strong>cota CPU：間合いを広げて円盤の先端当てを狙う判断に変更</strong>：cotaのCPUは、通常パターン（orbit）の理想間合いを430から540に広げ、草むらへの寄り（bush）を180から90に抑えるようになりました。円盤の先端で当てるほどダメージが高い仕様に合わせ、先端が届く距離から投げる判断です。キャラの数値バランスは変わりません。</li>
+      </ul>
+      <p class="update-date">2026年12月28日</p>
       <ul class="update-list">
         <li><strong>新キャラ Fuji-kun（藤・コントローラ）がノックアウト系に追加されました</strong>：HP7400・ATK1000・SPD1300・DFD2500、アイコン-10%、水面を渡れる。半径120を2周/秒で回る泡3つ（接触で固定2000、5秒で復活）を持ち、通常攻撃では自身と泡がエイムしたポイントへ斉射します（射程1100・射幅1000・弾速1200、泡ATK1800、リロード速度×3）。ウルトはエイムした方向へ（半径1200以内のエイムで方向を決め）自身・泡が平行に2.5秒間に11回斉射（各弾60%）。ハイチャーは通常攻撃が2連射・弾速1.2倍・射幅×1.7、ウルトは壁貫通・射幅×2.5。ガジェット（CD17・常時発動型）は周囲の敵を200吹き飛ばし、後ろへジャンプ（700/秒・0.7秒・無敵）して全泡復活＋リロード+2。</li>
         <li>ktha CPU：草むらを活かして身を隠しながら正確に支援射撃する（bush 70→150、aimErr 0.008→0.004）</li>
@@ -12598,7 +12602,7 @@ var KO_CPU_PROFILE={
   koshii:  {desired:850,retreat:0.56,bush:160,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90}, // 草むらを活かして身を隠しながら遠距離から狙撃する
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:700,strafe:440,aimErr:0.008,lead:0.98,cover:90}, // 味方から離れすぎず連携して戦う
   ktha:    {desired:460,retreat:0.32,bush:150,ally:300,strafe:150,aimErr:0.004,lead:0.65,cover:95}, // サポート：草むらを活かして身を隠しながら、正確な支援射撃で味方を支える（実効射程480）
-  cota:    {desired:480,retreat:0.32,bush:180,ally:0,strafe:380,aimErr:0.012,lead:0.95,cover:95}, // 草むらを活かして身を隠しながら、横移動を大きくして弾をかわしつつ円盤の先端当てを狙う
+  cota:    {desired:480,retreat:0.32,bush:90,ally:0,strafe:380,aimErr:0.012,lead:0.95,cover:95}, // 草むらに寄りすぎず、横移動を大きくして弾をかわしつつ円盤の先端当てを狙う
   okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:110,aimErr:0.010,lead:0.95,cover:85}, // 横移動をさらに抑えて味方と彼女の近くで安定して撃ち合う
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
   kochi:   {desired:620,retreat:0.32,bush:160,ally:0,strafe:220,aimErr:0.007,lead:0.95,cover:20}, // 草むらを活かして身を隠しながら兵隊と連携して戦う
@@ -13456,7 +13460,7 @@ function cpuPatternDesired(u,s,target,c){
     var map={flower:520,"butterfly-escape":840,"butterfly-finish":360,"disc-return":500,
       "disc-out-kite":630,"hyper-burst":430,"group-disc":500,"wall-short":520,
       "water-bait":545,"bush-ambush":480,"chase-finish":420,"retreat-regen":920,
-      "poke-outrange":575,orbit:430};
+      "poke-outrange":575,orbit:540};
     want=map[c.pattern]!=null?map[c.pattern]:480;
     if(c.pattern==="anti-melee"&&e) want=Math.max(570,koReach(koStats(e))+310);
     if(KO.t<u.atkBuffUntil&&u.ammo>=1) want=Math.min(want,445); // ATK1.5倍の間に円盤を当てる
