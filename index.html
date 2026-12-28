@@ -1510,6 +1510,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li>ktha CPU：草むらを活かして身を隠しながら正確に支援射撃する（bush 70→150、aimErr 0.008→0.004）</li>
+        <li><strong>sohara CPU：横移動を抑えて正面から制圧し続けるようになりました</strong>：ノックアウト系soharaのCPUが、敵の前で大きく横に振れる動きを抑え、至近距離に貼り付いて正面から制圧し続けるようになりました（CPUの判断のみの変更で、キャラの数値は変わっていません）。</li>
         <li><strong>koiku CPU：味方の近くで連携して撃ち合うようになりました</strong>：ノックアウト系koikuのCPUが、味方から離れて単独で動くのではなく、味方の近くを意識して立ち位置を取り、連携して撃ち合うようになりました（CPUの判断のみの変更で、キャラの数値は変わっていません）。</li>
         <li><strong>takahiro：ハイチャウルトの沈黙連鎖が、本人の突進で敵の間を回り続けるようになりました</strong>：ノックアウト系takahiroのハイチャーウルトは、突進先で沈黙付与に成功すると、即時連鎖ではなくtakahiro本人がまったく同じ突進速度1200/秒で一番近い未沈黙の敵へ壁貫通・無敵で突進し続け、当たるたびに固定2000ダメージ＋沈黙1.5秒を与えて次の未沈黙の敵へ向かうようになりました。移動中に沈黙が切れた敵は再び対象になるので、敵の間を回り続けます（透明中の敵と固定物・兵士・ミニオン・モンスターは対象になりません）。未沈黙の敵がいなくなったら連鎖は終わり、その時点で大和魂モード7秒に入ります。あわせて、突進のダメージ（通常ウルト・ハイチャウルト・連鎖突進のいずれでも）で敵を倒すと、ウルトゲージが再度満タンまでチャージされるようになりました。</li>
         <li><strong>dragon1 CPU：敵に貼り付いて薙ぎ、味方とは離れて圧をかけるようになりました</strong>：ノックアウト系dragon1のCPUが、通常時の理想の間合いを150から100に詰めて半円攻撃を敵の至近距離で当て続け、味方との理想距離を大きめに取って別の敵へ圧をかけながら戦うようになりました。キャラの数値バランスは変わりません。</li>
@@ -12453,7 +12455,7 @@ var KO_CPU_PROFILE={
   takahashi:{desired:580,retreat:0.30,bush:140,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
   koshii:  {desired:850,retreat:0.56,bush:160,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90}, // 草むらを活かして身を隠しながら遠距離から狙撃する
   ayumu:   {desired:580,retreat:0.34,bush:95,ally:700,strafe:440,aimErr:0.008,lead:0.98,cover:90}, // 味方から離れすぎず連携して戦う
-  ktha:    {desired:460,retreat:0.32,bush:70,ally:300,strafe:150,aimErr:0.008,lead:0.65,cover:95}, // サポート：味方の後ろから支援射撃（実効射程480）。引き際を少し遅らせて支援を続ける
+  ktha:    {desired:460,retreat:0.32,bush:150,ally:300,strafe:150,aimErr:0.004,lead:0.65,cover:95}, // サポート：草むらを活かして身を隠しながら、正確な支援射撃で味方を支える（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:180,ally:0,strafe:380,aimErr:0.012,lead:0.95,cover:95}, // 草むらを活かして身を隠しながら、横移動を大きくして弾をかわしつつ円盤の先端当てを狙う
   okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:110,aimErr:0.010,lead:0.95,cover:85}, // 横移動をさらに抑えて味方と彼女の近くで安定して撃ち合う
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
@@ -12466,7 +12468,7 @@ var KO_CPU_PROFILE={
   minagawa:    {desired:640,retreat:0.30,bush:90,ally:550,strafe:240,aimErr:0.006,lead:0.9,cover:80}, // 味方から離れすぎず、連携して死の海の機会をうかがう
   "ryo-kun":   {desired:200,retreat:0.18,bush:60,ally:0,strafe:110,aimErr:0.012,lead:0,cover:40}, // タンク：味方位置に引っ張られず敵に張り付き、身代わりと半円225の至近距離攻撃を活かす
   sk:          {desired:540,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：敵に近づいて張り付きの機会をうかがい、味方のそばでホーミング支援
-  sohara:      {desired:165,retreat:0.40,bush:60,ally:0,strafe:110,aimErr:0.010,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付くが、HPが減ったら早めに引いて回復し、倒されずに制圧を続ける
+  sohara:      {desired:165,retreat:0.40,bush:60,ally:0,strafe:70,aimErr:0.010,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、横移動を抑えて正面から制圧し続ける。HPが減ったら早めに引いて回復し、倒されずに制圧を続ける
   tana:    {desired:940,retreat:0.42,bush:210,ally:175,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：味方位置に引っ張られすぎず、遠距離・草むらから撃ち続ける（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:85,ally:550,strafe:80,aimErr:0.010,lead:0.9,cover:80}, // 横移動を抑えて感電ポイントと電磁場を当て続ける（コントローラー：中距離）
   wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:180,aimErr:0.014,lead:0.7,cover:80}, // アサシン：草むらと透明で近づいて9弾を浴びせる
