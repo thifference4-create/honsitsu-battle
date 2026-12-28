@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月28日（最新）</p>
       <ul class="update-list">
+        <li><strong>koiku CPU：味方の近くで連携して撃ち合うようになりました</strong>：ノックアウト系koikuのCPUが、味方から離れて単独で動くのではなく、味方の近くを意識して立ち位置を取り、連携して撃ち合うようになりました（CPUの判断のみの変更で、キャラの数値は変わっていません）。</li>
         <li><strong>takahiro：ハイチャウルトの沈黙連鎖が、本人の突進で敵の間を回り続けるようになりました</strong>：ノックアウト系takahiroのハイチャーウルトは、突進先で沈黙付与に成功すると、即時連鎖ではなくtakahiro本人がまったく同じ突進速度1200/秒で一番近い未沈黙の敵へ壁貫通・無敵で突進し続け、当たるたびに固定2000ダメージ＋沈黙1.5秒を与えて次の未沈黙の敵へ向かうようになりました。移動中に沈黙が切れた敵は再び対象になるので、敵の間を回り続けます（透明中の敵と固定物・兵士・ミニオン・モンスターは対象になりません）。未沈黙の敵がいなくなったら連鎖は終わり、その時点で大和魂モード7秒に入ります。あわせて、突進のダメージ（通常ウルト・ハイチャウルト・連鎖突進のいずれでも）で敵を倒すと、ウルトゲージが再度満タンまでチャージされるようになりました。</li>
         <li><strong>dragon1 CPU：敵に貼り付いて薙ぎ、味方とは離れて圧をかけるようになりました</strong>：ノックアウト系dragon1のCPUが、通常時の理想の間合いを150から100に詰めて半円攻撃を敵の至近距離で当て続け、味方との理想距離を大きめに取って別の敵へ圧をかけながら戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>okzk CPU：横移動を抑えて味方と彼女の近くで安定して戦うようになりました</strong>：ノックアウト系okzkのCPUが、横移動を小さくして味方と彼女の近くで安定して撃ち合うようになりました。キャラの数値は変わっていません。</li>
@@ -12447,7 +12448,7 @@ var KO_CPU_PROFILE={
   // strafe: 横移動の大きさ / aimErr: エイム誤差(rad) / lead: 先読みの強さ / cover: 壁の陰の好み
   takahiro:{desired:820,retreat:0.30,bush:30,ally:550,strafe:150,aimErr:0.006,lead:0.85,cover:60}, // 味方から離れすぎず、連携して撃ち合う
   haruki:  {desired:800,retreat:0.20,bush:90,ally:1100,strafe:140,aimErr:0.011,lead:0.95,cover:130}, // 横移動を抑えて味方の近くで安定して回復・射撃する
-  koiku:   {desired:800,retreat:0.36,bush:80,ally:0,strafe:200,aimErr:0.010,lead:0.85,cover:170}, // 壁の陰を活かして敵の弾を避けながら撃ち合う（射程1150・実効920）
+  koiku:   {desired:800,retreat:0.36,bush:80,ally:450,strafe:200,aimErr:0.010,lead:0.85,cover:170}, // 味方の近くで連携し、壁の陰を活かして敵の弾を避けながら撃ち合う（射程1150・実効920）
   dragon1: {desired:150,retreat:0.16,bush:120,ally:1200,strafe:320,aimErr:0.010,lead:0,cover:30}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる。味方とは離れて別の敵へ圧をかける
   takahashi:{desired:580,retreat:0.30,bush:140,ally:0,strafe:210,aimErr:0.024,lead:0.9,cover:80},
   koshii:  {desired:850,retreat:0.56,bush:160,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90}, // 草むらを活かして身を隠しながら遠距離から狙撃する
