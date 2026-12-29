@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月29日（最新）</p>
       <ul class="update-list">
+        <li><strong>ryo-kun CPU：開けた位置で横移動を抑えて張り付く判断に変更</strong>：ryo-kunのCPUは、草むら好み（bush）を60から20に下げて開けた位置で戦うようになり、横移動（strafe）を110から60に抑えて敵に張り付き続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku CPU：開けた位置で撃ち合い、すぐには引かない判断に変更</strong>：koikuのCPUは、草むら好み（bush）を80から20、壁の陰好み（cover）を170から80に下げて開けた位置で撃ち合うようになり、引き際のHP割合（retreat）を0.36から0.24に下げてHPが減ってもすぐには引かず、味方の近くで連携するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：敵の動きを読みすぎず素直に狙う判断に変更</strong>：kochiのCPUは、通常攻撃の先読み係数（lead）を0.95から0.75に下げ、敵の動きを読みすぎず素直に狙って当てるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：壁の陰を活かして被弾を抑えながら連携する判断に変更</strong>：minagawaのCPUは、壁の陰の好み（cover）を80から150に上げ、壁の陰を活かして被弾を抑えながら味方と連携し、死の海の機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
@@ -12639,7 +12640,7 @@ var KO_CPU_PROFILE={
   kochi_spy:   {desired:110,retreat:0.25,bush:120,ally:0,strafe:200,aimErr:0.010,lead:0,  cover:40},
   higashisu:   {desired:880,retreat:0.48,bush:150,ally:0,strafe:220,aimErr:0.008,lead:0.95,cover:60}, // 横移動を抑えて遠距離から撃ち続け、HPが減ったら早めに引いて回復し、倒されずに撃ち続ける
   minagawa:    {desired:640,retreat:0.30,bush:90,ally:550,strafe:240,aimErr:0.006,lead:0.9,cover:150}, // 壁の陰を活かして被弾を抑えながら味方と連携し、死の海の機会をうかがう
-  "ryo-kun":   {desired:200,retreat:0.18,bush:60,ally:0,strafe:110,aimErr:0.012,lead:0,cover:40}, // タンク：味方位置に引っ張られず敵に張り付き、身代わりと半円225の至近距離攻撃を活かす
+  "ryo-kun":   {desired:200,retreat:0.18,bush:20,ally:0,strafe:60,aimErr:0.012,lead:0,cover:40}, // タンク：草むらに寄りすぎず開けた位置で、横移動を抑えて敵に張り付き、身代わりと半円225の至近距離攻撃を活かす
   sk:          {desired:540,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：敵に近づいて張り付きの機会をうかがい、味方のそばでホーミング支援
   sohara:      {desired:165,retreat:0.40,bush:60,ally:0,strafe:70,aimErr:0.004,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、正確に当てて正面から制圧し続ける。HPが減ったら早めに引いて回復し、倒されずに制圧を続ける
   tana:    {desired:940,retreat:0.42,bush:210,ally:175,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：味方位置に引っ張られすぎず、遠距離・草むらから撃ち続ける（草むらから撃っても姿が現れない）
