@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月30日（最新）</p>
       <ul class="update-list">
+        <li><strong>higashisu CPU：先読みを抑えて遠距離から割合ダメージを当て続ける判断に変更</strong>：higashisuのCPUは、通常攻撃の先読み係数（lead）を0.95から0.80に下げ、先読みを抑えて遠距離から割合ダメージを当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ktha CPU：敵の動きをさらに先読みして支援射撃を当てる判断に変更</strong>：kthaのCPUは、通常攻撃の先読み係数（lead）を0.80から0.90に上げ、敵の動きをさらに先読みして支援射撃を当てるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：少し近づいて兵隊と一緒に圧をかける判断に変更</strong>：kochiのCPUは、基本の間合い（desired）を620から500に縮め、少し近づいて兵隊と一緒に圧をかけながら撃つようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sohara CPU：横移動で弾をかわしながら至近距離で制圧する判断に変更</strong>：soharaのCPUは、横移動（strafe）を70から110に増やし、草むらへの寄り（bush）を60から30に下げました。弾をかわしながら至近距離で制圧し続ける判断です。キャラの数値バランスは変わりません。</li>
@@ -12887,7 +12888,7 @@ var KO_CPU_PROFILE={
   kochi_bow:   {desired:1050,retreat:0.45,bush:90,ally:0,strafe:180,aimErr:0.012,lead:0.95,cover:60},
   kochi_sword: {desired:150,retreat:0.15,bush:60,ally:0,strafe:120,aimErr:0.010,lead:0,   cover:20},
   kochi_spy:   {desired:110,retreat:0.25,bush:120,ally:0,strafe:200,aimErr:0.010,lead:0,  cover:40},
-  higashisu:   {desired:880,retreat:0.48,bush:150,ally:0,strafe:220,aimErr:0.008,lead:0.95,cover:60}, // 横移動を抑えて遠距離から撃ち続け、HPが減ったら早めに引いて回復し、倒されずに撃ち続ける
+  higashisu:   {desired:880,retreat:0.48,bush:150,ally:0,strafe:220,aimErr:0.008,lead:0.80,cover:60}, // 横移動を抑えて遠距離から撃ち続け、先読みを抑えて割合ダメージを当て続ける。HPが減ったら早めに引いて回復し、倒されずに撃ち続ける
   minagawa:    {desired:640,retreat:0.30,bush:90,ally:550,strafe:240,aimErr:0.006,lead:0.9,cover:150}, // 壁の陰を活かして被弾を抑えながら味方と連携し、死の海の機会をうかがう
   "ryo-kun":   {desired:200,retreat:0.18,bush:20,ally:0,strafe:60,aimErr:0.012,lead:0,cover:40}, // タンク：草むらに寄りすぎず開けた位置で、横移動を抑えて敵に張り付き、身代わりと半円225の至近距離攻撃を活かす
   sk:          {desired:680,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：敵に近づいて張り付きの機会をうかがい、味方のそばでホーミング支援
