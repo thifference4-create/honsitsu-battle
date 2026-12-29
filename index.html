@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月29日（最新）</p>
       <ul class="update-list">
+        <li><strong>sk CPU：少し距離を取って味方を支える判断に変更</strong>：skのCPUは、基本の間合い（desired）を540から680に広げ、敵に近づきすぎず味方のそばで張り付きの機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Fuji-kunのウルトによるウルトチャージを0.5倍にしました</strong>：Fuji-kunのウルト（2.5秒間に11回斉射）の弾で与えたダメージによるウルトゲージ獲得が0.5倍になりました（ハイチャーウルトも同じです）。通常攻撃・泡の接触ダメージによるチャージと、ハイチャーゲージの獲得は従来どおりです。</li>
         <li><strong>fujikun CPU：ウルトの使い分けを変更</strong>：fujikunのCPUは、遠い敵（760以上）・ウザイ敵（サポート／コントローラー／スナイパー）・固まった敵（狙い先の周囲460以内に2人以上。固まりの中心へ向けて斉射します）にはウルトを使い、アサシンが520以内に近づいてきたら通常攻撃と泡の接触で迎撃してウルトを温存するようになりました。ハイチャー中・ハイチャー併用のウルトはいつでも使います。</li>
         <li><strong>mio CPU：横移動で弾をかわしながら薙ぐ判断に変更</strong>：mioのCPUは、横移動（strafe）を90から160に増やし、敵の弾をかわしながら至近距離で薙ぐようになりました。キャラの数値バランスは変わりません。</li>
@@ -12880,7 +12881,7 @@ var KO_CPU_PROFILE={
   higashisu:   {desired:880,retreat:0.48,bush:150,ally:0,strafe:220,aimErr:0.008,lead:0.95,cover:60}, // 横移動を抑えて遠距離から撃ち続け、HPが減ったら早めに引いて回復し、倒されずに撃ち続ける
   minagawa:    {desired:640,retreat:0.30,bush:90,ally:550,strafe:240,aimErr:0.006,lead:0.9,cover:150}, // 壁の陰を活かして被弾を抑えながら味方と連携し、死の海の機会をうかがう
   "ryo-kun":   {desired:200,retreat:0.18,bush:20,ally:0,strafe:60,aimErr:0.012,lead:0,cover:40}, // タンク：草むらに寄りすぎず開けた位置で、横移動を抑えて敵に張り付き、身代わりと半円225の至近距離攻撃を活かす
-  sk:          {desired:540,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：敵に近づいて張り付きの機会をうかがい、味方のそばでホーミング支援
+  sk:          {desired:680,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：敵に近づいて張り付きの機会をうかがい、味方のそばでホーミング支援
   sohara:      {desired:165,retreat:0.40,bush:60,ally:0,strafe:70,aimErr:0.004,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、正確に当てて正面から制圧し続ける。HPが減ったら早めに引いて回復し、倒されずに制圧を続ける
   tana:    {desired:940,retreat:0.42,bush:210,ally:175,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：味方位置に引っ張られすぎず、遠距離・草むらから撃ち続ける（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:85,ally:550,strafe:80,aimErr:0.010,lead:0.9,cover:80}, // 横移動を抑えて感電ポイントと電磁場を当て続ける（コントローラー：中距離）
