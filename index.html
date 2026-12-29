@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月30日（最新）</p>
       <ul class="update-list">
+        <li><strong>tana CPU：味方との理想距離を少し広げて撃ち続ける判断に変更</strong>：tanaのCPUは、味方との理想距離（ally）を175から260に広げ、味方位置に引っ張られすぎず遠距離・草むらから撃ち続けながら連携するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ryo-kun CPU：横移動で弾をかわしながら敵に張り付く判断に変更</strong>：ryo-kunのCPUは、横移動（strafe）を60から90に増やし、草むらに寄りすぎず開けた位置で弾をかわしながら敵に張り付き、身代わりと半円225の至近距離攻撃を活かすようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：味方のより近くで連携して死の海の機会をうかがう判断に変更</strong>：minagawaのCPUは、味方との理想距離（ally）を550から450に縮め、味方のより近くで連携しながら壁の陰を活かして被弾を抑え、死の海の機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu CPU：草むらと壁の陰をさらに活かして身を隠しながら連携する判断に変更</strong>：ayumuのCPUは、草むら好み（bush）を195から260に、壁の陰の好み（cover）を170から240に上げて、草むらと壁の陰をさらに活かして身を隠しながら味方と連携して戦うようになりました。キャラの数値バランスは変わりません。</li>
@@ -12896,7 +12897,7 @@ var KO_CPU_PROFILE={
   "ryo-kun":   {desired:200,retreat:0.18,bush:20,ally:0,strafe:90,aimErr:0.012,lead:0,cover:40}, // タンク：草むらに寄りすぎず開けた位置で、横移動で弾をかわしながら敵に張り付き、身代わりと半円225の至近距離攻撃を活かす
   sk:          {desired:680,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：敵に近づいて張り付きの機会をうかがい、味方のそばでホーミング支援
   sohara:      {desired:165,retreat:0.40,bush:30,ally:0,strafe:110,aimErr:0.004,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、横移動で弾をかわしながら正確に当てて正面から制圧し続ける。草むらには寄りすぎず、HPが減ったら早めに引いて回復し、倒されずに制圧を続ける
-  tana:    {desired:940,retreat:0.42,bush:210,ally:175,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：味方位置に引っ張られすぎず、遠距離・草むらから撃ち続ける（草むらから撃っても姿が現れない）
+  tana:    {desired:940,retreat:0.42,bush:210,ally:260,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：味方との理想距離を少し広げて味方位置に引っ張られすぎず、遠距離・草むらから撃ち続けながら連携する（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:150,ally:300,strafe:160,aimErr:0.010,lead:0.9,cover:80}, // 味方の近くで横移動しながら草むらも活かして感電ポイントと電磁場を当て続ける（コントローラー：中距離）
   wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:320,aimErr:0.014,lead:0.7,cover:170}, // アサシン：草むらと透明で近づき、横移動と壁の陰を活かして弾をかわしながら9弾を浴びせる
   takeshi: {desired:760,retreat:0.32,bush:70,ally:800,strafe:120,aimErr:0.004,lead:0.5,cover:140}, // 味方の近くで連携し、残りHP割合ダメージとウルトで連れてきた敵への集中攻撃を活かす（アタッカー：実効射程840の少し内側）
