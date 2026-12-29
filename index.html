@@ -1508,8 +1508,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2026年12月29日（最新）</p>
+      <p class="update-date">2026年12月30日（最新）</p>
       <ul class="update-list">
+        <li><strong>fujikun CPU：味方と連携し、早めに引いて回復する判断に変更</strong>：fujikunのCPUは、味方との連携距離（ally）を450から700に広げ、引き際のHP割合（retreat）を0.34から0.46に上げて、味方と連携しながら戦い、HPが減ったら早めに引いて回復するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>fujikun CPU：少し距離を取って斉射する判断に変更</strong>：fujikunのCPUは、基本の間合い（desired）を800から980に広げ、射程1100の端近くから泡と一緒に斉射して被弾を減らすようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sk CPU：少し距離を取って味方を支える判断に変更</strong>：skのCPUは、基本の間合い（desired）を540から680に広げ、敵に近づきすぎず味方のそばで張り付きの機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Fuji-kunのウルトによるウルトチャージを0.5倍にしました</strong>：Fuji-kunのウルト（2.5秒間に11回斉射）の弾で与えたダメージによるウルトゲージ獲得が0.5倍になりました（ハイチャーウルトも同じです）。通常攻撃・泡の接触ダメージによるチャージと、ハイチャーゲージの獲得は従来どおりです。</li>
@@ -12889,7 +12890,7 @@ var KO_CPU_PROFILE={
   wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:180,aimErr:0.014,lead:0.7,cover:80}, // アサシン：草むらと透明で近づいて9弾を浴びせる
   takeshi: {desired:760,retreat:0.32,bush:70,ally:800,strafe:120,aimErr:0.004,lead:0.5,cover:140}, // 味方の近くで連携し、残りHP割合ダメージとウルトで連れてきた敵への集中攻撃を活かす（アタッカー：実効射程840の少し内側）
   mio:     {desired:180,retreat:0.34,bush:110,ally:0,strafe:160,aimErr:0.010,lead:0,cover:110}, // 横移動で敵の弾をかわしながら扇形半径225の至近距離で薙ぐ
-  fujikun: {desired:980,retreat:0.34,bush:90,ally:450,strafe:180,aimErr:0.008,lead:0.9,cover:80}, // アタッカー：泡と一緒に中距離からエイムポイントへ斉射する（射程1100）
+  fujikun: {desired:980,retreat:0.46,bush:90,ally:700,strafe:180,aimErr:0.008,lead:0.9,cover:80}, // アタッカー：味方と連携し、HPが減ったら早めに引いて回復しながら中距離から斉射する（射程1100）
   koji:    {desired:520,retreat:0.22,bush:40,ally:420,strafe:90,aimErr:0.010,lead:0.85,cover:50}, // タンク：第一形態は前線で受ける（実効射程680）。第二形態はcpuDesiredDistで間合いを広げて距離を取る
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
