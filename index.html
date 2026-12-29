@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月30日（最新）</p>
       <ul class="update-list">
+        <li><strong>kochi CPU：少し近づいて兵隊と一緒に圧をかける判断に変更</strong>：kochiのCPUは、基本の間合い（desired）を620から500に縮め、少し近づいて兵隊と一緒に圧をかけながら撃つようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sohara CPU：横移動で弾をかわしながら至近距離で制圧する判断に変更</strong>：soharaのCPUは、横移動（strafe）を70から110に増やし、草むらへの寄り（bush）を60から30に下げました。弾をかわしながら至近距離で制圧し続ける判断です。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：狙いを正確にしてステージを上げやすくする判断に変更</strong>：takahashiのCPUは、通常攻撃の狙いの誤差（aimErr）を0.024から0.012に下げ、弾を当ててステージを上げやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>wk CPU：横移動と壁の陰を活かして弾をかわしながら近づく判断に変更</strong>：wkのCPUは、横移動（strafe）を180から320に大きくし、壁の陰の好み（cover）を80から170に上げて、透明で至近距離まで近づく前後も敵の弾をかわしながら戦うようになりました。キャラの数値バランスは変わりません。</li>
@@ -12880,7 +12881,7 @@ var KO_CPU_PROFILE={
   cota:    {desired:480,retreat:0.32,bush:90,ally:0,strafe:380,aimErr:0.012,lead:0.95,cover:95}, // 草むらに寄りすぎず、横移動を大きくして弾をかわしつつ円盤の先端当てを狙う
   okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:110,aimErr:0.010,lead:0.95,cover:85}, // 横移動をさらに抑えて味方と彼女の近くで安定して撃ち合う
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
-  kochi:   {desired:620,retreat:0.32,bush:160,ally:0,strafe:220,aimErr:0.007,lead:0.75,cover:20}, // 敵の動きを読みすぎず素直に狙い、草むらと兵隊を活かして戦う
+  kochi:   {desired:500,retreat:0.32,bush:160,ally:0,strafe:220,aimErr:0.007,lead:0.75,cover:20}, // 少し近づいて兵隊と一緒に圧をかけながら撃ち、草むらも活かして戦う
   kochi_shield:{desired:220,retreat:0,   bush:0, ally:170,strafe:60, aimErr:0,    lead:0,   cover:0},
   kochi_bow:   {desired:1050,retreat:0.45,bush:90,ally:0,strafe:180,aimErr:0.012,lead:0.95,cover:60},
   kochi_sword: {desired:150,retreat:0.15,bush:60,ally:0,strafe:120,aimErr:0.010,lead:0,   cover:20},
