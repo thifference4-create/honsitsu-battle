@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月30日（最新）</p>
       <ul class="update-list">
+        <li><strong>maru CPU：味方の近くで横移動しながら草むらも活かす判断に変更</strong>：maruのCPUは、味方との連携距離（ally）を550から300に縮め、横移動（strafe）を80から160に大きくし、草むら好み（bush）を85から150に上げて、味方の近くで弾をかわしながら感電ポイントと電磁場を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>fujikun CPU：味方と連携し、早めに引いて回復する判断に変更</strong>：fujikunのCPUは、味方との連携距離（ally）を450から700に広げ、引き際のHP割合（retreat）を0.34から0.46に上げて、味方と連携しながら戦い、HPが減ったら早めに引いて回復するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>fujikun CPU：少し距離を取って斉射する判断に変更</strong>：fujikunのCPUは、基本の間合い（desired）を800から980に広げ、射程1100の端近くから泡と一緒に斉射して被弾を減らすようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sk CPU：少し距離を取って味方を支える判断に変更</strong>：skのCPUは、基本の間合い（desired）を540から680に広げ、敵に近づきすぎず味方のそばで張り付きの機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
@@ -12886,7 +12887,7 @@ var KO_CPU_PROFILE={
   sk:          {desired:680,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：敵に近づいて張り付きの機会をうかがい、味方のそばでホーミング支援
   sohara:      {desired:165,retreat:0.40,bush:60,ally:0,strafe:70,aimErr:0.004,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、正確に当てて正面から制圧し続ける。HPが減ったら早めに引いて回復し、倒されずに制圧を続ける
   tana:    {desired:940,retreat:0.42,bush:210,ally:175,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：味方位置に引っ張られすぎず、遠距離・草むらから撃ち続ける（草むらから撃っても姿が現れない）
-  maru:    {desired:700,retreat:0.40,bush:85,ally:550,strafe:80,aimErr:0.010,lead:0.9,cover:80}, // 横移動を抑えて感電ポイントと電磁場を当て続ける（コントローラー：中距離）
+  maru:    {desired:700,retreat:0.40,bush:150,ally:300,strafe:160,aimErr:0.010,lead:0.9,cover:80}, // 味方の近くで横移動しながら草むらも活かして感電ポイントと電磁場を当て続ける（コントローラー：中距離）
   wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:180,aimErr:0.014,lead:0.7,cover:80}, // アサシン：草むらと透明で近づいて9弾を浴びせる
   takeshi: {desired:760,retreat:0.32,bush:70,ally:800,strafe:120,aimErr:0.004,lead:0.5,cover:140}, // 味方の近くで連携し、残りHP割合ダメージとウルトで連れてきた敵への集中攻撃を活かす（アタッカー：実効射程840の少し内側）
   mio:     {desired:180,retreat:0.34,bush:110,ally:0,strafe:160,aimErr:0.010,lead:0,cover:110}, // 横移動で敵の弾をかわしながら扇形半径225の至近距離で薙ぐ
