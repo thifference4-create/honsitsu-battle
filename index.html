@@ -997,7 +997,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <label class="flabel" for="cpu-pick-mode">ピック方式</label>
         <select id="cpu-pick-mode" style="font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%">
           <option value="simul">同時選択（今まで通り）</option>
-          <option value="draft">ガチバ形式ピック（順番に1人ずつ選択）</option>
+          <option value="draft">ガチバ形式ピック（バン→順番に1人ずつ選択）</option>
         </select>
         <p class="small" id="cpu-pick-mode-note" style="margin-top:4px">ガチバ形式では、先選・後選がランダムで決まり、順番に1人ずつ選んでロックします。相手の選択も見えます。</p>
       </div>
@@ -1046,7 +1046,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <label class="flabel" for="pick-mode">ピック方式（ホストが選択）</label>
         <select id="pick-mode" style="font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%">
           <option value="simul">同時選択（今まで通り）</option>
-          <option value="draft">ガチバ形式ピック（順番に1人ずつ選択）</option>
+          <option value="draft">ガチバ形式ピック（バン→順番に1人ずつ選択）</option>
         </select>
         <p class="small" id="pick-mode-note" style="margin-top:4px">ガチバ形式では、先選・後選がランダムで決まり、順番に1人ずつ選んでロックします。相手の選択も見えます。</p>
       </div>
@@ -1317,7 +1317,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h3 style="margin-top:12px" id="ko-pick-head">ピック方式</h3>
       <div class="ko-seg" id="ko-pick-seg">
         <button type="button" data-kopick="normal" class="on">通常（ランダム編成）</button>
-        <button type="button" data-kopick="draft">ガチバ式ピック（交互選択）</button>
+        <button type="button" data-kopick="draft">ガチバ式ピック（バン→交互選択）</button>
       </div>
       <div id="ko-draft" class="hidden" style="margin-top:8px">
         <p class="small" id="ko-draft-info"></p>
@@ -1375,7 +1375,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2>ルールメモ</h2>
       <p class="small">試合時間は1ラウンド2分です。開始から30秒経過したところで、マップの外側から毒ガス（緑色の霧）が内側に向かって侵食し始めます。安全地帯はマップの縦横に比例して縮み続け、2分ちょうどでマップ全体が毒ガスに侵食されます（安全地帯は中心で閉じます）。毒ガスの中にいるキャラ（彼女・兵隊も含む）は毎秒最大HPの15%の継続ダメージを受けます。毒ガスのダメージはシールドでは防げず、受けている間は自然回復も始まりません。CPUは毒ガスを避けて安全地帯の内側へ移動します。フレンドバトルでもホスト権威で毒ガスの侵食とダメージが同期されます。</p>
       <p class="small">ダメージ＝自ATK−敵DFD×15%（最低1、シールドを優先して削ります）。移動速度＝SPD×20%/秒。射程判定は長方形で、縦＝射程×80%、横＝射幅×5%です（エイム表示も長方形）。ただし円形状攻撃（dragon1の通常攻撃と、takahiro《大和魂モード》の通常攻撃）は扇形で、半径＝射程×15%、円周角＝射程×10%（上限180度）です。dragon1は射程1530なので半径229.5・円周角153度で、ハイチャー中は射程3倍（4590）で半径688.5・円周角180度（上限・半円）になります。takahiroの大和魂は射程1150なので半径172.5・円周角115度で、ハイチャー中の大和魂は射程2700で半径405・円周角180度（半円）になります。エイム表示も扇形で、攻撃時は範囲を横に払うエフェクトが出ます。弾は弾速/秒で飛び、弾速∞・なしは即時判定です。通常攻撃は基本3弾で、攻撃していない時に1.25秒÷リロード率ごとに1弾回復し、次の弾までの時間は1÷攻撃速度×1000秒です。画面下のゲージ欄の「次の攻撃」ゲージは、次の通常攻撃を打てるまでの時間（攻撃速度のクールダウンと、弾0の時のリロード残り）を表し、満タンで「攻撃OK」になります（cotaは円盤が戻るまでの目安です）。ウルト・ガジェットはリロード中でも使えます（特殊を優先）。</p>
-      <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiroがウルト1.7／ハイチャ2.38（《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍））、haruki・dragon1が1、koikuがウルト1.4／ハイチャ2.4、koshiiが2.5、ayumuがウルト1.5／ハイチャ2.5、Higashisuが2.55、Tanaがウルト1.7／ハイチャ3、WKが1.3。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。dragon1はさらに、2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1されます（累積ダメージで判定し、2000未満の端数は持ち越します。シールドで受けた分と毒ガスのダメージも数えます）。ハイチャーは7秒持続し、ハイチャー発動中（7秒間）はハイチャーゲージがたまりません（与ダメージ・被ダメージ・時間制・固定チャージ・ガジェットなど全ての経路で停止します。ウルトゲージは通常どおりたまります）。ガジェットは使用回数制限なしのクールタイム制です。沈黙中は、常時発動型（koshiiのウルト、harukiとK-Thaのガジェット）のみ発動でき、それ以外は通常攻撃・スキル・ハイチャーはもちろん移動もできなくなります（その場で止まります。帰還も開始できず、詠唱中なら中断します）。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの9.75%です（従来13%から-25%。自然回復のみで、他の回復効果は変わりません。通常攻撃をすると、ダメージを受けた時と同様に自然回復タイマーがリセットされて止まります）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒400回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン）や、PCのスペース／Q（押している間オートエイムで照準し、離した瞬間に通常攻撃を発射）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。</p>
+      <p class="small">ウルトゲージは5、ハイチャーゲージは20で、ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率です（自分のATK×80%のダメージを与えるとチャージ率の分だけ溜まります。チャージ率はtakahiroがウルト1.7／ハイチャ2.38（《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍））、haruki・dragon1が1、koikuがウルト1.4／ハイチャ2.4、koshiiが2.5、ayumuがウルト1.5／ハイチャ2.5、Higashisuが2.55、Tanaがウルト1.7／ハイチャ3、WKが1.3。takahashiは1発命中で両ゲージ+2.5＋毎秒+1、K-Thaは時間制で、個別指定が優先されます）。dragon1はさらに、2000ダメージを受けるごとにウルト・ハイチャー両ゲージが+1されます（累積ダメージで判定し、2000未満の端数は持ち越します。シールドで受けた分と毒ガスのダメージも数えます）。ハイチャーは7秒持続し、ハイチャー発動中（7秒間）はハイチャーゲージがたまりません（与ダメージ・被ダメージ・時間制・固定チャージ・ガジェットなど全ての経路で停止します。ウルトゲージは通常どおりたまります）。ガジェットは使用回数制限なしのクールタイム制です。沈黙中は、常時発動型（koshiiのウルト、harukiとK-Thaのガジェット）のみ発動でき、それ以外は通常攻撃・スキル・ハイチャーはもちろん移動もできなくなります（その場で止まります。帰還も開始できず、詠唱中なら中断します）。自然回復は、ダメージを受けてから3秒経過後、毎秒最大HPの9.75%です（従来13%から-25%。自然回復のみで、他の回復効果は変わりません。通常攻撃をすると、ダメージを受けた時と同様に自然回復タイマーがリセットされて止まります）。シールドは毎秒100減衰します（harukiの開始時シールド2000は毎秒400回復して2000まで戻ります）。オートエイム：方向を指定しないタップ（スマホの通常攻撃タップとウルトボタン）や、PCのスペース／Q（押している間オートエイムで照準し、離した瞬間に通常攻撃を発射）では、射程内の一番近い見えている敵の方向へ自動で攻撃します。射程内に敵がいなければ向いている方向へ撃ち、草むらで見えていない敵は対象になりません。エイムスティックを倒す・ウルトボタンをドラッグする・マウスで方向を指定した場合はそちらが優先されます（koikuのウルトはエイム型で、方向指定でその方向へ沈黙弾を撃てます）。吹き飛ばし（koshiiのウルト、Higashisuのウルト、Fuji-kunのガジェット、Kojiの形態移行・ウルト、金庫の反撃、Kochi剣兵のノックバック）は瞬間移動ではなく速度700/秒で飛んでいき、飛んでいる間は移動・通常攻撃・ウルト・ガジェット・ハイチャーができません（常時発動型も含みます。沈黙・拘束中でも飛び続け、壁・水面に当たるとそこで止まります）。</p>
       <p class="small">takahiroのウルト突進は通常が速度700/秒で、突進中は軍艦大和に変身して受けるダメージが30%軽減されます（毒ガスは貫通で軽減対象外）。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走します。ハイチャーウルトの突進は速度1200/秒・壁貫通で、突進中は無敵です（毒ガスは貫通）。ハイチャーは突進先で沈黙付与に成功すると、takahiro本人が同じ速度1200/秒で一番近い未沈黙の敵へ壁貫通・無敵で突進し続け、当たるたびに固定2000ダメージ＋沈黙1.5秒を与えて次の未沈黙の敵へ向かいます。移動中に沈黙が切れた敵は再び対象になるので敵の間を回り続け、未沈黙の敵がいなくなったら連鎖は終わって大和魂7秒に入ります。突進のダメージ（通常・ハイチャー・連鎖のいずれでも）で敵を倒すと、ウルトゲージが再度満タンまでチャージされます。《大和魂モード》は突進が終わったあと（ハイチャーは連鎖終了後）通常ウルトで4秒、ハイチャーウルトで7秒発動し、通常攻撃は半円攻撃（射程1150で半径172.5・円周角115度、ハイチャー中は射程2700で半径405・円周角180度）の2連射で、ダメージを2回与えます。Kochiのウルトでは兵隊（盾兵・弓兵・剣兵・暗報者）が呼ばれ、ガジェットの信号機の半径300以内では敵はスキル（ウルト）を使えません。koshiiとharukiを操作する時は視野が通常の1.2倍になります。</p>
       <p class="small">新キャラのチャージはキャラごとに違います。takahashiは1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージが+1されます（ウルトはステージ上昇＋半径200以内のエイム位置へテレポート）。koshiiは射程1380（実効1104、ハイチャー中は射程5倍の6900・実効5520＋攻撃速度2倍の2400）・弾速1150・チャージ率1.25で、弾は壁で反射して射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）になります。koshiiのCPUは鏡像法で1〜3回反射の角度を計算し、敵の移動先読み・反射ごとの射程延長とダメージ上昇・倒しきれるかどうかまで採点して、壁の向こうや角の敵を反射で狙います。ayumuはチャージ率がウルト1.5・ハイチャ2.5で、さらに2秒ごとにウルト・ハイチャー両ゲージが+1チャージされます。K-Thaは与ダメージではチャージせず、ウルトは5秒・ハイチャーは20秒で時間経過により満タンになります（通常攻撃は敵を貫通し、味方に当たるとモードに応じた効果。ウルトでカラオケ⇔集中を切り替え、現在のモードは画面に表示されます）。「常時発動型」（harukiのガジェット、koshiiのウルト、K-Thaのガジェット）は沈黙・拘束中でも発動できますが、それ以外の通常攻撃・スキル・ハイチャーと移動は沈黙中は一切できません。</p>
     </div>
@@ -1510,6 +1510,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月29日（最新）</p>
       <ul class="update-list">
+        <li><strong>Fuji-kunのロールをアタッカーに変更しました</strong>：Fuji-kunのロール表記をコントローラからアタッカーに変更しました。ステータス・泡・通常攻撃・ウルト・ハイチャー・ガジェットの仕様は従来どおりです。CPUのFuji-kunは、コントローラーとしてウルト・ハイチャーが溜まった敵を優先する狙い方をしなくなります。</li>
+        <li><strong>koshii CPU：味方から離れすぎずに狙撃する判断に変更</strong>：koshiiのCPUは、味方との連携距離（ally）を0から450に変更し、草むらを活かして身を隠しながら、味方から離れすぎずに遠距離から狙撃するようになりました。キャラの数値バランスは変わりません。</li>
+        <li><strong>ガチバピックにバン段階が付き、CPUが1対1相性表に基づいてバン・ピックするようになりました</strong>：ガチバ形式／ガチバ式ピックでは、まず全員が1人ずつバンし、その後これまでどおり交互にピックします。バンされたキャラはどちらのチームもピックできません。CPUの判断には2026年12月29日に測定した1対1総当たり相性表（通常マップ・全23キャラ・各ペア20試合・計5060試合）を埋め込みました。バンでは総合勝率が最も高い残りキャラを優先し、ピックでは相手チームが既にピックしたキャラ全員への勝率の平均が最も高い残りキャラを優先します（相手がまだピックしていない場合は総合勝率で判断します）。既にピック／バン済みのキャラは選びません。ノックアウト系のフレンドバトルでも、CPU担当枠はホスト側で同じ判断をします。ターン制のガチバ形式でも、同じ相性表の該当キャラ同士の勝率でCPUが判断します。キャラの数値バランスは変わりません。</li>
+        <li><strong>吹き飛ばしが速度700/秒で飛ぶようになりました</strong>：ノックアウト系の吹き飛ばしは瞬間移動ではなく、速度700/秒で実際に飛んでいく動きになりました。飛んでいる間は移動・通常攻撃・ウルト・ガジェット・ハイチャーができません（常時発動型も含みます）。対象はkoshiiのウルト（200）、Higashisuのウルト（範囲外まで）、Fuji-kunのガジェット（200）、Kojiの形態移行（2000）・第一形態ウルト到着（800の距離まで）・第二形態ウルト爆発（800の距離まで）、ノックデストロイの金庫の反撃（200）、Kochi剣兵のノックバック（10）で、距離は従来どおりです。沈黙・拘束中でも飛び続け、壁・水面に当たるとそこで止まります。台風・津波・赤点で運ばれている時やSKが張り付いている時に吹き飛ばされると、運搬・張り付きは解除されます。飛んでいる間はキャラの下に「吹き飛ばされ中」と表示されます。フレンドバトルでも同じです。</li>
+        <li><strong>Kojiは第二形態ウルトの爆発後に第一形態へ戻るようになりました</strong>：第二形態「所」のウルトは、2秒間の沈黙状態のあと爆発（半径400以内の壁・草むらを部分破壊し、敵を800の距離まで吹き飛ばして1000ダメージ。ハイチャーは沈黙中無敵＋対象を2秒沈黙）したあと、第一形態「田」に戻ります。戻ったときのHPは第一形態の満タン7800で、サイズも+20%に戻ります。ウルト・ハイチャーゲージ、ガジェットのクールタイム、ハイチャー残り時間、シールド、状態異常、弾薬は引き継がれます。第一形態に戻ったあと再びHPが0になれば、また周囲を2000吹き飛ばして第二形態へ移行します。第二形態でHPが0になった場合に倒れる点は従来どおりです。</li>
         <li><strong>takeshi CPU：味方の近くで連携して戦う判断に変更</strong>：takeshiのCPUは、味方との連携距離（ally）を0から800に変更し、味方の近くで連携して残りHP割合ダメージを活かし、ウルトで連れてきた敵を味方と一緒に倒すようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Kojiの第一形態のHPを7800にしました</strong>：Kojiの第一形態「田」のHPを8900から7800に下げました。第二形態「所」のHP5200など、他のステータス・仕様は従来どおりです。</li>
         <li><strong>新キャラ Koji（田／所・タンク）がノックアウト系に追加されました</strong>：Kojiはノックアウト系のみの新キャラで、全ノックアウトモード（ノックブレイン／ノックスター／レジェンド・ノックリア／ノックレクト／ノックデストロイ／バトルロワイヤル／訓練所）で使えます（ターン制・キャッスルには追加されません）。試合開始時・復活時・ラウンド開始時は第一形態「田」（サイズ+20%）で、第一形態でHPが0になると半径125以内の敵を2000吹き飛ばして第二形態「所」（サイズ-25%）へ移行し、HPは第二形態の満タン5200になります。第二形態でHPが0になると倒れます。形態移行時にウルトゲージ・ハイチャーゲージ・ガジェットのクールタイムは引き継がれ、ハイチャー発動中に移行した場合はハイチャーが残り時間そのままで継続します。第一形態はHP8900／ATK2300／SPD1100／DFD5000／射程850／射幅3000／弾速1300／攻撃速度1200／弾薬4・リロード速度は標準（×1）で、通常攻撃は0.08秒間隔の2連射・1弾あたり本来ダメージの60%です。水面を渡れ、チャージ率はウルト1／ハイチャー2.5で、2100ダメージを受けるごとにウルトゲージ+1（端数持ち越し、シールド分・毒ガスも数えます。ハイチャーゲージは増えません）。第一形態のウルト（半径1050以内のエイム型）は地中に潜って無敵（毒ガスは貫通）になり、エイムしたポイントへ800/秒で壁を貫通して移動し、到着時に半径300以内の敵を自身から800の距離まで吹き飛ばして1500ダメージ＋1秒沈黙を与えます（潜行中は通常攻撃・ガジェット不可、移動は自動のみ）。第一形態のハイチャーは通常攻撃の射程×1.5・弾速×1.5、ウルトは移動1800/秒・3000ダメージ・5秒間SPD-40%（沈黙は1秒のまま）です。第二形態はHP5200／ATK1400／SPD1800／DFD2500／射程1150／射幅1200／弾速1350／攻撃速度2000／弾薬3・リロード速度は標準（×1）で、通常攻撃は0.08秒間隔の3連射・1弾あたり本来ダメージの50%です。水面を渡れ、チャージ率はウルト2／ハイチャー2.5で、被ダメージチャージはありません。第二形態のウルト（非エイム型）は2秒間沈黙状態（移動・攻撃不可）になり、その後半径400以内の壁・草むらを部分破壊し、半径400以内の敵を自身から800の距離まで吹き飛ばして1000ダメージを与えます。第二形態のハイチャーは通常攻撃が壁を貫通し、命中で2秒間合計1000の毒ダメージ（累積可、毎秒500）を与え、ウルトは沈黙中無敵（毒ガスは貫通）になって吹き飛ばし対象を2秒沈黙させます。ガジェット（両形態共通・クールタイム17秒・常時発動型で沈黙中でも発動可）は5秒かけて2000＋発動時点の失ったHPの70%を毎秒均等に回復し、形態移行をまたいでも継続します。未指定だった点は次のようにしました：射程は他キャラと同じ表記で実効到達距離は射程×80%（第一形態680・ハイチャー中1020、第二形態920）、弾薬は形態移行時に引き継いで第二形態の上限3で頭打ち、シールドと状態異常は形態移行で消えず、吹き飛ばし・ウルトの対象は固定物（金庫・タワー等）と訓練所の人形を除く敵で、無敵中の敵は吹き飛ばし・沈黙・鈍足を受けず、壁に当たると吹き飛ばしはそこで止まり、潜行中に毒ガスで第一形態のHPが0になった場合は到着効果なしで第二形態へ移行し、第二形態ウルトの沈黙中はガジェットも使えず、毒ダメージでも通常どおりチャージがたまります。CPUは第一形態で前線に立って受け、ウルトで敵陣へ潜って吹き飛ばし、第二形態では速度を活かして距離を取り、敵が半径400以内にいる時にウルトを使い、HPが減ったらガジェットで回復する判断にしました。</li>
@@ -4524,13 +4529,72 @@ function saveCpuMatchMode(){ lsSet(CPU_MODE_KEY, cpuMatchMode, "CPU対戦の設�
 var CPU_SIZE_KEY="tegaki-battle-cpu-size-v1";
 cpu.teamSize=(function(){ try{ var v=parseInt(localStorage.getItem(CPU_SIZE_KEY),10); return (v===1||v===3)?v:2; }catch(e){ return 2; } })();
 function clampTeamSize(v){ v=parseInt(v,10); return (v===1||v===3)?v:2; }
+// 2026-12-29測定の1対1総当たり相性表（通常マップ・全23キャラ・各ペア20試合・計5060試合）。
+// 行=自分、列=MATCHUP_KEYSの順、値=勝率%。対角は未使用のため50。
+var MATCHUP_KEYS=["koji", "mio", "takeshi", "koshii", "fujikun", "dragon1", "ryo-kun", "wk", "ayumu", "kochi", "cota", "sohara", "minagawa", "higashisu", "maru", "tana", "okzk", "koiku", "takahiro", "takahashi", "ktha", "haruki", "sk"];
+var MATCHUP_WIN={
+  "koji":[50,55,90,40,45,100,100,100,100,100,95,100,95,65,100,85,95,100,100,100,100,100,100],
+  "mio":[45,50,25,95,5,90,100,100,100,60,20,95,80,65,100,35,25,85,90,100,100,100,100],
+  "takeshi":[10,75,50,5,35,100,95,70,15,85,100,100,100,10,65,35,90,85,100,85,95,80,100],
+  "koshii":[60,5,95,50,85,45,95,90,5,75,75,55,50,90,60,60,95,80,75,50,75,100,100],
+  "fujikun":[55,95,65,15,50,95,100,90,35,55,85,100,100,55,0,45,65,25,95,45,60,95,100],
+  "dragon1":[0,10,0,55,5,50,65,90,85,65,15,50,30,5,100,100,70,80,100,95,100,100,100],
+  "ryo-kun":[0,0,5,5,0,35,50,95,100,65,45,40,35,0,100,100,30,85,100,100,100,100,100],
+  "wk":[0,0,30,10,10,10,5,50,70,45,80,20,100,60,95,45,90,100,85,95,85,100,80],
+  "ayumu":[0,0,85,95,65,15,0,30,50,20,90,40,0,95,75,100,100,50,25,95,80,15,95],
+  "kochi":[0,40,15,25,45,35,35,55,80,50,40,65,65,70,30,70,75,65,70,55,45,90,95],
+  "cota":[5,80,0,25,15,85,55,20,10,60,50,85,95,25,65,35,75,45,35,90,75,100,55],
+  "sohara":[0,5,0,45,0,50,60,80,60,35,15,50,40,10,100,65,5,90,90,85,95,100,85],
+  "minagawa":[5,20,0,50,0,70,65,0,100,35,5,60,50,0,90,80,5,95,70,65,90,100,100],
+  "higashisu":[35,35,90,10,45,95,100,40,5,30,75,90,100,50,0,35,30,20,60,35,35,25,85],
+  "maru":[0,0,35,40,100,0,0,5,25,70,35,0,10,100,50,50,85,95,80,100,15,95,100],
+  "tana":[15,65,65,40,55,0,0,55,0,30,65,35,20,65,50,50,75,60,45,45,35,60,100],
+  "okzk":[5,75,10,5,35,30,70,10,0,25,25,95,95,70,15,25,50,55,50,50,45,75,45],
+  "koiku":[0,15,15,20,75,20,15,0,50,35,55,10,5,80,5,40,45,50,70,50,40,75,55],
+  "takahiro":[0,10,0,25,5,0,0,15,75,30,65,10,30,40,20,55,50,30,50,65,85,80,15],
+  "takahashi":[0,0,15,50,55,5,0,5,5,45,10,15,35,65,0,55,50,50,35,50,45,85,60],
+  "ktha":[0,0,5,25,40,0,0,15,20,55,25,5,10,65,85,65,55,60,15,55,50,5,60],
+  "haruki":[0,0,20,0,5,0,0,0,85,10,0,0,0,75,5,40,25,25,20,15,95,50,85],
+  "sk":[0,0,0,0,0,0,0,20,5,5,45,15,0,15,0,0,55,45,85,40,40,15,50]
+};
+var MATCHUP_OVERALL={"koji":89.3, "mio":73.4, "takeshi":69.8, "koshii":69.1, "fujikun":67.0, "dragon1":60.0, "ryo-kun":56.4, "wk":55.2, "ayumu":53.2, "kochi":53.0, "cota":51.6, "sohara":50.7, "minagawa":50.2, "higashisu":48.9, "maru":47.3, "tana":44.5, "okzk":41.4, "koiku":35.2, "takahiro":32.0, "takahashi":31.1, "ktha":30.2, "haruki":23.0, "sk":17.5};
+function matchupKey(key){ return key==="ryo"?"ryo-kun":key==="fuji"?"fujikun":key; }
+function matchupOverall(key){ var v=MATCHUP_OVERALL[matchupKey(key)]; return v==null?50:v; }
+function matchupScore(key, opponentKeys){
+  var k=matchupKey(key), row=MATCHUP_WIN[k];
+  if(!row) return 50;
+  var opps=(opponentKeys||[]).map(matchupKey).filter(function(o){ return MATCHUP_KEYS.indexOf(o)>=0 && o!==k; });
+  if(!opps.length) return matchupOverall(key);
+  var sum=0;
+  opps.forEach(function(o){ sum+=row[MATCHUP_KEYS.indexOf(o)]; });
+  return sum/opps.length;
+}
+function bestMatchupPick(pool, opponentKeys, unavailable){
+  var used=unavailable||[], best=null, bestScore=-1, bestOverall=-1;
+  (pool||[]).forEach(function(key){
+    if(used.indexOf(key)>=0) return;
+    var score=matchupScore(key, opponentKeys), overall=matchupOverall(key);
+    if(score>bestScore || (score===bestScore && overall>bestOverall)){ best=key; bestScore=score; bestOverall=overall; }
+  });
+  return best;
+}
+function bestMatchupBan(pool, unavailable){
+  var used=unavailable||[], best=null, bestOverall=-1;
+  (pool||[]).forEach(function(key){
+    if(used.indexOf(key)>=0) return;
+    var overall=matchupOverall(key);
+    if(overall>bestOverall){ best=key; bestOverall=overall; }
+  });
+  return best;
+}
 // ガチバピックの選択順：先選→後選→後選→先選→先選→後選…（1対1:先,後／2対2:先,後,後,先／3対3:先,後,後,先,先,後）
 function draftSequence(size, first, second){
   var total=size*2, seq=[first], cur=second, cnt=0;
   while(seq.length<total){ seq.push(cur); cnt++; if(cnt>=2){ cnt=0; cur=(cur===first)?second:first; } }
   return seq;
 }
-function draftSeqText(size){ return draftSequence(size,"先選","後選").join("→"); }
+function draftSeqText(size){ var seq=draftSequence(size,"先選","後選").join("→"); return "バン "+seq+" → ピック "+seq; }
+function draftKind(d){ return d && d.idx < (d.banCount||0) ? "ban" : "pick"; }
 function saveCpuTeamSize(){ lsSet(CPU_SIZE_KEY, String(cpu.teamSize), "CPU対戦の設定"); }
 function renderCpuTeamSize(){
   var sel=$("cpu-team-size"); if(sel) sel.value=String(cpu.teamSize);
@@ -4552,7 +4616,7 @@ function renderCpuPickMode(){
   var sel=$("cpu-pick-mode"); if(sel) sel.value=cpu.pickMode;
   var note=$("cpu-pick-mode-note");
   if(note) note.textContent = cpu.pickMode==="draft"
-    ? "ガチバ形式：先選・後選はランダムで決まります。順番は "+draftSeqText(cpu.teamSize)+"。選んだキャラはロックされ、CPUの選択も見えます。"
+    ? "ガチバ形式：先選・後選はランダムで決まります。順番は "+draftSeqText(cpu.teamSize)+"。バン・ピックともロックされ、CPUの選択も見えます。CPUは1対1相性表に基づいてバン・ピックします。"
     : "同時選択：好きなキャラを"+cpu.teamSize+"人選んでください（CPUのキャラはランダムです）。";
   var ds=$("btn-cpu-draft-start");
   if(ds){
@@ -4566,22 +4630,23 @@ function renderCpuDraftInfo(){
   if(cpu.pickMode!=="draft"){ info.classList.add("hidden"); info.innerHTML=""; return; }
   info.classList.remove("hidden");
   if(!d){
-    info.innerHTML='<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">「ピック開始」を押すと先選・後選がランダムで決まります。順番は '+draftSeqText(cpu.teamSize)+' です。</p>';
+    info.innerHTML='<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">「ピック開始」を押すと先選・後選がランダムで決まります。まず全員が1人ずつバンし、その後ピックします。順番は '+draftSeqText(cpu.teamSize)+' です。</p>';
     return;
   }
   var firstLabel = d.seq[0]==="P" ? "あなたが先選 ／ CPUが後選" : "CPUが先選 ／ あなたが後選";
   var stepsHtml=d.seq.map(function(o,i){
-    var label=(i+1)+". "+(o==="P"?"あなた":"CPU");
+    var label=(i+1)+". "+(o==="P"?"あなた":"CPU")+"・"+(i<(d.banCount||0)?"バン":"ピック");
     if(d.history[i]) label+="："+d.history[i].key;
     var cls = d.history[i] ? "done" : (i===d.idx && !d.done ? "now" : "");
     return '<span class="draft-step '+cls+'">'+esc(label)+'</span>';
   }).join("");
-  var turnMsg = d.done ? "ピック完了！「バトル開始」を押してください。" : (d.seq[d.idx]==="P" ? "あなたの番です。キャラを1人選んでください（選ぶとロックされます）。" : "CPUが選んでいます…");
+  var turnMsg = d.done ? "ピック完了！「バトル開始」を押してください。" : (d.seq[d.idx]==="P" ? "あなたの番です。"+(draftKind(d)==="ban"?"バンするキャラを1人選んでください。":"キャラを1人選んでください（選ぶとロックされます）。") : "CPUが"+(draftKind(d)==="ban"?"バン":"ピック")+"しています…");
   info.innerHTML='<span class="dturn">'+esc(firstLabel)+'</span><p class="small" style="margin:4px 0 0">'+esc(turnMsg)+'</p><div class="draft-seq">'+stepsHtml+'</div>';
 }
 function startCpuDraft(){
   var firstIsPlayer = Math.random()<0.5;
-  cpu.draft={ seq:draftSequence(cpu.teamSize, firstIsPlayer?"P":"C", firstIsPlayer?"C":"P"), idx:0, picksC:[], history:[], done:false, timer:null };
+  var seq=draftSequence(cpu.teamSize, firstIsPlayer?"P":"C", firstIsPlayer?"C":"P");
+  cpu.draft={ seq:seq.concat(seq), banCount:seq.length, bans:[], idx:0, picksC:[], history:[], done:false, timer:null };
   cpu.picked=[];
   renderCpuSelect();
   advanceCpuDraft();
@@ -4591,10 +4656,12 @@ function advanceCpuDraft(){
   if(d.seq[d.idx]==="C"){
     d.timer=setTimeout(function(){
       if(cpu.draft!==d || d.done) return;
-      var rest=CHAR_KEYS.filter(function(k){ return cpu.picked.indexOf(k)<0 && d.picksC.indexOf(k)<0; });
-      if(!rest.length) return;
-      var k=rndPick(rest);
-      d.picksC.push(k); d.history.push({owner:"C",key:k}); d.idx++;
+      var unavailable=cpu.picked.concat(d.picksC, d.bans||[]);
+      var kind=draftKind(d);
+      var k=kind==="ban" ? bestMatchupBan(CHAR_KEYS, unavailable) : bestMatchupPick(CHAR_KEYS, cpu.picked, unavailable);
+      if(!k) return;
+      if(kind==="ban") d.bans.push(k); else d.picksC.push(k);
+      d.history.push({owner:"C",key:k,kind:kind}); d.idx++;
       if(d.idx>=d.seq.length) d.done=true;
       renderCpuSelect();
       advanceCpuDraft();
@@ -4603,8 +4670,10 @@ function advanceCpuDraft(){
 }
 function cpuDraftPick(key){
   var d=cpu.draft; if(!d||d.done||d.seq[d.idx]!=="P") return;
-  if(cpu.picked.indexOf(key)>=0 || d.picksC.indexOf(key)>=0) return;
-  cpu.picked.push(key); d.history.push({owner:"P",key:key}); d.idx++;
+  if(cpu.picked.indexOf(key)>=0 || d.picksC.indexOf(key)>=0 || (d.bans||[]).indexOf(key)>=0) return;
+  var kind=draftKind(d);
+  if(kind==="ban") d.bans.push(key); else cpu.picked.push(key);
+  d.history.push({owner:"P",key:key,kind:kind}); d.idx++;
   if(d.idx>=d.seq.length) d.done=true;
   renderCpuSelect();
   advanceCpuDraft();
@@ -4628,18 +4697,19 @@ function renderCpuSelect(){
     var p=params.c[key], btn=document.createElement("div");
     var mine=cpu.picked.indexOf(key)>=0;
     var cpuPicked = draftMode && d && d.picksC.indexOf(key)>=0;
-    btn.className="card"+(mine?" selected":cpuPicked?" opp":"");
+    var banned = draftMode && d && (d.bans||[]).indexOf(key)>=0;
+    btn.className="card"+(mine?" selected":cpuPicked||banned?" opp":"");
     btn.setAttribute("role","button"); btn.setAttribute("tabindex","0");
     var disabled;
     if(draftMode){
-      disabled = mine || cpuPicked || !d || d.done || d.seq[d.idx]!=="P";
+      disabled = mine || cpuPicked || banned || !d || d.done || d.seq[d.idx]!=="P";
     } else {
       disabled = !mine && cpu.picked.length>=pickCap;
     }
     if(disabled){ btn.style.opacity=".45"; }
     btn.innerHTML='<div class="name"><span class="sel-ava" style="background:'+charColor(key)+'">'+esc(CHAR_META[key].displayName.charAt(0))+'</span>'+esc(CHAR_META[key].displayName)+'（'+esc(key)+'）</div><div class="stat">'+esc(CHAR_META[key].role)+'</div><div class="stat">HP '+p.hp+' / ATK '+p.atk+'</div><div class="stat">JST '+p.jst+' / DFD '+p.dfd+'</div><div class="stat">スキル：'+esc(CHAR_META[key].skillName)+'</div>'
       +charCardExtra(key)
-      +(draftMode&&mine?'<div class="tag" style="color:var(--ally)">あなたの選択（ロック済み）</div>':draftMode&&cpuPicked?'<div class="tag" style="color:var(--enemy)">CPUの選択（ロック済み）</div>':"")
+      +(draftMode&&mine?'<div class="tag" style="color:var(--ally)">あなたの選択（ロック済み）</div>':draftMode&&cpuPicked?'<div class="tag" style="color:var(--enemy)">CPUの選択（ロック済み）</div>':draftMode&&banned?'<div class="tag" style="color:var(--enemy)">バン済み</div>':"")
       +'<button type="button" class="detail-btn" data-detail="'+esc(key)+'">詳細</button>';
     btn.onclick=function(){
       if(disabled) return;
@@ -4654,7 +4724,7 @@ function renderCpuSelect(){
   });
   if(draftMode){
     $("btn-cpu-start").disabled = !(d && d.done);
-    $("cpu-select-msg").textContent = !d ? "ピック開始を押してください" : d.done ? "ピック完了：あなた "+cpu.picked.join(" / ")+" ／ CPU "+d.picksC.join(" / ") : "ピック中… あなた "+cpu.picked.length+" / "+cpu.teamSize+"、CPU "+d.picksC.length+" / "+cpu.teamSize;
+    $("cpu-select-msg").textContent = !d ? "ピック開始を押してください" : d.done ? "ピック完了：あなた "+cpu.picked.join(" / ")+" ／ CPU "+d.picksC.join(" / ")+" ／ バン "+(d.bans||[]).join(" / ") : (draftKind(d)==="ban"?"バン中… ":"ピック中… ")+"あなた "+cpu.picked.length+" / "+cpu.teamSize+"、CPU "+d.picksC.length+" / "+cpu.teamSize+"、バン "+(d.bans||[]).length+" / "+(d.banCount||0);
   } else if(cpu.tower){
     $("btn-cpu-start").disabled = cpu.picked.length!==7;
     $("btn-cpu-start").textContent="手持ち7体で塔に登る";
@@ -5023,7 +5093,7 @@ function lobbyState(){
     hostPicks:host.hostPicks.slice(), guestPicks:host.guestPicks.slice(),
     hostReady:host.hostReady, guestReady:host.guestReady, connected:!!host.guestName,
     matchMode:host.matchMode||"normal", teamSize:host.teamSize||2, pickMode:host.pickMode||"simul", side:host.side||null,
-    draft: host.draft ? { seq:host.draft.seq.slice(), idx:host.draft.idx, history:host.draft.history.slice(), done:host.draft.done } : null };
+    draft: host.draft ? { seq:host.draft.seq.slice(), banCount:host.draft.banCount||0, bans:(host.draft.bans||[]).slice(), idx:host.draft.idx, history:host.draft.history.slice(), done:host.draft.done } : null };
 }
 function renderMatchMode(isHostSide, mode){
   var sel=$("match-mode"); if(!sel) return;
@@ -5072,23 +5142,23 @@ function renderLobbyDraftInfo(){
   var guestLabel = isHostSide ? (host.guestName||"ゲスト")+"（ゲスト）" : "あなた（ゲスト）";
   if(!d){
     if(!drawDone()){
-      info.innerHTML='<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">まず陣営抽選をしてください。抽選結果を表示してからピック（キャラ選択）に進みます。順番は '+draftSeqText(currentLobbyTeamSize())+' です。</p>';
+      info.innerHTML='<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">まず陣営抽選をしてください。抽選結果を表示してからバン・ピック（キャラ選択）に進みます。順番は '+draftSeqText(currentLobbyTeamSize())+' です。</p>';
       return;
     }
     info.innerHTML = isHostSide
-      ? '<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">「ピック開始」を押してください。先選・後選がランダムで決まります。順番は '+draftSeqText(currentLobbyTeamSize())+' です。</p>'
-      : '<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">ホストがピックを開始するのを待っています。先選・後選はランダムで決まります。順番は '+draftSeqText(currentLobbyTeamSize())+' です。</p>';
+      ? '<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">「ピック開始」を押してください。先選・後選がランダムで決まります。まず全員が1人ずつバンし、その後ピックします。順番は '+draftSeqText(currentLobbyTeamSize())+' です。</p>'
+      : '<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">ホストがピックを開始するのを待っています。先選・後選はランダムで決まります。まず全員が1人ずつバンし、その後ピックします。順番は '+draftSeqText(currentLobbyTeamSize())+' です。</p>';
     return;
   }
   var firstOwner=d.seq[0];
   var firstLabel=(firstOwner==="host"?hostLabel:guestLabel)+" が先選 ／ "+(firstOwner==="host"?guestLabel:hostLabel)+" が後選";
   var stepsHtml=d.seq.map(function(o,i){
-    var label=(i+1)+". "+(o==="host"?hostLabel:guestLabel);
+    var label=(i+1)+". "+(o==="host"?hostLabel:guestLabel)+"・"+(i<(d.banCount||0)?"バン":"ピック");
     if(d.history[i]) label+="："+d.history[i].key;
     var cls=d.history[i]?"done":(i===d.idx&&!d.done?"now":"");
     return '<span class="draft-step '+cls+'">'+esc(label)+'</span>';
   }).join("");
-  var turnMsg = d.done ? "ピック完了！まもなく対戦を開始します…" : (d.seq[d.idx]===myRole ? "あなたの番です。キャラを1人選んでください（選ぶとロックされます）。" : "相手が選んでいます…");
+  var turnMsg = d.done ? "ピック完了！まもなく対戦を開始します…" : (d.seq[d.idx]===myRole ? "あなたの番です。"+(draftKind(d)==="ban"?"バンするキャラを1人選んでください。":"キャラを1人選んでください（選ぶとロックされます）。") : "相手が"+(draftKind(d)==="ban"?"バン":"ピック")+"しています…");
   info.innerHTML='<span class="dturn">'+esc(firstLabel)+'</span><p class="small" style="margin:4px 0 0">'+esc(turnMsg)+'</p><div class="draft-seq">'+stepsHtml+'</div>';
 }
 function renderPickMode(isHostSide, mode){
@@ -5097,11 +5167,11 @@ function renderPickMode(isHostSide, mode){
   sel.value=mode; sel.disabled=!isHostSide;
   var note=$("pick-mode-note");
   if(note) note.textContent = mode==="draft"
-    ? "ガチバ形式ピック：先選・後選はランダムで決まります。順番は "+draftSeqText(currentLobbyTeamSize())+"。選んだキャラはロックされ、相手の選択も見えます。"
+    ? "ガチバ形式ピック：先選・後選はランダムで決まります。順番は "+draftSeqText(currentLobbyTeamSize())+"。バン・ピックともロックされ、相手の選択も見えます。"
     : "同時選択：両者が同時に選びます。相手が選んだキャラは選べません（ホストが変更すると選択はリセットされます）。";
   var sn=$("lobby-select-note");
-  if(sn) sn.textContent = mode==="draft"
-    ? "順番に1人ずつ選んでロックします。相手の選択も見えます。"
+    sn.textContent = mode==="draft"
+    ? "まず全員が1人ずつバンし、その後順番に1人ずつピックしてロックします。相手の選択も見えます。"
     : "両者が同時に選びます。相手が選んだキャラは選べません。";
   var rb=$("btn-ready"), db=$("btn-draft-start");
   if(rb) rb.classList.toggle("hidden", mode==="draft");
@@ -5117,16 +5187,19 @@ function renderPickMode(isHostSide, mode){
 function startPvpDraft(){
   if(app.mode!=="host" || !host.guestName || host.battle || !host.side) return;
   var hostFirst = Math.random()<0.5;
-  host.draft={ seq:draftSequence(clampTeamSize(host.teamSize||2), hostFirst?"host":"guest", hostFirst?"guest":"host"), idx:0, history:[], done:false };
+  var seq=draftSequence(clampTeamSize(host.teamSize||2), hostFirst?"host":"guest", hostFirst?"guest":"host");
+  host.draft={ seq:seq.concat(seq), banCount:seq.length, bans:[], idx:0, history:[], done:false };
   host.hostPicks=[]; host.guestPicks=[]; host.hostReady=false; host.guestReady=false;
   syncLobby();
 }
 function pvpDraftPick(role, key){
   var d=host.draft; if(!d||d.done) return false;
   if(d.seq[d.idx]!==role) return false;
-  if(host.hostPicks.indexOf(key)>=0||host.guestPicks.indexOf(key)>=0) return false;
-  if(role==="host") host.hostPicks.push(key); else host.guestPicks.push(key);
-  d.history.push({owner:role,key:key}); d.idx++;
+  if(host.hostPicks.indexOf(key)>=0||host.guestPicks.indexOf(key)>=0||(d.bans||[]).indexOf(key)>=0) return false;
+  var kind=draftKind(d);
+  if(kind==="ban") d.bans.push(key);
+  else if(role==="host") host.hostPicks.push(key); else host.guestPicks.push(key);
+  d.history.push({owner:role,key:key,kind:kind}); d.idx++;
   if(d.idx>=d.seq.length){
     d.done=true; syncLobby();
     setTimeout(function(){ if(host.draft===d && d.done && !host.battle) startPvpBattle(); },1500);
@@ -5246,15 +5319,16 @@ function renderLobbyChars(o){
   CHAR_KEYS.forEach(function(key){
     var p=params.c[key], btn=document.createElement("div");
     var mine=o.mine.indexOf(key)>=0, opp=o.opp.indexOf(key)>=0;
-    btn.className="card"+(mine?" selected":opp?" opp":"");
+    var banned=draftMode && d && (d.bans||[]).indexOf(key)>=0;
+    btn.className="card"+(mine?" selected":opp||banned?" opp":"");
     btn.setAttribute("role","button"); btn.setAttribute("tabindex","0");
     var disabled = opp || o.myReady || (!mine && o.mine.length>=currentLobbyTeamSize());
-    if(draftMode) disabled = mine || opp || !myTurn;
+    if(draftMode) disabled = mine || opp || banned || !myTurn;
     if(!drawDone()) disabled = true;
     if(disabled){ btn.style.opacity=".55"; }
     btn.innerHTML='<div class="name"><span class="sel-ava" style="background:'+charColor(key)+'">'+esc(CHAR_META[key].displayName.charAt(0))+'</span>'+esc(CHAR_META[key].displayName)+'（'+esc(key)+'）</div><div class="stat">'+esc(CHAR_META[key].role)+'</div><div class="stat">HP '+p.hp+' / ATK '+p.atk+'</div><div class="stat">JST '+p.jst+' / DFD '+p.dfd+'</div><div class="stat">スキル：'+esc(CHAR_META[key].skillName)+'</div>'
       +charCardExtra(key)
-      +(mine?'<div class="tag" style="color:var(--ally)">あなたの選択'+(draftMode?"（ロック済み）":"")+'</div>':opp?'<div class="tag" style="color:var(--enemy)">'+(draftMode?"相手の選択（ロック済み）":"相手が選択中")+'</div>':"")
+      +(mine?'<div class="tag" style="color:var(--ally)">あなたの選択'+(draftMode?"（ロック済み）":"")+'</div>':opp?'<div class="tag" style="color:var(--enemy)">'+(draftMode?"相手の選択（ロック済み）":"相手が選択中")+'</div>':banned?'<div class="tag" style="color:var(--enemy)">バン済み</div>':"")
       +'<button type="button" class="detail-btn" data-detail="'+esc(key)+'">詳細</button>';
     btn.onclick=function(){ if(disabled) return; lobbyPick(key, mine); };
     var db=btn.querySelector(".detail-btn");
@@ -9665,7 +9739,7 @@ var KO_CHARS={
   takahashi:{role:"アタッカー",hp:7500,atk:2000,atkMax:3100,spd:1150,spdMax:1300,dfd:1700,range:810,rangeMax:1080,width:1300,reload:1.25,atkSpd:1000,bullet:1150,gadgetCd:14,waterWalk:true,enemyPierce:true,charge:2.5,chargeLabel:"命中で両ゲージ+2.5／毎秒+1",
     desc:"水面を渡れる。射程810（-10%）・弾速1150（+15%）。通常攻撃の弾は敵を貫通する（同じ敵には1弾につき1回まで）。1発当てるごとにウルト・ハイチャー両ゲージが2.5チャージされ、さらに1秒ごとに両ゲージ+1。ウルト（エイム型・半径200以内。ハイチャー中は半径400以内）：ステージが1つ上がり、エイム位置へ残影を残してテレポートする（テレポート前と後がうすい太い線でつながって短時間表示される。味方は水色・敵はピンク色）。ステージ1〜6で1段ごとにATK+220・SPD+30・射程+54（射程上限1080）。ウルト発動後1.2秒間は攻撃速度×2.1・弾速×1.2。ハイチャー中は通常攻撃の射幅2倍＋命中で相手SPD-40%（2秒）、ウルトでステージ+3。ハイチャー中の通常攻撃が敵に当たってダメージを与えると、その敵を中心とする半径150以内の敵（中心の敵を含み、味方は巻き込まない）に固定1500の追加ダメージを与える（1発で同じ敵へは1回まで。追加ダメージは連鎖しない）。ガジェット（14秒）：5秒間、薄い膜に覆われる一回限りのシールドを展開する。展開中に敵からダメージを受けると、その1回のダメージを50%軽減し、ウルト・ハイチャー両ゲージ+2（ハイチャー発動中はハイチャーゲージは増えない）、リロード（弾数）が全回復して膜は消える。ダメージを受けずに5秒経過すると膜だけ消え、効果はない。毒ガスでは膜は消費されない。"},
   koshii:{role:"スナイパー",hp:7200,atk:2700,spd:1155,dfd:1300,range:1380,width:1500,reload:1,atkSpd:1200,bullet:1035,gadgetCd:9,enemyPierce:true,charge:2.5,chargeLabel:"2.5",
-    desc:"射程1380／射幅1500（×1.25）／ATK2700／チャージ率2.5（×2）／SPD1155（×1.1）／弾速1035（-10%）。通常攻撃は連続した9弾のバースト射撃で、1弾あたりのダメージは本来ダメージ（ATK−敵DFD×15%）の1/5（合計は本来ダメージの1.8倍）。弾は敵を貫通し、複数の敵にダメージを与えられる（同じ敵には1弾につき1回までで、壁反射して戻ってきても同じ敵には当たらない。ハイチャーウルトの全方向32弾も同じ）。弾が壁に当たると反射し、射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型。沈黙中でも発動できる）：シールド4800＋半径200の敵を200吹き飛ばし、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程5倍（1380→6900、実効1104→5520）＋攻撃速度2倍（1200→2400）で、通常攻撃の弾はほんの少しだけ敵を追跡する（弱いホーミング）。ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可。地雷は相手には見えず、味方にだけ見える。起爆の点滅も相手には見えない）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。地雷によりダメージを受けた敵は4秒間、受けるダメージ+30%。自分の弾が自分の地雷に触れるたび、その弾の弾速+5%（累積）し、その地雷の爆発ダメージ+10%（最大+400%まで累積）になる。"},
+    desc:"射程1380／射幅1500（×1.25）／ATK2700／チャージ率2.5（×2）／SPD1155（×1.1）／弾速1035（-10%）。通常攻撃は連続した9弾のバースト射撃で、1弾あたりのダメージは本来ダメージ（ATK−敵DFD×15%）の1/5（合計は本来ダメージの1.8倍）。弾は敵を貫通し、複数の敵にダメージを与えられる（同じ敵には1弾につき1回までで、壁反射して戻ってきても同じ敵には当たらない。ハイチャーウルトの全方向32弾も同じ）。弾が壁に当たると反射し、射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型。沈黙中でも発動できる）：シールド4800＋半径200の敵を200吹き飛ばし（速度700/秒で飛び、飛んでいる間は移動・攻撃不可）、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程5倍（1380→6900、実効1104→5520）＋攻撃速度2倍（1200→2400）で、通常攻撃の弾はほんの少しだけ敵を追跡する（弱いホーミング）。ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可。地雷は相手には見えず、味方にだけ見える。起爆の点滅も相手には見えない）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。地雷によりダメージを受けた敵は4秒間、受けるダメージ+30%。自分の弾が自分の地雷に触れるたび、その弾の弾速+5%（累積）し、その地雷の爆発ダメージ+10%（最大+400%まで累積）になる。"},
   ayumu:{role:"サポート",hp:6200,atk:1391,spd:2050,dfd:1000,range:828,width:1100,reload:1.56,atkSpd:1300,bullet:2000,gadgetCd:7,ammoMax:4,waterWalk:true,charge:1.5,chargeHyper:2.5,chargeLabel:"ウルト1.5／ハイチャ2.5＋2秒ごとに両ゲージ+1",
     desc:"水面を渡れる。リロードは4つ（弾数4）。ATK1391（+7%）。通常時リロード速度1.2倍で、2秒ごとにウルト・ハイチャー両ゲージが+1チャージされる。ハイチャー中は弾速×1.3、攻撃速度×1.2、リロード速度×1.2（通常時比）。射程828（-8%）・弾速2000（×1.6）。通常攻撃はKoshiiと同じ短間隔で弾を2連射し、1弾あたりのダメージは本来ダメージの60%（合計は本来ダメージの120%）。移動時に残影を残し（草むらの中では敵から見えない。ハイチャー中は残影が紫色になり長く残る）、ダメージを与えると1.5秒間SPD+450。ウルト（非エイム型）：自分と半径200以内の味方のSPD+20%（4秒）、自身はさらにSPD+400。その後、自身は2秒前のHP・リロードに戻る（位置のテレポートはなし）。ハイチャー中は通常攻撃で相手SPD-20%（2秒）、ウルトで6秒間あらゆる障害物を無視して移動でき、通常攻撃が壁を貫通する。ガジェット（7秒）：今の方向へ500/秒で0.7秒ダッシュし、ダッシュ中は無敵。ダッシュ後5秒間SPD+5%・ATK+10%。"},
   ktha:{role:"サポート",hp:8200,atk:1700,spd:1440,dfd:1600,range:600,width:1600,reload:1.1,atkSpd:4400,bullet:1100,gadgetCd:15,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒）",
@@ -9708,10 +9782,10 @@ var KO_CHARS={
     desc:"アイコンは「安」。HP7500／ATK1100／SPD1200／DFD2000／射程1050（実効840）／射幅2800（実効横幅140）／攻撃速度2000／弾速1400。金色の弾は射幅に合わせた大きさ（直径140・進行方向に長い楕円）で表示される。通常攻撃が敵キャラにダメージを与えるたび、ダメージ量によらずウルト+1.25・ハイチャー+2.5の固定チャージ（解釈：固定物＝Kochiの兵士・彼女・ミニオン・モンスター・金庫・タワー等へは通常ダメージの代わりに固定2000ダメージで、チャージはしない。訓練所の人形は敵キャラ扱いで割合ダメージ＋固定チャージ）。敵キャラへのダメージは通常ダメージ（ATK−敵DFD×15%）＋相手の残りHPの27%（割合分はDFDで減らず、シールドで防げる）。ウルト《赤点》（エイム型・射程1050／実効840・射幅はアイコン直径84×1.2＝100.8）：エイム方向へ速度1200で突進して同じ速度で戻ってくる。突進中、触れた敵にダメージを与えて連れていく（連れられている間は沈黙し、Takeshiに追随する。建造物・モンスター・人形は連れられない）。射程の最先端か壁に当たると戻りに入り、連れた敵はその時点で解放される（解釈：解放された敵も、戻りの途中で触れれば戻りのダメージを受ける）。戻り中、触れた敵にダメージ＋1秒間SPD-20%。突進・戻りともダメージは通常ダメージ＋相手の総HP（最大HP）の25%、固定物へは固定4000。ダッシュ（突進・戻り）中は受けるダメージが30%軽減される（毒ガスダメージは対象外）。ウルトでダメージを与えた回数×1.25だけウルトが、×2.5だけハイチャーがたまる（解釈：金庫・タワーへのダメージではたまらない＝変更①と整合。兵士等の固定物へのダメージではたまる）。ハイチャー中は通常攻撃が0.08秒間隔の2連射になり（1弾目は通常通り、2弾目はダメージ50%。解釈：2弾目の通常ダメージ分・残りHP27%分・固定物2000のすべてが半分で固定物は1000。チャージは両弾とも可で各命中でウルト+1.25・ハイチャー+2.5、固定物ではチャージなし）、ウルトの突進・戻り速度が1.5倍（1800）、ウルトダメージが合計×1.35になる（ダメージ追加35%。解釈：通常＋総HP25%の合計に×1.35、固定物も4000×1.35＝5400）。ガジェット（17秒）：次の通常攻撃が壁を破壊し（壊れるのは当たった部分だけで、残りは残る。解釈：最初に当たった壁・草むら・黒い壁を半径90でその部分だけ壊して弾はそのまま進む。ハイチャー2連射では2弾とも対象）、当たった敵を0.9秒沈黙させる。"},
   mio:{role:"アサシン",hp:6600,atk:2000,spd:1600,dfd:2200,range:1500,width:0,widthLabel:"扇形（半径225・150度）",reload:1.5,reloadLabel:"速度×1.5",atkSpd:3000,bullet:Infinity,gadgetCd:22,waterWalk:true,melee:true,circle:true,ammoMax:2,charge:1.7,chargeLabel:"1.7＋敵弾が半径300以内を通過でウルト+0.6・ハイチャー+0.9",
     desc:"アイコンは「山田」。HP6600／ATK2000／SPD1600／DFD2200／扇形状攻撃（射程1500で半径＝射程×15%＝225、円周角＝射程×10%＝150度）／チャージ率1.7／攻撃速度2500。水面を渡れる。リロード速度×1.5で、弾数は2（リロード数-1）。通常攻撃はダメージが2連続で入り（0.08秒間隔）、1回あたり本来のダメージ（ATK−敵DFD×15%）の60%（合計120%）。あわせて2秒間DFD-10%（重複可・1回の攻撃につき1回。解釈：既存のDFDデバフと同じく乗算で重なる）。通常攻撃が敵キャラ（彼女・影の兵士含む）に命中するたび、その敵のリロードを0.5奪って自分のリロードへ移す（通常攻撃1回につき敵1体あたり1回まで。複数敵に当たればそれぞれから0.5ずつ奪い、自分の弾薬上限2で頭打ち・超過分は消える。敵のリロードが0.5未満ならある分だけ奪う。cotaは円盤が手元にある時に奪われると、奪われた0.5ぶんだけ次に撃てるまで遅れる（円盤飛行中はリロード総量0で奪えない）。金庫・タワー等の固定物からは奪わない）。試合開始時のスキル（ウルト）ゲージは0から始まる。特殊効果：敵の弾が自身（中心）から半径300以内を通過すると、1弾につき1回だけウルトゲージ+0.6（上限5）に加えてハイチャーゲージも+0.9たまる（上限20。ハイチャー発動中はハイチャーゲージは増えない）。半径300の範囲は操作している本人にだけ薄い円で見える。どちらのウルトでも使用時に失ったHPの35%を回復する。ウルト《反省しました by ヤマミオ》（エイム型・解釈：射程1000＝半径1000以内のポイント指定）：エイムしたポイントの半径200が1.2秒間、味方視点ではうす青色・敵視点ではピンク色に染まり、円の中にいる敵はその間だけSPD-30%になり（円の外に出る／円が消えると解除。ハイチャー中は半径300の円の中の敵がその間だけ沈黙にもなる）、直後にそのポイントへテレポートして半径200以内の敵に固定500ダメージを与え、謝罪モードに4秒間入る。自身はスキルを使ってから1.2秒間沈黙になる（解釈：染まっている1.2秒間はその場で沈黙し、テレポート後に行動できる）。謝罪モード中はSPD×1.3で、ウルトが0.5秒で満タンまでたまる（謝罪モード終了後はウルトチャージが0になる）。モード中にウルトを使うと（解釈：エイム不要で即発動）、半径200以内の敵を連れてスキルを使う前の場所にテレポートし、リロードをすべて再チャージする（弾数全回復）。連れてこられた敵は相対位置を保ったまま移動し、固定1000ダメージ＋0.5秒沈黙を受ける（解釈：建造物は連れられずダメージも受けない）。謝罪モード中はスキルを使う前の場所が同じ色・半径200で染まって戻り先が表示される。ハイチャー中は通常攻撃の円周角が360度（全方向）になり、リロード速度がさらに5倍（通常の×1.5と合わせて合計×7.5）になり、ウルトのすべての半径が1.5倍（200→300。解釈：戻りの半径も、ウルト発動時にハイチャーだった場合の300で固定）で、最初のウルトでポイントが染まる1.2秒間（ため時間）は無敵になり（解釈：謝罪モードから戻る2回目のウルトには付かず、テレポート時点で終わる。毒ガスは貫通）、謝罪モード中に受けるダメージが40%軽減される（解釈：ハイチャーが切れたら軽減も終わる）。ガジェット（22秒・エイム型・半径600以内）：エイムした場所へ速度600/秒でジャンプし（ジャンプ中は無敵。毒ガスは貫通。壁を貫通できる。解釈：シールド1200は発動時に得る）、シールド1200を得る。"},
-  fujikun:{role:"コントローラ",hp:7400,atk:1000,spd:1300,dfd:2500,range:1375,width:1000,reload:3,reloadLabel:"速度×3",atkSpd:1500,bullet:1200,gadgetCd:17,waterWalk:true,charge:1.6,chargeLabel:"1.6",
+  fujikun:{role:"アタッカー",hp:7400,atk:1000,spd:1300,dfd:2500,range:1375,width:1000,reload:3,reloadLabel:"速度×3",atkSpd:1500,bullet:1200,gadgetCd:17,waterWalk:true,charge:1.6,chargeLabel:"1.6",
     desc:"アイコンは「藤」。HP7400／ATK1000／SPD1300／DFD2500。アイコンサイズ-10%で、水面を渡れる。特殊：身の回りにキャラアイコンサイズの30%の泡が3つ現れ、公転半径120を3周/秒で自身をまわる（120度間隔）。泡は敵（敵キャラ・彼女・兵士・ミニオン・モンスター・訓練所の人形。金庫・タワー等の固定物は対象外）に触れると固定2000ダメージを与えて消え、5秒後に戻ってくる（ガジェットと復活・ラウンド開始でも全泡が戻る。無敵の敵に触れても泡は消える）。特殊通常攻撃：自身が攻撃すると共に、生存中の泡からもエイムしたポイントへ弾を発射する（自身ATK1000・泡ATK1800、弾速1200、射程1100（半径1100）・射幅1000。オートエイム時は対象敵の位置、手動エイム時はエイム距離先のポイントへ、各弾が発射位置からポイント方向へ直進して到達距離1100まで飛ぶ。弾薬消費は通常攻撃1回につき1）。リロード速度×3、攻撃速度1500、チャージ率1.6（泡の弾・泡接触ダメージでもチャージする。金庫・タワーへのダメージではチャージしない）。ウルト（エイム型・半径1200以内のエイムで方向を指定）：エイムした方向へ向けて自身・泡は2.5秒間、合計11回通常攻撃する（初回は即時、以降0.25秒間隔。1弾当たりのダメージは60%。弾薬は消費せず、発動中も移動できる。方向は発動時に固定され、各弾は自身・泡それぞれの位置からその方向へ平行に飛ぶ。死亡・沈黙で中断する）。ハイチャー：通常攻撃はすべて2連射（0.08秒間隔で同じポイントへもう1回斉射）となり、弾速が1.2倍（1440）、射幅×1.7（1700）。ウルトは壁貫通、射幅×2.5（2500。2連射にはならず弾速は1200のまま）。ガジェット（クールタイム17秒・非エイム型・常時発動型。沈黙中でも発動できる）：周囲半径300以内の敵を200吹き飛ばし（固定物は除外、壁で止まる）、700/秒のスピードで後ろに0.7秒ジャンプし（距離490、ジャンプ中は無敵。毒ガスは貫通。壁際で着地できない場合は着地できる距離まで短縮）、すべての泡を復活させ、リロードを2つ回復する。"},
   koji:{role:"タンク",hp:7800,atk:2300,spd:1100,dfd:5000,range:850,width:3000,reload:1,reloadLabel:"速度×1（標準）・弾薬は第一形態4／第二形態3",atkSpd:1200,bullet:1300,gadgetCd:17,waterWalk:true,ammoMax:4,charge:1,chargeHyper:2.5,chargeLabel:"第一形態ウルト1／第二形態ウルト2・ハイチャー両形態2.5",
-    desc:"アイコンは第一形態「田」（サイズ+20%）／第二形態「所」（サイズ-25%）。試合開始時・復活時・ラウンド開始時は第一形態で、第一形態でHPが0になると半径125以内の敵（固定物・訓練所の人形を除く。無敵中の敵は除く）を2000吹き飛ばして第二形態へ移行し、HPは第二形態の満タン5200になる。第二形態でHPが0になると倒れる。形態移行時にウルトゲージ・ハイチャーゲージ・ガジェットのクールタイムを引き継ぎ、ハイチャー発動中に移行した場合はハイチャーが残り時間そのままで継続する。弾薬は引き継いで第二形態の上限3で頭打ち、シールドと状態異常は消えない。【第一形態】HP7800／ATK2300／SPD1100／DFD5000／射程850（実効到達距離680）／射幅3000／弾速1300／攻撃速度1200／弾薬4・リロード速度は標準（×1）。通常攻撃は0.08秒間隔の2連射で、1弾あたり本来ダメージ（ATK−敵DFD×15%）の60%（合計120%）。水面を渡れる。チャージ率はウルト1／ハイチャー2.5。特殊：2100ダメージを受けるごとにウルトゲージ+1（端数持ち越し、シールド分・毒ガスも数える。ハイチャーゲージは増えない）。ウルト（半径1050以内のエイム型）：地中に潜って無敵（毒ガスは貫通）になり、エイムしたポイントへ800/秒で壁を貫通して移動し、到着時に半径300以内の敵を自身から800の距離まで吹き飛ばして1500ダメージ＋1秒沈黙を与える（潜行中は通常攻撃・ガジェット不可、移動は自動のみ。潜行中に毒ガスでHPが0になった場合は到着効果なしで第二形態へ移行）。ハイチャー：通常攻撃は射程×1.5（1275・実効1020）・弾速×1.5（1950）、ウルトは移動1800/秒・3000ダメージ・5秒間SPD-40%（沈黙は通常と同じ1秒）。【第二形態】HP5200／ATK1400／SPD1800／DFD2500／射程1150（実効到達距離920）／射幅1200／弾速1350／攻撃速度2000／弾薬3・リロード速度は標準（×1）。通常攻撃は0.08秒間隔の3連射で、1弾あたり本来ダメージの50%（合計150%）。水面を渡れる。チャージ率はウルト2／ハイチャー2.5で、被ダメージチャージはない。ウルト（非エイム型）：2秒間沈黙状態（移動・攻撃不可。ガジェットも不可）になり、その後半径400以内の壁・草むらを部分破壊し、半径400以内の敵を自身から800の距離まで吹き飛ばして1000ダメージを与える。ハイチャー：通常攻撃が壁を貫通し、命中で2秒間合計1000の毒ダメージ（累積可、毎秒500）を与え、ウルトは沈黙中無敵（毒ガスは貫通）になって吹き飛ばし対象を2秒沈黙させる。ガジェット（両形態共通・クールタイム17秒・常時発動型。沈黙中でも発動できる。ただし第二形態ウルトの沈黙中と第一形態ウルトの潜行中は不可）：5秒かけて2000＋発動時点の失ったHPの70%を毎秒均等に回復する（総量は発動時点で確定し、形態移行をまたいでも継続）。"},
+    desc:"アイコンは第一形態「田」（サイズ+20%）／第二形態「所」（サイズ-25%）。試合開始時・復活時・ラウンド開始時は第一形態で、第一形態でHPが0になると半径125以内の敵（固定物・訓練所の人形を除く。無敵中の敵は除く）を2000吹き飛ばして第二形態へ移行し、HPは第二形態の満タン5200になる。第二形態でHPが0になると倒れる。第二形態ウルトの爆発後は第一形態に戻り、HPは第一形態の満タン7800になる（戻ったあと再びHPが0になれば、また第二形態へ移行する）。形態移行時にウルトゲージ・ハイチャーゲージ・ガジェットのクールタイムを引き継ぎ、ハイチャー発動中に移行した場合はハイチャーが残り時間そのままで継続する。弾薬は引き継いで第二形態の上限3で頭打ち、シールドと状態異常は消えない。【第一形態】HP7800／ATK2300／SPD1100／DFD5000／射程850（実効到達距離680）／射幅3000／弾速1300／攻撃速度1200／弾薬4・リロード速度は標準（×1）。通常攻撃は0.08秒間隔の2連射で、1弾あたり本来ダメージ（ATK−敵DFD×15%）の60%（合計120%）。水面を渡れる。チャージ率はウルト1／ハイチャー2.5。特殊：2100ダメージを受けるごとにウルトゲージ+1（端数持ち越し、シールド分・毒ガスも数える。ハイチャーゲージは増えない）。ウルト（半径1050以内のエイム型）：地中に潜って無敵（毒ガスは貫通）になり、エイムしたポイントへ800/秒で壁を貫通して移動し、到着時に半径300以内の敵を自身から800の距離まで吹き飛ばして1500ダメージ＋1秒沈黙を与える（潜行中は通常攻撃・ガジェット不可、移動は自動のみ。潜行中に毒ガスでHPが0になった場合は到着効果なしで第二形態へ移行）。ハイチャー：通常攻撃は射程×1.5（1275・実効1020）・弾速×1.5（1950）、ウルトは移動1800/秒・3000ダメージ・5秒間SPD-40%（沈黙は通常と同じ1秒）。【第二形態】HP5200／ATK1400／SPD1800／DFD2500／射程1150（実効到達距離920）／射幅1200／弾速1350／攻撃速度2000／弾薬3・リロード速度は標準（×1）。通常攻撃は0.08秒間隔の3連射で、1弾あたり本来ダメージの50%（合計150%）。水面を渡れる。チャージ率はウルト2／ハイチャー2.5で、被ダメージチャージはない。ウルト（非エイム型）：2秒間沈黙状態（移動・攻撃不可。ガジェットも不可）になり、その後半径400以内の壁・草むらを部分破壊し、半径400以内の敵を自身から800の距離まで吹き飛ばして1000ダメージを与え、爆発のあと第一形態に戻る（HPは第一形態の満タン7800。ゲージ・ガジェットCD・ハイチャー残り時間・弾薬は引き継ぐ）。ハイチャー：通常攻撃が壁を貫通し、命中で2秒間合計1000の毒ダメージ（累積可、毎秒500）を与え、ウルトは沈黙中無敵（毒ガスは貫通）になって吹き飛ばし対象を2秒沈黙させる。ガジェット（両形態共通・クールタイム17秒・常時発動型。沈黙中でも発動できる。ただし第二形態ウルトの沈黙中と第一形態ウルトの潜行中は不可）：5秒かけて2000＋発動時点の失ったHPの70%を毎秒均等に回復する（総量は発動時点で確定し、形態移行をまたいでも継続）。"},
   wk_snowman:{role:"雪だるま（設置物）",hp:1000,atk:0,spd:0,dfd:0,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,
     desc:"WKのガジェットで設置される雪だるま（HP1000・固定）。半径750以内の味方はSPD+25%。12秒かけてHPが0になって消滅する。敵に攻撃されうる。"},
   vault:{role:"金庫",hp:200000,atk:0,spd:0,dfd:2000,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,
@@ -9772,7 +9846,7 @@ var KO_ULT_DESC={
  takeshi:"ウルト《赤点》：エイム方向へ速度1200で突進して戻ってくる（射程1050・実効840、射幅はアイコン直径84×1.2＝100.8）。突進中は触れた敵に通常ダメージ＋総HP25%を与えて連れていき（連れられている間は沈黙）、戻り中は触れた敵に同じダメージ＋1秒SPD-20%。固定物へは固定4000。ダッシュ中ダメージ30%軽減（毒ガスダメージは対象外）。ダメージを与えた回数×1.25ウルト・×2.5ハイチャーがたまる（金庫・タワーは除く）。ハイチャー中は通常攻撃が0.08秒間隔の2連射（2弾目はダメージ50%：通常ダメージ分・残りHP27%分・固定物2000のすべて半分で固定物は1000、チャージは両弾とも可・固定物ではチャージなし）で、ウルト速度1800・ダメージ合計×1.35（固定物5400）。",
  mio:"試合開始時ウルト0。特殊効果：敵の弾が自身から半径300以内を通過すると1弾につき1回だけウルト+0.6（上限5）＋ハイチャーゲージ+0.9（上限20、ハイチャー発動中は増えない。半径300の範囲は本人にだけ見える）。どちらのウルトでも使用時に失ったHPの35%回復。ウルト《反省しました by ヤマミオ》：半径1000以内のポイントの半径200が1.2秒染まり（味方はうす青・敵はピンク）、円の中の敵はその間だけSPD-30%（ハイチャー中は円の中の敵がその間だけ沈黙にもなる）、直後にそこへテレポートして半径200の敵に固定500、謝罪モード4秒（SPD×1.3、ウルトが0.5秒で満タン、終了でチャージ0）。発動から1.2秒は自身が沈黙。モード中にウルトを使うと半径200の敵を連れて元の場所へ戻り（敵は固定1000＋0.5秒沈黙）、弾数が全回復する。ハイチャー中は半径300・最初のウルトで染まる1.2秒間無敵（戻りのウルトには付かない。毒ガスは貫通）・謝罪モード中ダメージ40%軽減。",
  fujikun:"ウルト（エイム型・半径1200以内のエイムで方向を指定）：エイムした方向へ自身・泡が平行に2.5秒間に合計11回斉射する（初回即時・以降0.25秒間隔、各弾ダメージ60%、弾薬消費なし、発動中も移動可、方向は発動時に固定、死亡・沈黙で中断）。ウルト中は通常攻撃できない。ハイチャー中はウルトが壁貫通・射幅×2.5（2500）になる（2連射にはならず弾速1200のまま）。通常攻撃は自身＋泡の斉射（射程1100・射幅1000・泡ATK1800）で、ハイチャー中は2連射・弾速1440・射幅1700。ハイチャー中は泡が3つ増えて合計6つになる（終了で通常の3つに戻る）。泡は公転半径120を3周/秒で回り、接触で固定2000・5秒で復活。",
- koji:"第一形態「田」でHPが0になると半径125以内の敵を2000吹き飛ばして第二形態「所」へ移行し、HPは満タン5200になる（第二形態でHP0なら倒れる。ゲージ・ガジェットCD・ハイチャー残り時間は引き継ぐ）。第一形態のウルト（半径1050以内のエイム型）：地中に潜って無敵（毒ガスは貫通）になり、エイムしたポイントへ800/秒で壁を貫通して移動し、到着時に半径300以内の敵を自身から800の距離まで吹き飛ばして1500ダメージ＋1秒沈黙（潜行中は通常攻撃・ガジェット不可）。第一形態のハイチャーは通常攻撃の射程×1.5・弾速×1.5、ウルトは移動1800/秒・3000ダメージ・5秒間SPD-40%（沈黙1秒）。第二形態のウルト（非エイム型）：2秒間沈黙状態（移動・攻撃・ガジェット不可）になり、その後半径400以内の壁・草むらを部分破壊し、半径400以内の敵を自身から800の距離まで吹き飛ばして1000ダメージ。第二形態のハイチャーは通常攻撃が壁貫通＋命中で2秒間合計1000の毒（累積可）、ウルトは沈黙中無敵（毒ガスは貫通）で吹き飛ばし対象を2秒沈黙させる。"
+ koji:"第一形態「田」でHPが0になると半径125以内の敵を2000吹き飛ばして第二形態「所」へ移行し、HPは満タン5200になる（第二形態でHP0なら倒れる。ゲージ・ガジェットCD・ハイチャー残り時間は引き継ぐ）。第一形態のウルト（半径1050以内のエイム型）：地中に潜って無敵（毒ガスは貫通）になり、エイムしたポイントへ800/秒で壁を貫通して移動し、到着時に半径300以内の敵を自身から800の距離まで吹き飛ばして1500ダメージ＋1秒沈黙（潜行中は通常攻撃・ガジェット不可）。第一形態のハイチャーは通常攻撃の射程×1.5・弾速×1.5、ウルトは移動1800/秒・3000ダメージ・5秒間SPD-40%（沈黙1秒）。第二形態のウルト（非エイム型）：2秒間沈黙状態（移動・攻撃・ガジェット不可）になり、その後半径400以内の壁・草むらを部分破壊し、半径400以内の敵を自身から800の距離まで吹き飛ばして1000ダメージを与え、爆発後に第一形態へ戻る（HPは満タン7800）。第二形態のハイチャーは通常攻撃が壁貫通＋命中で2秒間合計1000の毒（累積可）、ウルトは沈黙中無敵（毒ガスは貫通）で吹き飛ばし対象を2秒沈黙させる。"
 };
 var KO_GADGET_DESC={
  takahiro:"ガジェット（15秒）：シールド1200＋状態異常解除＋SPD+10%。",
@@ -9825,7 +9899,7 @@ var KO_BRIEF_SHORT={
   takeshi:{ult:"《赤点》突進して敵を連れて戻ってくる（通常＋総HP25%、ダッシュ中ダメージ30%軽減）。ハイチャー通常攻撃は2連射で2弾目ダメージ50%（通常分・残りHP27%分・固定物2000すべて半分、チャージは両弾可）",gadget:"次の通常攻撃が壁破壊＋0.9秒沈黙"},
   mio:{ult:"通常攻撃命中で敵のリロード0.5奪取（1回につき敵1体1回・複数敵はそれぞれ・上限2）。開始時ウルト0、敵弾が半径300以内を通過で1弾ごとにウルト+0.6・ハイチャー+0.9（範囲は本人だけ）。どちらのウルトでも失ったHPの35%回復。《反省しました by ヤマミオ》染まった場所へテレポート（ハイチャー時は染まる1.2秒間無敵）→謝罪モードで敵を連れて戻る／ハイチャー中はリロード速度さらに5倍（合計×7.5）",gadget:"エイムした場所へジャンプ（速度600・無敵、壁貫通）してシールド1200"},
   fujikun:{ult:"泡3つ（公転半径120・3周/秒・接触固定2000・5秒復活）と一緒にエイムポイントへ斉射（射程1100・泡ATK1800）。ウルトはエイムした方向へ平行に2.5秒で11回斉射（各弾60%、ウルト中は通常攻撃不可）。ハイチャーは通常2連射・弾速1440・射幅1700、ウルト壁貫通・射幅2500。ハイチャー中は泡6つ",gadget:"周囲の敵を200吹き飛ばし、後ろへ無敵ジャンプ（700/秒・0.7秒）して全泡復活＋リロード+2（常時発動型）"},
-  koji:{ult:"第一形態「田」HP7800（サイズ+20%・2連射60%・2100被ダメージごとにウルト+1）でHP0になると周囲を2000吹き飛ばして第二形態「所」HP5200（サイズ-25%・3連射50%）へ移行。第一形態ウルトは潜って無敵で半径1050以内へ移動し到着時に半径300を吹き飛ばし1500＋沈黙1秒（ハイチャーは射程・弾速×1.5、ウルト1800/秒・3000・SPD-40%）。第二形態ウルトは2秒沈黙の後に半径400を破壊＋吹き飛ばし1000（ハイチャーは通常攻撃が壁貫通＋毒1000、ウルト沈黙中無敵＋対象を2秒沈黙）",gadget:"5秒かけて2000＋失ったHPの70%を回復（両形態共通・常時発動型・形態移行をまたいでも継続）"}
+  koji:{ult:"第一形態「田」HP7800（サイズ+20%・2連射60%・2100被ダメージごとにウルト+1）でHP0になると周囲を2000吹き飛ばして第二形態「所」HP5200（サイズ-25%・3連射50%）へ移行。第一形態ウルトは潜って無敵で半径1050以内へ移動し到着時に半径300を吹き飛ばし1500＋沈黙1秒（ハイチャーは射程・弾速×1.5、ウルト1800/秒・3000・SPD-40%）。第二形態ウルトは2秒沈黙の後に半径400を破壊＋吹き飛ばし1000し、爆発後に第一形態へ戻る（HP満タン7800。ハイチャーは通常攻撃が壁貫通＋毒1000、ウルト沈黙中無敵＋対象を2秒沈黙）",gadget:"5秒かけて2000＋失ったHPの70%を回復（両形態共通・常時発動型・形態移行をまたいでも継続）"}
 };
 function koBriefShort(k){
   var b=KO_BRIEF_SHORT[k], c=KO_CHARS[k];
@@ -10946,27 +11020,33 @@ function koAnnounce(text,team){
   if(KO.announces.length>4) KO.announces.shift();
 }
 
-/* Koji（タンク・ノックアウト系のみ）：第一形態「田」→第二形態「所」。
-   吹き飛ばしは壁・水面などkoBlockedで止まるまで20刻みで進める（固定物・人形・無敵中の敵は対象外）。 */
-function kojiKnockMove(u,e,tx,ty){
-  var dx=tx-e.x, dy=ty-e.y, d=Math.sqrt(dx*dx+dy*dy);
-  if(d<0.01) return;
-  e.dash=null; e.carriedBy=0;
-  for(var step=d;step>0;step-=20){
-    var nx=clamp(e.x+dx/d*step,40,KO_CFG.mapW-40), ny=clamp(e.y+dy/d*step,40,KO_CFG.mapH-40);
-    if(!koBlocked(nx,ny,e)){ e.x=nx; e.y=ny; return; }
-  }
+/* 吹き飛ばし（ノックアウト系共通・一律）：瞬間移動ではなく速度700/秒で飛んでいく。
+   飛んでいる間は移動・通常攻撃・ウルト・ガジェット・ハイチャーができない（dash扱いで各try*が弾く。
+   常時発動型も含む）。沈黙・拘束中でも飛び続け、壁・水面（koBlocked）に当たるとそこで止まる。
+   運搬（台風・津波・赤点）とSKの張り付きは吹き飛ばしで解除される。固定物は対象外。
+   対象：Koji（形態移行・第一形態ウルト到着・第二形態ウルト爆発）、koshiiウルト、
+   Higashisuウルト、Fuji-kunガジェット、金庫の反撃、Kochi剣兵のノックバック。 */
+var KO_KNOCKBACK_SPEED=700;
+function koKnockbackTo(e,tx,ty){ // 目標地点へ700/秒で吹き飛ばす
+  if(!e||!e.alive||e.isStructure) return false;
+  tx=clamp(tx,40,KO_CFG.mapW-40); ty=clamp(ty,40,KO_CFG.mapH-40);
+  if(dist(e.x,e.y,tx,ty)<4) return false;
+  if(e.attachId) koSkDetach(e); // SKの張り付きは吹き飛ばしで解除
+  e.carriedBy=0; // 運搬中でも吹き飛ばしが優先
+  startDash(e,tx,ty,KO_KNOCKBACK_SPEED,"knockback",false,{keepFacing:true});
+  return !!(e.dash&&e.dash.kind==="knockback");
 }
-function kojiKnockBy(u,e,distAmt){ // 自身から離れる向きへdistAmtだけ吹き飛ばす
+function koKnockbackBy(u,e,distAmt){ // uから離れる向きへdistAmtだけ吹き飛ばす
   var dx=e.x-u.x, dy=e.y-u.y, d=Math.sqrt(dx*dx+dy*dy);
   var ux=d>0.01?dx/d:Math.cos(u.facing), uy=d>0.01?dy/d:Math.sin(u.facing);
-  kojiKnockMove(u,e,e.x+ux*distAmt,e.y+uy*distAmt);
+  return koKnockbackTo(e,e.x+ux*distAmt,e.y+uy*distAmt);
 }
-function kojiKnockTo(u,e,targetDist){ // 自身からtargetDistの距離まで吹き飛ばす
+function koKnockbackDist(u,e,targetDist){ // uからtargetDistの距離まで吹き飛ばす
   var dx=e.x-u.x, dy=e.y-u.y, d=Math.sqrt(dx*dx+dy*dy);
   var ux=d>0.01?dx/d:Math.cos(u.facing), uy=d>0.01?dy/d:Math.sin(u.facing);
-  kojiKnockMove(u,e,u.x+ux*targetDist,u.y+uy*targetDist);
+  return koKnockbackTo(e,u.x+ux*targetDist,u.y+uy*targetDist);
 }
+/* Koji（タンク・ノックアウト系のみ）：第一形態「田」→第二形態「所」。 */
 function kojiBlastTargets(u,radius){
   return enemiesOf(u).filter(function(e){
     return !e.isStructure&&!e.isDummy&&dist(u.x,u.y,e.x,e.y)<=radius+e.r*0.82;
@@ -10978,7 +11058,7 @@ function kojiTransform(u){
   var blown=0;
   kojiBlastTargets(u,125).forEach(function(e){
     if(koInvincible(e)) return;
-    kojiKnockBy(u,e,2000); blown++;
+    koKnockbackBy(u,e,2000); blown++;
     addFloat(e.x,e.y-92,"吹き飛ばされた！","#a1887f");
   });
   u.kojiForm=2; u.kojiTakenAcc=0;
@@ -11009,12 +11089,20 @@ function koStepKoji(u,dt){
     kojiBlastTargets(u,400).forEach(function(e){
       if(koInvincible(e)) return;
       applyDamage(u,e,1000,{fixed:true});
-      if(e.alive){ kojiKnockTo(u,e,800); hitN++;
+      if(e.alive){ koKnockbackDist(u,e,800); hitN++;
         if(hyper2){ e.silenceUntil=Math.max(e.silenceUntil,KO.t+2); addFloat(e.x,e.y-118,"沈黙2秒","#ce93d8"); } }
     });
     addSweep(u.x,u.y,400,"#a1887f",u.facing,0.6);
     koLog("Koji第二形態のウルトが爆発した！（半径400以内の敵"+hitN+"人を800の距離まで吹き飛ばして1000ダメージ"+(hyper2?"＋2秒沈黙":"")+((broken.walls+broken.bushes)?"、壁・草むら"+(broken.walls+broken.bushes)+"つ部分破壊":"")+"）");
     addFloat(u.x,u.y-120,"爆発！ 吹き飛ばし＋1000","#d7ccc8");
+    // 爆発のあと第一形態「田」に戻る（HPは第一形態の満タン7800。ウルト・ハイチャーゲージ、
+    // ガジェットCD、ハイチャー残り時間、シールド、状態異常、弾薬は引き継ぐ）
+    u.kojiForm=1; u.kojiTakenAcc=0;
+    u.r=KO_CFG.unitR*koUnitRadiusScale()*1.2; // サイズ+20%に戻る
+    koApplyScaling(u); u.hp=u.maxHp;
+    u.ammoMax=4; // 弾薬はそのまま、上限だけ第一形態の4に戻る
+    addFloat(u.x,u.y-152,"第一形態「田」に戻った！ HP"+Math.round(u.maxHp),"#d7ccc8");
+    koLog("Kojiが第二形態ウルトの爆発後に第一形態「田」へ戻った！（HPは満タン"+Math.round(u.maxHp)+"）");
   }
 }
 function applyDamage(src,target,raw,opts){
@@ -11196,12 +11284,7 @@ function applyDamage(src,target,raw,opts){
         if(!e.alive||e.team===target.team||e.isStructure) return;
         var ed2=dist(target.x,target.y,e.x,e.y);
         if(ed2>100+e.r) return;
-        e.dash=null;
-        var ux2=ed2>0.01?(e.x-target.x)/ed2:(e.team===0?-1:1), uy2=ed2>0.01?(e.y-target.y)/ed2:0;
-        for(var step2=200;step2>0;step2-=20){
-          var nx3=clamp(e.x+ux2*step2,50,KO_CFG.mapW-50), ny3=clamp(e.y+uy2*step2,50,KO_CFG.mapH-50);
-          if(!koBlocked(nx3,ny3,e)){ e.x=nx3; e.y=ny3; break; }
-        }
+        koKnockbackBy(target,e,200);
         addFloat(e.x,e.y-92,"吹き飛ばされた！","#ffd54f");
       });
     }
@@ -11523,11 +11606,8 @@ function meleeHit(u,angle,s,dmgFrac,noDebuff,mioStealIds){
         e.ammo-=1; u.ammo=Math.min(koAmmoMax(u.key),u.ammo+1); // 相手のリロードを1つ奪う（相手が0なら奪えない）
         addFloat(e.x,e.y-118,"リロードを奪った！","#80cbc4");
       }
-      if(u.key==="kochi_sword"&&e.alive&&!e.isStructure&&!koInvincible(e)){ // 剣兵：ダメージを与えた相手を10ノックバック（建造物は固定）
-        var kd=dist(u.x,u.y,e.x,e.y)||1, kx=(e.x-u.x)/kd, ky=(e.y-u.y)/kd;
-        var nx2=clamp(e.x+kx*10,40,KO_CFG.mapW-40), ny2=clamp(e.y+ky*10,40,KO_CFG.mapH-40);
-        if(!koBlocked(nx2,e.y,e)) e.x=nx2;
-        if(!koBlocked(e.x,ny2,e)) e.y=ny2;
+      if(u.key==="kochi_sword"&&e.alive&&!e.isStructure&&!koInvincible(e)){ // 剣兵：ダメージを与えた相手を10ノックバック（700/秒・建造物は固定）
+        koKnockbackBy(u,e,10);
       }
     });
     // Soharaの黒い壁は近接攻撃では壊れない（壁破壊効果でのみ壊れる）
@@ -11987,7 +12067,7 @@ function dashArrive(u,kind,dsh){
     kojiBlastTargets(u,300).forEach(function(e){
       if(koInvincible(e)) return;
       applyDamage(u,e,kHyper?3000:1500,{fixed:true});
-      if(e.alive){ kojiKnockTo(u,e,800); kHit++;
+      if(e.alive){ koKnockbackDist(u,e,800); kHit++;
         e.silenceUntil=Math.max(e.silenceUntil,KO.t+1);
         if(kHyper) applySlow(e,40,5);
         addFloat(e.x,e.y-118,"沈黙1秒"+(kHyper?"＋SPD-40%（5秒）":""),"#ce93d8"); }
@@ -12221,12 +12301,7 @@ function tryUlt(u,input){
       if(ed>200+e.r) return;
       if(e.isStructure) return; // 建造物は固定で吹き飛ばない
       blown.push(e);
-      e.dash=null;
-      var ux=ed>0.01?(e.x-u.x)/ed:Math.cos(u.facing), uy=ed>0.01?(e.y-u.y)/ed:Math.sin(u.facing);
-      for(var step=200;step>0;step-=20){
-        var nx=clamp(e.x+ux*step,50,KO_CFG.mapW-50), ny=clamp(e.y+uy*step,50,KO_CFG.mapH-50);
-        if(!koBlocked(nx,ny,e)){ e.x=nx; e.y=ny; break; }
-      }
+      koKnockbackBy(u,e,200); // 200を700/秒で吹き飛ばす（飛んでいる間は移動・攻撃不可）
     });
     addSweep(u.x,u.y,200,"#ce93d8",u.facing,0.45);
     if(hyper){
@@ -12355,10 +12430,7 @@ function tryUlt(u,input){
         if(ed>200+e.r) return;
         applyDamage(u,e,2500,{fixed:true});
         if(e.alive&&!e.isStructure){
-          var ux=ed>0.01?(e.x-u.x)/ed:Math.cos(u.facing), uy=ed>0.01?(e.y-u.y)/ed:Math.sin(u.facing);
-          var txp=clamp(u.x+ux*(200+e.r+30),50,KO_CFG.mapW-50), typ=clamp(u.y+uy*(200+e.r+30),50,KO_CFG.mapH-50);
-          if(!koBlocked(txp,typ,e)){ e.x=txp; e.y=typ; }
-          e.dash=null;
+          koKnockbackDist(u,e,200+e.r+30); // 範囲外（半径200+30）まで700/秒で吹き飛ばす
         }
       });
       u.dmgCutRate=0.5; u.dmgCutUntil=KO.t+4;
@@ -12733,12 +12805,7 @@ function tryGadget(u,input){
       if(e.isStructure||e.isDummy) return;
       var ed=dist(u.x,u.y,e.x,e.y);
       if(ed>300+e.r) return;
-      e.dash=null;
-      var ux=ed>0.01?(e.x-u.x)/ed:Math.cos(u.facing), uy=ed>0.01?(e.y-u.y)/ed:Math.sin(u.facing);
-      for(var step=200;step>0;step-=20){
-        var nx=clamp(e.x+ux*step,50,KO_CFG.mapW-50), ny=clamp(e.y+uy*step,50,KO_CFG.mapH-50);
-        if(!koBlocked(nx,ny,e)){ e.x=nx; e.y=ny; break; }
-      }
+      koKnockbackBy(u,e,200);
       addFloat(e.x,e.y-92,"吹き飛ばされた！","#81d4fa");
     });
     fujiReviveAllBubbles(u);
@@ -12795,7 +12862,7 @@ var KO_CPU_PROFILE={
   koiku:   {desired:800,retreat:0.24,bush:20,ally:450,strafe:200,aimErr:0.010,lead:0.85,cover:80}, // 草むらや壁の陰に寄りすぎず開けた位置で撃ち合い、HPが減ってもすぐには引かず味方の近くで連携する（射程1150・実効920）
   dragon1: {desired:150,retreat:0.08,bush:120,ally:1200,strafe:320,aimErr:0.010,lead:0,cover:30}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる。味方とは離れて別の敵へ圧をかけ、HPが減っても引かずに貼り付いて薙ぎ続ける
   takahashi:{desired:580,retreat:0.30,bush:240,ally:450,strafe:210,aimErr:0.024,lead:0.9,cover:170}, // 味方の近くで連携し、草むらと壁の陰を活かして生き残る
-  koshii:  {desired:850,retreat:0.56,bush:160,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90}, // 草むらを活かして身を隠しながら遠距離から狙撃する
+  koshii:  {desired:850,retreat:0.56,bush:160,ally:450,strafe:170,aimErr:0.004,lead:1,cover:90}, // 草むらを活かして身を隠しながら、味方から離れすぎず遠距離から狙撃する
   ayumu:   {desired:580,retreat:0.34,bush:195,ally:700,strafe:440,aimErr:0.008,lead:0.98,cover:170}, // 草むらと壁の陰を活かして身を隠しながら、味方と連携して戦う
   ktha:    {desired:460,retreat:0.32,bush:150,ally:300,strafe:150,aimErr:0.004,lead:0.80,cover:95}, // サポート：草むらを活かして身を隠しながら、敵の動きを先読みして正確に支援射撃で味方を支える（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:90,ally:0,strafe:380,aimErr:0.012,lead:0.95,cover:95}, // 草むらに寄りすぎず、横移動を大きくして弾をかわしつつ円盤の先端当てを狙う
@@ -12816,7 +12883,7 @@ var KO_CPU_PROFILE={
   wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:180,aimErr:0.014,lead:0.7,cover:80}, // アサシン：草むらと透明で近づいて9弾を浴びせる
   takeshi: {desired:760,retreat:0.32,bush:70,ally:800,strafe:120,aimErr:0.004,lead:0.5,cover:140}, // 味方の近くで連携し、残りHP割合ダメージとウルトで連れてきた敵への集中攻撃を活かす（アタッカー：実効射程840の少し内側）
   mio:     {desired:180,retreat:0.34,bush:110,ally:0,strafe:90,aimErr:0.010,lead:0,cover:110}, // アサシン：壁の陰を活かして近づき、扇形半径225の至近距離で薙ぐ
-  fujikun: {desired:800,retreat:0.34,bush:90,ally:450,strafe:180,aimErr:0.008,lead:0.9,cover:80}, // コントローラ：泡と一緒に中距離からエイムポイントへ斉射する（射程1100）
+  fujikun: {desired:800,retreat:0.34,bush:90,ally:450,strafe:180,aimErr:0.008,lead:0.9,cover:80}, // アタッカー：泡と一緒に中距離からエイムポイントへ斉射する（射程1100）
   koji:    {desired:520,retreat:0.22,bush:40,ally:420,strafe:90,aimErr:0.010,lead:0.85,cover:50}, // タンク：第一形態は前線で受ける（実効射程680）。第二形態はcpuDesiredDistで間合いを広げて距離を取る
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
@@ -16611,7 +16678,7 @@ function stepUnit(u,input,dt){
   // 移動：沈黙中は移動もできずその場で止まる（突進中なら突進もその場で止まり、解けたら続きから動く）。
   // ローカル・CPU・ゲスト（ホスト権威でstepUnitを通る）すべて同じで、スナップショットでも位置が止まって見える。
   // ノックバックなど相手に押し出される移動は従来どおり受ける。
-  if(u.dash&&(KO.t>=u.silenceUntil||u.dash.kind==="fujikun-gadget"||u.dash.kind==="koji-dig")){ // Fuji-kunガジェットは常時発動型なので、沈黙中に発動した後ろジャンプもそのまま進む。Kojiの潜行移動も自動のみで止まらない
+  if(u.dash&&(KO.t>=u.silenceUntil||u.dash.kind==="fujikun-gadget"||u.dash.kind==="koji-dig"||u.dash.kind==="knockback")){ // Fuji-kunガジェットは常時発動型なので、沈黙中に発動した後ろジャンプもそのまま進む。Kojiの潜行移動も自動のみで止まらない。吹き飛ばし（700/秒）も相手に押し出される移動なので沈黙・拘束中でも飛び続ける
     var dsh=u.dash, dx=dsh.tx-u.x, dy=dsh.ty-u.y, d=Math.sqrt(dx*dx+dy*dy), step=dsh.speed*dt;
     if(dsh.kind==="takahiro-ult"&&dsh.chain){
       // ハイチャウルト沈黙連鎖：対象の現在位置へ速度1200/秒で追尾突進する（壁貫通・無敵）。
@@ -16669,10 +16736,10 @@ function stepUnit(u,input,dt){
       dsh.remain-=remainStep;
       if(hitEnemy||dsh.remain<=0.5){ u.dash=null; dashArrive(u,dsh.kind,dsh); }
     }
-    else if(d<=Math.max(step,2)){ u.x=dsh.tx; u.y=dsh.ty; u.dash=null; dashArrive(u,dsh.kind,dsh); }
+    else if(d<=Math.max(step,2)){ if(dsh.kind!=="knockback"||!koBlocked(dsh.tx,dsh.ty,u)){ u.x=dsh.tx; u.y=dsh.ty; } u.dash=null; dashArrive(u,dsh.kind,dsh); }
     else {
       var nx=u.x+dx/d*step, ny=u.y+dy/d*step;
-      var wallHit=!dsh.wallPierce&&koWallAt(nx,ny,KO_CFG.unitR*0.5,u.team);
+      var wallHit=dsh.kind==="knockback"?koBlocked(nx,ny,u):(!dsh.wallPierce&&koWallAt(nx,ny,KO_CFG.unitR*0.5,u.team)); // 吹き飛ばしは壁・水面に当たるとそこで止まる
       if(wallHit){ u.dash=null; dashArrive(u,dsh.kind,dsh); }
       else { u.x=clamp(nx,40,KO_CFG.mapW-40); u.y=clamp(ny,40,KO_CFG.mapH-40); if(!dsh.keepFacing) u.facing=Math.atan2(dy,dx); }
     }
@@ -19364,6 +19431,7 @@ function drawKo(state,now){
     if(now<(u.wkAtkBuffUntil||0)) tags.push("ATK×1.2");
     if(now<(u.takahashiBuffUntil||0)) tags.push("攻撃速度×2.1・弾速×1.2");
     if(u.carriedBy) tags.push("運ばれ中");
+    if((u.dashKind==="knockback")||(u.dash&&u.dash.kind==="knockback")) tags.push("吹き飛ばされ中");
     if(now<(u.dfdDownUntil||0)) tags.push("DFD低下"+((u.dfdDownCount||0)>1?"×"+u.dfdDownCount:""));
     if(u.disconnected) tags.push("CPU代行中");
     if(state.gameMode==="royale"&&u.cubes) tags.push("キューブ×"+u.cubes);
@@ -20198,23 +20266,28 @@ function koBuildUnits(participants,draftPicks){
 }
 var koDraft=null;
 function koDraftSeq(){
-  var seq=[],size=koModeSize();
-  if(koSel.gameMode==="royale"){ for(var t=0;t<8;t++) seq.push({team:t,slot:0}); return seq; }
-  var counts={0:0,1:0},order=[0,1,1,0,0,1,1,0,0,1];
-  for(var i=0;i<size*2;i++){ var team=order[i%order.length]; seq.push({team:team,slot:counts[team]++}); }
-  return seq;
+  var picks=[],size=koModeSize();
+  if(koSel.gameMode==="royale"){ for(var t=0;t<8;t++) picks.push({team:t,slot:0,kind:"pick"}); }
+  else {
+    var counts={0:0,1:0},order=[0,1,1,0,0,1,1,0,0,1];
+    for(var i=0;i<size*2;i++){ var team=order[i%order.length]; picks.push({team:team,slot:counts[team]++,kind:"pick"}); }
+  }
+  var bans=picks.map(function(sq){ return {team:sq.team,slot:sq.slot,kind:"ban"}; });
+  return bans.concat(picks);
 }
 function koDraftInfo(){
   var el=$("ko-draft-info"); if(!el) return;
   if(!koDraft){ el.textContent=""; return; }
   var cur=koDraft.seq[koDraft.idx];
+  var banIndex=0;
   var lines=koDraft.seq.map(function(sq,i){
-    var k=koDraft.picks[sq.team+"-"+sq.slot];
+    var isBan=sq.kind==="ban";
+    var k=isBan ? (koDraft.bans||[])[banIndex++] : koDraft.picks[sq.team+"-"+sq.slot];
     var who=koSel.gameMode==="royale"?("参加者"+(sq.team+1)):(sq.team===0?"味方":"敵")+(sq.slot+1);
-    return (i===koDraft.idx?"▶ ":"") + who+"："+(k?koName(k):"未選択");
+    return (i===koDraft.idx?"▶ ":"") + who+"・"+(isBan?"バン":"ピック")+"："+(k?koName(k):"未選択");
   });
-  el.innerHTML="ガチバ式ピック（交互に選択・重複なし）<br>"+lines.map(koEsc).join("<br>")
-    +(cur?"<br><strong>"+(koDraftWho(cur)==="player"?"あなたの番です。キャラを選んでください":koDraftWho(cur)==="cpu"?"CPUが選択中…":"相手の選択を待っています…")+"</strong>":"");
+  el.innerHTML="ガチバ式ピック（まず全員が1人ずつバン、その後交互にピック・重複なし。CPUは1対1相性表に基づいて判断）<br>"+lines.map(koEsc).join("<br>")
+    +(cur?"<br><strong>"+(koDraftWho(cur)==="player"?"あなたの番です。"+(cur.kind==="ban"?"バンするキャラ":"キャラ")+"を選んでください":koDraftWho(cur)==="cpu"?"CPUが"+(cur.kind==="ban"?"バン":"ピック")+"中…":"相手の選択を待っています…")+"</strong>":"");
 }
 function koDraftWho(sq){
   if(koNet.isHost||koGuest.active||koNet.connected){
@@ -20225,7 +20298,7 @@ function koDraftWho(sq){
   return (koSel.gameMode==="royale"?sq.team===0:sq.team===0)?"player":"cpu";
 }
 function koStartDraft(onDone){
-  koDraft={seq:koDraftSeq(),idx:0,picks:{},onDone:onDone||null};
+  koDraft={seq:koDraftSeq(),idx:0,picks:{},bans:[],onDone:onDone||null};
   // 参加者の配置（スロット）を先に確定
   if(koNet.participants&&koNet.participants.length){
     var used={};
@@ -20242,18 +20315,32 @@ function koDraftCpuStep(){
   if(koDraftWho(cur)!=="cpu"){ koDraftInfo(); return; }
   setTimeout(function(){
     if(!koDraft) return;
-    var pool=koCharPool().filter(function(k){ return Object.keys(koDraft.picks).every(function(x){return koDraft.picks[x]!==k;}); });
-    koDraftPick(randomChar(pool.length?pool:koCharPool()),true);
+    var unavailable=Object.keys(koDraft.picks).map(function(x){ return koDraft.picks[x]; }).concat(koDraft.bans||[]);
+    var key;
+    if(cur.kind==="ban"){
+      key=bestMatchupBan(koCharPool(), unavailable);
+    } else {
+      var opponents=koDraft.seq.filter(function(sq){ return sq.kind==="pick" && sq.team!==cur.team; })
+        .map(function(sq){ return koDraft.picks[sq.team+"-"+sq.slot]; })
+        .filter(function(k){ return !!k; });
+      key=bestMatchupPick(koCharPool(), opponents, unavailable);
+    }
+    if(key) koDraftPick(key,true);
   },420);
 }
 function koDraftPick(key,fromCpu){
   if(!koDraft) return false;
   var cur=koDraft.seq[koDraft.idx]; if(!cur) return false;
   if(Object.keys(koDraft.picks).some(function(x){return koDraft.picks[x]===key;})) return false;
-  koDraft.picks[cur.team+"-"+cur.slot]=key;
-  // 参加者本人のピックはその人のキャラに反映
-  (koNet.participants||[]).forEach(function(pt){ if(pt.team===cur.team&&pt.slot===cur.slot) pt.char=key; });
-  if(!koNet.connected&&(koSel.gameMode==="royale"?cur.team===0:(cur.team===0&&cur.slot===0))) koSel.char=key;
+  if((koDraft.bans||[]).indexOf(key)>=0) return false;
+  if(cur.kind==="ban"){
+    koDraft.bans.push(key);
+  } else {
+    koDraft.picks[cur.team+"-"+cur.slot]=key;
+    // 参加者本人のピックはその人のキャラに反映
+    (koNet.participants||[]).forEach(function(pt){ if(pt.team===cur.team&&pt.slot===cur.slot) pt.char=key; });
+    if(!koNet.connected&&(koSel.gameMode==="royale"?cur.team===0:(cur.team===0&&cur.slot===0))) koSel.char=key;
+  }
   koDraft.idx++;
   koDraftInfo(); koRenderCharCards(); koRenderPvpInfo();
   if(koNet.isHost) koBroadcastLobby();
@@ -20609,7 +20696,7 @@ function koLobbyPayload(){
   return {k:"ko-lobby",hostName:koNet.hostName,hostChar:koNet.hostChar,size:koNet.size,
     gameMode:koSel.gameMode,pick:koSel.pick,drawn:!!koNet.drawn,drawList:koNet.drawList,
     participants:(koNet.participants||[]).map(function(pt){ return {id:pt.id,name:pt.name,char:pt.char,team:pt.team,slot:pt.slot||0,connected:pt.connected!==false}; }),
-    draft:koDraft?{idx:koDraft.idx,picks:koDraft.picks,seq:koDraft.seq}:null};
+    draft:koDraft?{idx:koDraft.idx,picks:koDraft.picks,bans:koDraft.bans||[],seq:koDraft.seq}:null};
 }
 function koBroadcastLobby(){ if(koNet.isHost) koSend(koLobbyPayload()); }
 function koRenderPvpInfo(){
@@ -20850,7 +20937,7 @@ function koGuestOnMsg(m){
     if(m.pick) koSel.pick=m.pick;
     koNet.participants=m.participants||[];
     koNet.drawn=!!m.drawn; koNet.drawList=m.drawList||null;
-    if(m.draft){ koDraft={seq:m.draft.seq,idx:m.draft.idx,picks:m.draft.picks,onDone:null}; $("ko-draft").classList.remove("hidden"); }
+    if(m.draft){ koDraft={seq:m.draft.seq,idx:m.draft.idx,picks:m.draft.picks,bans:m.draft.bans||[],onDone:null}; $("ko-draft").classList.remove("hidden"); }
     else if(koDraft&&!koGuest.active){ /* ピック完了後は開始待ち */ }
     koSyncModeUi(); koRenderPvpInfo(); koDraftInfo();
     koPvpStatus("接続完了。ホストが対戦を開始するのを待っています…（陣営はロビーで確認できます）");
@@ -21112,7 +21199,9 @@ function koRenderCharCards(){
     b.innerHTML='<span class="ko-char-head"><span class="ko-char-ava" style="background:'+koColor(k)+'">'+koEsc(koIconLabel(k))+'</span>'
       +'<span class="ko-char-name">'+koEsc(koName(k))+'</span></span>';
     var drafted=koDraft&&Object.keys(koDraft.picks).some(function(x){return koDraft.picks[x]===k;});
-    if(drafted){ b.disabled=true; b.style.opacity="0.45"; }
+    var banned=koDraft&&(koDraft.bans||[]).indexOf(k)>=0;
+    if(banned) b.innerHTML+='<span class="small">バン済み</span>';
+    if(drafted||banned){ b.disabled=true; b.style.opacity="0.45"; }
     b.onclick=function(){
       if(koDraft){
         var cur=koDraft.seq[koDraft.idx];
@@ -21216,6 +21305,7 @@ window.KO_TEST={version:3,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
   stepRubies:koStepRubies, updateRubyCountdown:koUpdateRubyCountdown,
   collectPlan:cpuCollectPlan, breakTerrain:koBreakTerrain, wallBreakPlan:cpuWallBreakPlan,
   get net(){ return koNet; }, get draft(){ return koDraft; },
+  matchup:{keys:MATCHUP_KEYS,win:MATCHUP_WIN,overall:MATCHUP_OVERALL,score:matchupScore,bestPick:bestMatchupPick,bestBan:bestMatchupBan},
   get state(){ return KO; }, get guest(){ return koGuest; }, get sel(){ return koSel; }, get secretCpu(){ return koSecretCpu; },
   startCpu:function(opts){
     opts=opts||{};
