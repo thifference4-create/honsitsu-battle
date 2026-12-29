@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月29日（最新）</p>
       <ul class="update-list">
+        <li><strong>kochi CPU：敵の動きを読みすぎず素直に狙う判断に変更</strong>：kochiのCPUは、通常攻撃の先読み係数（lead）を0.95から0.75に下げ、敵の動きを読みすぎず素直に狙って当てるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：壁の陰を活かして被弾を抑えながら連携する判断に変更</strong>：minagawaのCPUは、壁の陰の好み（cover）を80から150に上げ、壁の陰を活かして被弾を抑えながら味方と連携し、死の海の機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Fuji-kunの泡の回る速度を3周/秒にしました</strong>：Fuji-kunの泡の公転速度を2周/秒から3周/秒に上げました（通常3つ・ハイチャー中6つとも同じ速度）。公転半径120・接触固定2000などは従来どおりです。</li>
                 <li><strong>Fuji-kunはハイチャー中、泡が3つ増えて合計6つになります</strong>：Fuji-kunのハイチャー発動中は泡が3つ増えて合計6つになり、増えた泡も接触固定2000・通常攻撃とウルトの斉射に参加します。ハイチャー終了時に増えた分の泡は消えて通常の3つに戻ります。</li>
@@ -12630,7 +12631,7 @@ var KO_CPU_PROFILE={
   cota:    {desired:480,retreat:0.32,bush:90,ally:0,strafe:380,aimErr:0.012,lead:0.95,cover:95}, // 草むらに寄りすぎず、横移動を大きくして弾をかわしつつ円盤の先端当てを狙う
   okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:110,aimErr:0.010,lead:0.95,cover:85}, // 横移動をさらに抑えて味方と彼女の近くで安定して撃ち合う
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
-  kochi:   {desired:620,retreat:0.32,bush:160,ally:0,strafe:220,aimErr:0.007,lead:0.95,cover:20}, // 草むらを活かして身を隠しながら兵隊と連携して戦う
+  kochi:   {desired:620,retreat:0.32,bush:160,ally:0,strafe:220,aimErr:0.007,lead:0.75,cover:20}, // 敵の動きを読みすぎず素直に狙い、草むらと兵隊を活かして戦う
   kochi_shield:{desired:220,retreat:0,   bush:0, ally:170,strafe:60, aimErr:0,    lead:0,   cover:0},
   kochi_bow:   {desired:1050,retreat:0.45,bush:90,ally:0,strafe:180,aimErr:0.012,lead:0.95,cover:60},
   kochi_sword: {desired:150,retreat:0.15,bush:60,ally:0,strafe:120,aimErr:0.010,lead:0,   cover:20},
