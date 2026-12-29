@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月30日（最新）</p>
       <ul class="update-list">
+        <li><strong>minagawa CPU：味方のより近くで連携して死の海の機会をうかがう判断に変更</strong>：minagawaのCPUは、味方との理想距離（ally）を550から450に縮め、味方のより近くで連携しながら壁の陰を活かして被弾を抑え、死の海の機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu CPU：草むらと壁の陰をさらに活かして身を隠しながら連携する判断に変更</strong>：ayumuのCPUは、草むら好み（bush）を195から260に、壁の陰の好み（cover）を170から240に上げて、草むらと壁の陰をさらに活かして身を隠しながら味方と連携して戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>higashisu CPU：先読みを抑えて遠距離から割合ダメージを当て続ける判断に変更</strong>：higashisuのCPUは、通常攻撃の先読み係数（lead）を0.95から0.80に下げ、先読みを抑えて遠距離から割合ダメージを当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ktha CPU：敵の動きをさらに先読みして支援射撃を当てる判断に変更</strong>：kthaのCPUは、通常攻撃の先読み係数（lead）を0.80から0.90に上げ、敵の動きをさらに先読みして支援射撃を当てるようになりました。キャラの数値バランスは変わりません。</li>
@@ -12890,7 +12891,7 @@ var KO_CPU_PROFILE={
   kochi_sword: {desired:150,retreat:0.15,bush:60,ally:0,strafe:120,aimErr:0.010,lead:0,   cover:20},
   kochi_spy:   {desired:110,retreat:0.25,bush:120,ally:0,strafe:200,aimErr:0.010,lead:0,  cover:40},
   higashisu:   {desired:880,retreat:0.48,bush:150,ally:0,strafe:220,aimErr:0.008,lead:0.80,cover:60}, // 横移動を抑えて遠距離から撃ち続け、先読みを抑えて割合ダメージを当て続ける。HPが減ったら早めに引いて回復し、倒されずに撃ち続ける
-  minagawa:    {desired:640,retreat:0.30,bush:90,ally:550,strafe:240,aimErr:0.006,lead:0.9,cover:150}, // 壁の陰を活かして被弾を抑えながら味方と連携し、死の海の機会をうかがう
+  minagawa:    {desired:640,retreat:0.30,bush:90,ally:450,strafe:240,aimErr:0.006,lead:0.9,cover:150}, // 味方のより近くで連携し、壁の陰を活かして被弾を抑えながら死の海の機会をうかがう
   "ryo-kun":   {desired:200,retreat:0.18,bush:20,ally:0,strafe:60,aimErr:0.012,lead:0,cover:40}, // タンク：草むらに寄りすぎず開けた位置で、横移動を抑えて敵に張り付き、身代わりと半円225の至近距離攻撃を活かす
   sk:          {desired:680,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：敵に近づいて張り付きの機会をうかがい、味方のそばでホーミング支援
   sohara:      {desired:165,retreat:0.40,bush:30,ally:0,strafe:110,aimErr:0.004,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、横移動で弾をかわしながら正確に当てて正面から制圧し続ける。草むらには寄りすぎず、HPが減ったら早めに引いて回復し、倒されずに制圧を続ける
