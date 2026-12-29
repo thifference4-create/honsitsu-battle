@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月29日（最新）</p>
       <ul class="update-list">
+        <li><strong>ayumu CPU：草むらと壁の陰を活かして身を隠しながら戦う判断に変更</strong>：ayumuのCPUは、草むらへの寄り方（bush）を95から195に、壁の陰の好み（cover）を90から170に上げ、身を隠しながら味方と連携して撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：横移動を大きくして弾をかわしながら撃ち合う判断に変更</strong>：takahiroのCPUは、横移動の大きさ（strafe）を150から230に上げ、敵の弾をかわしながら味方と連携して撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>higashisu CPU：横移動を抑えて遠距離から撃ち続ける判断に変更</strong>：higashisuのCPUは、横移動の大きさ（strafe）を280から220に抑え、大きく振れずに遠距離から撃ち続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sohara CPU：至近距離で正確に当てて制圧する判断に変更</strong>：soharaのCPUは、通常攻撃の狙いの誤差（aimErr）を0.010から0.004に下げ、張り付いた敵へ正確に当てて制圧し続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -12605,7 +12606,7 @@ var KO_CPU_PROFILE={
   dragon1: {desired:150,retreat:0.16,bush:120,ally:1200,strafe:320,aimErr:0.010,lead:0,cover:30}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる。味方とは離れて別の敵へ圧をかける
   takahashi:{desired:580,retreat:0.30,bush:240,ally:450,strafe:210,aimErr:0.024,lead:0.9,cover:170}, // 味方の近くで連携し、草むらと壁の陰を活かして生き残る
   koshii:  {desired:850,retreat:0.56,bush:160,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90}, // 草むらを活かして身を隠しながら遠距離から狙撃する
-  ayumu:   {desired:580,retreat:0.34,bush:95,ally:700,strafe:440,aimErr:0.008,lead:0.98,cover:90}, // 味方から離れすぎず連携して戦う
+  ayumu:   {desired:580,retreat:0.34,bush:195,ally:700,strafe:440,aimErr:0.008,lead:0.98,cover:170}, // 草むらと壁の陰を活かして身を隠しながら、味方と連携して戦う
   ktha:    {desired:460,retreat:0.32,bush:150,ally:300,strafe:150,aimErr:0.004,lead:0.80,cover:95}, // サポート：草むらを活かして身を隠しながら、敵の動きを先読みして正確に支援射撃で味方を支える（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:90,ally:0,strafe:380,aimErr:0.012,lead:0.95,cover:95}, // 草むらに寄りすぎず、横移動を大きくして弾をかわしつつ円盤の先端当てを狙う
   okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:110,aimErr:0.010,lead:0.95,cover:85}, // 横移動をさらに抑えて味方と彼女の近くで安定して撃ち合う
