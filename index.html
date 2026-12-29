@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月29日（最新）</p>
       <ul class="update-list">
+        <li><strong>koiku CPU：開けた位置で撃ち合い、すぐには引かない判断に変更</strong>：koikuのCPUは、草むら好み（bush）を80から20、壁の陰好み（cover）を170から80に下げて開けた位置で撃ち合うようになり、引き際のHP割合（retreat）を0.36から0.24に下げてHPが減ってもすぐには引かず、味方の近くで連携するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：敵の動きを読みすぎず素直に狙う判断に変更</strong>：kochiのCPUは、通常攻撃の先読み係数（lead）を0.95から0.75に下げ、敵の動きを読みすぎず素直に狙って当てるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：壁の陰を活かして被弾を抑えながら連携する判断に変更</strong>：minagawaのCPUは、壁の陰の好み（cover）を80から150に上げ、壁の陰を活かして被弾を抑えながら味方と連携し、死の海の機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Fuji-kunの泡の回る速度を3周/秒にしました</strong>：Fuji-kunの泡の公転速度を2周/秒から3周/秒に上げました（通常3つ・ハイチャー中6つとも同じ速度）。公転半径120・接触固定2000などは従来どおりです。</li>
@@ -12622,7 +12623,7 @@ var KO_CPU_PROFILE={
   // strafe: 横移動の大きさ / aimErr: エイム誤差(rad) / lead: 先読みの強さ / cover: 壁の陰の好み
   takahiro:{desired:820,retreat:0.30,bush:30,ally:550,strafe:230,aimErr:0.006,lead:0.85,cover:60}, // 横移動を大きくして弾をかわしながら、味方から離れすぎず連携して撃ち合う
   haruki:  {desired:800,retreat:0.20,bush:90,ally:1100,strafe:140,aimErr:0.011,lead:0.95,cover:130}, // 横移動を抑えて味方の近くで安定して回復・射撃する
-  koiku:   {desired:800,retreat:0.36,bush:80,ally:450,strafe:200,aimErr:0.010,lead:0.85,cover:170}, // 味方の近くで連携し、壁の陰を活かして敵の弾を避けながら撃ち合う（射程1150・実効920）
+  koiku:   {desired:800,retreat:0.24,bush:20,ally:450,strafe:200,aimErr:0.010,lead:0.85,cover:80}, // 草むらや壁の陰に寄りすぎず開けた位置で撃ち合い、HPが減ってもすぐには引かず味方の近くで連携する（射程1150・実効920）
   dragon1: {desired:150,retreat:0.08,bush:120,ally:1200,strafe:320,aimErr:0.010,lead:0,cover:30}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる。味方とは離れて別の敵へ圧をかけ、HPが減っても引かずに貼り付いて薙ぎ続ける
   takahashi:{desired:580,retreat:0.30,bush:240,ally:450,strafe:210,aimErr:0.024,lead:0.9,cover:170}, // 味方の近くで連携し、草むらと壁の陰を活かして生き残る
   koshii:  {desired:850,retreat:0.56,bush:160,ally:0,strafe:170,aimErr:0.004,lead:1,cover:90}, // 草むらを活かして身を隠しながら遠距離から狙撃する
