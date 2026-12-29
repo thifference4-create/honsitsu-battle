@@ -1510,6 +1510,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月29日（最新）</p>
       <ul class="update-list">
+        <li><strong>minagawa CPU：壁の陰を活かして被弾を抑えながら連携する判断に変更</strong>：minagawaのCPUは、壁の陰の好み（cover）を80から150に上げ、壁の陰を活かして被弾を抑えながら味方と連携し、死の海の機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
+        <li><strong>Fuji-kunの泡の回る速度を3周/秒にしました</strong>：Fuji-kunの泡の公転速度を2周/秒から3周/秒に上げました（通常3つ・ハイチャー中6つとも同じ速度）。公転半径120・接触固定2000などは従来どおりです。</li>
+                <li><strong>Fuji-kunはハイチャー中、泡が3つ増えて合計6つになります</strong>：Fuji-kunのハイチャー発動中は泡が3つ増えて合計6つになり、増えた泡も接触固定2000・通常攻撃とウルトの斉射に参加します。ハイチャー終了時に増えた分の泡は消えて通常の3つに戻ります。</li>
         <li><strong>dragon1 CPU：HPが減っても引かずに貼り付いて薙ぎ続ける判断に変更</strong>：dragon1のCPUは、引き際のHP割合（retreat）を0.16から0.08に下げ、HPが減っても敵に貼り付いて半円攻撃を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>全キャラの視界を1.15倍にしました</strong>：ノックアウト系のカメラ表示範囲（視界）を全キャラ一律でさらに1.15倍広くしました。koshii・haruki・tana・maruなどキャラ別の視界補正は従来どおり残ります。射程・オートエイム・CPUの索敵などのゲーム判定は変わりません。</li>
         <li><strong>Fuji-kunはウルト中、通常攻撃できないようになりました</strong>：Fuji-kunのウルト（2.5秒・11回斉射）の発動中は通常攻撃を撃てなくなりました（ハイチャーウルトも同じ）。移動・ガジェット・ハイチャー発動は従来どおり可能です。</li>
@@ -9700,7 +9703,7 @@ var KO_CHARS={
   mio:{role:"アサシン",hp:6600,atk:2000,spd:1600,dfd:2200,range:1500,width:0,widthLabel:"扇形（半径225・150度）",reload:1.5,reloadLabel:"速度×1.5",atkSpd:3000,bullet:Infinity,gadgetCd:22,waterWalk:true,melee:true,circle:true,ammoMax:2,charge:1.7,chargeLabel:"1.7＋敵弾が半径300以内を通過でウルト+0.6・ハイチャー+0.9",
     desc:"アイコンは「山田」。HP6600／ATK2000／SPD1600／DFD2200／扇形状攻撃（射程1500で半径＝射程×15%＝225、円周角＝射程×10%＝150度）／チャージ率1.7／攻撃速度2500。水面を渡れる。リロード速度×1.5で、弾数は2（リロード数-1）。通常攻撃はダメージが2連続で入り（0.08秒間隔）、1回あたり本来のダメージ（ATK−敵DFD×15%）の60%（合計120%）。あわせて2秒間DFD-10%（重複可・1回の攻撃につき1回。解釈：既存のDFDデバフと同じく乗算で重なる）。通常攻撃が敵キャラ（彼女・影の兵士含む）に命中するたび、その敵のリロードを0.5奪って自分のリロードへ移す（通常攻撃1回につき敵1体あたり1回まで。複数敵に当たればそれぞれから0.5ずつ奪い、自分の弾薬上限2で頭打ち・超過分は消える。敵のリロードが0.5未満ならある分だけ奪う。cotaは円盤が手元にある時に奪われると、奪われた0.5ぶんだけ次に撃てるまで遅れる（円盤飛行中はリロード総量0で奪えない）。金庫・タワー等の固定物からは奪わない）。試合開始時のスキル（ウルト）ゲージは0から始まる。特殊効果：敵の弾が自身（中心）から半径300以内を通過すると、1弾につき1回だけウルトゲージ+0.6（上限5）に加えてハイチャーゲージも+0.9たまる（上限20。ハイチャー発動中はハイチャーゲージは増えない）。半径300の範囲は操作している本人にだけ薄い円で見える。どちらのウルトでも使用時に失ったHPの35%を回復する。ウルト《反省しました by ヤマミオ》（エイム型・解釈：射程1000＝半径1000以内のポイント指定）：エイムしたポイントの半径200が1.2秒間、味方視点ではうす青色・敵視点ではピンク色に染まり、円の中にいる敵はその間だけSPD-30%になり（円の外に出る／円が消えると解除。ハイチャー中は半径300の円の中の敵がその間だけ沈黙にもなる）、直後にそのポイントへテレポートして半径200以内の敵に固定500ダメージを与え、謝罪モードに4秒間入る。自身はスキルを使ってから1.2秒間沈黙になる（解釈：染まっている1.2秒間はその場で沈黙し、テレポート後に行動できる）。謝罪モード中はSPD×1.3で、ウルトが0.5秒で満タンまでたまる（謝罪モード終了後はウルトチャージが0になる）。モード中にウルトを使うと（解釈：エイム不要で即発動）、半径200以内の敵を連れてスキルを使う前の場所にテレポートし、リロードをすべて再チャージする（弾数全回復）。連れてこられた敵は相対位置を保ったまま移動し、固定1000ダメージ＋0.5秒沈黙を受ける（解釈：建造物は連れられずダメージも受けない）。謝罪モード中はスキルを使う前の場所が同じ色・半径200で染まって戻り先が表示される。ハイチャー中は通常攻撃の円周角が360度（全方向）になり、リロード速度がさらに5倍（通常の×1.5と合わせて合計×7.5）になり、ウルトのすべての半径が1.5倍（200→300。解釈：戻りの半径も、ウルト発動時にハイチャーだった場合の300で固定）で、最初のウルトでポイントが染まる1.2秒間（ため時間）は無敵になり（解釈：謝罪モードから戻る2回目のウルトには付かず、テレポート時点で終わる。毒ガスは貫通）、謝罪モード中に受けるダメージが40%軽減される（解釈：ハイチャーが切れたら軽減も終わる）。ガジェット（22秒・エイム型・半径600以内）：エイムした場所へ速度600/秒でジャンプし（ジャンプ中は無敵。毒ガスは貫通。壁を貫通できる。解釈：シールド1200は発動時に得る）、シールド1200を得る。"},
   fujikun:{role:"コントローラ",hp:7400,atk:1000,spd:1300,dfd:2500,range:1375,width:1000,reload:3,reloadLabel:"速度×3",atkSpd:1500,bullet:1200,gadgetCd:17,waterWalk:true,charge:1.6,chargeLabel:"1.6",
-    desc:"アイコンは「藤」。HP7400／ATK1000／SPD1300／DFD2500。アイコンサイズ-10%で、水面を渡れる。特殊：身の回りにキャラアイコンサイズの30%の泡が3つ現れ、公転半径120を2周/秒で自身をまわる（120度間隔）。泡は敵（敵キャラ・彼女・兵士・ミニオン・モンスター・訓練所の人形。金庫・タワー等の固定物は対象外）に触れると固定2000ダメージを与えて消え、5秒後に戻ってくる（ガジェットと復活・ラウンド開始でも全泡が戻る。無敵の敵に触れても泡は消える）。特殊通常攻撃：自身が攻撃すると共に、生存中の泡からもエイムしたポイントへ弾を発射する（自身ATK1000・泡ATK1800、弾速1200、射程1100（半径1100）・射幅1000。オートエイム時は対象敵の位置、手動エイム時はエイム距離先のポイントへ、各弾が発射位置からポイント方向へ直進して到達距離1100まで飛ぶ。弾薬消費は通常攻撃1回につき1）。リロード速度×3、攻撃速度1500、チャージ率1.6（泡の弾・泡接触ダメージでもチャージする。金庫・タワーへのダメージではチャージしない）。ウルト（エイム型・半径1200以内のエイムで方向を指定）：エイムした方向へ向けて自身・泡は2.5秒間、合計11回通常攻撃する（初回は即時、以降0.25秒間隔。1弾当たりのダメージは60%。弾薬は消費せず、発動中も移動できる。方向は発動時に固定され、各弾は自身・泡それぞれの位置からその方向へ平行に飛ぶ。死亡・沈黙で中断する）。ハイチャー：通常攻撃はすべて2連射（0.08秒間隔で同じポイントへもう1回斉射）となり、弾速が1.2倍（1440）、射幅×1.7（1700）。ウルトは壁貫通、射幅×2.5（2500。2連射にはならず弾速は1200のまま）。ガジェット（クールタイム17秒・非エイム型・常時発動型。沈黙中でも発動できる）：周囲半径300以内の敵を200吹き飛ばし（固定物は除外、壁で止まる）、700/秒のスピードで後ろに0.7秒ジャンプし（距離490、ジャンプ中は無敵。毒ガスは貫通。壁際で着地できない場合は着地できる距離まで短縮）、すべての泡を復活させ、リロードを2つ回復する。"},
+    desc:"アイコンは「藤」。HP7400／ATK1000／SPD1300／DFD2500。アイコンサイズ-10%で、水面を渡れる。特殊：身の回りにキャラアイコンサイズの30%の泡が3つ現れ、公転半径120を3周/秒で自身をまわる（120度間隔）。泡は敵（敵キャラ・彼女・兵士・ミニオン・モンスター・訓練所の人形。金庫・タワー等の固定物は対象外）に触れると固定2000ダメージを与えて消え、5秒後に戻ってくる（ガジェットと復活・ラウンド開始でも全泡が戻る。無敵の敵に触れても泡は消える）。特殊通常攻撃：自身が攻撃すると共に、生存中の泡からもエイムしたポイントへ弾を発射する（自身ATK1000・泡ATK1800、弾速1200、射程1100（半径1100）・射幅1000。オートエイム時は対象敵の位置、手動エイム時はエイム距離先のポイントへ、各弾が発射位置からポイント方向へ直進して到達距離1100まで飛ぶ。弾薬消費は通常攻撃1回につき1）。リロード速度×3、攻撃速度1500、チャージ率1.6（泡の弾・泡接触ダメージでもチャージする。金庫・タワーへのダメージではチャージしない）。ウルト（エイム型・半径1200以内のエイムで方向を指定）：エイムした方向へ向けて自身・泡は2.5秒間、合計11回通常攻撃する（初回は即時、以降0.25秒間隔。1弾当たりのダメージは60%。弾薬は消費せず、発動中も移動できる。方向は発動時に固定され、各弾は自身・泡それぞれの位置からその方向へ平行に飛ぶ。死亡・沈黙で中断する）。ハイチャー：通常攻撃はすべて2連射（0.08秒間隔で同じポイントへもう1回斉射）となり、弾速が1.2倍（1440）、射幅×1.7（1700）。ウルトは壁貫通、射幅×2.5（2500。2連射にはならず弾速は1200のまま）。ガジェット（クールタイム17秒・非エイム型・常時発動型。沈黙中でも発動できる）：周囲半径300以内の敵を200吹き飛ばし（固定物は除外、壁で止まる）、700/秒のスピードで後ろに0.7秒ジャンプし（距離490、ジャンプ中は無敵。毒ガスは貫通。壁際で着地できない場合は着地できる距離まで短縮）、すべての泡を復活させ、リロードを2つ回復する。"},
   wk_snowman:{role:"雪だるま（設置物）",hp:1000,atk:0,spd:0,dfd:0,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,
     desc:"WKのガジェットで設置される雪だるま（HP1000・固定）。半径750以内の味方はSPD+25%。12秒かけてHPが0になって消滅する。敵に攻撃されうる。"},
   vault:{role:"金庫",hp:200000,atk:0,spd:0,dfd:2000,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,
@@ -9759,7 +9762,7 @@ var KO_ULT_DESC={
  wk:"ウルト《忍術・気配消し》（非エイム型）：6.5秒間透明状態（透明中SPD×1.5）。攻撃する・ダメージを与える・敵との距離が60以下で自動解除され、解除後0.5秒間ATK×1.2。SKが張り付いていても両名とも透明になる。ハイチャーウルトは透明9.5秒で、解除条件がなくなってから1秒経ちカウントダウンが残っていれば透明に戻り、透明中は毎秒HP500回復。",
  takeshi:"ウルト《赤点》：エイム方向へ速度1200で突進して戻ってくる（射程1050・実効840、射幅はアイコン直径84×1.2＝100.8）。突進中は触れた敵に通常ダメージ＋総HP25%を与えて連れていき（連れられている間は沈黙）、戻り中は触れた敵に同じダメージ＋1秒SPD-20%。固定物へは固定4000。ダッシュ中ダメージ30%軽減（毒ガスダメージは対象外）。ダメージを与えた回数×1.25ウルト・×2.5ハイチャーがたまる（金庫・タワーは除く）。ハイチャー中は通常攻撃が0.08秒間隔の2連射（2弾目はダメージ50%：通常ダメージ分・残りHP27%分・固定物2000のすべて半分で固定物は1000、チャージは両弾とも可・固定物ではチャージなし）で、ウルト速度1800・ダメージ合計×1.35（固定物5400）。",
  mio:"試合開始時ウルト0。特殊効果：敵の弾が自身から半径300以内を通過すると1弾につき1回だけウルト+0.6（上限5）＋ハイチャーゲージ+0.9（上限20、ハイチャー発動中は増えない。半径300の範囲は本人にだけ見える）。どちらのウルトでも使用時に失ったHPの35%回復。ウルト《反省しました by ヤマミオ》：半径1000以内のポイントの半径200が1.2秒染まり（味方はうす青・敵はピンク）、円の中の敵はその間だけSPD-30%（ハイチャー中は円の中の敵がその間だけ沈黙にもなる）、直後にそこへテレポートして半径200の敵に固定500、謝罪モード4秒（SPD×1.3、ウルトが0.5秒で満タン、終了でチャージ0）。発動から1.2秒は自身が沈黙。モード中にウルトを使うと半径200の敵を連れて元の場所へ戻り（敵は固定1000＋0.5秒沈黙）、弾数が全回復する。ハイチャー中は半径300・最初のウルトで染まる1.2秒間無敵（戻りのウルトには付かない。毒ガスは貫通）・謝罪モード中ダメージ40%軽減。",
- fujikun:"ウルト（エイム型・半径1200以内のエイムで方向を指定）：エイムした方向へ自身・泡が平行に2.5秒間に合計11回斉射する（初回即時・以降0.25秒間隔、各弾ダメージ60%、弾薬消費なし、発動中も移動可、方向は発動時に固定、死亡・沈黙で中断）。ウルト中は通常攻撃できない。ハイチャー中はウルトが壁貫通・射幅×2.5（2500）になる（2連射にはならず弾速1200のまま）。通常攻撃は自身＋泡の斉射（射程1100・射幅1000・泡ATK1800）で、ハイチャー中は2連射・弾速1440・射幅1700。泡は公転半径120を2周/秒で回り、接触で固定2000・5秒で復活。"
+ fujikun:"ウルト（エイム型・半径1200以内のエイムで方向を指定）：エイムした方向へ自身・泡が平行に2.5秒間に合計11回斉射する（初回即時・以降0.25秒間隔、各弾ダメージ60%、弾薬消費なし、発動中も移動可、方向は発動時に固定、死亡・沈黙で中断）。ウルト中は通常攻撃できない。ハイチャー中はウルトが壁貫通・射幅×2.5（2500）になる（2連射にはならず弾速1200のまま）。通常攻撃は自身＋泡の斉射（射程1100・射幅1000・泡ATK1800）で、ハイチャー中は2連射・弾速1440・射幅1700。ハイチャー中は泡が3つ増えて合計6つになる（終了で通常の3つに戻る）。泡は公転半径120を3周/秒で回り、接触で固定2000・5秒で復活。"
 };
 var KO_GADGET_DESC={
  takahiro:"ガジェット（15秒）：シールド1200＋状態異常解除＋SPD+10%。",
@@ -9810,7 +9813,7 @@ var KO_BRIEF_SHORT={
   wk:{ult:"《忍術・気配消し》透明になる（攻撃・接近で解除、解除後ATK×1.2）",gadget:"雪だるま設置：半径750の味方SPD+25%"},
   takeshi:{ult:"《赤点》突進して敵を連れて戻ってくる（通常＋総HP25%、ダッシュ中ダメージ30%軽減）。ハイチャー通常攻撃は2連射で2弾目ダメージ50%（通常分・残りHP27%分・固定物2000すべて半分、チャージは両弾可）",gadget:"次の通常攻撃が壁破壊＋0.9秒沈黙"},
   mio:{ult:"通常攻撃命中で敵のリロード0.5奪取（1回につき敵1体1回・複数敵はそれぞれ・上限2）。開始時ウルト0、敵弾が半径300以内を通過で1弾ごとにウルト+0.6・ハイチャー+0.9（範囲は本人だけ）。どちらのウルトでも失ったHPの35%回復。《反省しました by ヤマミオ》染まった場所へテレポート（ハイチャー時は染まる1.2秒間無敵）→謝罪モードで敵を連れて戻る／ハイチャー中はリロード速度さらに5倍（合計×7.5）",gadget:"エイムした場所へジャンプ（速度600・無敵、壁貫通）してシールド1200"},
-  fujikun:{ult:"泡3つ（公転半径120・2周/秒・接触固定2000・5秒復活）と一緒にエイムポイントへ斉射（射程1100・泡ATK1800）。ウルトはエイムした方向へ平行に2.5秒で11回斉射（各弾60%、ウルト中は通常攻撃不可）。ハイチャーは通常2連射・弾速1440・射幅1700、ウルト壁貫通・射幅2500",gadget:"周囲の敵を200吹き飛ばし、後ろへ無敵ジャンプ（700/秒・0.7秒）して全泡復活＋リロード+2（常時発動型）"}
+  fujikun:{ult:"泡3つ（公転半径120・3周/秒・接触固定2000・5秒復活）と一緒にエイムポイントへ斉射（射程1100・泡ATK1800）。ウルトはエイムした方向へ平行に2.5秒で11回斉射（各弾60%、ウルト中は通常攻撃不可）。ハイチャーは通常2連射・弾速1440・射幅1700、ウルト壁貫通・射幅2500。ハイチャー中は泡6つ",gadget:"周囲の敵を200吹き飛ばし、後ろへ無敵ジャンプ（700/秒・0.7秒）して全泡復活＋リロード+2（常時発動型）"}
 };
 function koBriefShort(k){
   var b=KO_BRIEF_SHORT[k], c=KO_CHARS[k];
@@ -10409,7 +10412,7 @@ function makeUnit(id,team,slot,key,control,name){
     attachId:0,attachUntil:0,skAttachedBy:0,carriedBy:0,dfdDebuffs:[],_skHealFloat:0,mineVulnUntil:0,kthaGadgetUntil:0,
     isMinion:false,isStructure:false,isMonster:false,structKind:"",lane:0,wpIdx:0,homeX:0,homeY:0,
     participantId:"",disconnected:false,buffUntil:0,teamBuffDmg:0,
-    isDummy:false,yamatoRide:false,lastActionAt:0,takeshiNextWall:false,mioApologyUntil:0,mioReturnX:0,mioReturnY:0,mioZoneR:200,mioPending:null,fujiBubbles:[{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0}],fujiBubbleAngle:0,fujiUltShotsLeft:0,fujiUltNextAt:0,fujiUltDx:1,fujiUltDy:0,fujiUltHyper:false}; // res＝リザルト用戦績（全ラウンド通算）。yamatoRide＝大和戦艦に乗船中（レジェンド・ノックリアのTakahiro）
+    isDummy:false,yamatoRide:false,lastActionAt:0,takeshiNextWall:false,mioApologyUntil:0,mioReturnX:0,mioReturnY:0,mioZoneR:200,mioPending:null,fujiBubbles:[{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0}],fujiHyperBubblesOn:false,fujiBubbleAngle:0,fujiUltShotsLeft:0,fujiUltNextAt:0,fujiUltDx:1,fujiUltDy:0,fujiUltHyper:false}; // res＝リザルト用戦績（全ラウンド通算）。yamatoRide＝大和戦艦に乗船中（レジェンド・ノックリアのTakahiro）
 }
 function resetUnitForRound(u,size){
   if(u.isStructure||u.isMonster||u.isDummy) return; // 金庫・タワー等はラウンドリセット対象外
@@ -10434,7 +10437,7 @@ function resetUnitForRound(u,size){
   u.attachId=0; u.attachUntil=0; u.skAttachedBy=0; u.carriedBy=0; u.dfdDebuffs=[]; u._skHealFloat=0; u.mineVulnUntil=0; u.kthaGadgetUntil=0;
   u.noAtkUntil=0; u.tanaNextPierce=false; u.maruNextTeleport=false;
   u.takeshiNextWall=false; u.mioApologyUntil=0; u.mioReturnX=0; u.mioReturnY=0; u.mioZoneR=200; u.mioPending=null;
-  u.fujiBubbles=[{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0}]; u.fujiBubbleAngle=0; u.fujiUltShotsLeft=0; u.fujiUltNextAt=0; u.fujiUltDx=1; u.fujiUltDy=0; u.fujiUltHyper=false;
+  u.fujiBubbles=[{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0}]; u.fujiHyperBubblesOn=false; u.fujiBubbleAngle=0; u.fujiUltShotsLeft=0; u.fujiUltNextAt=0; u.fujiUltDx=1; u.fujiUltDy=0; u.fujiUltHyper=false;
   u.wkStealthUntil=0; u.wkStealthActive=false; u.wkStealthHyper=false; u.wkStealthClearAt=0; u.wkAtkBuffUntil=0; u.takahashiBuffUntil=0; u.takahashiShieldUntil=0; u.skHyperAttach=false;
   if(!(KO&&(KO.gameMode==="legend"||KO.gameMode==="royale"))){ u.level=1; u.xp=0; u.cubes=0; }
   koApplyScaling(u); u.hp=u.maxHp;
@@ -11478,18 +11481,27 @@ function koWkStealthBreak(u){
   addFloat(u.x,u.y-92,"気配消し解除！ ATK×1.2","#81d4fa",u.team);
   return true;
 }
-/* Fuji-kun：泡（公転半径120・2周/秒・120度間隔・泡半径はアイコン半径の30%）と斉射 */
+/* Fuji-kun：泡（公転半径120・3周/秒・等間隔・泡半径はアイコン半径の30%）と斉射。ハイチャー中は泡が3つ増えて合計6つ（終了で通常の3つに戻る） */
+function fujiBubbleMax(u){ return (KO&&KO.t<u.hyperUntil)?6:3; }
 function fujiBubblePos(u,i){
-  var a=(u.fujiBubbleAngle||0)+i*Math.PI*2/3;
+  var a=(u.fujiBubbleAngle||0)+i*Math.PI*2/fujiBubbleMax(u);
   return {x:u.x+Math.cos(a)*120,y:u.y+Math.sin(a)*120};
 }
 function fujiEnsureBubbles(u){
-  if(!u.fujiBubbles||u.fujiBubbles.length!==3)
-    u.fujiBubbles=[{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0}];
+  if(!u.fujiBubbles) u.fujiBubbles=[];
+  while(u.fujiBubbles.length<6) u.fujiBubbles.push({alive:true,respawnAt:0});
+  var hyper=fujiBubbleMax(u)===6;
+  if(hyper&&!u.fujiHyperBubblesOn){
+    u.fujiHyperBubblesOn=true;
+    for(var i=3;i<6;i++){ u.fujiBubbles[i].alive=true; u.fujiBubbles[i].respawnAt=0; }
+  } else if(!hyper){
+    u.fujiHyperBubblesOn=false;
+  }
   return u.fujiBubbles;
 }
 function fujiReviveAllBubbles(u){
-  fujiEnsureBubbles(u).forEach(function(b){ b.alive=true; b.respawnAt=0; });
+  var bubbles=fujiEnsureBubbles(u), max=fujiBubbleMax(u);
+  for(var i=0;i<max;i++){ bubbles[i].alive=true; bubbles[i].respawnAt=0; }
 }
 /* 自身（ATK1000）＋生存泡（ATK1800）が斉射する。各弾は発射位置から直進し到達距離1100。
    通常攻撃はエイムポイントへ収束（fujiVolley）、ウルトは発動時に決めた方向へ平行（fujiVolleyDir） */
@@ -11498,8 +11510,9 @@ function fujiVolleyShots(u,angleOf,opts){
   var width=opts.width||1000, spd=opts.bulletSpeed||1200;
   var s={range:1375,width:width,bullet:spd,wallPierce:!!opts.wallPierce,enemyPierce:false,hyper:KO.t<u.hyperUntil};
   var shots=[{x:u.x,y:u.y,atk:1000}];
+  var fMax=fujiBubbleMax(u);
   fujiEnsureBubbles(u).forEach(function(b,i){
-    if(b.alive){ var bp=fujiBubblePos(u,i); shots.push({x:bp.x,y:bp.y,atk:1800}); }
+    if(i<fMax&&b.alive){ var bp=fujiBubblePos(u,i); shots.push({x:bp.x,y:bp.y,atk:1800}); }
   });
   shots.forEach(function(sh){
     var ang=angleOf(sh);
@@ -11527,9 +11540,10 @@ function fujiAimPoint(u,input,angle,auto,maxDist){
 function koStepFujikun(u,dt){
   if(u.key!=="fujikun"||!u.alive) return;
   fujiEnsureBubbles(u);
-  u.fujiBubbleAngle=((u.fujiBubbleAngle||0)+Math.PI*4*dt)%(Math.PI*2); // 2周/秒
-  u.fujiBubbles.forEach(function(b){ if(!b.alive&&KO.t>=(b.respawnAt||0)){ b.alive=true; b.respawnAt=0; } });
-  for(var i=0;i<3;i++){
+  u.fujiBubbleAngle=((u.fujiBubbleAngle||0)+Math.PI*6*dt)%(Math.PI*2); // 3周/秒
+  var fMax=fujiBubbleMax(u);
+  for(var ri=0;ri<fMax;ri++){ var rb=u.fujiBubbles[ri]; if(!rb.alive&&KO.t>=(rb.respawnAt||0)){ rb.alive=true; rb.respawnAt=0; } }
+  for(var i=0;i<fMax;i++){
     var b=u.fujiBubbles[i]; if(!b.alive) continue;
     var bp=fujiBubblePos(u,i), br=u.r*0.3, hit=null;
     var foes=enemiesOf(u);
@@ -12622,7 +12636,7 @@ var KO_CPU_PROFILE={
   kochi_sword: {desired:150,retreat:0.15,bush:60,ally:0,strafe:120,aimErr:0.010,lead:0,   cover:20},
   kochi_spy:   {desired:110,retreat:0.25,bush:120,ally:0,strafe:200,aimErr:0.010,lead:0,  cover:40},
   higashisu:   {desired:880,retreat:0.48,bush:150,ally:0,strafe:220,aimErr:0.008,lead:0.95,cover:60}, // 横移動を抑えて遠距離から撃ち続け、HPが減ったら早めに引いて回復し、倒されずに撃ち続ける
-  minagawa:    {desired:640,retreat:0.30,bush:90,ally:550,strafe:240,aimErr:0.006,lead:0.9,cover:80}, // 味方から離れすぎず、連携して死の海の機会をうかがう
+  minagawa:    {desired:640,retreat:0.30,bush:90,ally:550,strafe:240,aimErr:0.006,lead:0.9,cover:150}, // 壁の陰を活かして被弾を抑えながら味方と連携し、死の海の機会をうかがう
   "ryo-kun":   {desired:200,retreat:0.18,bush:60,ally:0,strafe:110,aimErr:0.012,lead:0,cover:40}, // タンク：味方位置に引っ張られず敵に張り付き、身代わりと半円225の至近距離攻撃を活かす
   sk:          {desired:540,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.010,lead:0.5,cover:90}, // サポート：敵に近づいて張り付きの機会をうかがい、味方のそばでホーミング支援
   sohara:      {desired:165,retreat:0.40,bush:60,ally:0,strafe:70,aimErr:0.004,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、正確に当てて正面から制圧し続ける。HPが減ったら早めに引いて回復し、倒されずに制圧を続ける
@@ -15450,7 +15464,7 @@ function cpuDecideSpecials(u,c,target,s){
     if(gadgetReady&&e&&d<1200) p.gadget=true; // 雪だるまは敵が近いうちに早めに置いて、味方のSPDアップと戦線維持に使う
   }
   if(u.key==="fujikun"){
-    var fDeadBubbles=(u.fujiBubbles||[]).filter(function(b){ return !b.alive; }).length;
+    var fDeadBubbles=(u.fujiBubbles||[]).slice(0,fujiBubbleMax(u)).filter(function(b){ return !b.alive; }).length;
     if(ultReady&&e&&d<1100){ // 敵が射程内にいる時に、その敵への方向へ平行に11回斉射
       if(hyperReady) p.hyper=true; // ハイチャーウルトは壁貫通・射幅2500
       p.ult=true; aimAtTarget(1200);
@@ -17202,7 +17216,7 @@ function koRespawn(u){
   u.attachId=0; u.attachUntil=0; u.skAttachedBy=0; u.carriedBy=0; u.dfdDebuffs=[]; u.mineVulnUntil=0; u.kthaGadgetUntil=0;
   u.noAtkUntil=0; u.tanaNextPierce=false; u.maruNextTeleport=false;
   u.takeshiNextWall=false; u.mioApologyUntil=0; u.mioPending=null;
-  u.fujiBubbles=[{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0}]; u.fujiUltShotsLeft=0; u.fujiUltNextAt=0; u.fujiUltDx=1; u.fujiUltDy=0; u.fujiUltHyper=false;
+  u.fujiBubbles=[{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0}]; u.fujiHyperBubblesOn=false; u.fujiUltShotsLeft=0; u.fujiUltNextAt=0; u.fujiUltDx=1; u.fujiUltDy=0; u.fujiUltHyper=false;
   u.wkStealthUntil=0; u.wkStealthActive=false; u.wkStealthHyper=false; u.wkStealthClearAt=0; u.wkAtkBuffUntil=0; u.takahashiBuffUntil=0; u.takahashiShieldUntil=0; u.skHyperAttach=false;
   u.silenceUntil=0; u.rootUntil=0; u.slowPct=0; u.slowUntil=0; u.respawnAt=0; u.rubies=0;
   u.recallUntil=0; u.recallStartAt=0; u._mvWas=false;
@@ -18629,16 +18643,17 @@ function drawKo(state,now){
     var own=u.team===state.myTeam;
     var inBush=koInBush(u.x,u.y);
     if(u.key==="fujikun"&&u.alive){
-      // 泡3つ：公転半径120・泡半径はアイコン半径の30%（本体が見えない時は泡も描かない）
+      // 泡（通常3つ・ハイチャー中6つ）：公転半径120・泡半径はアイコン半径の30%（本体が見えない時は泡も描かない）
       ctx.save();
       if(own&&inBush) ctx.globalAlpha=0.72;
       if(own&&koInvisibleDraw(state,u,now)) ctx.globalAlpha=0.45;
       var fBubbles=u.fujiBubbles||[true,true,true];
-      for(var fbi=0;fbi<3;fbi++){
+      var fBubbleMax=(now<(u.hyperUntil||0))?6:3;
+      for(var fbi=0;fbi<fBubbleMax;fbi++){
         var fb=fBubbles[fbi];
         var fbAlive=(fb==null)?true:(typeof fb==="object"?!!fb.alive:!!fb);
         if(!fbAlive) continue;
-        var fba=(u.fujiBubbleAngle||0)+fbi*Math.PI*2/3;
+        var fba=(u.fujiBubbleAngle||0)+fbi*Math.PI*2/fBubbleMax;
         var fbx=u.x+Math.cos(fba)*120, fby=u.y+Math.sin(fba)*120, fbr=u.r*0.3;
         var fbGrad=ctx.createRadialGradient(fbx-fbr*0.35,fby-fbr*0.4,2,fbx,fby,fbr);
         fbGrad.addColorStop(0,"rgba(255,255,255,.75)");
