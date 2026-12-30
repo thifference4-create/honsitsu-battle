@@ -712,6 +712,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .ko-brief-row{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-top:1px solid rgba(255,255,255,.18);font-size:1.08rem;line-height:1.55;text-align:left}
   .ko-brief-row .ko-res-ava{width:48px;height:48px;font-size:1.2rem}
   .ko-brief-mode{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);font-size:1.12rem;font-weight:bold;color:#ffd54f;text-align:center;line-height:1.5}
+  .ko-silence-vignette{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at center,rgba(6,4,20,0) 50%,rgba(6,4,20,.55) 80%,rgba(3,2,12,.90) 100%);transition:opacity .18s ease}
+  .ko-cbtn.silenced-x,.ko-stick.silenced-x{filter:grayscale(.85) brightness(.62)}
+  .ko-cbtn.silenced-x::after,.ko-stick.silenced-x::after{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.1rem;font-weight:900;color:rgba(255,82,82,.96);text-shadow:0 2px 6px rgba(0,0,0,.85);pointer-events:none;z-index:3}
   .ko-dead-overlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,6,16,.58);pointer-events:none}
   .ko-dead-label{color:#fff;font-size:1.35rem;font-weight:bold;text-shadow:0 2px 8px rgba(0,0,0,.85)}
   .ko-dead-count{color:#fff;font-size:6.5rem;font-weight:bold;line-height:1.05;text-shadow:0 4px 18px rgba(0,0,0,.9)}
@@ -811,7 +814,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="panel">
       <button class="ko-hero" id="btn-ko-home" type="button">
         <span class="ko-hero-title">ノックアウト</span>
-        <span class="ko-hero-desc">ブロスタ風のトップダウン・リアルタイム対戦（CPU戦＋ルームコード対人戦）。ノックブレイン（1対1／2対2／3対3・2ラウンド先取）、ノックスター（復活あり・合計20デス）、ノックレクト（3対3・ルビー集め）、ノックデストロイ（3対3・金庫破壊）、バトルロワイヤル（8人・パワーキューブ）、レジェンド・ノックリア（5対5・LoL風レーン戦）、訓練所（ソロ練習用）の7モード</span>
+        <span class="ko-hero-desc">ブロスタ風のトップダウン・リアルタイム対戦（CPU戦＋ルームコード対人戦）。ノックブレイン（1対1／2対2／3対3・2ラウンド先取）、ノックスター（復活あり・合計20デス）、ノックレクト（3対3・ルビー集め）、ノックデストロイ（3対3・金庫破壊）、ノックボード（3対3・サッカー型）、バトルロワイヤル（8人・パワーキューブ）、レジェンド・ノックリア（5対5・LoL風レーン戦）、訓練所（ソロ練習用）の8モード</span>
       </button>
     </div>
 <div class="panel">
@@ -1295,13 +1298,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <section id="view-ko-setup" class="hidden">
     <div class="panel">
       <h2>ノックアウト</h2>
-      <p class="small">ブロスタ風のトップダウン・リアルタイム対戦です。自分で1キャラを操作します。ノックブレインは相手チームを全滅させたら1ラウンド獲得、2ラウンド先取で勝利です（復活なし、1ラウンド2分）。ノックスター・ノックレクト（3対3固定・ルビーを10個集めて15秒守り切ると勝利）・ノックデストロイ（3対3固定・敵陣の金庫を先に壊すと勝利）・バトルロワイヤル・レジェンド・ノックリア・訓練所（ソロ練習用）もあります。新キャラTana（棚）・Maru（革）・WK（渡）もノックアウト系で使えます。開始から30秒経過するとマップの外側から毒ガスが内側へ侵食し始め、安全地帯は縦横とも縮んでいき、2分ちょうどでマップ全体が毒ガスに覆われます。毒ガスの中では毎秒最大HPの15%のダメージを受けます（シールドでは防げず、自然回復も止まります）。マップは賞金稼ぎ「言い訳厳禁」を参考にした左右対称マップ（3536×1697、面積は従来の2倍）で、壁は移動と弾を遮り、草むらの中は敵から見えません（ただし攻撃すると2秒間だけ草むらの中でも姿を現します。Tanaは草むらから攻撃しても姿を現しません）。水面はkoiku・takahashi・ayumu・cota・Kochi・Minagawa・SK・Maru・WK・Mio・Fuji-kun・Kojiだけ渡れます。画面は横持ちがおすすめです。試合が終わるとリザルト画面で勝敗・ラウンドスコアと、各キャラのキル数・デス数・与ダメージ・回復量・被ダメージ（全ラウンド通算）を確認でき、再戦・キャラ選択・ホームへのボタンも出ます（フレンドバトルでは両者に表示されます）。</p>
+      <p class="small">ブロスタ風のトップダウン・リアルタイム対戦です。自分で1キャラを操作します。ノックブレインは相手チームを全滅させたら1ラウンド獲得、2ラウンド先取で勝利です（復活なし、1ラウンド2分）。ノックスター・ノックレクト（3対3固定・ルビーを10個集めて15秒守り切ると勝利）・ノックデストロイ（3対3固定・敵陣の金庫を先に壊すと勝利）・ノックボード（3対3固定・サッカー型。ボールに触れて運び、通常攻撃／ウルトでキックして先に2ゴール）・バトルロワイヤル・レジェンド・ノックリア・訓練所（ソロ練習用）もあります。新キャラTana（棚）・Maru（革）・WK（渡）もノックアウト系で使えます。開始から30秒経過するとマップの外側から毒ガスが内側へ侵食し始め、安全地帯は縦横とも縮んでいき、2分ちょうどでマップ全体が毒ガスに覆われます。毒ガスの中では毎秒最大HPの15%のダメージを受けます（シールドでは防げず、自然回復も止まります）。マップは賞金稼ぎ「言い訳厳禁」を参考にした左右対称マップ（3536×1697、面積は従来の2倍）で、壁は移動と弾を遮り、草むらの中は敵から見えません（ただし攻撃すると2秒間だけ草むらの中でも姿を現します。Tanaは草むらから攻撃しても姿を現しません）。水面はkoiku・takahashi・ayumu・cota・Kochi・Minagawa・SK・Maru・WK・Mio・Fuji-kun・Kojiだけ渡れます。画面は横持ちがおすすめです。試合が終わるとリザルト画面で勝敗・ラウンドスコアと、各キャラのキル数・デス数・与ダメージ・回復量・被ダメージ（全ラウンド通算）を確認でき、再戦・キャラ選択・ホームへのボタンも出ます（フレンドバトルでは両者に表示されます）。</p>
       <h3 style="margin-top:12px">モード</h3>
       <div class="ko-seg" id="ko-mode-seg">
         <button type="button" data-komode="knockout" class="on">ノックブレイン</button>
         <button type="button" data-komode="loop">ノックスター</button>
         <button type="button" data-komode="collect">ノックレクト（3対3）</button>
         <button type="button" data-komode="destroy">ノックデストロイ（3対3）</button>
+        <button type="button" data-komode="board">ノックボード（3対3）</button>
         <button type="button" data-komode="royale">バトルロワイヤル（8人）</button>
         <button type="button" data-komode="legend">レジェンド・ノックリア（5対5）</button>
         <button type="button" data-komode="training">訓練所</button>
@@ -1401,6 +1405,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
             <div class="ko-brief-mode" id="ko-brief-mode"></div>
           </div>
         </div>
+        <div class="ko-silence-vignette hidden" id="ko-silence-vignette"></div>
         <div class="ko-dead-overlay hidden" id="ko-dead-overlay"><div class="ko-dead-label" id="ko-dead-label">復活まで</div><div class="ko-dead-count" id="ko-dead-count"></div></div>
         <div class="ko-gauges" id="ko-gauges">
           <div class="ko-gauge-row"><span class="lbl">HP</span><span class="ko-bar hp"><i id="ko-hp-fill" style="width:100%"></i></span><span id="ko-hp-num"></span></div>
@@ -1510,6 +1515,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月30日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahiro CPU：敵の移動を先読みして狙う判断に変更（lead 0.85→1.0）</strong>：ノックアウト系takahiroのCPUが、敵の移動方向をより先読みして通常攻撃を狙うようになりました。キャラの数値は変わりません。</li>
+        <li><strong>新モード「ノックボード」を追加しました</strong>：ブロスタのブロストライカー（Brawl Ball）参照のサッカー型モードです。3対3固定（CPU補充・フレンドバトル・ガチバ式ピック対応、人数選択なし）で、試合は2分30秒、先に2ゴールしたチームの勝ちです。ボールに触れると運べるようになり、保持中は通常攻撃ボタンで通常キック（リロード1消費・初速1000/秒・飛距離1000）、ウルトボタンでウルトキック（ウルトゲージ全消費・初速1600/秒・飛距離1750）が打てます。ガジェットは保持中も使えますが、移動系（ジャンプ・ダッシュ・テレポート等）と攻撃系（敵へのダメージ・吹き飛ばし・沈黙・鈍足・設置トラップ等）は使った時点でボールを落とします。落とす側はharuki（回復＋ジャンプ）・dragon1（敵鈍足）・koshii（地雷）・ayumu（ダッシュ）・okzk（彼女引き寄せ＋敵沈黙）・sk（全方位ホーミング）・sohara（突進）・maru（次の通常攻撃の場所へテレポート）・mio（ジャンプ）・fujikun（吹き飛ばし＋ジャンプ）・kochi（信号機）の11人で、混合型も落とす側です。落とさず使える側はtakahiro（シールド・状態異常解除・SPD）・koiku（チャージ・バフ）・takahashi（膜シールド）・ktha（シールド・ATK/SPDバフ）・cota（シールド）・higashisu／tana／takeshi（次弾強化の自己バフとして判断）・minagawa（回復・シールド）・ryo-kun（回復）・wk（雪だるま設置・味方SPD）・koji（回復）の12人です。ハイチャーも保持中に使えます（cotaは保持中は蝶状態にならず、キック／落球後に通常どおり蝶状態になります）。保持者は草むら・透明でも常時見え、拾った時点で透明は解除されます。沈黙・拘束、吹き飛ばし・運搬などの強制移動、死亡（Kojiの形態移行含む）でボールを落とします（通常ダメージ・スロウでは落としません）。マップは設計シートどおり左右・上下対称（4473×2147、キャラサイズ-10%）で、灰色＝破壊可能な壁、橙色＝草むら、左右端中央にゴール（開口480）、中央は大きな草むらと上下の十字壁です。ゴール両脇の壁は壊すと実質開口が広がり、ゴール枠・ポストは壊れません。ボールは壁・ポスト・マップ端で反射し、壁は壊しません。キック直後の短い猶予の後は味方・敵とも触れてキャッチでき、密着した敵はすり抜けます。オートエイムのキックは敵ゴール中央方向、手動エイムは方向のみで飛距離は固定です。オウンゴールは無効で、自ゴールへ入るボールは弾かれ、保持者がドリブルで自ゴールに入ろうとするとボールを手放します。静止したルーズボールが12秒触れられなければ中央へ戻ります。倒されたら5秒後に自ゴール前で復活します（復活無敵1.5秒）。ゴール後は演出のあと全員スポーンへ戻ってボールは中央、HP・弾薬は回復し状態異常は解除されます（Kojiは第一形態）。試合タイマーはゴールで戻らず、演出・再開カウント中は止まります。ウルト／ハイチャーゲージとガジェットのクールダウンは持ち越し、発動中のハイチャーは終了します。破壊済みの壁・草むらは復活しません。時間切れで同点なら60秒延長（壁と草むらが全て壊れ、ゴールデンゴール。決まらなければ引き分け。延長開始時に位置・ボールはリセットしません）。CPUは保持者のドリブル／パス／シュート／クリア／ウルトキック、味方保持時のパス受けとカウンター警戒、敵保持時のプレス／レーン遮断／ゴールキーパー、ルーズボール回収を分担して判断します。フレンドバトルでもボール・スコア・延長・リセット状態が同期されます。キャラの数値バランスは変わりません。</li>
+        <li><strong>沈黙中のUI表示を追加しました</strong>：ノックアウト系全モードで、自分のキャラが沈黙・拘束中（吹き飛ばしで飛んでいる間も含みます）は画面の外側が暗くなり、使えないボタン（移動・通常攻撃のスティック、ウルト、ガジェット、ハイチャー、帰還）に✕印が表示されて押せないことが分かるようになりました。常時発動型など沈黙中でも使えるボタンには✕は付きません。沈黙の仕様自体は変わりません。</li>
         <li><strong>takahiro CPU：少し近づいて圧をかけ続ける判断に変更（desired 820→730）</strong>：ノックアウト系takahiroのCPUが、敵との理想距離を少し近めに取り、草むらも活かしながら圧をかけ続けるようになりました。キャラの数値は変わりません。</li>
         <li><strong>Fuji-kun：HPを7200にしました</strong>：ノックアウト系Fuji-kunのHPが7400から7200になりました（-200）。その他のステータス・仕様は変わりません。</li>
         <li><strong>Fuji-kun：ハイチャー通常攻撃の2連射と射幅拡大をなくしました</strong>：ノックアウト系Fuji-kunのハイチャー中の通常攻撃は、2連射ではなくなり、射幅も通常時と同じ1000のままになりました（弾サイズも大きくなりません）。ハイチャー中の弾速1440と泡6つ、ウルト（ハイチャー中は壁貫通・射幅2500）は従来どおりです。</li>
@@ -10017,12 +10025,13 @@ var KO_BUSHES=symmetric([
 ]);
 var KO_WALLS_BASE=KO_WALLS.slice(), KO_WATER_BASE=KO_WATER.slice(), KO_BUSHES_BASE=KO_BUSHES.slice();
 var KO_WALLS_ALL=KO_WALLS.slice(), KO_BUSHES_ALL=KO_BUSHES.slice(), KO_GAME_MODE="knockout";
-function koUnitRadiusScale(){ return (KO_GAME_MODE==="collect"||KO_GAME_MODE==="destroy")?0.9:1; } // ノックレクト／ノックデストロイ：キャラサイズ-10%（マップ同サイズ）
+function koUnitRadiusScale(){ return (KO_GAME_MODE==="collect"||KO_GAME_MODE==="destroy"||KO_GAME_MODE==="board")?0.9:1; } // ノックレクト／ノックデストロイ／ノックボード：キャラサイズ-10%（マップ同サイズ）
 var KO_MODES={
   knockout:{name:"ノックブレイン",roundTime:120,gasStart:30,mapW:3536,mapH:1697},
   loop:{name:"ノックスター",roundTime:180,gasStart:9999,mapW:3536,mapH:1697},
   collect:{name:"ノックレクト",roundTime:300,gasStart:99999,mapW:4473,mapH:2147}, // 面積はノックブレイン（3536×1697）の約1.6倍・時間制限5分
   destroy:{name:"ノックデストロイ",roundTime:240,gasStart:99999,mapW:4473,mapH:2147}, // 3対3・制限4分・マップはノックレクトと同サイズ
+  board:{name:"ノックボード",roundTime:150,gasStart:99999,mapW:4473,mapH:2147}, // 3対3・2分30秒・先に2ゴール（同点延長60秒）・マップはノックレクトと同サイズ
   royale:{name:"バトルロワイヤル",roundTime:180,gasStart:30,mapW:7348,mapH:7348},
   legend:{name:"レジェンド・ノックリア",roundTime:3600,gasStart:9999,mapW:9000,mapH:9000},
   training:{name:"訓練所",roundTime:36000,gasStart:99999,mapW:3536,mapH:1697}
@@ -10033,6 +10042,7 @@ var KO_BRIEF_MODE={
   loop:"ノックスター：復活あり！先に合計20デスした側の負け",
   collect:"地面に落ちたルビーをひろおう！10個を目指そう！",
   destroy:"ノックデストロイ：敵陣の金庫を先に壊そう！自陣の金庫も守ろう",
+  board:"ノックボード：ボールに触れて運ぼう！通常攻撃／ウルトでキックして先に2ゴール！",
   royale:"バトルロワイヤル：最後の1人が勝ち！キューブを拾って強くなろう",
   legend:"レジェンド・ノックリア：レーンを進んでネクサスを壊そう！",
   training:"訓練所：早稲田の人形を攻撃してダメージを確かめよう（時間制限なし）"
@@ -10088,6 +10098,39 @@ function koApplyModeMap(mode){
     addPairD(bushD,0.75,0,0.06,0.20);       // 右上：草むら（短め）
     addPairD(wallsD,0.81,0,0.06,0.20);      // 右上：壁（短め）
     KO_WALLS_ALL=wallsD; KO_WATER=[]; KO_BUSHES_ALL=bushD;
+  }
+  else if(KO_GAME_MODE==="board"){
+    /* ノックボード：設計シートの図を再現（左右対称かつ上下対称）。
+       灰色＝破壊可能な壁、橙色＝草むら。左右端中央にゴールエリアが張り出し、
+       中央は大きな草むら、その上下中央に上下端まで届く十字型の壁、
+       中央草むらの左右内側に縦長の壁、その外側（ゴール寄り）に縦長の壁＋草むらの組
+       （左側は壁が外・草むらが内、右側は鏡像）、ゴール前上下に縦長の草むら。
+       ゴール両脇の壁（ゴールライン上の開口上下）も破壊可能で、壊すと実質開口が広がる。
+       ゴール枠・ポスト自体は壁リストに入れず、専用判定・描画で壊れないようにする。 */
+    var wallsB=[], bushB=[], seenB={};
+    function addSymB(list,fx,fy,fw,fh){
+      var r={x:fx*m.mapW,y:fy*m.mapH,w:fw*m.mapW,h:fh*m.mapH};
+      [[r.x,r.y],[m.mapW-r.x-r.w,r.y],[r.x,m.mapH-r.y-r.h],[m.mapW-r.x-r.w,m.mapH-r.y-r.h]].forEach(function(pt){
+        var k=Math.round(pt[0])+":"+Math.round(pt[1])+":"+Math.round(r.w)+":"+Math.round(r.h)+(list===wallsB?"w":"b");
+        if(seenB[k]) return; seenB[k]=1;
+        list.push({x:pt[0],y:pt[1],w:r.w,h:r.h});
+      });
+    }
+    // ゴール両脇の壁：ゴールライン x=313（右は鏡像）の開口（中央480）上下。壊すと開口が広がる
+    addSymB(wallsB,273/m.mapW,0,80/m.mapW,(m.mapH/2-240)/m.mapH);
+    // 中央の大きな草むら
+    bushB.push({x:0.34*m.mapW,y:0.19*m.mapH,w:0.32*m.mapW,h:0.62*m.mapH});
+    // 上下中央の十字型の壁（縦棒は上下端まで届く）
+    addSymB(wallsB,0.475,0,0.05,0.30);        // 十字の縦棒
+    addSymB(wallsB,0.415,0.13,0.17,0.15);     // 十字の横棒
+    // 中央草むらの左右内側の縦長の壁
+    addSymB(wallsB,0.345,0.34,0.045,0.32);
+    // その外側（ゴール寄り）の縦長の壁＋草むらの組（左は壁が外・草むらが内、右は鏡像）
+    addSymB(wallsB,0.205,0.23,0.04,0.54);
+    addSymB(bushB,0.245,0.23,0.04,0.54);
+    // ゴール前上下の縦長の草むら
+    addSymB(bushB,0.115,0,0.045,0.34);
+    KO_WALLS_ALL=wallsB; KO_WATER=[]; KO_BUSHES_ALL=bushB;
   }
   else if(KO_GAME_MODE==="royale"){
     // ブロスタのバトロワ参照：正方形・面積は通常の9倍。壁・草むら・水面を点対称に散らす
@@ -10424,7 +10467,7 @@ function koLosBlocked(x1,y1,x2,y2,team){
 /* レジェンダリアの経路探索：壁で直線が塞がれている時、格子BFSで回り道の方向を返す（CPU・ミニオン・モンスター用）。
    目的地セルごとの距離場をキャッシュする。自陣ゲートは通れるものとして扱う。 */
 function koNavDir(u,tx,ty){
-  if(!KO||(KO.gameMode!=="legend"&&KO.gameMode!=="collect"&&KO.gameMode!=="destroy")) return null;
+  if(!KO||(KO.gameMode!=="legend"&&KO.gameMode!=="collect"&&KO.gameMode!=="destroy"&&KO.gameMode!=="board")) return null;
   var CS=180,NX=Math.ceil(KO_CFG.mapW/CS),NY=Math.ceil(KO_CFG.mapH/CS);
   var tcx=clamp(Math.floor(tx/CS),0,NX-1), tcy=clamp(Math.floor(ty/CS),0,NY-1);
   var ucx=clamp(Math.floor(u.x/CS),0,NX-1), ucy=clamp(Math.floor(u.y/CS),0,NY-1);
@@ -10544,6 +10587,11 @@ function spawnPos(team,slot,size){
     var ysC=team===0?[650,1074,1497]:[1497,1074,650];
     return {x:team===0?430:KO_CFG.mapW-430, y:ysC[slot%3]};
   }
+  if(KO_GAME_MODE==="board"){
+    // 自ゴール前：中央1人＋上下2人（左右・上下対称）
+    var ysB=[1074,623,1524];
+    return {x:slot%3===0?(team===0?760:KO_CFG.mapW-760):(team===0?860:KO_CFG.mapW-860), y:ysB[slot%3]};
+  }
   if(KO_GAME_MODE==="destroy"){
     // 金庫（各陣の奥・中央）の少し前・上下にずらしてスポーン。敵側は点対称
     var ysD=team===0?[640,1074,1508]:[1508,1074,640];
@@ -10577,7 +10625,7 @@ function makeUnit(id,team,slot,key,control,name){
     gadgetShieldBuff:false,yamatoUntil:0,lastHurtAt:-99,revealedUntil:0,aimStart:-1,wasAiming:false,
     stage:1,mode:"karaoke",awakenUntil:0,phaseUntil:0,spdFlatAmt:0,spdFlatUntil:0,ultFlatUntil:0,
     atkBuffPct:0,atkBuffUntil:0,ayumuGadgetAt:-99,ayumuBuffAt:-99,skillLockUntil:0,shieldHitAt:{},history:[],lastGhostAt:0,
-    dash:null,dots:[],cpu:null,res:{k:0,d:0,dmg:0,heal:0,taken:0,vault:0},
+    dash:null,dots:[],cpu:null,res:{k:0,d:0,dmg:0,heal:0,taken:0,vault:0,goals:0},
     noAtkUntil:0,tanaNextPierce:false,maruNextTeleport:false,vaultStage:0,wkStealthUntil:0,wkStealthActive:false,wkStealthHyper:false,wkStealthClearAt:0,wkAtkBuffUntil:0,takahashiBuffUntil:0,takahashiShieldUntil:0,skHyperAttach:false,
     level:1,xp:0,cubes:0,rubies:0,respawnAt:0,invulnUntil:0,bassistUntil:0,dmgCutUntil:0,dmgCutRate:0,
     recallUntil:0,recallStartAt:0,_mvWas:false,
@@ -10742,6 +10790,12 @@ function createMatch(cfg){
       vault.vaultStage=0;
     });
   }
+  if(gameMode==="board"){
+    KO.ball=koBoardNewBall();
+    KO.goals=[0,0]; KO.score=[0,0];
+    KO.overtime=false; KO.goalScorers=[]; KO.lastGoalTeam=null; KO.lastGoalScorerId=0;
+    KO.boardPendingEnd=null; KO.boardGoalAt=0;
+  }
   if(gameMode==="legend") koSetupLegend();
   if(gameMode==="training"){
     // 訓練所：HP無制限の人形「早稲田」を置く（ソロ練習用・勝敗なし・時間制限なし）
@@ -10757,7 +10811,7 @@ function createMatch(cfg){
   units.forEach(function(u){ u.lastActionAt=KO.phaseT; }); // 大和戦艦の乗船タイマーは試合開始（カウント終了）から数える
   koLogLines=[];
   var modeName=KO_MODES[gameMode].name;
-  koLog(modeName+"開始！ "+(gameMode==="training"?"早稲田の人形を攻撃して練習しよう（時間制限なし・退出ボタンで戻れます）":(gameMode==="royale"?"8人バトルロワイヤル":(gameMode==="legend"?"5対5・ネクサス破壊で勝利":(gameMode==="collect"?"3対3・ルビーを10個集めて15秒守り切ろう":(gameMode==="destroy"?"3対3・敵陣の金庫を先に壊そう（制限4分）":cfg.size+"対"+cfg.size+(gameMode==="loop"?"・先に合計20デスした側の負け":"・2ラウンド先取")))))));
+  koLog(modeName+"開始！ "+(gameMode==="training"?"早稲田の人形を攻撃して練習しよう（時間制限なし・退出ボタンで戻れます）":(gameMode==="royale"?"8人バトルロワイヤル":(gameMode==="legend"?"5対5・ネクサス破壊で勝利":(gameMode==="collect"?"3対3・ルビーを10個集めて15秒守り切ろう":(gameMode==="destroy"?"3対3・敵陣の金庫を先に壊そう（制限4分）":(gameMode==="board"?"3対3・ボールに触れて運び、通常攻撃／ウルトでキックして先に2ゴール（2分30秒）":cfg.size+"対"+cfg.size+(gameMode==="loop"?"・先に合計20デスした側の負け":"・2ラウンド先取"))))))));
   return KO;
 }
 function unitById(id){ if(!KO) return null; for(var i=0;i<KO.units.length;i++) if(KO.units[i].id===id) return KO.units[i]; return null; }
@@ -10828,6 +10882,7 @@ function koFogVisible(units,enemy,team){
 }
 function koVisibleTo(enemy,team){
   if(!enemy.alive) return false;
+  if(KO&&KO.gameMode==="board"&&KO.ball&&KO.ball.carrierId===enemy.id) return true; // ノックボード：ボール保持者は草むら・透明でも常時可視
   if(enemy.team!==team&&koInvisible(enemy)) return false;
   if(KO&&KO.gameMode==="legend"&&enemy.team!==team){
     if(enemy.key==="kochi_spy"&&KO.t<enemy.revealedUntil) return true; // 暗報者は攻撃した瞬間だけフォグ外でも見える（他の兵士は通常どおりフォグ判定）
@@ -11100,10 +11155,349 @@ function koDisplayName(u){
   return koName(u.key);
 }
 function koAnnounce(text,team){
-  if(!KO||(KO.gameMode!=="legend"&&KO.gameMode!=="destroy"&&KO.gameMode!=="collect")) return;
+  if(!KO||(KO.gameMode!=="legend"&&KO.gameMode!=="destroy"&&KO.gameMode!=="collect"&&KO.gameMode!=="board")) return;
   KO.announces=KO.announces||[];
   KO.announces.push({text:text,team:team,at:KO.t,until:KO.t+6});
   if(KO.announces.length>4) KO.announces.shift();
+}
+
+/* ---------- ノックボード（サッカー型） ----------
+   ボールは弾として実装せず専用状態（carrierId一元管理）と専用更新で扱う。
+   通常キック：リロード1消費・初速1000/秒・飛距離1000。
+   ウルトキック：ウルトゲージ全消費・初速1600/秒・飛距離1750。
+   沈黙・拘束、吹き飛ばし・運搬などの強制移動、死亡で落球する。 */
+var KO_BOARD={goalX:313,mouthHalf:240,ballR:32,postR:24,
+  kickSpeed:1000,kickRange:1000,ultKickSpeed:1600,ultKickRange:1750};
+function koBoardGoalPos(team){ // そのチームが守るゴールの中心（team0=左、team1=右）
+  return {x:team===0?KO_BOARD.goalX:KO_CFG.mapW-KO_BOARD.goalX,y:KO_CFG.mapH/2};
+}
+function koBoardPosts(){
+  var cy=KO_CFG.mapH/2, gx=KO_BOARD.goalX, W=KO_CFG.mapW;
+  return [{x:gx,y:cy-KO_BOARD.mouthHalf},{x:gx,y:cy+KO_BOARD.mouthHalf},
+          {x:W-gx,y:cy-KO_BOARD.mouthHalf},{x:W-gx,y:cy+KO_BOARD.mouthHalf}];
+}
+function koBoardInMouth(y){ return Math.abs(y-KO_CFG.mapH/2)<=KO_BOARD.mouthHalf; }
+function koBoardNewBall(){
+  return {x:KO_CFG.mapW/2,y:KO_CFG.mapH/2,vx:0,vy:0,dirX:1,dirY:0,speed0:0,remain:0,
+    carrierId:0,carrierSince:0,lastTouchTeam:-1,lastTouchId:0,
+    pickupAt:0,kickAt:-99,stillT:0,spin:0,passIds:[]};
+}
+function koBoardCarrierUnit(){
+  if(!KO||KO.gameMode!=="board"||!KO.ball||!KO.ball.carrierId) return null;
+  return unitById(KO.ball.carrierId);
+}
+function koBoardIsCarrier(u){
+  return !!(u&&KO&&KO.gameMode==="board"&&KO.ball&&KO.ball.carrierId===u.id);
+}
+function koBoardCanPickup(u){
+  if(!u||!u.alive||!koIsHero(u)) return false; // 召喚物・彼女・兵士・設置物は拾えない（Fuji-kunの泡もすり抜ける）
+  if(u.dash||u.butterfly||u.attachId||u.carriedBy) return false; // ダッシュ・ジャンプ中、SK張り付き中、運搬中は拾えない
+  if(koSilenced(u)) return false; // 沈黙・拘束中は拾えない
+  if(KO.t<(u.phaseUntil||0)||u.mioPending||KO.t<(u.mioApologyUntil||0)) return false;
+  if(u.key==="koji"&&u.kojiUlt2At&&KO.t<u.kojiUlt2At) return false;
+  return true;
+}
+function koBoardPickup(u){
+  var b=KO.ball;
+  b.carrierId=u.id; b.carrierSince=KO.t;
+  b.vx=0; b.vy=0; b.speed0=0; b.remain=0; b.stillT=0; b.passIds=[];
+  b.lastTouchTeam=u.team; b.lastTouchId=u.id;
+  b.x=u.x+Math.cos(u.facing)*(u.r+30); b.y=u.y+Math.sin(u.facing)*(u.r+30);
+  // 拾得時に透明解除（保持者は草むら・透明でも常時可視）
+  if(u.wkStealthActive){ u.wkStealthActive=false; u.wkStealthUntil=0; u.wkStealthHyper=false; }
+  u.invisUntil=0;
+  u.revealedUntil=Math.max(u.revealedUntil||0,KO.t+1);
+  addFloat(u.x,u.y-104,"ボール保持！","#ffd54f");
+  return true;
+}
+function koBoardDrop(u,reason,opts){
+  if(!KO||KO.gameMode!=="board"||!KO.ball||!u||KO.ball.carrierId!==u.id) return false;
+  opts=opts||{};
+  var b=KO.ball;
+  b.carrierId=0; b.vx=0; b.vy=0; b.speed0=0; b.remain=0; b.stillT=0; b.passIds=[];
+  if(opts.x!=null){ b.x=opts.x; b.y=opts.y; }
+  else{
+    var dx=u.x+Math.cos(u.facing)*(u.r+36), dy=u.y+Math.sin(u.facing)*(u.r+36);
+    if(koWallAt(dx,dy,KO_BOARD.ballR*0.6,null)){ dx=u.x; dy=u.y; }
+    b.x=clamp(dx,KO_BOARD.ballR,KO_CFG.mapW-KO_BOARD.ballR);
+    b.y=clamp(dy,KO_BOARD.ballR,KO_CFG.mapH-KO_BOARD.ballR);
+  }
+  b.pickupAt=KO.t+(opts.pickupDelay!=null?opts.pickupDelay:0.45); // 落球後の短い拾得猶予
+  if(!opts.silent) addFloat(b.x,b.y-70,"ボールを落とした","#ffcc80");
+  return true;
+}
+function koBoardKick(u,input,ult){
+  if(!KO||KO.gameMode!=="board"||!KO.ball||KO.ball.carrierId!==u.id) return false;
+  if(!u.alive||u.dash||koSilenced(u)) return false;
+  if(KO.t<(u.noAtkUntil||0)) return false; // Koiku通常ウルト中はキックも不可
+  var b=KO.ball, speed, range;
+  if(ult){
+    if(u.ult<KO_CFG.ultMax) return false; // ウルトキックはゲージ満タン時のみ（全消費）
+    speed=KO_BOARD.ultKickSpeed; range=KO_BOARD.ultKickRange;
+  } else {
+    if(u.key==="minagawa"&&KO.deathSeas&&KO.deathSeas.some(function(z){ return z.ownerId===u.id; })) return false; // 死の海展開中は通常攻撃（キック）不可
+    if(u.key==="fujikun"&&(u.fujiUltShotsLeft||0)>0) return false; // ウルト斉射中は通常攻撃（キック）不可
+    if(u.ammo<1||KO.t<u.nextShotAt) return false;
+    speed=KO_BOARD.kickSpeed; range=KO_BOARD.kickRange;
+  }
+  // オートエイム（タップ）は敵ゴール中央方向、手動エイムは方向のみ（飛距離固定）
+  var auto=ult?(!!input.autoUlt||input.aim==null):(!!input.autoFire||input.aim==null);
+  var angle;
+  if(auto){ var g=koBoardGoalPos(1-u.team); angle=Math.atan2(g.y-u.y,g.x-u.x); }
+  else angle=input.aim;
+  if(ult){ u.ult=0; }
+  else{
+    u.ammo-=1; u.lastShotAt=KO.t;
+    u.nextShotAt=KO.t+1000/Math.max(1,koStats(u).atkSpd);
+  }
+  u.facing=angle; u.lastHurtAt=KO.t;
+  koTouchAction(u); koReveal(u);
+  var sx=u.x+Math.cos(angle)*(u.r+34), sy=u.y+Math.sin(angle)*(u.r+34);
+  if(koWallAt(sx,sy,KO_BOARD.ballR*0.6,null)){ sx=u.x; sy=u.y; }
+  b.x=clamp(sx,KO_BOARD.ballR,KO_CFG.mapW-KO_BOARD.ballR);
+  b.y=clamp(sy,KO_BOARD.ballR,KO_CFG.mapH-KO_BOARD.ballR);
+  b.carrierId=0;
+  b.dirX=Math.cos(angle); b.dirY=Math.sin(angle);
+  b.speed0=speed; b.remain=range;
+  b.vx=b.dirX*speed; b.vy=b.dirY*speed;
+  b.lastTouchTeam=u.team; b.lastTouchId=u.id;
+  b.kickAt=KO.t; b.pickupAt=KO.t+0.18; b.stillT=0; // キック直後の短い猶予の後は味方・敵ともキャッチ可能
+  // 密着した敵はすり抜ける（離れるまでキャッチ不可）
+  b.passIds=KO.units.filter(function(e){
+    return e.alive&&e.team!==u.team&&koIsHero(e)&&dist(u.x,u.y,e.x,e.y)<=280;
+  }).map(function(e){ return e.id; });
+  addFloat(u.x,u.y-104,ult?"ウルトキック！":"キック！",ult?"#ffd54f":"#fff59d");
+  addSweep(b.x,b.y,ult?150:105,ult?"#ffd54f":"#fff9c4",angle,0.35);
+  koLog(koDisplayName(u)+"が"+(ult?"ウルトキック":"キック")+"した");
+  return true;
+}
+/* ボールの進路が壁・ポストに塞がれていないか（CPUのシュート／パス判断用） */
+function koBoardLaneClear(x1,y1,x2,y2,pad){
+  pad=pad==null?26:pad;
+  for(var i=0;i<KO_WALLS.length;i++){
+    var w=KO_WALLS[i];
+    if(w.x>Math.max(x1,x2)+pad||w.x+w.w<Math.min(x1,x2)-pad||w.y>Math.max(y1,y2)+pad||w.y+w.h<Math.min(y1,y2)-pad) continue;
+    if(koSegHitsRect(x1,y1,x2,y2,w,pad)) return false;
+  }
+  if(KO&&KO.tempWalls) for(var j=0;j<KO.tempWalls.length;j++){
+    if(koSegHitsRect(x1,y1,x2,y2,KO.tempWalls[j],pad)) return false;
+  }
+  var posts=koBoardPosts();
+  for(var k=0;k<posts.length;k++){
+    if(koSegPointDist(posts[k].x,posts[k].y,x1,y1,x2,y2)<KO_BOARD.postR+pad) return false;
+  }
+  return true;
+}
+function koBoardGoalScored(team,scorer){
+  var b=KO.ball;
+  KO.goals[team]++; KO.score=KO.goals.slice();
+  KO.lastGoalTeam=team; KO.lastGoalScorerId=scorer?scorer.id:0; KO.boardGoalAt=KO.t;
+  if(scorer){
+    var r=koResOf(scorer); if(r) r.goals=(r.goals||0)+1;
+    KO.goalScorers.push({team:team,id:scorer.id,key:scorer.key,name:koDisplayName(scorer)});
+  }
+  b.carrierId=0; b.vx=0; b.vy=0; b.speed0=0; b.remain=0; b.passIds=[];
+  var defTeam=1-team, gp=koBoardGoalPos(defTeam);
+  b.x=gp.x+(defTeam===0?-110:110); // ゴールネットの中へ
+  b.y=clamp(b.y,KO_CFG.mapH/2-180,KO_CFG.mapH/2+180);
+  KO.banner="ゴール！ "+KO.goals[0]+" ― "+KO.goals[1];
+  koAnnounce((scorer?koDisplayName(scorer)+"の":"")+"ゴール！ "+KO.goals[0]+" ― "+KO.goals[1],team);
+  koLog((team===0?"左":"右")+"チームがゴール！ "+KO.goals[0]+" ― "+KO.goals[1]+(scorer?"（得点者："+koDisplayName(scorer)+"）":""));
+  addFloat(gp.x,gp.y-320,"GOAL!","#ffd54f");
+  addSweep(gp.x,gp.y,340,team===KO.myTeam?"#69f0ae":"#ff8a80",0,0.8);
+  KO.boardPendingEnd=(KO.goals[team]>=2||KO.overtime)?team:null; // 先に2ゴール／延長のゴールデンゴール
+  KO.phase="goal"; KO.phaseT=2.2; // 演出中は試合タイマーを止める
+}
+function koBoardResetAfterGoal(){
+  // 召喚物・設置物は消去し、全員スポーンへ戻る。破壊済み壁・草むらは復活しない
+  KO.units=KO.units.filter(function(u){ return koIsHero(u); });
+  KO.units.forEach(function(u){
+    var ult=u.ult, hyper=u.hyperGauge, gcd=u.gadgetReadyAt, charges=u.ultCharges||0;
+    resetUnitForRound(u,3); // HP・弾薬回復、状態異常解除、Kojiは第一形態、発動中ハイチャーは終了
+    u.ult=ult; u.hyperGauge=hyper; u.gadgetReadyAt=gcd; u.ultCharges=charges; // ゲージとガジェットCDは持ち越し
+    u.lastActionAt=KO.t+3;
+    if(u.cpu){ u.cpu.pending={}; u.cpu.targetId=null; u.cpu.target=null; }
+  });
+  KO.projectiles=[]; KO.pendingHits=[]; KO.pendingDiscs=[]; KO.pendingShots=[];
+  KO.mines=[]; KO.signals=[]; KO.flowers=[]; KO.tempWalls=[];
+  KO.soharaZones=[]; KO.deathSeas=[]; KO.maruZones=[]; KO.maruFields=[]; KO.mioZones=[];
+  KO.ghosts=[]; KO.effects=[];
+  KO.ball=koBoardNewBall();
+  KO.round++;
+  KO.phase="count"; KO.phaseT=3; // 再開カウント中もタイマーは止まる
+  KO.banner="キックオフまで 3";
+  koLog("キックオフ：全員スポーンへ戻り、ボールは中央（タイマーはそのまま）");
+}
+function koBoardStartOvertime(){
+  KO.overtime=true; KO.timer=60;
+  // 壁と草むらを全破壊（ゴール枠・ポストは壊れない）。位置・ボールはリセットしない
+  KO_WALLS_ALL.forEach(function(w,i){ if(!w.base&&w.gateTeam==null) KO.brokenWalls[i]=true; });
+  KO_BUSHES_ALL.forEach(function(b,i){ KO.brokenBushes[i]=true; });
+  koRefreshWalls(); koRefreshBushes();
+  if(KO._nav) KO._nav={};
+  koAnnounce("延長！ 壁と草むらが全て壊れた。ゴールデンゴール！",null);
+  koLog("同点のため延長60秒：壁と草むらが全て壊れた（ゴールデンゴール）");
+  addFloat(KO_CFG.mapW/2,KO_CFG.mapH/2-260,"延長！ ゴールデンゴール","#ffd54f");
+}
+function koBoardCarrierMustDrop(u){
+  return !u.alive||koSilenced(u)||!!u.carriedBy||!!u.dash||!!u.attachId||!!u.butterfly
+    ||KO.t<(u.phaseUntil||0)||!!u.mioPending||KO.t<(u.mioApologyUntil||0)
+    ||(u.key==="koji"&&u.kojiUlt2At&&KO.t<u.kojiUlt2At);
+}
+function koBoardStep(dt){
+  if(!KO||KO.gameMode!=="board"||!KO.ball||KO.phase!=="fight"||KO.over) return;
+  var b=KO.ball, R=KO_BOARD.ballR, W=KO_CFG.mapW, H=KO_CFG.mapH;
+  var carrier=koBoardCarrierUnit();
+  if(b.carrierId&&!carrier){ b.carrierId=0; b.vx=0; b.vy=0; b.speed0=0; b.remain=0; }
+  if(carrier){
+    if(koBoardCarrierMustDrop(carrier)){
+      koBoardDrop(carrier,!carrier.alive?"death":(koSilenced(carrier)?"silence":"forced"));
+      carrier=null;
+    } else {
+      b.x=clamp(carrier.x+Math.cos(carrier.facing)*(carrier.r+30),R,W-R);
+      b.y=clamp(carrier.y+Math.sin(carrier.facing)*(carrier.r+30),R,H-R);
+      b.vx=0; b.vy=0; b.stillT=0;
+      var ownGoal=koBoardGoalPos(carrier.team), foeGoal=koBoardGoalPos(1-carrier.team);
+      var crossedFoe=carrier.team===0?carrier.x>=foeGoal.x:carrier.x<=foeGoal.x;
+      var crossedOwn=carrier.team===0?carrier.x<=ownGoal.x:carrier.x>=ownGoal.x;
+      if(crossedFoe&&koBoardInMouth(carrier.y)){ koBoardGoalScored(carrier.team,carrier); return; }
+      if(crossedOwn&&koBoardInMouth(carrier.y)){
+        // オウンゴール無効：ドリブルで自ゴールに入ろうとしたら手放す
+        var dirIn=carrier.team===0?1:-1;
+        koBoardDrop(carrier,"own-goal",{x:ownGoal.x+dirIn*(R+52),y:clamp(carrier.y,H/2-200,H/2+200),pickupDelay:0.8});
+        addFloat(b.x,b.y-110,"オウンゴールは無効！","#ffcc80");
+        koLog(koDisplayName(carrier)+"が自ゴールに入ろうとしてボールを手放した（オウンゴール無効）");
+        return;
+      }
+      return;
+    }
+  }
+  // ルーズボール：サブステップで壁・ポスト・マップ端に反射（反射で残り飛距離は増えない。壁は壊さない）
+  if(b.remain>0&&b.speed0>0){
+    var steps=Math.max(1,Math.ceil(b.speed0*dt/14));
+    var subDt=dt/steps;
+    for(var si=0;si<steps;si++){
+      if(b.remain<=0) break;
+      var curSpeed=b.speed0*(b.remain<140?0.35+0.65*(b.remain/140):1); // 終盤だけ減速して飛距離ちょうどで止まる
+      var stepLen=Math.min(curSpeed*subDt,b.remain);
+      var px=b.x, py=b.y;
+      b.x+=b.dirX*stepLen; b.y+=b.dirY*stepLen;
+      b.remain-=stepLen; b.spin+=stepLen/R;
+      // ゴールライン判定（線分交差）
+      var scored=false;
+      [0,1].forEach(function(defTeam){
+        if(scored) return;
+        var gx=koBoardGoalPos(defTeam).x;
+        var crossed=defTeam===0?(px>=gx&&b.x<gx):(px<=gx&&b.x>gx);
+        if(!crossed) return;
+        var t=(gx-px)/((b.x-px)||1e-9), cy2=py+(b.y-py)*clamp(t,0,1);
+        if(!koBoardInMouth(cy2)) return;
+        if(b.lastTouchTeam===1-defTeam){
+          scored=true;
+          koBoardGoalScored(1-defTeam,b.lastTouchId?unitById(b.lastTouchId):null);
+        } else {
+          // オウンゴール無効：最後に触れたチームの自ゴールへ入るボールは弾く
+          b.x=gx+(defTeam===0?R+2:-(R+2)); b.y=cy2;
+          b.dirX=defTeam===0?Math.abs(b.dirX):-Math.abs(b.dirX);
+          addFloat(b.x,b.y-90,"オウンゴールは無効！","#ffcc80");
+        }
+      });
+      if(scored||KO.phase!=="fight") return;
+      // 壁（破壊可能な壁・黒い壁）との反射
+      var rects=KO_WALLS.concat(KO.tempWalls||[]);
+      for(var ri=0;ri<rects.length;ri++){
+        var w=rects[ri];
+        if(b.x<w.x-R||b.x>w.x+w.w+R||b.y<w.y-R||b.y>w.y+w.h+R) continue;
+        var cxp=clamp(b.x,w.x,w.x+w.w), cyp=clamp(b.y,w.y,w.y+w.h);
+        var ddx=b.x-cxp, ddy=b.y-cyp, dd2=ddx*ddx+ddy*ddy;
+        if(dd2>=R*R) continue;
+        if(dd2>0.01){
+          var ddl=Math.sqrt(dd2), nx=ddx/ddl, ny=ddy/ddl;
+          b.x=cxp+nx*R; b.y=cyp+ny*R;
+          var dot=b.dirX*nx+b.dirY*ny;
+          if(dot<0){ b.dirX-=2*dot*nx; b.dirY-=2*dot*ny; }
+        } else {
+          // 中心が壁の中：一番近い面へ押し出して反射
+          var dl=b.x-w.x, dr=w.x+w.w-b.x, du=b.y-w.y, db=w.y+w.h-b.y;
+          var mn=Math.min(dl,dr,du,db);
+          if(mn===dl){ b.x=w.x-R; b.dirX=-Math.abs(b.dirX); }
+          else if(mn===dr){ b.x=w.x+w.w+R; b.dirX=Math.abs(b.dirX); }
+          else if(mn===du){ b.y=w.y-R; b.dirY=-Math.abs(b.dirY); }
+          else { b.y=w.y+w.h+R; b.dirY=Math.abs(b.dirY); }
+        }
+      }
+      // ポスト（破壊不可）との反射
+      var posts=koBoardPosts();
+      for(var pi=0;pi<posts.length;pi++){
+        var pdx=b.x-posts[pi].x, pdy=b.y-posts[pi].y;
+        var pd2=pdx*pdx+pdy*pdy, pr=R+KO_BOARD.postR;
+        if(pd2>=pr*pr||pd2<0.01) continue;
+        var pdl=Math.sqrt(pd2), pnx=pdx/pdl, pny=pdy/pdl;
+        b.x=posts[pi].x+pnx*pr; b.y=posts[pi].y+pny*pr;
+        var pdot=b.dirX*pnx+b.dirY*pny;
+        if(pdot<0){ b.dirX-=2*pdot*pnx; b.dirY-=2*pdot*pny; }
+      }
+      // マップ端で反射
+      if(b.y<R){ b.y=R; b.dirY=Math.abs(b.dirY); }
+      if(b.y>H-R){ b.y=H-R; b.dirY=-Math.abs(b.dirY); }
+      if(b.x<R){ b.x=R; b.dirX=Math.abs(b.dirX); }
+      if(b.x>W-R){ b.x=W-R; b.dirX=-Math.abs(b.dirX); }
+      var dl2=Math.hypot(b.dirX,b.dirY)||1; b.dirX/=dl2; b.dirY/=dl2;
+    }
+    var cs=b.remain>0?b.speed0*(b.remain<140?0.35+0.65*(b.remain/140):1):0;
+    b.vx=b.dirX*cs; b.vy=b.dirY*cs;
+    if(b.remain<=0){ b.speed0=0; b.vx=0; b.vy=0; }
+    b.stillT=0;
+  } else {
+    b.vx=0; b.vy=0;
+    b.stillT+=dt;
+    if(b.stillT>=12){
+      // 静止ルーズボールが12秒触れられなければ中央へ戻す
+      b.x=W/2; b.y=H/2; b.stillT=0; b.lastTouchTeam=-1; b.lastTouchId=0; b.passIds=[];
+      b.pickupAt=KO.t+0.3;
+      koAnnounce("ボールが中央に戻った",null);
+      addFloat(b.x,b.y-110,"ボールが中央に戻った","#fff59d");
+      koLog("静止したボールが中央に戻った");
+    }
+  }
+  // 密着すり抜けの解除
+  if(b.passIds&&b.passIds.length){
+    b.passIds=b.passIds.filter(function(id){
+      var e=unitById(id);
+      return e&&e.alive&&dist(b.x,b.y,e.x,e.y)<=e.r+R+36&&KO.t-b.kickAt<0.6;
+    });
+  }
+  // 拾得／キャッチ（味方・敵とも触れれば保持できる）
+  if(KO.t>=b.pickupAt){
+    var best=null,bestD=1e18;
+    KO.units.forEach(function(u){
+      if(!koBoardCanPickup(u)) return;
+      if(b.passIds&&b.passIds.indexOf(u.id)>=0) return;
+      if(u.id===b.lastTouchId&&KO.t<b.kickAt+0.35) return; // キッカー自身の即時再キャッチ防止
+      var d=dist(u.x,u.y,b.x,b.y);
+      if(d<=u.r+R+8&&d<bestD){ bestD=d; best=u; }
+    });
+    if(best) koBoardPickup(best);
+  }
+}
+/* ノックボード：保持中に使うとボールを落とすガジェット（移動系・攻撃系。混合型も落とす側）。
+   haruki=回復＋ジャンプ、dragon1=敵鈍足、koshii=地雷、ayumu=ダッシュ、
+   okzk=彼女引き寄せ＋敵沈黙、sk=全方位ホーミング、sohara=突進、
+   maru=次の通常攻撃の場所へテレポート（移動系）、mio=ジャンプ、
+   fujikun=吹き飛ばし＋ジャンプ、kochi=信号機（敵スキル不可）。
+   落とさない側：takahiro（シールド・解除・SPD）、koiku（チャージ・バフ）、
+   takahashi（膜シールド）、ktha（シールド・ATK/SPDバフ）、cota（シールド）、
+   higashisu／tana／takeshi（次弾強化の自己バフ）、minagawa（回復・シールド）、
+   ryo-kun（回復）、wk（雪だるま設置・味方SPD）、koji（回復）。 */
+var KO_BOARD_GADGET_DROP={haruki:1,dragon1:1,koshii:1,ayumu:1,okzk:1,sk:1,sohara:1,maru:1,mio:1,fujikun:1,kochi:1};
+function koBoardGadgetDrops(key){ return !!KO_BOARD_GADGET_DROP[key]; }
+function koBoardState(){
+  if(!KO||KO.gameMode!=="board"||!KO.ball) return null;
+  var b=KO.ball;
+  return {x:b.x,y:b.y,vx:b.vx,vy:b.vy,carrierId:b.carrierId,lastTouchTeam:b.lastTouchTeam,
+    lastTouchId:b.lastTouchId,remain:b.remain,speed0:b.speed0,pickupAt:b.pickupAt,stillT:b.stillT,
+    goals:(KO.goals||[0,0]).slice(),overtime:!!KO.overtime,phase:KO.phase,timer:KO.timer,
+    goalScorers:(KO.goalScorers||[]).slice(),lastGoalTeam:KO.lastGoalTeam,lastGoalScorerId:KO.lastGoalScorerId};
 }
 
 /* 吹き飛ばし（ノックアウト系共通・一律）：瞬間移動ではなく速度700/秒で飛んでいく。
@@ -11117,6 +11511,7 @@ function koKnockbackTo(e,tx,ty){ // 目標地点へ700/秒で吹き飛ばす
   if(!e||!e.alive||e.isStructure) return false;
   tx=clamp(tx,40,KO_CFG.mapW-40); ty=clamp(ty,40,KO_CFG.mapH-40);
   if(dist(e.x,e.y,tx,ty)<4) return false;
+  koBoardDrop(e,"knockback"); // ノックボード：吹き飛ばし（強制移動）でボールを落とす
   if(e.attachId) koSkDetach(e); // SKの張り付きは吹き飛ばしで解除
   e.carriedBy=0; // 運搬中でも吹き飛ばしが優先
   startDash(e,tx,ty,KO_KNOCKBACK_SPEED,"knockback",false,{keepFacing:true});
@@ -11141,6 +11536,7 @@ function kojiBlastTargets(u,radius){
 /* 第一形態でHP0：半径125以内の敵を2000吹き飛ばして第二形態へ移行（HPは満タン5200）。
    ウルト・ハイチャーゲージ、ガジェットCD、ハイチャー残り時間、ガジェット回復、シールド、状態異常は引き継ぐ。 */
 function kojiTransform(u){
+  koBoardDrop(u,"koji-transform"); // ノックボード：第一形態HP0の形態移行でボールを落とす
   var blown=0;
   kojiBlastTargets(u,125).forEach(function(e){
     if(koInvincible(e)) return;
@@ -11391,6 +11787,7 @@ function applyDamage(src,target,raw,opts){
     if(target.key==="okzk"){
       var gf=girlfriendOf(target);
       if(gf){
+        koBoardDrop(target,"okzk-save"); // ノックボード：身代わりで位置が移るためボールを落とす
         gf.alive=false; gf.hp=0; gf.dash=null;
         target.x=gf.x; target.y=gf.y; target.hp=target.maxHp*0.5; target.dash=null; target.butterfly=false;
         koLog("彼女が身代わりになって、OKZKがHP50%で復活した！");
@@ -11560,6 +11957,8 @@ function koOnDeath(src,target){
   if(koIsHero(target)){
     KO.deaths[target.team]=(KO.deaths[target.team]||0)+1;
     if(KO.gameMode==="loop"||KO.gameMode==="collect"||KO.gameMode==="destroy") target.respawnAt=KO.t+3; // ノックレクト／ノックデストロイも3秒後に自陣側で復活
+    else if(KO.gameMode==="board") target.respawnAt=KO.t+5; // ノックボードは5秒後に自ゴール前で復活
+    if(KO.gameMode==="board") koBoardDrop(target,"death"); // 死亡でボールを落とす
     else if(KO.gameMode==="legend") target.respawnAt=KO.t+Math.min(30,5+(target.level||1)*1.2);
     if(KO.gameMode==="collect") koDropRubies(target);
     if(KO.gameMode==="royale"&&(target.cubes||0)>0){
@@ -11846,6 +12245,7 @@ function koStepFujikun(u,dt){
 }
 function tryFire(u,input){
   if(!u.alive||u.dash||koSilenced(u)) return false;
+  if(KO.gameMode==="board"&&koBoardIsCarrier(u)) return koBoardKick(u,input,false); // ノックボード保持中：通常攻撃＝通常キック
   if(KO.t<(u.noAtkUntil||0)) return false; // Koiku通常ウルト：通常攻撃とウルトが使えない（移動・ガジェットは可）
   if(KO_CHARS[u.key].noAttack) return false; // 盾兵は通常攻撃できない
   if(u.key==="minagawa"&&KO.deathSeas&&KO.deathSeas.some(function(z){ return z.ownerId===u.id; })) return false; // 死の海展開中は通常攻撃できない
@@ -12291,6 +12691,7 @@ function tryUlt(u,input){
   }
   if(!koUltAlways(u)&&koSilenced(u)) return false; // 常時発動型ウルト（koshii）のみ沈黙・拘束中でも発動できる
   if(KO.t<(u.noAtkUntil||0)){ addFloat(u.x,u.y-92,"攻撃・スキル不可（Koiku）","#90caf9"); return false; } // Koiku通常ウルト中はウルトも不可（常時発動型含む）
+  if(KO.gameMode==="board"&&koBoardIsCarrier(u)) return koBoardKick(u,input,true); // ノックボード保持中：ウルト＝ウルトキック（ゲージ満タン時のみ全消費）
   // cota：蝶ダッシュの残り回数がある間はゲージなしで使える（使い始めるとチャージは0になる）
   var cotaFlowerFree=false; // 花へのダッシュ回収は廃止（花は3秒後に爆発する）
   var cotaCharges=u.key==="cota"&&u.ultCharges>0;
@@ -12745,6 +13146,13 @@ function tryGadget(u,input){
   // PC版：E長押しでマウス方向へエイムして離して発動（harukiはマウスと反対側へジャンプ）
   if(input&&input.aim!=null&&isFinite(input.aim)&&(input.gadgetAiming||input.pcAim)) u.facing=input.aim;
   u.gadgetReadyAt=KO.t+KO_CHARS[u.key].gadgetCd;
+  // ノックボード保持中もガジェットは使える。ただし移動系（ジャンプ・ダッシュ・テレポート等）・
+  // 攻撃系（敵へのダメージ・吹き飛ばし・沈黙・鈍足・設置トラップ等）は使った時点でボールを落とす。
+  // 回復・シールド・リロード回復・自己バフ・次弾強化など移動も攻撃もしないものは落とさず使える。
+  if(KO.gameMode==="board"&&koBoardIsCarrier(u)&&koBoardGadgetDrops(u.key)){
+    koBoardDrop(u,"gadget");
+    addFloat(u.x,u.y-130,"ガジェットでボールを落とした","#ffcc80");
+  }
   koTouchAction(u); // スキル（ガジェット）で大和戦艦から下船
   koReveal(u); // Tanaは草むらからガジェットを使っても姿を現さない
   if(u.key==="takahiro"){
@@ -12941,7 +13349,7 @@ function tryHyper(u){
 var KO_CPU_PROFILE={
   // desired: 基本の間合い / retreat: 引き際のHP割合 / bush: 草むら好み / ally: 味方との理想距離(0=自由)
   // strafe: 横移動の大きさ / aimErr: エイム誤差(rad) / lead: 先読みの強さ / cover: 壁の陰の好み
-  takahiro:{desired:730,retreat:0.30,bush:90,ally:550,strafe:230,aimErr:0.006,lead:0.85,cover:60}, // 草むらを活かして身を隠しながら、横移動で弾をかわして味方と連携して撃ち合う
+  takahiro:{desired:730,retreat:0.30,bush:90,ally:550,strafe:230,aimErr:0.006,lead:1.0,cover:60}, // 草むらを活かして身を隠しながら、横移動で弾をかわして味方と連携して撃ち合う
   haruki:  {desired:650,retreat:0.20,bush:90,ally:1100,strafe:100,aimErr:0.011,lead:0.95,cover:130}, // 横移動を抑えて安定して回復・シールド付与射撃と味方連携を活かす
   koiku:   {desired:800,retreat:0.24,bush:20,ally:450,strafe:160,aimErr:0.010,lead:0.85,cover:80}, // 横移動を少し抑えて開けた位置で安定して撃ち合い、味方の近くで連携する（射程1150・実効920）
   dragon1: {desired:150,retreat:0.08,bush:120,ally:1200,strafe:320,aimErr:0.010,lead:0,cover:30}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる。味方とは離れて別の敵へ圧をかけ、HPが減っても引かずに貼り付いて薙ぎ続ける
@@ -13156,6 +13564,203 @@ function cpuDestroyPlan(u,c){
   }
   return {mode:mode,dest:dest,ownPct:ownPct,foePct:foePct,foesNearOwn:foesNearOwn,danger:danger,push:push};
 }
+/* ノックボード専用CPU：全CPUが同じ状態から役割を計算する（見えないサイン）。
+   保持者＝ドリブル（壁の隙間経由）、味方保持時＝パス受け／カウンター警戒、
+   敵保持時＝プレス／パス・シュートレーン遮断／ゴールキーパー（自ゴールに最も近い味方が動的担当）、
+   ルーズボール＝回収分担（1人が拾い、他は前線とカバー）。 */
+function cpuBoardPlan(u,c){
+  if(!KO||KO.gameMode!=="board"||!koIsHero(u)||!KO.ball) return null;
+  var b=KO.ball, W=KO_CFG.mapW, H=KO_CFG.mapH, cy=H/2;
+  var dir=u.team===0?1:-1; // 攻撃方向（team0は右ゴールへ、team1は左ゴールへ）
+  var ownGoal=koBoardGoalPos(u.team), foeGoal=koBoardGoalPos(1-u.team);
+  var allies=KO.units.filter(function(a){ return a.alive&&koIsHero(a)&&a.team===u.team; });
+  var carrier=koBoardCarrierUnit();
+  function clampDest(p){
+    p.x=clamp(p.x,90,W-90); p.y=clamp(p.y,90,H-90);
+    if(koBlocked(p.x,p.y,u)){
+      var tries=[[0,-220],[0,220],[-dir*220,0],[dir*220,0],[0,-420],[0,420]];
+      for(var i=0;i<tries.length;i++){
+        var q={x:clamp(p.x+tries[i][0],90,W-90),y:clamp(p.y+tries[i][1],90,H-90)};
+        if(!koBlocked(q.x,q.y,u)) return q;
+      }
+    }
+    return p;
+  }
+  function nearestAllyTo(x,y,exclude){
+    var best=null,bd=1e18;
+    allies.forEach(function(a){
+      if(exclude&&exclude.indexOf(a.id)>=0) return;
+      var d=dist(a.x,a.y,x,y);
+      if(d<bd){ bd=d; best=a; }
+    });
+    return best;
+  }
+  var plan={mode:"advance",dest:{x:b.x,y:b.y},carrierId:carrier?carrier.id:0,
+    carrierTeam:carrier?carrier.team:-1,own:KO.goals?KO.goals[u.team]:0,foe:KO.goals?KO.goals[1-u.team]:0,
+    overtime:!!KO.overtime,gkId:0,pressId:0,collectorId:0,ballX:b.x,ballY:b.y,dir:dir};
+  var gkCand=nearestAllyTo(ownGoal.x,ownGoal.y,null);
+  plan.gkId=gkCand?gkCand.id:0;
+  if(carrier&&carrier===u){
+    plan.mode="carrier";
+    // シュートレーンが開いていればゴールへ、塞がれていれば外側の壁の上下の隙間を経由する
+    var cornerY=cy+(u.y<cy?-170:170);
+    if(koBoardLaneClear(u.x,u.y,foeGoal.x,cornerY,24)||koBoardLaneClear(u.x,u.y,foeGoal.x,cy,24)){
+      plan.dest={x:foeGoal.x-dir*60,y:cy+(u.y-cy)*0.35};
+    } else {
+      var gapX=cy*0+W/2+dir*1227; // 外側の壁（壁＋草むらの組）の中心付近のx
+      var pastOuter=dir>0?u.x>gapX:u.x<gapX;
+      if(pastOuter) plan.dest={x:foeGoal.x-dir*60,y:cy+(u.y-cy)*0.4};
+      else{
+        var gaps=[{x:gapX,y:350},{x:gapX,y:H-350}], bestGap=gaps[0], bestScore=1e18;
+        gaps.forEach(function(g){
+          var sc=dist(u.x,u.y,g.x,g.y);
+          KO.units.forEach(function(e){
+            if(e.alive&&koIsHero(e)&&e.team!==u.team) sc+=Math.max(0,760-dist(e.x,e.y,g.x,g.y))*0.9;
+          });
+          if(sc<bestScore){ bestScore=sc; bestGap=g; }
+        });
+        plan.dest=bestGap;
+      }
+    }
+  } else if(carrier&&carrier.team===u.team){
+    var others=allies.filter(function(a){ return a!==carrier; })
+      .sort(function(a1,a2){ return dist(a1.x,a1.y,carrier.x,carrier.y)-dist(a2.x,a2.y,carrier.x,carrier.y); });
+    if(others[0]===u){
+      plan.mode="support"; // パス受け位置：保持者の前方・横
+      var side=u.y<carrier.y?-1:1;
+      plan.dest={x:carrier.x+dir*560,y:clamp(carrier.y+side*470,260,H-260)};
+    } else {
+      plan.mode="counter"; // カウンター警戒：自ゴールと保持者の間
+      plan.dest={x:(ownGoal.x+carrier.x)/2,y:clamp((cy+carrier.y)/2+(u.slot-1)*240,260,H-260)};
+    }
+  } else if(carrier){
+    var press=nearestAllyTo(carrier.x,carrier.y,null);
+    var gk=nearestAllyTo(ownGoal.x,ownGoal.y,press?[press.id]:null)||press;
+    plan.pressId=press?press.id:0; plan.gkId=gk?gk.id:0;
+    if(press===u){
+      plan.mode="press";
+      plan.dest={x:carrier.x-dir*90,y:carrier.y}; // 保持者の進行方向側から当たる
+    } else if(gk===u){
+      plan.mode="gk"; // ゴールキーパー：ゴールライン前で保持者のyに追随
+      plan.dest={x:ownGoal.x+dir*175,y:clamp(cy+(carrier.y-cy)*0.45,cy-175,cy+175)};
+    } else {
+      plan.mode="lane"; // パス・シュートレーン遮断：保持者と自ゴールの間
+      var lx=ownGoal.x+(carrier.x-ownGoal.x)*0.34, ly=ownGoal.y+(carrier.y-ownGoal.y)*0.34;
+      var pdx=carrier.x-ownGoal.x, pdy=carrier.y-ownGoal.y, pl=Math.hypot(pdx,pdy)||1;
+      plan.dest={x:lx-pdy/pl*260*(u.slot===1?-1:1),y:ly+pdx/pl*260*(u.slot===1?-1:1)};
+    }
+  } else {
+    // ルーズボール回収分担
+    var collector=null,collectorScore=1e18;
+    allies.forEach(function(a){
+      var sc=dist(a.x,a.y,b.x,b.y)+(1-cpuHpFrac(a))*650;
+      var role=(KO_CHARS[a.key]||{}).role||"";
+      if(role.indexOf("アサシン")===0||role==="タンク") sc-=120;
+      if(role==="サポート") sc+=150;
+      if(koSilenced(a)||a.dash) sc+=1600;
+      if(sc<collectorScore){ collectorScore=sc; collector=a; }
+    });
+    plan.collectorId=collector?collector.id:0;
+    var ballThreat=(dir>0?b.vx<-260:b.vx>260)&&dist(b.x,b.y,ownGoal.x,ownGoal.y)<1700;
+    if(collector===u){
+      plan.mode="collector";
+      var leadT=clamp(dist(u.x,u.y,b.x,b.y)/950,0,0.55);
+      plan.dest={x:b.x+(b.vx||0)*leadT,y:b.y+(b.vy||0)*leadT};
+    } else if(ballThreat&&gkCand===u){
+      plan.mode="gk";
+      plan.dest={x:ownGoal.x+dir*175,y:clamp(b.y,cy-190,cy+190)};
+    } else {
+      var rest=allies.filter(function(a){ return a!==collector; })
+        .sort(function(a1,a2){ return dist(a1.x,a1.y,foeGoal.x,foeGoal.y)-dist(a2.x,a2.y,foeGoal.x,foeGoal.y); });
+      if(rest[0]===u){
+        plan.mode="support";
+        plan.dest={x:b.x+dir*640,y:clamp(b.y+(u.y<b.y?-430:430),260,H-260)};
+      } else {
+        plan.mode="counter";
+        plan.dest={x:(ownGoal.x+b.x)/2,y:clamp((cy+b.y)/2+(u.slot-1)*220,260,H-260)};
+      }
+    }
+  }
+  plan.dest=clampDest(plan.dest);
+  return plan;
+}
+function cpuBoardTargetBonus(u,e,d,c){
+  if(!KO||KO.gameMode!=="board"||!koIsHero(e)||!KO.ball) return 0;
+  var bonus=0;
+  if(KO.ball.carrierId===e.id) bonus+=520; // 敵保持者を優先して止める
+  else if(!KO.ball.carrierId&&dist(e.x,e.y,KO.ball.x,KO.ball.y)<430) bonus+=90; // ルーズボールに近い敵
+  var ownGoal=koBoardGoalPos(u.team);
+  if(dist(e.x,e.y,ownGoal.x,ownGoal.y)<760) bonus+=170; // 自ゴール前の敵を優先
+  return bonus;
+}
+/* 保持中CPUのキック判断：通常の発射判断では誤ってキックせず、ここで決めた時だけ打つ。
+   シュートはゴールキーパーから遠い隅狙い＋プロファイル程度の照準誤差。 */
+function cpuBoardKickDecision(u,c,input){
+  input.fire=false; input.ult=false;
+  if(input.gadget&&!koBoardGadgetDrops(u.key)) return; // 落とさないガジェットはそのまま使う（キックは次フレーム以降）
+  input.gadget=false; // 落球するガジェットは保持中CPUは使わない
+  input.autoFire=false; input.autoUlt=false; input.aiming=false;
+  var b=KO.ball;
+  if(KO.t-(b.carrierSince||0)<0.30) return; // 拾ってすぐはドリブル
+  var dir=u.team===0?1:-1, cy=KO_CFG.mapH/2, H=KO_CFG.mapH;
+  var ownGoal=koBoardGoalPos(u.team), foeGoal=koBoardGoalPos(1-u.team);
+  var foes=KO.units.filter(function(e){ return e.alive&&koIsHero(e)&&e.team!==u.team; });
+  var nd=1e18, foesClose=0;
+  foes.forEach(function(e){
+    var d=dist(u.x,u.y,e.x,e.y);
+    if(d<nd) nd=d;
+    if(d<440) foesClose++;
+  });
+  var gk=null,gkD=1e18;
+  foes.forEach(function(e){
+    var d=dist(e.x,e.y,foeGoal.x,foeGoal.y);
+    if(d<gkD){ gkD=d; gk=e; }
+  });
+  var corner={x:foeGoal.x,y:cy+((gk&&gk.y<cy)?170:-170)}; // GKから遠い隅
+  var cornerDist=dist(u.x,u.y,corner.x,corner.y);
+  var lane=koBoardLaneClear(u.x,u.y,corner.x,corner.y,24);
+  var behind=KO.goals&&KO.goals[u.team]<KO.goals[1-u.team];
+  var p=cpuProfile(u);
+  function kickAt(x,y,ult){
+    input.aim=Math.atan2(y-u.y,x-u.x)+(Math.random()-0.5)*2*p.aimErr*2.5;
+    input.aimDist=dist(u.x,u.y,x,y);
+    if(ult) input.ult=true; else input.fire=true;
+  }
+  // ウルトキック：レーンが開いていて届く距離なら、遠距離・GKが隅に近い・終盤・延長で使う
+  if(u.ult>=KO_CFG.ultMax&&lane&&cornerDist<1720
+     &&(cornerDist>960||dir*(u.x-KO_CFG.mapW/2)>0||(gk&&dist(gk.x,gk.y,corner.x,corner.y)<310)||KO.timer<32||KO.overtime||(nd<390&&cornerDist<1520))){
+    kickAt(corner.x,corner.y,true); return;
+  }
+  // 通常シュート
+  if(u.ammo>=1&&lane&&cornerDist<1060&&(cornerDist<930||nd<560||KO.timer<22||behind&&KO.timer<45)){
+    kickAt(corner.x,corner.y,false); return;
+  }
+  // パス：プレスを受けている／低HP／囲まれている時に、開いた味方へ
+  if(u.ammo>=1&&(nd<470||foesClose>=2||(cpuHpFrac(u)<0.36&&nd<680))){
+    var bestMate=null,bestScore=-1e18;
+    KO.units.forEach(function(a){
+      if(!a.alive||!koIsHero(a)||a.team!==u.team||a===u||koSilenced(a)||a.dash) return;
+      var ad=dist(u.x,u.y,a.x,a.y);
+      if(ad<330||ad>980) return;
+      if(!koBoardLaneClear(u.x,u.y,a.x,a.y,20)) return;
+      var openD=1e18;
+      foes.forEach(function(e){ openD=Math.min(openD,dist(a.x,a.y,e.x,e.y)); });
+      var sc=Math.min(openD,900)*0.7-Math.abs(ad-680)*0.35
+        +(dir>0?(a.x-u.x):(u.x-a.x))*0.45; // 前方の味方を優先
+      if(sc>bestScore){ bestScore=sc; bestMate=a; }
+    });
+    if(bestMate){ kickAt(bestMate.x+dir*130,bestMate.y,false); return; }
+  }
+  // クリア：自陣深くでプレスを受けたら前方サイドへ蹴り出す
+  if(u.ammo>=1&&dist(u.x,u.y,ownGoal.x,ownGoal.y)<1280&&nd<540){
+    kickAt(u.x+dir*820,u.y<cy?170:H-170,false); return;
+  }
+  // 囲まれてパス先もない時は前方へ蹴り出す
+  if(u.ammo>=1&&foesClose>=2&&nd<350){
+    kickAt(u.x+dir*760,cy+(u.y<cy?-420:420),false); return;
+  }
+}
+
 function cpuCollectTargetBonus(u,e,d,c){
   if(!KO||KO.gameMode!=="collect"||!koIsHero(e)) return 0;
   var plan=(c&&c.collectPlan)||cpuCollectPlan(u,c);
@@ -13400,6 +14005,7 @@ function cpuPickTarget(u,c){
     alliesOf(u).forEach(function(a){ if(a!==u&&a.cpu&&a.cpu.targetId===e.id) score+=KO.gameMode==="legend"?130:65; }); // レジェンダリアは味方と同じ敵へ集団で集中砲火
     if(KO.gameMode==="legend"&&koIsHero(e)&&(e.level||1)>=(u.level||1)+2) score+=300; // レベル差が開いた敵は仲間と集団で倒す
     score+=cpuCollectTargetBonus(u,e,d,c); // ノックレクト：ルビーを多く持つ敵を優先
+    score+=cpuBoardTargetBonus(u,e,d,c); // ノックボード：敵保持者・自ゴール前の敵を優先
     score+=cpuLegendTargetAdjust(u,e,d);                   // レジェンダリア：状況に応じてミニオンよりキャラキル優先
     if(u.key==="ktha"){
       var sup=cpuKthaSupportAlly(u);
@@ -15073,6 +15679,11 @@ function cpuDesiredDist(u,s,target,c){
   if(c.finishMode&&!s.melee) want=Math.min(want,430);             // 決着モードは近距離で撃ち合う
   if(KO.gameMode==="legend"&&(c.legendKillOpp||0)>=340&&target&&(koIsHero(target.u)||target.u.isGirlfriend)&&!c.retreating)
     want=Math.min(want,Math.max(koReach(s)*0.72,want-170));       // キル機会では間合いを詰めて追撃する
+  if(KO.gameMode==="board"&&c.boardPlan){
+    if(c.boardPlan.mode==="carrier") want+=170;                    // 保持者は敵と距離を取りながら運ぶ
+    else if(c.boardPlan.mode==="press") want-=170;                 // プレス役は保持者に詰める
+    else if(c.boardPlan.mode==="collector") want-=60;
+  }
   if(KO.gameMode==="collect"&&c.collectPlan){
     if(c.collectPlan.mode==="carrier") want+=300;                  // 守り役は敵から離れて生き残る
     else if(c.collectPlan.attacking) want-=150;                    // 相手カウントダウンは止めに詰める
@@ -15188,6 +15799,10 @@ function cpuScorePoint(u,c,x,y,target,want,s){
     if(nd>1500) score-=Math.min(520,(nd-1500)*0.24);
     else if(nd>=420&&nd<=1250) score+=55;
   }
+  if(KO.gameMode==="board"&&c.boardPlan&&c.boardPlan.dest){
+    var ddBoard=dist(x,y,c.boardPlan.dest.x,c.boardPlan.dest.y);
+    score-=ddBoard*(c.boardPlan.mode==="carrier"||c.boardPlan.mode==="collector"||c.boardPlan.mode==="gk"||c.boardPlan.mode==="press"?0.46:0.32); // 役割の目的地へ寄る
+  }
   if(KO.gameMode==="destroy"&&c.destroyPlan&&c.destroyPlan.dest){
     var ddDest=dist(x,y,c.destroyPlan.dest.x,c.destroyPlan.dest.y);
     score-=ddDest*(c.destroyPlan.mode==="defend"?0.42:0.30); // 攻守の目的地へ寄る
@@ -15280,6 +15895,8 @@ function cpuChoosePoint(u,c,target,want,s){
       var lane=[0,0,1,2,2][u.slot%5];
       cand.push(koLanePoint(u.team,lane,0.42));
       cand.push(koLanePoint(u.team,lane,0.55));
+    } else if(KO.gameMode==="board"){
+      if(c.boardPlan&&c.boardPlan.dest) cand.push({x:c.boardPlan.dest.x,y:c.boardPlan.dest.y});
     } else if(KO.gameMode==="collect"){
       if(c.collectPlan&&c.collectPlan.dest) cand.push({x:c.collectPlan.dest.x,y:c.collectPlan.dest.y});
       cand.push({x:KO_CFG.mapW/2,y:KO_CFG.mapH/2});
@@ -15868,6 +16485,7 @@ function cpuThink(u,dt){
   }
   c.collectPlan=KO.gameMode==="collect"?cpuCollectPlan(u,c):null; // ノックレクト専用の役割分担（見えないサイン）
   c.destroyPlan=KO.gameMode==="destroy"?cpuDestroyPlan(u,c):null; // ノックデストロイ専用の攻守判断
+  c.boardPlan=KO.gameMode==="board"?cpuBoardPlan(u,c):null; // ノックボード専用の役割分担
   var target=cpuPickTarget(u,c);
   if(cpuPatternUnit(u)) target=cpuPatternTarget(u,c,target);
   c.target=target;
@@ -15882,7 +16500,9 @@ function cpuThink(u,dt){
     ? (KO.deaths[u.team]||0)<(KO.deaths[1-u.team]||0)              // ノックスターは合計デスの少なさで勝敗を判定
     : KO.gameMode==="collect"
       ? (c.collectPlan?c.collectPlan.own>c.collectPlan.foe:false)  // ノックレクトはルビーの多さで判定
-      : KO.gameMode==="destroy"
+      : KO.gameMode==="board"
+        ? (KO.goals?KO.goals[u.team]>KO.goals[1-u.team]:false) // ノックボードはゴール数で判定
+        : KO.gameMode==="destroy"
         ? (c.destroyPlan?c.destroyPlan.ownPct>c.destroyPlan.foePct:false) // ノックデストロイは金庫HP%で判定
         : teamHpRatio(u.team)>teamHpRatio(1-u.team)+0.04;
   var retreatAt=p.retreat, exitAt=0.64;
@@ -15896,7 +16516,7 @@ function cpuThink(u,dt){
       (u.ult>=KO_CFG.ultMax?(ayumuTeam?0.36:0.40):(ayumuTeam?0.44:0.49));
     exitAt=ayumuTeam?0.60:0.66;
   }
-  if(KO.gameMode==="loop"||KO.gameMode==="collect"||KO.gameMode==="destroy"){
+  if(KO.gameMode==="loop"||KO.gameMode==="collect"||KO.gameMode==="destroy"||KO.gameMode==="board"){
     // 復活待ちによる人数差を引き際に反映する
     var heroA=alliesOf(u).filter(koIsHero).length, heroE=enemiesOf(u).filter(koIsHero).length;
     if(heroA<heroE) retreatAt+=0.20;      // 人数不利：早めに引いて自然回復し、死なない
@@ -15933,6 +16553,13 @@ function cpuThink(u,dt){
     if(hyperReady2&&cp2.mode==="guard"&&target&&target.d<900) c.pending.hyper=true;
     if(hyperReady2&&cp2.mode==="carrier"&&target&&target.d<760&&hp<0.62) c.pending.hyper=true;
     if(cp2.mode==="carrier"&&hp<0.45&&target&&target.d<700&&KO.t>=u.gadgetReadyAt&&!c.pending.gadget) c.pending.gadget=true;
+  }
+  if(KO.gameMode==="board"&&c.boardPlan&&c.boardPlan.mode==="carrier"){
+    // 保持者は引かずにドリブル。ウルトはキック判断側でだけ使い、落球するガジェットは使わない
+    c.retreating=false;
+    c.pending.ult=false;
+    if(koBoardGadgetDrops(u.key)) c.pending.gadget=false;
+    if(u.hyperGauge>=KO_CFG.hyperMax&&target&&target.d<780) c.pending.hyper=true;
   }
   if(u.key==="cota"&&target&&u.ammo>=1){
     var hyperShot=KO.t<u.hyperUntil||!!c.pending.hyper;
@@ -16493,6 +17120,12 @@ function cpuInput(u,dt){
     var urgent=cp3.mode==="carrier"||cp3.mode==="collector"||cp3.mode==="guard"||!c.target||c.target.d>1150;
     if(urgent&&(destD>36||cp3.mode==="collector")){ c.tx=cp3.dest.x; c.ty=cp3.dest.y; }
   }
+  if(KO.gameMode==="board"&&koIsHero(u)&&c.boardPlan&&c.boardPlan.dest){
+    // ノックボード：役割の目的地を優先する（ドリブル／回収／プレス／GK／パス受け）
+    var bp3=c.boardPlan, destDb=dist(u.x,u.y,bp3.dest.x,bp3.dest.y);
+    var urgentB=bp3.mode==="carrier"||bp3.mode==="collector"||bp3.mode==="press"||bp3.mode==="gk"||bp3.mode==="support"||!c.target||c.target.d>1150;
+    if(urgentB&&(destDb>36||bp3.mode==="collector")){ c.tx=bp3.dest.x; c.ty=bp3.dest.y; }
+  }
   if(KO.gameMode==="destroy"&&koIsHero(u)&&c.destroyPlan&&c.destroyPlan.dest){
     // ノックデストロイ：攻守の目的地を優先する（撃ち合いながら金庫へ／自金庫前へ）
     var dp3=c.destroyPlan, destD3=dist(u.x,u.y,dp3.dest.x,dp3.dest.y);
@@ -16513,6 +17146,20 @@ function cpuInput(u,dt){
         input.my=input.my*(1-w4)+ddy4/ddl4*w4;
         var ml4=Math.sqrt(input.mx*input.mx+input.my*input.my)||1;
         input.mx/=ml4; input.my/=ml4;
+      }
+    }
+  }
+  if(KO.gameMode==="board"&&koIsHero(u)&&c.boardPlan&&c.boardPlan.dest&&!koRooted(u)){
+    // パターン移動に上書きされすぎないよう、役割の目的地へ強く寄せる
+    var bp4=c.boardPlan;
+    if(bp4.mode==="carrier"||bp4.mode==="collector"||bp4.mode==="press"||bp4.mode==="gk"){
+      var ddxb=bp4.dest.x-u.x, ddyb=bp4.dest.y-u.y, ddlb=Math.sqrt(ddxb*ddxb+ddyb*ddyb);
+      if(ddlb>30){
+        var wb=bp4.mode==="collector"?0.85:0.76;
+        input.mx=input.mx*(1-wb)+ddxb/ddlb*wb;
+        input.my=input.my*(1-wb)+ddyb/ddlb*wb;
+        var mlb=Math.sqrt(input.mx*input.mx+input.my*input.my)||1;
+        input.mx/=mlb; input.my/=mlb;
       }
     }
   }
@@ -16542,7 +17189,7 @@ function cpuInput(u,dt){
     if(px||py){ input.mx=px; input.my=py; }
   }
   // レジェンダリア／ノックレクト：目的地まで壁で塞がれていたら経路探索で回り込む
-  if((KO.gameMode==="legend"||KO.gameMode==="destroy"||(KO.gameMode==="collect"&&c.collectPlan&&(c.collectPlan.mode!=="hunter"||!c.target)))&&koIsHero(u)&&!koRooted(u)){
+  if((KO.gameMode==="legend"||KO.gameMode==="destroy"||KO.gameMode==="board"||(KO.gameMode==="collect"&&c.collectPlan&&(c.collectPlan.mode!=="hunter"||!c.target)))&&koIsHero(u)&&!koRooted(u)){
     var navD=dist(u.x,u.y,c.tx,c.ty);
     if(navD>300&&koLosBlocked(u.x,u.y,c.tx,c.ty,u.team)){
       var nd4=koNavDir(u,c.tx,c.ty);
@@ -16553,6 +17200,7 @@ function cpuInput(u,dt){
   var dodge=koRooted(u)?null:(u.key==="ayumu"?cpuAyumuEvasion(u,c,input):cpuDodgeDir(u,c));
   if(dodge){
     var dw=u.key==="ayumu"?0.16:0.25;
+    if(KO.gameMode==="board"&&c.boardPlan&&(c.boardPlan.mode==="collector"||c.boardPlan.mode==="carrier")) dw=0.62; // 回収・ドリブル中は進路を優先
     var ddx=dodge.x+input.mx*dw, ddy=dodge.y+input.my*dw, ddl=Math.sqrt(ddx*ddx+ddy*ddy)||1;
     input.mx=ddx/ddl; input.my=ddy/ddl;
   }
@@ -16560,6 +17208,7 @@ function cpuInput(u,dt){
   if(input.mx||input.my){
     alliesOf(u).forEach(function(a){
       if(a===u||a.isStructure||a.isMinion) return;
+      if(KO.gameMode==="board"&&c.boardPlan&&c.boardPlan.mode==="collector") return; // 回収役はボールへ一直線
       var ad=dist(u.x,u.y,a.x,a.y);
       if(ad>1&&ad<200){ var aw=(200-ad)/200*0.85; input.mx+=(u.x-a.x)/ad*aw; input.my+=(u.y-a.y)/ad*aw; }
     });
@@ -16740,6 +17389,10 @@ function cpuInput(u,dt){
       if(input.fire) c.wallBreakAim=null;
     }
   }
+  if(KO.gameMode==="board"&&koBoardIsCarrier(u)){
+    // 保持中CPU：通常の発射判断で誤ってキックしない。キック判断で決めた時だけ打つ
+    cpuBoardKickDecision(u,c,input);
+  }
   return koGasSteer(u,input);
 }
 
@@ -16854,7 +17507,7 @@ function stepUnit(u,input,dt){
     }
   } else if(!u.dash&&!koSilenced(u)&&!recalling&&!u.attachId&&!u.carriedBy){ // SK張り付き中・台風に運ばれている間は移動できない
     var mx=input.mx||0, my=input.my||0, ml=Math.sqrt(mx*mx+my*my);
-    if(u.key==="cota"&&KO.t<u.hyperUntil&&ml>0.05&&!input.fire){
+    if(u.key==="cota"&&KO.t<u.hyperUntil&&ml>0.05&&!input.fire&&!(KO.gameMode==="board"&&koBoardIsCarrier(u))){ // ノックボード保持中は蝶状態にならない（ハイチャー自体は使える）
       if(!u.butterfly){ u.butterfly=true; addFloat(u.x,u.y-92,"蝶状態","#f48fb1"); }
       if(KO.t-u.lastGhostAt>=0.05){ u.lastGhostAt=KO.t; addGhost(u,0.42); }
     }
@@ -17592,7 +18245,7 @@ function koRespawn(u){
   u.silenceUntil=0; u.rootUntil=0; u.slowPct=0; u.slowUntil=0; u.respawnAt=0; u.rubies=0;
   u.recallUntil=0; u.recallStartAt=0; u._mvWas=false;
   u.yamatoRide=false; u.lastActionAt=KO.t;
-  u.invulnUntil=KO.t+((KO.gameMode==="loop"||KO.gameMode==="collect"||KO.gameMode==="destroy")?1.5:2);
+  u.invulnUntil=KO.t+((KO.gameMode==="loop"||KO.gameMode==="collect"||KO.gameMode==="destroy"||KO.gameMode==="board")?1.5:2);
   u.flowerPending=false;
   u.facing=u.team===0?0:Math.PI;
   addFloat(u.x,u.y-92,"復活！","#69f0ae"); addSweep(u.x,u.y,170,"#69f0ae",u.facing,0.45);
@@ -17611,8 +18264,21 @@ function stepMatch(dt){
   KO.floats=KO.floats.filter(function(f){ return KO.t<f.until; });
   if(KO.phase==="count"){
     KO.phaseT-=dt;
-    KO.banner=KO.gameMode==="knockout"?("ラウンド "+KO.round):KO_MODES[KO.gameMode].name;
+    KO.banner=KO.gameMode==="knockout"?("ラウンド "+KO.round)
+      :(KO.gameMode==="board"&&KO.goals&&(KO.goals[0]+KO.goals[1]>0)?("キックオフまで "+Math.max(1,Math.ceil(KO.phaseT)))
+      :KO_MODES[KO.gameMode].name);
     if(KO.phaseT<=0){ KO.phase="fight"; KO.banner=""; }
+    return;
+  }
+  if(KO.phase==="goal"){
+    // ノックボード：ゴール演出中はタイマーを止める。終わったらリセットしてキックオフ（最終ゴールなら終了）
+    KO.phaseT-=dt;
+    if(KO.phaseT<=0){
+      if(KO.boardPendingEnd!=null){
+        var bw=KO.boardPendingEnd; KO.boardPendingEnd=null;
+        koEndMatch(bw,"ゴール "+KO.goals[0]+" ― "+KO.goals[1]+(KO.overtime?"（延長ゴールデンゴール）":"（先に2ゴール）"));
+      } else koBoardResetAfterGoal();
+    }
     return;
   }
   if(KO.phase==="roundEnd"){
@@ -17795,10 +18461,11 @@ function stepMatch(dt){
   }
   // ノックレクト：ルビーの湧き・拾い・カウントダウン
   if(KO.gameMode==="collect") koStepRubies(dt);
+  if(KO.gameMode==="board") koBoardStep(dt); // ノックボード：ボール（保持・落球・反射・ゴール判定）
   // 復活（ノックスター／ノックレクト3秒／レジェンダリアはレベル依存、建造物・モンスターも）
   KO.units.forEach(function(u){
     if(u.alive||!u.respawnAt||KO.t<u.respawnAt) return;
-    if(koIsHero(u)&&(KO.gameMode==="loop"||KO.gameMode==="collect"||KO.gameMode==="destroy"||KO.gameMode==="legend")) koRespawn(u);
+    if(koIsHero(u)&&(KO.gameMode==="loop"||KO.gameMode==="collect"||KO.gameMode==="destroy"||KO.gameMode==="board"||KO.gameMode==="legend")) koRespawn(u);
     else if(u.isMonster){ u.alive=true; u.hp=u.maxHp; u.x=u.homeX; u.y=u.homeY; u.respawnAt=0; }
     else if(u.isStructure&&u.structKind==="inhibitor"){ u.alive=true; u.hp=u.maxHp; u.respawnAt=0; KO.inhibDown[u.team+"-"+u.lane]=false; koLog("インヒビターが復活した"); }
   });
@@ -17993,6 +18660,15 @@ function stepMatch(dt){
     }
     return;
   }
+  if(KO.gameMode==="board"){
+    if(KO.phase==="fight"&&KO.timer<=0){
+      var bg0=KO.goals?KO.goals[0]:0, bg1=KO.goals?KO.goals[1]:0;
+      if(!KO.overtime&&bg0===bg1) koBoardStartOvertime(); // 同点：延長60秒・壁と草むら全破壊・ゴールデンゴール
+      else if(!KO.overtime) koEndMatch(bg0>bg1?0:1,"時間切れ・ゴール "+bg0+" ― "+bg1);
+      else koEndMatch(null,"延長でも決まらず引き分け・ゴール "+bg0+" ― "+bg1);
+    }
+    return;
+  }
   if(KO.gameMode==="training") return; // 訓練所：勝敗なし・時間制限なし（退出ボタンで戻る）
   var a0=aliveCount(0), a1=aliveCount(1);
   if(a0===0&&a1===0) endRound(null,"両チーム全滅");
@@ -18034,6 +18710,7 @@ function koInvisibleDraw(state,u,now){
 }
 function koVisibleDraw(state,enemy,now){
   if(enemy.isStructure) return enemy.alive;
+  if(state.gameMode==="board"&&state.ball&&state.ball.carrierId===enemy.id) return enemy.alive; // ノックボード保持者は常時可視
   if(enemy.team===state.myTeam) return enemy.alive;
   if(!enemy.alive) return false;
   if(koInvisibleDraw(state,enemy,now)) return false;
@@ -18184,6 +18861,35 @@ function koDrawRubyIcon(ctx,x,y,r,alpha){
   ctx.beginPath(); ctx.arc(-r*0.28,-r*0.34,Math.max(2,r*0.13),0,7); ctx.fill();
   ctx.restore();
 }
+/* ノックボード：サッカーボール */
+function koDrawBallIcon(ctx,x,y,r,spin){
+  ctx.save(); ctx.translate(x,y);
+  ctx.fillStyle="rgba(0,0,0,.28)";
+  ctx.beginPath(); ctx.ellipse(3,r*0.92,r*0.92,r*0.30,0,0,7); ctx.fill();
+  var g=ctx.createRadialGradient(-r*0.35,-r*0.4,r*0.15,0,0,r);
+  g.addColorStop(0,"#ffffff"); g.addColorStop(0.75,"#f5f5f5"); g.addColorStop(1,"#bdbdbd");
+  ctx.fillStyle=g;
+  ctx.beginPath(); ctx.arc(0,0,r,0,7); ctx.fill();
+  ctx.save();
+  ctx.beginPath(); ctx.arc(0,0,r,0,7); ctx.clip();
+  ctx.rotate(spin||0);
+  ctx.fillStyle="#263238";
+  ctx.beginPath();
+  for(var i=0;i<5;i++){
+    var a=-Math.PI/2+i*Math.PI*2/5;
+    var px=Math.cos(a)*r*0.38, py=Math.sin(a)*r*0.38;
+    if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+  }
+  ctx.closePath(); ctx.fill();
+  for(var j=0;j<5;j++){
+    var a2=-Math.PI/2+j*Math.PI*2/5+Math.PI/5;
+    ctx.beginPath(); ctx.arc(Math.cos(a2)*r*0.94,Math.sin(a2)*r*0.94,r*0.30,0,7); ctx.fill();
+  }
+  ctx.restore();
+  ctx.lineWidth=Math.max(2,r*0.09); ctx.strokeStyle="#37474f";
+  ctx.beginPath(); ctx.arc(0,0,r,0,7); ctx.stroke();
+  ctx.restore();
+}
 function drawKo(state,now){
   var cv=$("ko-canvas"); if(!cv||!state) return;
   var rect=cv.getBoundingClientRect();
@@ -18230,6 +18936,68 @@ function drawKo(state,now){
     ctx.beginPath(); ctx.moveTo(KO_CFG.mapW/2,0); ctx.lineTo(KO_CFG.mapW/2,KO_CFG.mapH); ctx.stroke(); ctx.setLineDash([]);
   }
   ctx.strokeStyle="#4e342e"; ctx.lineWidth=14; ctx.strokeRect(0,0,KO_CFG.mapW,KO_CFG.mapH);
+  if(state.gameMode==="board"){
+    // ノックボード：ピッチライン・センターサークル・ゴールエリア・ポスト（壊れない）
+    var bcy=KO_CFG.mapH/2, bgx=KO_BOARD.goalX;
+    ctx.save();
+    [0,1].forEach(function(defTeam){
+      var gx=defTeam===0?bgx:KO_CFG.mapW-bgx;
+      var mine=defTeam===state.myTeam;
+      var outX=defTeam===0?0:gx, outW=bgx;
+      // ゴールラインより外側（開口の上下）はピッチ外として暗くする
+      ctx.fillStyle="rgba(20,34,18,.55)";
+      ctx.fillRect(outX,0,outW,bcy-KO_BOARD.mouthHalf);
+      ctx.fillRect(outX,bcy+KO_BOARD.mouthHalf,outW,KO_CFG.mapH-(bcy+KO_BOARD.mouthHalf));
+      // ゴールネット
+      var netX=defTeam===0?gx-bgx:gx;
+      ctx.fillStyle=mine?"rgba(66,165,245,.20)":"rgba(239,83,80,.20)";
+      ctx.fillRect(netX,bcy-KO_BOARD.mouthHalf,bgx,KO_BOARD.mouthHalf*2);
+      ctx.strokeStyle="rgba(255,255,255,.45)"; ctx.lineWidth=3;
+      ctx.beginPath();
+      for(var nx2=netX+36;nx2<netX+bgx;nx2+=36){ ctx.moveTo(nx2,bcy-KO_BOARD.mouthHalf); ctx.lineTo(nx2,bcy+KO_BOARD.mouthHalf); }
+      for(var ny2=bcy-KO_BOARD.mouthHalf+36;ny2<bcy+KO_BOARD.mouthHalf;ny2+=36){ ctx.moveTo(netX,ny2); ctx.lineTo(netX+bgx,ny2); }
+      ctx.stroke();
+      // ゴール枠（開口の三辺）
+      ctx.strokeStyle="#ffffff"; ctx.lineWidth=10; ctx.lineCap="round";
+      ctx.beginPath();
+      ctx.moveTo(gx,bcy-KO_BOARD.mouthHalf);
+      ctx.lineTo(defTeam===0?0:KO_CFG.mapW,bcy-KO_BOARD.mouthHalf);
+      ctx.moveTo(gx,bcy+KO_BOARD.mouthHalf);
+      ctx.lineTo(defTeam===0?0:KO_CFG.mapW,bcy+KO_BOARD.mouthHalf);
+      ctx.stroke(); ctx.lineCap="butt";
+      // ゴールライン
+      ctx.strokeStyle=mine?"rgba(144,202,249,.95)":"rgba(255,138,128,.95)"; ctx.lineWidth=8;
+      ctx.beginPath(); ctx.moveTo(gx,bcy-KO_BOARD.mouthHalf); ctx.lineTo(gx,bcy+KO_BOARD.mouthHalf); ctx.stroke();
+      // ペナルティエリア風のライン
+      var dirIn=defTeam===0?1:-1;
+      ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=5;
+      ctx.strokeRect(dirIn>0?gx:gx-560,bcy-520,560,1040);
+      ctx.font="bold 40px sans-serif"; ctx.textAlign="center";
+      ctx.lineWidth=7; ctx.strokeStyle="rgba(0,0,0,.55)";
+      var gTxt=mine?"自ゴール":"敵ゴール";
+      ctx.strokeText(gTxt,gx+dirIn*280,bcy-560);
+      ctx.fillStyle="#fff"; ctx.fillText(gTxt,gx+dirIn*280,bcy-560);
+    });
+    // ハーフウェーラインとセンターサークル
+    ctx.strokeStyle="rgba(255,255,255,.75)"; ctx.lineWidth=6;
+    ctx.beginPath(); ctx.moveTo(KO_CFG.mapW/2,0); ctx.lineTo(KO_CFG.mapW/2,KO_CFG.mapH); ctx.stroke();
+    ctx.beginPath(); ctx.arc(KO_CFG.mapW/2,bcy,270,0,7); ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,.85)";
+    ctx.beginPath(); ctx.arc(KO_CFG.mapW/2,bcy,14,0,7); ctx.fill();
+    // ポスト（破壊不可）
+    koBoardPosts().forEach(function(pt){
+      if(!ptInView(pt.x,pt.y,90)) return;
+      ctx.fillStyle="rgba(0,0,0,.30)";
+      ctx.beginPath(); ctx.ellipse(pt.x+4,pt.y+10,KO_BOARD.postR,KO_BOARD.postR*0.4,0,0,7); ctx.fill();
+      var pg=ctx.createRadialGradient(pt.x-8,pt.y-9,4,pt.x,pt.y,KO_BOARD.postR);
+      pg.addColorStop(0,"#ffffff"); pg.addColorStop(1,"#90a4ae");
+      ctx.fillStyle=pg;
+      ctx.beginPath(); ctx.arc(pt.x,pt.y,KO_BOARD.postR,0,7); ctx.fill();
+      ctx.lineWidth=5; ctx.strokeStyle="#c62828";
+      ctx.beginPath(); ctx.arc(pt.x,pt.y,KO_BOARD.postR,0,7); ctx.stroke();
+    });
+    ctx.restore();
+  }
   // レジェンダリア：川（左上→右下の対角。歩ける地形で水面判定はなく、誰でも渡れる）と3レーンを壁・草むらの下に描く
   if(state.gameMode==="legend"){
     ctx.save();
@@ -18413,6 +19181,46 @@ function drawKo(state,now){
       koDrawRubyIcon(ctx,rb.x,bobY,40,wait?0.55:1);
     });
   }
+  // ノックボード：ボールとゴール演出
+  if(state.gameMode==="board"&&state.ball){
+    var bb=state.ball, bCarrier=null;
+    state.units.forEach(function(u){ if(u.id===bb.carrierId) bCarrier=u; });
+    var ballX=bb.x, ballY=bb.y;
+    if(bCarrier&&bCarrier.alive){
+      ballX=bCarrier.x+Math.cos(bCarrier.facing)*((bCarrier.r||38)+30);
+      ballY=bCarrier.y+Math.sin(bCarrier.facing)*((bCarrier.r||38)+30);
+      // 保持者の足元リング
+      ctx.save();
+      ctx.strokeStyle=bCarrier.team===state.myTeam?"rgba(105,240,174,.95)":"rgba(255,138,128,.95)";
+      ctx.lineWidth=6; ctx.setLineDash([18,12]); ctx.lineDashOffset=-now*60;
+      ctx.beginPath(); ctx.ellipse(bCarrier.x,bCarrier.y+((bCarrier.r||38)*0.72),(bCarrier.r||38)+22,((bCarrier.r||38)+22)*0.42,0,0,7); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+    if(ptInView(ballX,ballY,130)){
+      if(!bCarrier&&now<(bb.pickupAt||0)){
+        ctx.save();
+        ctx.strokeStyle="rgba(255,255,255,.85)"; ctx.lineWidth=4; ctx.setLineDash([10,8]);
+        ctx.beginPath(); ctx.arc(ballX,ballY,52,0,7); ctx.stroke(); ctx.setLineDash([]);
+        ctx.restore();
+      }
+      koDrawBallIcon(ctx,ballX,ballY,KO_BOARD.ballR,bb.spin||0);
+    }
+    if(state.phase==="goal"&&state.lastGoalTeam!=null){
+      var defG=1-state.lastGoalTeam;
+      var ggx=defG===0?KO_BOARD.goalX:KO_CFG.mapW-KO_BOARD.goalX, ggy=KO_CFG.mapH/2;
+      var gp2=clamp(1-(state.phaseT||0)/2.2,0,1);
+      ctx.save();
+      for(var gri=0;gri<3;gri++){
+        var grr=120+gp2*520+gri*90;
+        ctx.globalAlpha=Math.max(0,0.75-gp2*0.6-gri*0.18);
+        ctx.strokeStyle=state.lastGoalTeam===state.myTeam?"#69f0ae":"#ff8a80";
+        ctx.lineWidth=10-gri*2;
+        ctx.beginPath(); ctx.arc(ggx,ggy,grr,0,7); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
   // 不協和音／死の領域
   state.units.forEach(function(u){
     if(!u.alive||!ptInView(u.x,u.y,420)) return;
@@ -18579,9 +19387,9 @@ function drawKo(state,now){
     ctx.save(); ctx.globalAlpha=0.42*(1-age/life);
     ctx.fillStyle=(g.key==="ayumu"&&g.hyper)?"#9333ea":koColor(g.key); // ayumuハイチャー残影は紫色
     if(g.butterfly){ // cotaの蝶の残影（本来の40%サイズ）
-      ctx.beginPath(); ctx.ellipse(g.x,g.y,KO_CFG.unitR*(state.gameMode==="collect"?0.9:1)*0.42,KO_CFG.unitR*(state.gameMode==="collect"?0.9:1)*0.26,0,0,7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(g.x,g.y,KO_CFG.unitR*((state.gameMode==="collect"||state.gameMode==="board")?0.9:1)*0.42,KO_CFG.unitR*((state.gameMode==="collect"||state.gameMode==="board")?0.9:1)*0.26,0,0,7); ctx.fill();
     } else {
-      ctx.beginPath(); ctx.arc(g.x,g.y,KO_CFG.unitR*(state.gameMode==="collect"?0.9:1),0,7); ctx.fill();
+      ctx.beginPath(); ctx.arc(g.x,g.y,KO_CFG.unitR*((state.gameMode==="collect"||state.gameMode==="board")?0.9:1),0,7); ctx.fill();
       ctx.fillStyle="#fff"; ctx.font="bold 40px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
       ctx.fillText(koIconLabel(g.key),g.x,g.y+2);
     }
@@ -18808,7 +19616,32 @@ function drawKo(state,now){
       ctx.fillStyle=fill; ctx.strokeStyle=stroke; ctx.lineWidth=3;
       ctx.beginPath(); ctx.arc(me.x,me.y,r,0,7); ctx.fill(); ctx.stroke();
     };
-    if(aimIn.ultAiming&&me.key==="maru"){
+    if(state.gameMode==="board"&&state.ball&&state.ball.carrierId===me.id&&!aimIn.gadgetAiming){
+      // ノックボード保持中：キック軌道（通常1000／ウルト1750、方向のみ）
+      var kickLen=aimIn.ultAiming?KO_BOARD.ultKickRange:KO_BOARD.kickRange;
+      var kickAng=aimAngle;
+      if(aimIn.autoAiming){
+        var foeG=koBoardGoalPos(1-me.team);
+        kickAng=Math.atan2(foeG.y-me.y,foeG.x-me.x);
+      }
+      var kx=Math.cos(kickAng), ky=Math.sin(kickAng);
+      ctx.save();
+      ctx.strokeStyle=aimIn.ultAiming?"rgba(255,213,79,.95)":"rgba(255,255,255,.92)";
+      ctx.lineWidth=aimIn.ultAiming?9:7; ctx.setLineDash([30,20]); ctx.lineCap="round";
+      ctx.beginPath();
+      ctx.moveTo(me.x+kx*(me.r+44),me.y+ky*(me.r+44));
+      ctx.lineTo(me.x+kx*kickLen,me.y+ky*kickLen);
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle=aimIn.ultAiming?"rgba(255,213,79,.95)":"rgba(255,255,255,.92)";
+      ctx.beginPath();
+      ctx.moveTo(me.x+kx*(kickLen+52),me.y+ky*(kickLen+52));
+      ctx.lineTo(me.x+kx*kickLen-ky*30,me.y+ky*kickLen+kx*30);
+      ctx.lineTo(me.x+kx*kickLen+ky*30,me.y+ky*kickLen-kx*30);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+      koDrawBallIcon(ctx,me.x+kx*kickLen,me.y+ky*kickLen,26,0);
+      aimMarker(me.x+kx*(me.r+70),me.y+ky*(me.r+70),aimIn.ultAiming?"#ffd54f":"#ffffff");
+    } else if(aimIn.ultAiming&&me.key==="maru"){
       // 電磁場は自身の位置に生成され、エイム方向へ進む（半径500・ハイチャー750）
       var mfR=now<(me.hyperUntil||0)?750:500;
       selfRing(mfR,now<(me.hyperUntil||0)?"rgba(186,104,200,.95)":"rgba(100,181,246,.95)",
@@ -19555,6 +20388,19 @@ function drawKo(state,now){
       ctx.fillStyle="#ffd54f"; ctx.fillText("@",u.x,atY);
       ctx.textBaseline="alphabetic";
     }
+    if(state.gameMode==="board"&&state.ball&&state.ball.carrierId===u.id){
+      // アイコンの上部にボール＋「保持」バッジ
+      var bbW=118, bbX=u.x+(mioSilMark?84:0), bbY=u.y-u.r-96;
+      ctx.save();
+      ctx.fillStyle=u.team===state.myTeam?"rgba(27,94,32,.94)":"rgba(183,28,28,.94)";
+      rr(bbX-bbW/2,bbY-27,bbW,54,27); ctx.fill();
+      ctx.strokeStyle="#ffd54f"; ctx.lineWidth=4; rr(bbX-bbW/2,bbY-27,bbW,54,27); ctx.stroke();
+      koDrawBallIcon(ctx,bbX-bbW/2+29,bbY,19,0);
+      ctx.fillStyle="#fff"; ctx.font="bold 32px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("保持",bbX+20,bbY+2);
+      ctx.textBaseline="alphabetic";
+      ctx.restore();
+    }
     if(state.gameMode==="collect"&&(u.rubies||0)>0){
       // アイコンの上部に小さなルビーと所持数
       var badgeW=(u.rubies>=10?104:88), badgeX=u.x+(mioSilMark?72:0), badgeY=u.y-u.r-96;
@@ -19795,7 +20641,7 @@ function drawKo(state,now){
     ctx.restore();
   });
   // レジェンダリア：画面上部アナウンス（スクロール表示）
-  if((state.gameMode==="legend"||state.gameMode==="collect"||state.gameMode==="destroy")&&(state.announces||[]).length){
+  if((state.gameMode==="legend"||state.gameMode==="collect"||state.gameMode==="destroy"||state.gameMode==="board")&&(state.announces||[]).length){
     ctx.save(); ctx.setTransform(1,0,0,1,0,0);
     ctx.font="bold "+Math.round(19*dpr)+"px sans-serif"; ctx.textBaseline="middle";
     (state.announces||[]).forEach(function(a,ai){
@@ -19851,6 +20697,43 @@ function drawKo(state,now){
     });
     ctx.restore();
     ctx.setTransform(scale,0,0,scale,W/2-camX*scale,H/2-camY*scale);
+  }
+  // ノックボード：画面外のボール／保持者インジケーター
+  if(state.gameMode==="board"&&state.ball&&!state.over){
+    var ib=state.ball, iCarrier=null;
+    state.units.forEach(function(u){ if(u.id===ib.carrierId) iCarrier=u; });
+    var ibx=iCarrier?iCarrier.x:ib.x, iby=iCarrier?iCarrier.y:ib.y;
+    if(!ptInView(ibx,iby,40)){
+      var isx=W/2+(ibx-camX)*scale, isy=H/2+(iby-camY)*scale;
+      var im=58*dpr;
+      var icx=clamp(isx,im,W-im), icy=clamp(isy,im,H-im);
+      var iang=Math.atan2(isy-icy,isx-icx);
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0);
+      ctx.fillStyle=iCarrier?(iCarrier.team===state.myTeam?"rgba(27,94,32,.92)":"rgba(183,28,28,.92)"):"rgba(38,50,56,.92)";
+      ctx.beginPath(); ctx.arc(icx,icy,34*dpr,0,7); ctx.fill();
+      ctx.strokeStyle="#ffd54f"; ctx.lineWidth=3*dpr;
+      ctx.beginPath(); ctx.arc(icx,icy,34*dpr,0,7); ctx.stroke();
+      // 方向の三角
+      ctx.fillStyle="#ffd54f";
+      ctx.beginPath();
+      ctx.moveTo(icx+Math.cos(iang)*48*dpr,icy+Math.sin(iang)*48*dpr);
+      ctx.lineTo(icx+Math.cos(iang+2.5)*34*dpr,icy+Math.sin(iang+2.5)*34*dpr);
+      ctx.lineTo(icx+Math.cos(iang-2.5)*34*dpr,icy+Math.sin(iang-2.5)*34*dpr);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.save();
+      ctx.setTransform(scale,0,0,scale,W/2-camX*scale,H/2-camY*scale);
+      koDrawBallIcon(ctx,camX+(icx-W/2)/scale,camY+(icy-H/2)/scale,26,ib.spin||0);
+      ctx.restore();
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0);
+      ctx.font="bold "+Math.round(15*dpr)+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.lineWidth=4*dpr; ctx.strokeStyle="rgba(0,0,0,.65)";
+      var iTxt=iCarrier?koName(iCarrier.key)+"保持":"ボール";
+      ctx.strokeText(iTxt,icx,icy+50*dpr);
+      ctx.fillStyle="#fff"; ctx.fillText(iTxt,icx,icy+50*dpr);
+      ctx.restore();
+      ctx.setTransform(scale,0,0,scale,W/2-camX*scale,H/2-camY*scale);
+    }
   }
   // ミニマップ（バトルロワイヤル／レジェンダリアのみ、画面右上）
   if(state.gameMode==="royale"||state.gameMode==="legend")
@@ -20068,6 +20951,11 @@ function koUpdateHud(state,now){
     state.units.forEach(function(u){ if(u.structKind==="vault"){ if(u.team===state.myTeam) vm2=u; else vf2=u; } });
     if(vm2&&vf2) timerText+="　金庫 "+Math.max(0,Math.round(vm2.hp/vm2.maxHp*100))+"%-"+Math.max(0,Math.round(vf2.hp/vf2.maxHp*100))+"%";
   }
+  if(state.gameMode==="board"&&(state.phase!=="count"||(state.goals&&(state.goals[0]+state.goals[1]>0)))){
+    var bg2=state.goals||state.score||[0,0];
+    timerText=(state.overtime?"延長 ":"")+fmtClock(Math.max(0,state.timer))
+      +"　⚽ "+bg2[state.myTeam]+"-"+bg2[1-state.myTeam]+(state.overtime?"（ゴールデンゴール）":"/2");
+  }
   if(state.gameMode==="collect"&&state.phase==="fight"){
     var rt2=state.rubyTotals||koRubyTotals(state);
     timerText+="　ルビー "+rt2[state.myTeam]+"-"+rt2[1-state.myTeam]+"/10";
@@ -20150,13 +21038,19 @@ function koUpdateHud(state,now){
       else if(me.key==="wk") modeText=me.wkStealthActive?("透明中 "+Math.max(0,(me.wkStealthUntil||0)-now).toFixed(1)+"秒（攻撃・接近で解除）"):((me.wkStealthHyper&&(me.wkStealthUntil||0)>now)?"透明カウントダウン残り"+Math.max(0,me.wkStealthUntil-now).toFixed(1)+"秒":"");
       if(state.gameMode==="royale") modeText=(modeText?modeText+"　":"")+"キューブ×"+(me.cubes||0);
       if(state.gameMode==="collect") modeText=(modeText?modeText+"　":"")+"ルビー×"+(me.rubies||0);
+      if(state.gameMode==="board"&&state.ball){
+        var hudCarrier=null;
+        state.units.forEach(function(u){ if(u.id===state.ball.carrierId) hudCarrier=u; });
+        modeText=(modeText?modeText+"　":"")+(hudCarrier?(hudCarrier.id===me.id?"⚽ボール保持中":(hudCarrier.team===me.team?"味方がボール保持":"相手がボール保持")):"ボールはルーズ");
+      }
       if(state.gameMode==="legend") modeText=(modeText?modeText+"　":"")+"Lv"+(me.level||1)+(now<(me.recallUntil||0)?"　帰還中"+Math.max(0,me.recallUntil-now).toFixed(1)+"秒":"");
       modeEl.textContent=modeText;
     }
     var bu=$("ko-btn-ult"), bg=$("ko-btn-gadget"), bh=$("ko-btn-hyper");
     if(bu){
-      bu.className="ko-cbtn ult"+((me.ult>=KO_CFG.ultMax||(me.ultCharges||0)>0||(me.key==="sk"&&me.attachId))?" ready":" cd");
-      var ultLbl="ウルト";
+      var boardCarrier=state.gameMode==="board"&&state.ball&&state.ball.carrierId===me.id;
+      bu.className="ko-cbtn ult"+((boardCarrier?me.ult>=KO_CFG.ultMax:(me.ult>=KO_CFG.ultMax||(me.ultCharges||0)>0||(me.key==="sk"&&me.attachId)))?" ready":" cd");
+      var ultLbl=boardCarrier?"ウルトキック":"ウルト";
       if(me.key==="ktha") ultLbl="ウルト<span class='sublbl'>"+(now<(me.awakenUntil||0)?"覚醒中":(me.mode==="focus"?"カラオケへ":"集中へ"))+"</span>";
       else if(me.key==="takahashi") ultLbl="ウルト<span class='sublbl'>テレポート</span>";
       else if(me.key==="cota") ultLbl="ウルト<span class='sublbl'>蝶ダッシュ"+((me.ultCharges||0)>0?"残り"+me.ultCharges:"×3")+"</span>";
@@ -20174,6 +21068,8 @@ function koUpdateHud(state,now){
       bg.className="ko-cbtn gadget"+(gcd<=0?" ready":" cd");
       var gName={takahashi:"膜シールド",koshii:"地雷",ayumu:"ATK上昇",ktha:"シールド30",cota:"シールド1000",okzk:"彼女引き寄せ",kochi:"信号機",higashisu:"ATK2倍貫通",minagawa:"回復＋シールド","ryo-kun":"みんな回復",sk:"全方位ホーミング",tana:"壁貫通弾",maru:"テレポート待機",wk:"雪だるま"}[me.key]||"ガジェット";
       var gLbl=gcd>0?(gName+"<span class='cdnum'>"+Math.ceil(gcd)+"</span>"):gName;
+      if(state.gameMode==="board"&&state.ball&&state.ball.carrierId===me.id&&koBoardGadgetDrops(me.key))
+        gLbl=gName+"<span class='sublbl'>使うと落球</span>";
       if(bg.innerHTML!==gLbl) bg.innerHTML=gLbl;
     }
     if(bh) bh.className="ko-cbtn hyper"+(me.hyperGauge>=KO_CFG.hyperMax?" ready":" cd");
@@ -20201,14 +21097,39 @@ function koUpdateHud(state,now){
         (now<(me.noAtkUntil||0)?"Koikuのウルト中：通常攻撃とウルトが使えません（移動・ガジェット・ハイチャーは使えます）。あと"+Math.max(0,Math.ceil(me.noAtkUntil-now))+"秒":
         (now<(me.hyperUntil||0)?"ハイチャー中！ 残り"+Math.ceil(me.hyperUntil-now)+"秒":
         (me.ult>=KO_CFG.ultMax?"ウルトが使えます！":
+        (state.gameMode==="board"?(state.overtime?"延長！ 次のゴールで勝敗が決まる。壁と草むらは全て壊れているよ。":
+          (state.ball&&state.ball.carrierId===me.id?"ボール保持中！ 通常攻撃で通常キック（飛距離1000）、ウルト満タンでウルトキック（飛距離1750）。移動系・攻撃系ガジェットを使うとボールを落とすよ。敵ゴールへ運ぼう。":
+          (state.ball&&state.ball.carrierId?(state.units.some(function(u){ return u.id===state.ball.carrierId&&u.team===me.team; })?"味方がボール保持中。パスを受けられる位置へ進み、カウンターにも備えよう。":"相手がボール保持中。プレスして沈黙・吹き飛ばしで落とさせ、ゴール前も守ろう。"):
+          "ボールに触れて運ぼう。先に2ゴールで勝利。オウンゴールは無効だよ。"))):
         (state.gameMode==="destroy"?"敵陣の金庫を先に壊そう。自陣金庫が狙われたら守りに戻ろう。金庫はHP25%削られるごとに吹き飛ばし＋5.5秒無敵になるよ。":
         (state.gameMode==="legend"?"レーンを進んでタワーを壊し、ネクサス破壊を目指そう。HPが減ったら帰還ボタン（PCはBキー）で泉へ戻って回復できます。":
         (state.gameMode==="collect"?(state.rubyCountdownTeam===state.myTeam?"ルビー10個以上！ カウントダウンを守り切ろう。多く持った味方を護衛しよう。":
           (state.rubyCountdownTeam!=null?"相手がルビー10個以上！ カウントダウンが終わる前に、多く持った敵を倒して落とさせよう。":
           "地面に落ちたルビーをひろおう！10個を目指そう！ 中央の出現場所と、倒れた敵が落としたルビーを狙おう。")):
-        "相手チーム全滅でラウンド勝利。草むらに隠れて奇襲しよう。"))))))))))));
+        "相手チーム全滅でラウンド勝利。草むらに隠れて奇襲しよう。")))))))))))));
     }
   }
+  // 沈黙・拘束中（吹き飛ばし飛行中も）のUI：画面の外側を暗くし、使えないボタンに✕印
+  (function(){
+    var silenced=!!(me&&me.alive&&!state.over&&!koSecretCpu
+      &&(now<(me.silenceUntil||0)||now<(me.rootUntil||0)
+        ||(state.mioZones||[]).some(function(z){ return z.hyper&&z.team!==me.team&&Math.hypot(me.x-z.x,me.y-z.y)<=z.r+(me.r||42)*0.82; })));
+    var knockback=!!(me&&me.alive&&!state.over&&!koSecretCpu
+      &&(me.dashKind==="knockback"||(me.dash&&me.dash.kind==="knockback")));
+    var disabled=silenced||knockback;
+    var vig=$("ko-silence-vignette");
+    if(vig) vig.classList.toggle("hidden",!disabled);
+    function mark(id,off){
+      var el=$(id); if(el) el.classList.toggle("silenced-x",!!off);
+    }
+    // 常時発動型など沈黙中でも使えるボタンには✕を付けない（吹き飛ばし中は全て不可）
+    mark("ko-stick-move",disabled);
+    mark("ko-stick-aim",disabled);
+    mark("ko-btn-ult",knockback||(silenced&&!(me&&koUltAlways(me))));
+    mark("ko-btn-gadget",knockback||(silenced&&!(me&&koGadgetAlways(me))));
+    mark("ko-btn-hyper",disabled);
+    mark("ko-btn-recall",disabled);
+  })();
   if(state.gameMode==="training"){ var th=$("ko-hint"); if(th) th.textContent="訓練所：早稲田の人形はHP無制限で倒れません。与えたダメージが人形の上に表示されます（累計ダメージ "+koFmtNum(state.dummyTotal||0)+"）。退出ボタンで戻れます。"; }
   var boardBtn=$("btn-ko-legend-board");
   if(boardBtn) boardBtn.classList.toggle("hidden",state.gameMode!=="legend"||!!state.over);
@@ -20285,6 +21206,11 @@ function koRenderResult(state){
   else if(state.gameMode==="royale"){ scoreLbl="バトルロワイヤル"; var meR=koMyUnit(state); scoreTxt="キューブ×"+koFmtNum(meR?meR.cubes||0:0); }
   else if(state.gameMode==="legend"){ scoreLbl="レジェンド・ノックリア"; scoreTxt=win?"ネクサス破壊":"ネクサス陥落"; }
   else if(state.gameMode==="collect"){ var rt3=state.rubyTotals||koRubyTotals(state); scoreLbl="ノックレクト・ルビー"; scoreTxt=koFmtNum(rt3[state.myTeam])+" ― "+koFmtNum(rt3[1-state.myTeam]); }
+  else if(state.gameMode==="board"){
+    var bg3=state.goals||state.score||[0,0];
+    scoreLbl="ノックボード・ゴール";
+    scoreTxt=koFmtNum(bg3[state.myTeam])+" ― "+koFmtNum(bg3[1-state.myTeam]);
+  }
   else if(state.gameMode==="destroy"){
     var vm3=null,vf3=null;
     state.units.forEach(function(u){ if(u.structKind==="vault"){ if(u.team===state.myTeam) vm3=u; else vf3=u; } });
@@ -20292,7 +21218,11 @@ function koRenderResult(state){
     scoreTxt=(vm3?Math.max(0,Math.round(vm3.hp/vm3.maxHp*100)):0)+"% ― "+(vf3?Math.max(0,Math.round(vf3.hp/vf3.maxHp*100)):0)+"%";
   }
   $("ko-res-score").innerHTML='<span class="lbl">'+scoreLbl+'</span>'+scoreTxt;
-  $("ko-res-detail").textContent=(state.reason&&!/^スコア/.test(state.reason))?state.reason:"";
+  var resDetail=(state.reason&&!/^スコア/.test(state.reason))?state.reason:"";
+  if(state.gameMode==="board"&&state.goalScorers&&state.goalScorers.length){
+    resDetail+=(resDetail?"　":"")+"得点者："+state.goalScorers.map(function(g){ return g.name; }).join("、");
+  }
+  $("ko-res-detail").textContent=resDetail;
   var mains=state.units.filter(function(u){ return koIsHero(u); });
   function resOf(u){ return u.res||{k:0,d:0,dmg:0,heal:0,taken:0}; }
   var mvpId=null,mvpScore=0;
@@ -20310,7 +21240,8 @@ function koRenderResult(state){
       var playerName=(u.name&&u.name!==koName(u.key))?u.name:"";
       if(u.id===state.myId&&playerName!=="あなた") playerName=playerName?playerName+"（あなた）":"あなた";
       var rubyNote=state.gameMode==="collect"&&u.rubies?"ルビー×"+u.rubies:
-        (state.gameMode==="destroy"?"金庫へ"+koFmtNum(r.vault||0)+"ダメージ":"");
+        (state.gameMode==="destroy"?"金庫へ"+koFmtNum(r.vault||0)+"ダメージ":
+        (state.gameMode==="board"&&r.goals?"⚽ゴール×"+r.goals:""));
       var player=(playerName||u.id===mvpId||rubyNote)?'<span class="ko-res-player">'+(u.id===mvpId?'<span class="ko-res-mvp">★MVP</span> ':"")+koEsc([playerName,rubyNote].filter(Boolean).join("・"))+'</span>':"";
       html+='<div class="ko-res-row'+(u.id===state.myId?" me":"")+'">'
         +'<span class="ko-res-who"><span class="ko-res-ava" style="background:'+koColor(u.key)+'">'+koEsc(koIconLabel(u.key))+'</span>'
@@ -20326,7 +21257,7 @@ function koRenderResult(state){
 }
 
 /* ---------- 開始・ループ ---------- */
-function koModeSize(){ return koSel.gameMode==="royale"?8:(koSel.gameMode==="legend"?5:((koSel.gameMode==="collect"||koSel.gameMode==="destroy")?3:(koSel.gameMode==="training"?1:koSel.size))); } // ノックレクト／ノックデストロイは3対3固定
+function koModeSize(){ return koSel.gameMode==="royale"?8:(koSel.gameMode==="legend"?5:((koSel.gameMode==="collect"||koSel.gameMode==="destroy"||koSel.gameMode==="board")?3:(koSel.gameMode==="training"?1:koSel.size))); } // ノックレクト／ノックデストロイ／ノックボードは3対3固定
 function koCharPool(){ return koSel.gameMode==="legend"?KO_LEGEND_KEYS:KO_CHAR_KEYS; }
 function randomChar(pool){ pool=pool||koCharPool(); return pool[Math.floor(Math.random()*pool.length)]; }
 function koBuildUnits(participants,draftPicks){
@@ -20821,7 +21752,7 @@ function koBroadcastLobby(){ if(koNet.isHost) koSend(koLobbyPayload()); }
 function koRenderPvpInfo(){
   var el=$("ko-pvp-info"); if(!el) return;
   var modeName=KO_MODES[koSel.gameMode].name;
-  el.innerHTML="<p style='margin:4px 0'><strong>"+koEsc(modeName)+"</strong>／"+(koSel.gameMode==="royale"?"8人":koSel.gameMode==="legend"?"5対5":koSel.gameMode==="collect"?"3対3":koNet.size+"対"+koNet.size)+"（不足分はCPU）</p>";
+  el.innerHTML="<p style='margin:4px 0'><strong>"+koEsc(modeName)+"</strong>／"+(koSel.gameMode==="royale"?"8人":koSel.gameMode==="legend"?"5対5":(koSel.gameMode==="collect"||koSel.gameMode==="destroy"||koSel.gameMode==="board")?"3対3":koNet.size+"対"+koNet.size)+"（不足分はCPU）</p>";
   var list=$("ko-lobby-list"); if(!list) return;
   list.innerHTML="";
   (koNet.participants||[]).forEach(function(pt,i){
@@ -21157,7 +22088,7 @@ function koUnitSnap(u){
     kojiForm:u.kojiForm||1,kojiHealUntil:u.kojiHealUntil||0,kojiUlt2At:u.kojiUlt2At||0,kojiUlt2Hyper:!!u.kojiUlt2Hyper,
     yamatoRide:!!u.yamatoRide,isDummy:!!u.isDummy,fujiBubbles:(u.fujiBubbles||[]).map(function(b){ return !!b.alive; }),fujiBubbleAngle:Math.round((u.fujiBubbleAngle||0)*1000)/1000,
     respawnAt:u.respawnAt||0,disconnected:!!u.disconnected,
-    res:u.res?{k:u.res.k,d:u.res.d,dmg:Math.round(u.res.dmg),heal:Math.round(u.res.heal),taken:Math.round(u.res.taken),vault:Math.round(u.res.vault||0)}:{k:0,d:0,dmg:0,heal:0,taken:0,vault:0}};
+    res:u.res?{k:u.res.k,d:u.res.d,dmg:Math.round(u.res.dmg),heal:Math.round(u.res.heal),taken:Math.round(u.res.taken),vault:Math.round(u.res.vault||0),goals:u.res.goals||0}:{k:0,d:0,dmg:0,heal:0,taken:0,vault:0,goals:0}};
 }
 function koHostSendSnap(onlyParticipantId){
   if(!KO||KO.mode!=="host") return;
@@ -21181,6 +22112,12 @@ function koHostSendSnap(onlyParticipantId){
     rubySpawnIn:KO.rubySpawnIn||0,rubySpawnInterval:KO.rubySpawnInterval||0,
     rubyTotalSpawned:KO.rubyTotalSpawned||0,rubyCap:KO.rubyCap||21,
     brokenWalls:KO.brokenWalls||{},brokenBushes:KO.brokenBushes||{},
+    ball:KO.ball?{x:Math.round(KO.ball.x),y:Math.round(KO.ball.y),vx:Math.round(KO.ball.vx||0),vy:Math.round(KO.ball.vy||0),
+      carrierId:KO.ball.carrierId||0,lastTouchTeam:KO.ball.lastTouchTeam,lastTouchId:KO.ball.lastTouchId||0,
+      pickupAt:KO.ball.pickupAt||0,remain:Math.round(KO.ball.remain||0),speed0:KO.ball.speed0||0,spin:KO.ball.spin||0}:null,
+    goals:(KO.goals||[0,0]).slice(),overtime:!!KO.overtime,
+    goalScorers:(KO.goalScorers||[]).slice(),lastGoalTeam:KO.lastGoalTeam!=null?KO.lastGoalTeam:null,
+    lastGoalScorerId:KO.lastGoalScorerId||0,boardPendingEnd:KO.boardPendingEnd!=null?KO.boardPendingEnd:null,
     mines:KO.mines.map(function(m){ return {x:Math.round(m.x),y:Math.round(m.y),team:m.team,triggerAt:m.triggerAt,dmgBonusPct:m.dmgBonusPct||0}; }),
     signals:(KO.signals||[]).map(function(sg){ return {x:Math.round(sg.x),y:Math.round(sg.y),team:sg.team,until:sg.until}; }),
     ghosts:KO.ghosts.slice(-30),effects:KO.effects.slice(-16),
@@ -21216,6 +22153,16 @@ function koGuestRenderState(){
     else { d.x+=(u.x-d.x)*0.42; d.y+=(u.y-d.y)*0.42; }
   });
   Object.keys(koGuest.disp).forEach(function(id){ if(!seen[id]) delete koGuest.disp[id]; });
+  // ノックボード：ボールの補間（保持中は描画側で保持者に追随、ゴール後リセット等の大移動は即座に移す）
+  var ballState=null;
+  if(s.ball){
+    if(!koGuest.ballDisp) koGuest.ballDisp={x:s.ball.x,y:s.ball.y};
+    var bd=koGuest.ballDisp;
+    if(Math.abs(s.ball.x-bd.x)>900||Math.abs(s.ball.y-bd.y)>900||s.ball.carrierId){ bd.x=s.ball.x; bd.y=s.ball.y; }
+    else { bd.x+=(s.ball.x-bd.x)*0.5; bd.y+=(s.ball.y-bd.y)*0.5; }
+    ballState={}; for(var bk in s.ball) ballState[bk]=s.ball[bk];
+    ballState.x=bd.x; ballState.y=bd.y;
+  } else koGuest.ballDisp=null;
   return {mode:"guest",gameMode:s.gameMode||"knockout",size:s.size,myTeam:s.myTeam!=null?s.myTeam:koGuest.myTeam,
     myId:s.myId||koGuest.myId,phase:s.phase,phaseT:Math.max(0,(s.phaseT||0)-(now-s.t)),round:s.round,
     score:s.score,deaths:s.deaths||{},timer:s.timer,gas:(typeof s.gas==="number"?s.gas:koGasProgress(s.timer)),
@@ -21230,7 +22177,9 @@ function koGuestRenderState(){
       return c;
     }),
     projectiles:s.projectiles||[],floats:s.floats||[],mines:s.mines||[],signals:s.signals||[],
-    ghosts:s.ghosts||[],effects:s.effects||[],flowers:s.flowers||[],cubes:s.cubes||[],rubies:s.rubies||[],tempWalls:s.tempWalls||[],soharaZones:s.soharaZones||[],deathSeas:s.deathSeas||[],maruZones:s.maruZones||[],maruFields:s.maruFields||[],mioZones:s.mioZones||[],announces:s.announces||[]};
+    ghosts:s.ghosts||[],effects:s.effects||[],flowers:s.flowers||[],cubes:s.cubes||[],rubies:s.rubies||[],tempWalls:s.tempWalls||[],soharaZones:s.soharaZones||[],deathSeas:s.deathSeas||[],maruZones:s.maruZones||[],maruFields:s.maruFields||[],mioZones:s.mioZones||[],announces:s.announces||[],
+    ball:ballState,goals:s.goals||s.score||[0,0],overtime:!!s.overtime,goalScorers:s.goalScorers||[],
+    lastGoalTeam:s.lastGoalTeam!=null?s.lastGoalTeam:null,lastGoalScorerId:s.lastGoalScorerId||0};
 }
 function koCreateRoom(){
   if(koSel.gameMode==="training"){ koPvpStatus("訓練所はソロ練習用です。フレンドバトルでは使えません（上の「訓練所に入る」から入ってください）。"); return; }
@@ -21289,6 +22238,7 @@ var KO_MODE_DESC={
   royale:"バトルロワイヤル：8人全員敵同士、最後の1人が勝ち（3分・毒ガスあり）。マップは正方形で面積は通常の9倍。パワーキューブを拾うとHP・ATK・DFDが1個で+10%（10個で2倍）。倒した敵はキューブを落とす。画面右上にミニマップ（自分・見えている敵・毒ガス範囲・パワーキューブ）が表示されます。",
   legend:"レジェンド・ノックリア：LoL（リーグ・オブ・レジェンド）のサモナーズリフト参照の5対5。3レーン・タワー（HP52000・固定。射程は1400（実効1120）で、攻撃ダメージに対象の最大HPの15%が追加されます）・インヒビター・ネクサス・ジャングル（バフ／ドラゴン／バロン）・ミニオンウェーブ・経験値とレベルアップ・復活待ち。水面はなく、川は誰でも歩いて渡れます。ジャングルにはキャンプを囲む壁と狭い入口、バロン／ドラゴンピットの壁、基地を囲む弧状の壁と自陣だけ通れるゲートがあります（壁は移動と弾を遮ります）。Kochiの影の兵士は最大8体まで増えます。装備（アイテム購入）はなし。ネクサス破壊で勝利。画面右上にミニマップ（壁・ゲート・自分・味方・見えている敵・タワー・ネクサス・ミニオン）が表示されます。試合中は右上の「⚙ 設定」ボタン（PC版はPキーでも可）で、試合を止めずに全員のレベルとリザルト（キル／デス／与ダメージ／回復量／被ダメージ）を確認できます。与ダメージによるチャージは、キャラへは1/2、ミニオン・建造物・ジャングルモンスターなどキャラ以外へは1/7です。フォグ・オブ・ウォーがあり、味方全員の視界（キャラ半径1400など、壁で遮られます）を共有して、敵は視界内だけ見えます。視界外は画面もミニマップも黒に近く暗くなり、地形や建造物がうっすら見える程度です。キル・タワー破壊・ドラゴン／バロン討伐は画面上部にスクロール表示されます。モンスター（アイコン「怪」）はHPとATK1.5倍・攻撃速度2倍・円形状攻撃です。CPUは、倒しきれる敵キャラが射程・追撃圏にいる、低HP、人数有利、ウルトが使える、タワーの射程外などの状況ではミニオン処理よりキャラキルを優先し、タワー下や不利・低HPの時は無理に追いません。帰還（リコール）があり、帰還ボタン（PCはBキー）で8秒間詠唱すると自陣の泉へ戻ってHPが急速回復します（毎秒最大HPの25%）。詠唱中に移動・攻撃・スキルを使うかダメージを受けると中断し、クールダウンはありません。CPUもHPが減ると安全な場所で帰還して回復します。Takahiroは攻撃・スキルを使わずダメージも受けない状態が8秒以上続くと、大和戦艦に乗って移動速度2倍で移動します（攻撃・スキル・被ダメージで下船）。",
   destroy:"ノックデストロイ：ブロスタの強奪参照の3対3固定（制限4分・毒ガスなし）。マップは手書き図を点対称に再現し、ノックレクトと同じ大きさ（4473×2147）でキャラサイズは-10%です。各陣の奥に金庫（HP200000・DFD2000・固定・自然回復なし）があり、先に敵陣の金庫を壊したチームの勝ちです。金庫はHPが25%削られるごとに半径100以内の敵を200吹き飛ばし、5.5秒間無敵になります。Minagawaの死の海は金庫に最大HPの20%ダメージを与えます。金庫の上にはHPの数字、画面左上には自陣金庫HP%、右上には敵陣金庫HP%が表示され、リザルトには各キャラが金庫へ与えたダメージも出ます。壁と草むらは壁破壊効果で壊れます。倒されたら3秒後に自陣側で復活し、時間切れの時は金庫HP%が高いチームの勝ち（同率は引き分け）です。CPUは攻守を判断して金庫を狙い、自陣金庫の近くに敵が来たら守りに回ります。フレンドバトル（ホスト権威）・ガチバ式ピックも使えます。",
+  board:"ノックボード：ブロスタのブロストライカー（Brawl Ball）参照のサッカー型3対3固定（2分30秒・毒ガスなし・マップ4473×2147・キャラサイズ-10%）。ボールに触れると運べるようになり、保持中は通常攻撃ボタンで通常キック（リロード1消費・初速1000/秒・飛距離1000）、ウルトボタンでウルトキック（ゲージ全消費・初速1600/秒・飛距離1750）が打てます。ガジェットは保持中も使えますが、移動系・攻撃系（haruki／dragon1／koshii／ayumu／okzk／sk／sohara／maru／mio／fujikun／kochi）は使った時点でボールを落とし、回復・シールド・自己バフ・次弾強化系（takahiro／koiku／takahashi／ktha／cota／higashisu／minagawa／ryo-kun／tana／wk／takeshi／koji）は落とさず使えます。ハイチャーも使えます。保持者は草むら・透明でも常時見え、拾得時に透明解除。沈黙・拘束、吹き飛ばし・運搬などの強制移動、死亡（Koji形態移行含む）でボールを落とします。マップは設計シートどおり左右・上下対称で、灰色＝破壊可能な壁、橙色＝草むら、左右端中央にゴール（開口480。両脇の壁を壊すと実質開口が広がり、ゴール枠・ポストは壊れません）、中央は大きな草むらと上下の十字壁です。ボールは壁・ポスト・マップ端で反射し、壁は壊しません。キック直後の短い猶予後は味方・敵ともキャッチでき、密着した敵はすり抜けます。オートエイムキックは敵ゴール中央方向、手動エイムは方向のみで飛距離固定。オウンゴール無効（自ゴールへ入るボールは弾かれ、ドリブルで自ゴールに入ろうとすると手放します）。静止ルーズボールが12秒触れられなければ中央へ戻ります。先に2ゴールで勝利。ゴール後は全員スポーンへ戻りボール中央、HP・弾薬回復・状態異常解除（Kojiは第一形態）、タイマーは戻らず演出・再開カウント中は停止、ゲージとガジェットCDは持ち越し、発動中ハイチャーは終了、破壊済み壁・草むらは復活しません。倒されたら5秒後に自ゴール前で復活（無敵1.5秒）。時間切れ同点なら60秒延長で壁・草むら全破壊のゴールデンゴール（位置・ボールはリセットせず、決まらなければ引き分け）。CPUはドリブル／パス／シュート／クリア、パス受け、プレス、ゴールキーパー等を分担します。フレンドバトル（ホスト権威）・ガチバ式ピックも使えます。",
   training:"訓練所：ソロ練習用です。自分のキャラを操作でき、HP無制限の人形（アイコンは「早稲田」）が置いてあります。人形は攻撃しても倒れず、与えたダメージが人形の上に数値で表示され、画面上部に累計ダメージも出ます。時間制限・勝敗はなく、退出ボタンで戻れます。フレンドバトルでは使えません。"
 };
 function koSyncModeUi(){
@@ -21296,7 +22246,7 @@ function koSyncModeUi(){
   document.querySelectorAll("[data-kopick]").forEach(function(x){ x.classList.toggle("on",x.getAttribute("data-kopick")===koSel.pick); });
   var desc=$("ko-mode-desc"); if(desc) desc.textContent=KO_MODE_DESC[koSel.gameMode]||"";
   var sizeSeg=$("ko-size-seg"), sizeHead=$("ko-size-head");
-  var hideSize=koSel.gameMode==="royale"||koSel.gameMode==="legend"||koSel.gameMode==="collect"||koSel.gameMode==="destroy"||koSel.gameMode==="training";
+  var hideSize=koSel.gameMode==="royale"||koSel.gameMode==="legend"||koSel.gameMode==="collect"||koSel.gameMode==="destroy"||koSel.gameMode==="board"||koSel.gameMode==="training";
   var pickSeg=$("ko-pick-seg"), pickHead=$("ko-pick-head");
   var hidePick=koSel.gameMode==="training";
   if(pickSeg) pickSeg.classList.toggle("hidden",hidePick);
@@ -21424,6 +22374,13 @@ window.KO_TEST={version:3,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
   rubyTotals:koRubyTotals, spawnRuby:koSpawnRuby, dropRubies:koDropRubies,
   stepRubies:koStepRubies, updateRubyCountdown:koUpdateRubyCountdown,
   collectPlan:cpuCollectPlan, breakTerrain:koBreakTerrain, wallBreakPlan:cpuWallBreakPlan,
+  board:{consts:KO_BOARD,get ball(){ return KO?KO.ball:null; },state:koBoardState,plan:cpuBoardPlan,
+    kick:koBoardKick,drop:koBoardDrop,pickup:koBoardPickup,canPickup:koBoardCanPickup,
+    isCarrier:koBoardIsCarrier,carrier:koBoardCarrierUnit,laneClear:koBoardLaneClear,
+    goalPos:koBoardGoalPos,posts:koBoardPosts,stepBall:koBoardStep,
+    resetAfterGoal:koBoardResetAfterGoal,startOvertime:koBoardStartOvertime,
+    gadgetDrops:koBoardGadgetDrops,gadgetDropTable:KO_BOARD_GADGET_DROP,
+    kickDecision:cpuBoardKickDecision,targetBonus:cpuBoardTargetBonus},
   get net(){ return koNet; }, get draft(){ return koDraft; },
   matchup:{keys:MATCHUP_KEYS,win:MATCHUP_WIN,overall:MATCHUP_OVERALL,score:matchupScore,bestPick:bestMatchupPick,bestBan:bestMatchupBan},
   get state(){ return KO; }, get guest(){ return koGuest; }, get sel(){ return koSel; }, get secretCpu(){ return koSecretCpu; },
@@ -21437,7 +22394,7 @@ window.KO_TEST={version:3,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
     startCpuMatch(opts.draftPicks||(koSel.pick==="draft"?{}:null));
     return KO;
   },
-  createMatch:createMatch, step:stepMatch, draw:drawKo, hostSnap:koHostSendSnap, guestState:koGuestRenderState,
+  createMatch:createMatch, step:stepMatch, draw:drawKo, hud:koUpdateHud, hostSnap:koHostSendSnap, guestState:koGuestRenderState,
   setInput:function(inp){ for(var k in inp) koLocalInput[k]=inp[k]; },
   pause:function(v){ koPaused=!!v; },
   stats:koStats, visibleTo:koVisibleTo, blocked:koBlocked, autoAim:autoAimTarget, resolveAim:resolveAim,
