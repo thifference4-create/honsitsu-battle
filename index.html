@@ -1510,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月30日（最新）</p>
       <ul class="update-list">
+        <li><strong>cota CPU：円盤の戻り軌道を活かす立ち位置を少し遠くに取る判断に変更</strong>：cotaのCPUは、円盤の戻り軌道に敵を入れる立ち位置（disc-return）を500から560に広げ、先端当てと戻り軌道の両方を活かしながら戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>haruki CPU：横移動を抑えて安定して支える判断に変更</strong>：harukiのCPUは、横移動（strafe）を140から100に抑え、位置取りを安定させて回復・シールド付与射撃と味方連携を活かしながら戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takeshi CPU：射程の端から撃ち続ける判断に変更</strong>：takeshiのCPUは、基本の間合い（desired）を760から840に広げ、実効射程840の端から残りHP割合ダメージを当て続けながら、味方の近くで連携して戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>tana CPU：味方との理想距離を少し広げて撃ち続ける判断に変更</strong>：tanaのCPUは、味方との理想距離（ally）を175から260に広げ、味方位置に引っ張られすぎず遠距離・草むらから撃ち続けながら連携するようになりました。キャラの数値バランスは変わりません。</li>
@@ -13742,7 +13743,7 @@ function cpuPatternDesired(u,s,target,c){
   var e=target?target.u:null, want=560;
   if(u.key==="ayumu") return cpuAyumuDesired(u,s,target,c);
   if(u.key==="cota"){
-    var map={flower:520,"butterfly-escape":840,"butterfly-finish":360,"disc-return":500,
+    var map={flower:520,"butterfly-escape":840,"butterfly-finish":360,"disc-return":560,
       "disc-out-kite":630,"hyper-burst":430,"group-disc":500,"wall-short":520,
       "water-bait":545,"bush-ambush":480,"chase-finish":420,"retreat-regen":920,
       "poke-outrange":575,orbit:540};
