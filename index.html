@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>cota CPU：通常時の間合いを少し詰める判断に変更</strong>：cotaのCPUは、通常パターン（orbit）の理想間合いを540から500に詰め、円盤の行き・戻りを当てやすい距離で戦うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ガチバ式ピックCPUの相性表を2026年12月31日測定の最新版に更新しました</strong>：通常マップ1対1全CPU・全25キャラ総当たり（各ペア20試合・計6000試合）の結果をもとに、バン／ピック判断に使う相性表を差し替えました。総合勝率はkoji 88.5%が1位、fujikun 84.4%、mio 76.2%と続き、最下位はsk 16.2%でした。キャラの数値バランスとバン／ピックの判断方法は変わりません。</li>
         <li><strong>tana CPU：通常攻撃の狙いの先読みを抑える判断に変更</strong>：tanaのCPUは、通常攻撃で敵の移動を先読みしすぎず、敵の現在位置寄りを狙うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koji CPU：回復ガジェットをより温存して使う判断に変更</strong>：kojiのCPUは、回復ガジェットをHPが55%未満まで下がってから使うようになり、回復量を無駄にせず二形態の循環を長く回せるようになりました。キャラの数値バランスは変わりません。</li>
@@ -14738,7 +14739,7 @@ function cpuPatternDesired(u,s,target,c){
     var map={flower:520,"butterfly-escape":840,"butterfly-finish":360,"disc-return":560,
       "disc-out-kite":630,"hyper-burst":430,"group-disc":500,"wall-short":520,
       "water-bait":545,"bush-ambush":480,"chase-finish":420,"retreat-regen":920,
-      "poke-outrange":575,orbit:540};
+      "poke-outrange":575,orbit:500};
     want=map[c.pattern]!=null?map[c.pattern]:480;
     if(c.pattern==="anti-melee"&&e) want=Math.max(570,koReach(koStats(e))+310);
     if(KO.t<u.atkBuffUntil&&u.ammo>=1) want=Math.min(want,445); // ATK1.5倍の間に円盤を当てる
