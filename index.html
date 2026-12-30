@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>koji CPU：回復ガジェットをより温存して使う判断に変更</strong>：kojiのCPUは、回復ガジェットをHPが55%未満まで下がってから使うようになり、回復量を無駄にせず二形態の循環を長く回せるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：死の海の飛び付き先をさらに先読みして逃げる敵を捉える判断に変更</strong>：minagawaのCPUは、ウルト「死の海」で飛び付くとき到達までの敵の移動をより多めに先読みし、逃げる敵の先へ着地して死の海の範囲内に捉え続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sk CPU：張り付き先を敵に最も近い味方へ変える判断に変更</strong>：ノックアウト系skのCPUが、ウルト《張り付きモード》の張り付き先を最寄りの味方ではなく敵に最も近い味方を優先して選ぶようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：ウルト突進を近づいてから使う判断に変更</strong>：ノックアウト系takahiroのCPUが、ウルト突進を敵が650以内に近づくまで温存し、近距離で確実に当てて大和魂モードに入るようになりました。キャラの数値バランスは変わりません。</li>
@@ -16780,7 +16781,7 @@ function cpuDecideSpecials(u,c,target,s){
       }
       if(hyperReady&&!p.hyper&&e&&d<980&&u.ammo>=1) p.hyper=true; // 射程・弾速×1.5で前線から撃ち続ける
     }
-    if(gadgetReady&&hp<0.68&&(hp<0.45||(e&&d<950))) p.gadget=true; // 回復ガジェット（常時発動型）はHPが減ったら早めに使う
+    if(gadgetReady&&hp<0.55&&(hp<0.45||(e&&d<950))) p.gadget=true; // 回復ガジェット（常時発動型）はHPが減ったら早めに使う
   }
   if(u.key==="honsitsu"){
     // 《本質》は味方と一緒に敵集団へ飛び込む／低HPで味方ごと離脱する。ガジェットは射程外・高価値の敵への沈黙に使う
