@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>sk CPU：張り付く前でも遠くの敵へハイチャーを切るようになりました</strong>：ノックアウト系skのCPUが、味方に張り付いていない時は、敵が1700以内にいればハイチャー（射程無限のホーミング＋沈黙）を早めに使って支援射撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：移動中の敵をより先読みして狙うようになりました</strong>：ノックアウト系WKのCPUが、通常攻撃の狙いを敵の移動先へより大きく先読みするようになりました（lead 0.7→0.9）。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：透明中により至近まで詰めてから撃つようになりました</strong>：ノックアウト系WKのCPUが、透明状態の間は敵との理想距離を260から190に詰め、より近くまで接近してから9弾を浴びせるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Honsitsu CPU：飛び込みウルトで敵のより近くに着地するようになりました</strong>：ノックアウト系HonsitsuのCPUが、飛び込みウルトの着地位置を敵の手前240から手前120に詰め、半径600の鈍足と味方同行でより強く押し込むようになりました。キャラの数値バランスは変わりません。</li>
@@ -16608,7 +16609,7 @@ function cpuDecideSpecials(u,c,target,s){
           p.aimDist=clamp(skAlly2D,0,1200);
         }
       }
-      if(hyperReady&&!p.hyper&&e&&d<1250&&u.ammo>=1) p.hyper=true;
+      if(hyperReady&&!p.hyper&&e&&d<1700&&u.ammo>=1) p.hyper=true;
       if(gadgetReady&&skFoesNear>=1&&(skFoesNear>=2||hp<0.55)) p.gadget=true;
     }
   }
