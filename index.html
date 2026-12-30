@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>tana CPU：通常攻撃の狙いの先読みを抑える判断に変更</strong>：tanaのCPUは、通常攻撃で敵の移動を先読みしすぎず、敵の現在位置寄りを狙うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koji CPU：回復ガジェットをより温存して使う判断に変更</strong>：kojiのCPUは、回復ガジェットをHPが55%未満まで下がってから使うようになり、回復量を無駄にせず二形態の循環を長く回せるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>minagawa CPU：死の海の飛び付き先をさらに先読みして逃げる敵を捉える判断に変更</strong>：minagawaのCPUは、ウルト「死の海」で飛び付くとき到達までの敵の移動をより多めに先読みし、逃げる敵の先へ着地して死の海の範囲内に捉え続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sk CPU：張り付き先を敵に最も近い味方へ変える判断に変更</strong>：ノックアウト系skのCPUが、ウルト《張り付きモード》の張り付き先を最寄りの味方ではなく敵に最も近い味方を優先して選ぶようになりました。キャラの数値バランスは変わりません。</li>
@@ -17643,7 +17644,7 @@ function cpuInput(u,dt){
     if(cpuPatternUnit(u)){
       cpuPatternFire(u,c,input,target,s);
     }else{
-    var lead=u.key==="maru"?0.16*p.lead:(u.key==="toru"?clamp(koToruFlightTime(td,s.bullet),0,0.65)*p.lead:(isFinite(s.bullet)?clamp(td/Math.max(300,s.bullet),0,0.65)*p.lead*(u.key==="tana"?0.42:1):0)); // Maruは感電まで0.50秒の先読み。Toruは弾の加速込みの到達時刻で先読み（ハイチャー中は雷・弾速∞なので先読み0。ロケットの先読みは別途従来どおり）
+    var lead=u.key==="maru"?0.16*p.lead:(u.key==="toru"?clamp(koToruFlightTime(td,s.bullet),0,0.65)*p.lead:(isFinite(s.bullet)?clamp(td/Math.max(300,s.bullet),0,0.65)*p.lead*(u.key==="tana"?0.2:1):0)); // Maruは感電まで0.50秒の先読み。Toruは弾の加速込みの到達時刻で先読み（ハイチャー中は雷・弾速∞なので先読み0。ロケットの先読みは別途従来どおり）
     var pp=u.key==="koshii"?cpuPredDamped(c,e,td/Math.max(300,s.bullet)*1.35+0.32):cpuPredictedPos(c,e,lead); // 9弾バースト（0.08秒間隔）の中心弾が届く時刻まで先読みする
     input.aim=Math.atan2(pp.y-u.y,pp.x-u.x)+(Math.random()-0.5)*2*p.aimErr;
     // fujikun CPUの通常攻撃だけ、方向（先読み込み）はそのままに狙い点を敵までの距離の0.55倍（敵より手前）にする。
