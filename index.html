@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>minagawa CPU：死の海の飛び付き先をさらに先読みして逃げる敵を捉える判断に変更</strong>：minagawaのCPUは、ウルト「死の海」で飛び付くとき到達までの敵の移動をより多めに先読みし、逃げる敵の先へ着地して死の海の範囲内に捉え続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sk CPU：張り付き先を敵に最も近い味方へ変える判断に変更</strong>：ノックアウト系skのCPUが、ウルト《張り付きモード》の張り付き先を最寄りの味方ではなく敵に最も近い味方を優先して選ぶようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：ウルト突進を近づいてから使う判断に変更</strong>：ノックアウト系takahiroのCPUが、ウルト突進を敵が650以内に近づくまで温存し、近距離で確実に当てて大和魂モードに入るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：ステージ6で弱った敵をより積極的に追撃する判断に変更</strong>：takahashiのCPUは、ステージ6のウルト追撃を敵HP45%未満から60%未満へ広げ、弱った敵へテレポートで詰める判断を早めるようになりました。キャラの数値バランスは変わりません。</li>
@@ -16567,7 +16568,7 @@ function cpuDecideSpecials(u,c,target,s){
         if(hyperReady) p.hyper=true; // ハイチャー：到達時沈黙で海から逃がさない
         p.ult=true;
         // 突進速度（通常700/秒・ハイチャー800/秒）で到達するまでの時間分、敵の移動を先読みして狙う
-        var mLead=clamp(d/(hyperReady?800:700),0,1.6)*0.75; // 死の海の飛び付き先は、到達までの敵の移動を多めに先読みして逃げ先へ着地する
+        var mLead=clamp(d/(hyperReady?800:700),0,1.6)*1.0; // 死の海の飛び付き先は、到達までの敵の移動をより多めに先読みして逃げ先へ着地する
         var mPp=cpuPredictedPos(c,e,mLead);
         p.aim=Math.atan2(mPp.y-u.y,mPp.x-u.x);
         p.aimDist=clamp(dist(u.x,u.y,mPp.x,mPp.y),0,1000);
