@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>WK CPU：透明中により至近まで詰めてから撃つようになりました</strong>：ノックアウト系WKのCPUが、透明状態の間は敵との理想距離を260から190に詰め、より近くまで接近してから9弾を浴びせるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Honsitsu CPU：飛び込みウルトで敵のより近くに着地するようになりました</strong>：ノックアウト系HonsitsuのCPUが、飛び込みウルトの着地位置を敵の手前240から手前120に詰め、半径600の鈍足と味方同行でより強く押し込むようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sohara CPU：ガジェットの突進で早めに離脱するようになりました（数値バランスは変わりません）</strong>：ノックアウト系soharaのCPUが、敵が520以内にいて自分のHPが60%未満になった段階で、ガジェットの突進を使って早めに離脱するようになりました。キャラの数値・ステータスは変わりません。</li>
         <li><strong>Honsitsu CPU：ガジェットの沈黙弾を温存せず使う判断に変更しました（数値バランスは変わりません）</strong>：ノックアウト系HonsitsuのCPUが、敵がガジェットで伸びた射程（実効1140）の範囲内にいれば、射程外の敵や高価値の敵に限らず、ガジェット（次の通常攻撃の射程×1.5＋命中1秒沈黙）を使うようになりました。キャラの数値・ステータスは変わりません。</li>
@@ -15961,7 +15962,7 @@ function cpuDesiredDist(u,s,target,c){
   if(u.key==="cota") want=430;                                     // 円盤620の中距離で行き帰りを当てる
   if(u.key==="tana") want=hyper?900:950;                           // 遠いほど強い（実効射程1024の端近く）
   if(u.key==="maru") want=700;                                     // 感電ポイントの実効924の中距離
-  if(u.key==="wk") want=(u.wkStealthActive&&!c.retreating)?260:(u.ult<KO_CFG.ultMax&&!u.wkStealthActive?430:520); // 透明中は至近まで詰め、ウルトがたまっていない間はちょくちょく通常攻撃する間合い（430）で撃ち合う
+  if(u.key==="wk") want=(u.wkStealthActive&&!c.retreating)?190:(u.ult<KO_CFG.ultMax&&!u.wkStealthActive?430:520); // 透明中は至近まで詰め、ウルトがたまっていない間はちょくちょく通常攻撃する間合い（430）で撃ち合う
   if(target&&target.u.structKind==="vault"&&!s.melee) want=Math.min(want,koReach(s)*0.92); // 金庫は射程内で削り続ける
   if(KO.gameMode==="legend"&&target&&koIsHero(target.u)){
     var allyNearMe=alliesOf(u).some(function(a){ return a!==u&&koIsHero(a)&&dist(a.x,a.y,u.x,u.y)<1500; });
