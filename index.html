@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahashi CPU：ステージ6で弱った敵をより積極的に追撃する判断に変更</strong>：takahashiのCPUは、ステージ6のウルト追撃を敵HP45%未満から60%未満へ広げ、弱った敵へテレポートで詰める判断を早めるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ktha CPU：少し遠くの敵にもハイチャーを切って支援を厚くする判断に変更</strong>：kthaのCPUは、ハイチャーの単独発動を敵が620以内から1000以内へ広げ、味方が弱っている時や味方の近くにいる時は少し遠くの敵にもハイチャーを切るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sk CPU：張り付く前でも遠くの敵へハイチャーを切るようになりました</strong>：ノックアウト系skのCPUが、味方に張り付いていない時は、敵が1700以内にいればハイチャー（射程無限のホーミング＋沈黙）を早めに使って支援射撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：移動中の敵をより先読みして狙うようになりました</strong>：ノックアウト系WKのCPUが、通常攻撃の狙いを敵の移動先へより大きく先読みするようになりました（lead 0.7→0.9）。キャラの数値バランスは変わりません。</li>
@@ -16460,7 +16461,7 @@ function cpuDecideSpecials(u,c,target,s){
             p.aim=Math.atan2(sp.y-u.y,sp.x-u.x); p.aimDist=200;
           } else aimAtTarget(200);
         }
-      } else if(e&&((hp<0.20&&d<400)||(cpuHpFrac(e)<0.45&&d>350&&d<900))){ // ステージ6のウルトは逃げ／追撃用
+      } else if(e&&((hp<0.20&&d<400)||(cpuHpFrac(e)<0.60&&d>350&&d<900))){ // ステージ6のウルトは逃げ／追撃用
         p.ult=true;
         if(cpuHpFrac(e)<0.45&&d>350){ aimAtTarget(200); }
         else { var sp2=spawnPos(u.team,u.slot,KO.size); p.aim=Math.atan2(sp2.y-u.y,sp2.x-u.x); p.aimDist=200; }
