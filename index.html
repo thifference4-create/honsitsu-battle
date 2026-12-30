@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahiro CPU：ウルト突進を近づいてから使う判断に変更</strong>：ノックアウト系takahiroのCPUが、ウルト突進を敵が650以内に近づくまで温存し、近距離で確実に当てて大和魂モードに入るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：ステージ6で弱った敵をより積極的に追撃する判断に変更</strong>：takahashiのCPUは、ステージ6のウルト追撃を敵HP45%未満から60%未満へ広げ、弱った敵へテレポートで詰める判断を早めるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ktha CPU：少し遠くの敵にもハイチャーを切って支援を厚くする判断に変更</strong>：kthaのCPUは、ハイチャーの単独発動を敵が620以内から1000以内へ広げ、味方が弱っている時や味方の近くにいる時は少し遠くの敵にもハイチャーを切るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sk CPU：張り付く前でも遠くの敵へハイチャーを切るようになりました</strong>：ノックアウト系skのCPUが、味方に張り付いていない時は、敵が1700以内にいればハイチャー（射程無限のホーミング＋沈黙）を早めに使って支援射撃するようになりました。キャラの数値バランスは変わりません。</li>
@@ -16406,7 +16407,7 @@ function cpuDecideSpecials(u,c,target,s){
   }
   if(u.key==="takahiro"){
     var yamato=KO.t<u.yamatoUntil;
-    if(ultReady&&e&&d<820){
+    if(ultReady&&e&&d<650){
       var clustered=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=460; }).length>=2;
       var tanky=e.key==="dragon1"&&cpuHpFrac(e)>0.65&&!hyperReady;
       if(!tanky&&(e.hp<4200||clustered||hyperReady||lgKill||(hp>0.42&&d<920))){
