@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月30日（最新）</p>
       <ul class="update-list">
+        <li><strong>戦績・プレイ時間の記録漏れを直しました</strong>：これまでターン制バトルでしか記録されていなかった戦績（勝ち/負け/引き分け）とプレイ時間が、ノックアウト系全モード（ノックブレイン／ノックスター／レジェンド・ノックリア／ノックレクト／ノックデストロイ／ノックボール／バトルロワイヤル）とキャッスルガーディングでも、CPU戦・フレンドバトルとも記録されるようになりました。バトルロワイヤルは1位だけ勝ち、それ以外は負けとして記録します。訓練所・練習CPU・自分のCPU観戦・途中で退出した対戦は記録されません。再戦は試合ごとに記録されます。</li>
         <li><strong>Toru：ATKを2500にしました</strong>：ノックアウト系ToruのATKが2200から2500になりました（+300）。射程1700（実効1360）・ウルト予備動作1秒・チャージ率（ウルト1.8／ハイチャー3.0）など、その他のステータス・仕様は変わりません。</li>
         <li><strong>fujikun CPU：通常攻撃は敵より手前（敵までの距離の0.55倍）を狙うようになりました</strong>：ノックアウト系fujikunのCPUが、通常攻撃の狙い点を敵の位置そのものではなく、敵までの距離の0.55倍の点（敵より手前、自分側）に置くようになりました。方向は敵の移動を先読みした従来どおりで、自身と泡がその手前の点へ向けて斉射するため、敵の位置では弾が散らばって当たる形になります。ウルトの平行射撃とガジェットの狙いは変わりません。キャラの数値・ステータスも変わりません。</li>
         <li><strong>Toru：射程1700・ウルト予備動作1秒・チャージ率アップ</strong>：ノックアウト系Toruの通常攻撃の射程が1350（実効1080）から1700（実効1360）になり、ウルト《女子ひいき》の予備動作が1.5秒から1秒になりました。あわせてチャージ率が、ウルトは1.5から1.8（1.2倍）、ハイチャーは1.5から3.0（2倍）になりました（ロケット命中数×2.5の固定チャージは変わりません）。CPUの判断も新しい射程に合わせて、基本の間合い（desired）を920から1150に広げ（予備動作中1020→1280、ハイチャー中880→1110）、ウルトの先読みも予備動作1秒分に合わせています。その他のステータス・仕様は変わりません。</li>
@@ -4477,6 +4478,7 @@ function renderBattleResult(v){
 // ログイン中はアカウントごと、未ログイン時はゲスト用に分けて保存する。
 // 塔は勝敗（勝率）に含めず、プレイ時間だけを加算する。練習CPUは結果を保存しない仕様のため記録しない。
 // 途中で退出した対戦は記録しない（対戦が最後まで終わったときだけ statFinish が記録する）。
+// ターン制・ノックアウト系・キャッスルガーディングの全モード共通。訓練所・練習CPU・自分のCPU観戦（秘密コード）は statBegin(null) で記録しない。
 var PLAY_STATS_KEY="tegaki-play-stats-v1";
 var statSession=null; // {mode:"cpu"|"pvp"|"tower", startedAt, counted}
 function statsAccountKey(){
@@ -7384,6 +7386,7 @@ function cgStartMatch(mode,participants){
   // participants: [{id,name,deck,team,secretCpu}] 先頭がホスト（自分）
   var diff=CG_DIFFS[cgDiffKey];
   var host=participants[0];
+  statBegin(host.secretCpu?null:(mode==="cpu"?"cpu":"pvp")); // 戦績・プレイ時間（自分のCPU観戦は記録しない。再戦ごとに新しいセッション）
   var firstEnemy=participants.filter(function(x){return x.team==="C";})[0];
   var enemyDeck=firstEnemy?firstEnemy.deck:diff.decks[cgDeckAlt%2];
   G={t:0,phase:"main",over:false,winner:null,reason:"",mode:mode,teamSize:cgTeamSize,
@@ -7432,6 +7435,7 @@ function towerRatio(S){ var a=0,b=0; S.towers.forEach(function(t){ a+=Math.max(0
 
 function endBattle(winner,reason){
   if(!G||G.over) return; G.over=true; G.winner=winner; G.reason=reason;
+  statFinish({finished:true,result:(winner==="P"||winner==="C")?winner:"draw",mySide:"P"}); // 戦績・プレイ時間（ホストは常にP側）
   cancelAnimationFrame(G.raf);
   var pc=crowns(G.P,G.C), cc=crowns(G.C,G.P);
   $("cg-res-title").textContent=winner==="P"?"勝利！":(winner==="C"?"敗北…":"引き分け");
@@ -9556,6 +9560,7 @@ function cgSetupConn(conn,isHostSide){
     } else {
       cgNet.connected=false;
       var b=$("cg-conn-badge"); if(b){ b.textContent="切断"; b.className="badge ng"; }
+      statSession=null; // ホスト切断で最後まで終わらなかった対戦は記録しない（再参加時は cg-start で新しいセッション）
       cgPvpStatus("ホストとの接続が切れました。同じルームコード・同じ名前で再参加すると、CPU代行中の自分の担当に戻れます。");
     }
   }
@@ -9636,6 +9641,7 @@ function cgGuestOnMsg(m){
     cgNet.drawn=false; cgNet.drawList=null; cgRenderDrawPanel();
     cgGuest.active=true; cgGuest.cur=null; cgGuest.disp={}; cgGuest.sel=-1; cgGuest.over=false; cgGuest.fxList=[]; cgGuest.fxNow=0;
     cgGuest.myTeam=m.myTeam||"C"; cgGuest.secretCpu=!!m.secretCpu;
+    statBegin(cgGuest.secretCpu?null:"pvp"); // 戦績・プレイ時間（自分のCPU観戦は記録しない）
     $("cg-result").classList.add("hidden");
     cgShow("view-castle-battle");
     if(cgGuest.raf) cancelAnimationFrame(cgGuest.raf);
@@ -9651,10 +9657,12 @@ function cgGuestOnMsg(m){
     if(m.over&&!cgGuest.over) guestShowResult(m.winner,m.reason);
     return;
   }
-  if(m.k==="cg-hostquit"){ if(cgGuest.active&&!cgGuest.over) guestShowResult(cgGuest.myTeam==="P"?"C":"P","ホストが退出しました"); return; }
+  if(m.k==="cg-hostquit"){ if(cgGuest.active&&!cgGuest.over) guestShowResult(cgGuest.myTeam==="P"?"C":"P","ホストが退出しました",true); return; }
 }
-function guestShowResult(winner,reason){
+function guestShowResult(winner,reason,voidMatch){
   cgGuest.over=true;
+  if(voidMatch) statSession=null; // ホスト退出など、最後まで終わっていない対戦は記録しない
+  else statFinish({finished:true,result:(winner==="P"||winner==="C")?winner:"draw",mySide:cgGuest.myTeam}); // 戦績・プレイ時間
   $("cg-res-title").textContent=winner===cgGuest.myTeam?"勝利！":(winner?"敗北…":"引き分け");
   $("cg-res-detail").textContent=reason||"";
   $("cg-result").classList.remove("hidden");
@@ -9737,6 +9745,7 @@ function cgJoinRoom(){
 /* ---------- 画面遷移・配線 ---------- */
 function cgSaveDeck(){ lsSet(CG_LS,JSON.stringify(cgDeckSel),"キャッスルガーディングのデッキ"); if(!cgNet.isHost&&cgNet.connected&&cgDeckSel.length>=4&&cgDeckSel.length<=8) cgSend({k:"cg-deck",deck:cgDeckSel.slice()}); }
 function cgStopBattle(){
+  statSession=null; // 途中で退出した対戦は記録しない（終了済みなら記録済みセッションの破棄のみ）
   if(G){ G.over=true; if(G.raf) cancelAnimationFrame(G.raf); }
   if(cgGuest.raf) cancelAnimationFrame(cgGuest.raf);
   cgGuest.active=false;
@@ -21579,6 +21588,10 @@ function koRenderLegendBoard(state,force){
 var koResRenderedKey=null;
 function koFmtNum(n){ return String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
 function koRenderResult(state){
+  // 戦績・プレイ時間：試合終了（over）のリザルトで1回だけ記録（statSession.countedで二重防止）。
+  // ノックボールのゴール後リセットやラウンド終了では呼ばれない。バトルロワイヤルは1位（winner===myTeam）だけ勝ち、それ以外は負け。
+  // ホスト退出・切断で出る敗北リザルト（voidMatch）は、最後まで終わっていないので記録しない。
+  if(!state.voidMatch) statFinish({finished:true,result:state.winner==null?"draw":state.winner,mySide:state.myTeam});
   var key=[state.winner,state.score[0],state.score[1],state.round,Math.round((state.t||state.now||0)*10),state.reason||""].join("|");
   if(koResRenderedKey===key){ $("ko-result").classList.remove("hidden"); return; }
   koResRenderedKey=key;
@@ -21823,6 +21836,7 @@ function startCpuMatch(draftPicks){
   if(koSel.gameMode!=="training"&&koSel.pick==="draft"&&!draftPicks){ koCleanupNet(); koStartDraft(function(picks){ startCpuMatch(picks); }); return; }
   koCleanupNet();
   koSecretCpu=koSecretCodeMatches();
+  statBegin((koSel.gameMode==="training"||koSecretCpu)?null:"cpu"); // 戦績・プレイ時間（訓練所・自分のCPU観戦は記録しない。再戦ごとに新しいセッション）
   var participants=[{id:"host",name:typeof myName==="function"?myName("あなた"):"あなた",char:koSel.char,team:0,secretCpu:koSecretCpu,control:"human-local"}];
   var built=koBuildUnits(participants,draftPicks);
   createMatch({size:built.size,mode:"cpu",gameMode:koSel.gameMode,myTeam:built.myTeam,myId:built.myId,units:built.units,countTime:5,participants:participants});
@@ -22270,8 +22284,9 @@ function koSetupConn(conn,isHostSide){
       koNet.connected=false;
       var b=$("ko-conn-badge"); if(b){ b.textContent="切断"; b.className="badge ng"; }
       koPvpStatus("ホストとの接続が切れました。同じコードで再参加すると、自分のキャラに戻れます。");
+      statSession=null; // ホスト切断で最後まで終わらなかった対戦は記録しない（再参加時は ko-start で新しいセッション）
       if(koGuest.active&&koGuest.cur&&!koGuest.cur.over){
-        koGuest.cur.over=true; koGuest.cur.winner=1-koGuest.myTeam; koGuest.cur.reason="ホストが切断しました";
+        koGuest.cur.over=true; koGuest.cur.winner=1-koGuest.myTeam; koGuest.cur.reason="ホストが切断しました"; koGuest.cur.voidMatch=true;
       }
     }
   }
@@ -22396,6 +22411,7 @@ function koGuestOnMsg(m){
     koNet.drawn=false; koNet.drawList=null; koRenderDrawPanel();
     KO=null;
     koSecretCpu=!!m.secretCpu;
+    statBegin((koSecretCpu||m.gameMode==="training")?null:"pvp"); // 戦績・プレイ時間（自分のCPU観戦は記録しない）
     if(m.gameMode) koApplyModeMap(m.gameMode);
     koGuest.active=true; koGuest.cur=null; koGuest.disp={};
     koGuest.myId=m.myId; koGuest.myTeam=m.myTeam!=null?m.myTeam:1; koGuest.size=m.size;
@@ -22411,8 +22427,9 @@ function koGuestOnMsg(m){
     return;
   }
   if(m.k==="ko-hostquit"){
+    statSession=null; // ホスト退出で最後まで終わらなかった対戦は記録しない
     if(koGuest.active&&koGuest.cur&&!koGuest.cur.over){
-      koGuest.cur.over=true; koGuest.cur.winner=1-koGuest.myTeam; koGuest.cur.reason="ホストが退出しました";
+      koGuest.cur.over=true; koGuest.cur.winner=1-koGuest.myTeam; koGuest.cur.reason="ホストが退出しました"; koGuest.cur.voidMatch=true;
     }
     return;
   }
@@ -22426,6 +22443,7 @@ function startHostMatch(draftPicks){
   }
   koNet.drawn=false; koNet.drawList=null; koRenderDrawPanel();
   koSecretCpu=koSecretCodeMatches();
+  statBegin((koSecretCpu||koSel.gameMode==="training")?null:"pvp"); // 戦績・プレイ時間（訓練所・自分のCPU観戦は記録しない。再戦ごとに新しいセッション）
   // ホスト参加者を更新
   var host=koNet.participants.filter(function(x){return x.id==="host";})[0];
   if(!host){
@@ -22553,7 +22571,7 @@ function koGuestRenderState(){
   return {mode:"guest",gameMode:s.gameMode||"knockout",size:s.size,myTeam:s.myTeam!=null?s.myTeam:koGuest.myTeam,
     myId:s.myId||koGuest.myId,phase:s.phase,phaseT:Math.max(0,(s.phaseT||0)-(now-s.t)),round:s.round,
     score:s.score,deaths:s.deaths||{},timer:s.timer,gas:(typeof s.gas==="number"?s.gas:koGasProgress(s.timer)),
-    banner:s.banner,over:s.over,winner:s.winner,reason:s.reason,now:now,brokenWalls:s.brokenWalls||{},brokenBushes:s.brokenBushes||{},
+    banner:s.banner,over:s.over,winner:s.winner,reason:s.reason,voidMatch:!!s.voidMatch,now:now,brokenWalls:s.brokenWalls||{},brokenBushes:s.brokenBushes||{},
     rubyTotals:s.rubyTotals||[0,0],rubyCountdownTeam:s.rubyCountdownTeam!=null?s.rubyCountdownTeam:null,
     rubyCountdownRemain:Math.max(0,(s.rubyCountdownRemain||0)-(now-s.t)),
     rubySpawnIn:Math.max(0,(s.rubySpawnIn||0)-(now-s.t)),rubySpawnInterval:s.rubySpawnInterval||0,
@@ -22606,6 +22624,7 @@ function koJoinRoom(){
   koNet.peer.on("error",function(err){ koPvpStatus(err.type==="peer-unavailable"?"そのコードのルームが見つかりませんでした。":"接続エラー（"+err.type+"）"); });
 }
 function koLeaveBattle(toSetup){
+  statSession=null; // 途中で退出した対戦は記録しない（終了済みなら記録済みセッションの破棄のみ）
   koLegendBoardOpen=false;
   var lb=$("ko-legend-board"); if(lb) lb.classList.add("hidden");
   if(koGuest.active) koSend({k:"ko-quit"});
