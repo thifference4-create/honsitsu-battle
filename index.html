@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>sk CPU：張り付き先を敵に最も近い味方へ変える判断に変更</strong>：ノックアウト系skのCPUが、ウルト《張り付きモード》の張り付き先を最寄りの味方ではなく敵に最も近い味方を優先して選ぶようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：ウルト突進を近づいてから使う判断に変更</strong>：ノックアウト系takahiroのCPUが、ウルト突進を敵が650以内に近づくまで温存し、近距離で確実に当てて大和魂モードに入るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：ステージ6で弱った敵をより積極的に追撃する判断に変更</strong>：takahashiのCPUは、ステージ6のウルト追撃を敵HP45%未満から60%未満へ広げ、弱った敵へテレポートで詰める判断を早めるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ktha CPU：少し遠くの敵にもハイチャーを切って支援を厚くする判断に変更</strong>：kthaのCPUは、ハイチャーの単独発動を敵が620以内から1000以内へ広げ、味方が弱っている時や味方の近くにいる時は少し遠くの敵にもハイチャーを切るようになりました。キャラの数値バランスは変わりません。</li>
@@ -16596,12 +16597,12 @@ function cpuDecideSpecials(u,c,target,s){
       if(hyperReady&&!p.hyper&&e&&d<1250) p.hyper=true; // 射程無限＋沈黙で支援射撃
       if(gadgetReady&&skFoesNear>=1&&(hp<0.72||skFoesNear>=2)) p.gadget=true;
     } else {
-      var skAlly2=null, skAlly2D=1e18;
+      var skAlly2=null, skAlly2D=1e18, skBestScore=1e18;
       allies.forEach(function(a){
         if(a===u) return;
-        // スキルのダッシュは壁貫通：壁の向こうの味方へも飛び付ける前提で選ぶ
         var ad3=dist(u.x,u.y,a.x,a.y);
-        if(ad3<skAlly2D){ skAlly2D=ad3; skAlly2=a; }
+        var skScore=(e?dist(a.x,a.y,e.x,e.y)+ad3*0.2:ad3);
+        if(skScore<skBestScore){ skBestScore=skScore; skAlly2D=ad3; skAlly2=a; }
       });
       if(ultReady&&skAlly2&&skAlly2D<1150){
         var allyInFight=e&&dist(skAlly2.x,skAlly2.y,e.x,e.y)<950;
