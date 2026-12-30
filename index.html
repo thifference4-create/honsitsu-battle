@@ -1515,6 +1515,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月30日（最新）</p>
       <ul class="update-list">
+        <li><strong>全キャラ総当たり1対1の結果をもとに、ガチバ式ピックのCPUの選び方を更新しました</strong>：全25キャラ総当たり（各ペア15試合、計4500試合）の相性表に差し替えました。HonsitsuとToruも対象に入りました。</li>
+        <li><strong>CPU戦のガチバ式ピックで、自分のピック順序が毎回ランダムになりました</strong>：ターン制・ノックアウト系とも、ドラフトの中で自分が何番目に選ぶかが毎回変わります。味方CPU・敵CPUは従来どおり各自で選びます。フレンドバトルは従来どおりです。</li>
         <li><strong>higashisu：通常攻撃の弾が飛距離に応じて大きくなり、射程の端で最大2倍になりました</strong>：ノックアウト系higashisuの通常攻撃の弾（連続3弾。ハイチャー中・ガジェット後の壁貫通弾も含む）は、飛んだ距離に応じて線形に大きくなり、実効射程の端（通常1000、ハイチャー中は射程1.5倍で実効1500）で元の2倍に到達します（倍率＝1＋飛距離÷実効射程、上限2倍）。見た目（水色の音符♪、通常52.5→105）だけでなく当たり判定も同じ倍率で大きくなります。ダメージ・弾速・射程は変わりません。ウルトの不協和音は対象外です。フレンドバトルのゲスト側でも同じ大きさで表示されます。</li>
         <li><strong>Toru：ロケットの射幅が3900（1.3倍）になり、ハイチャーウルトが5発になりました</strong>：ノックアウト系Toruのウルト《女子ひいき》のロケット射幅が3000から3900（1.3倍）になりました（当たり判定とエイム表示、ロケットの見た目も1.3倍）。ハイチャー中のウルトは中央＋左右15°の3発から、中央＋左右15°＋左右30°の5発同時発射になりました。通常ウルトは1発のままで、ロケット初速2805/秒・DFD0で6600ダメージ・予備動作1秒は変わりません。</li>
         <li><strong>Toru：通常攻撃の弾とロケットが飛距離に応じて加速するようになりました</strong>：ノックアウト系Toruの通常攻撃の弾とウルト《女子ひいき》のロケットは、飛んだ距離に応じて線形に速くなり、飛距離1300の時点で初速の1.4倍（通常弾1560→2184、ロケット2805→3927）に達して、それ以降はその速度で一定です。ガジェット時2340・ハイチャー時1872・併用時2400など初速が変わる場合はその初速が基準で、一般の弾速上限2400はこの加速には掛かりません（併用時は3360まで加速します）。CPUの先読みも新しい速度変化に合わせています。フレンドバトルのゲスト側でも同じ加速になります。</li>
@@ -4583,35 +4585,37 @@ function saveCpuMatchMode(){ lsSet(CPU_MODE_KEY, cpuMatchMode, "CPU対戦の設�
 var CPU_SIZE_KEY="tegaki-battle-cpu-size-v1";
 cpu.teamSize=(function(){ try{ var v=parseInt(localStorage.getItem(CPU_SIZE_KEY),10); return (v===1||v===3)?v:2; }catch(e){ return 2; } })();
 function clampTeamSize(v){ v=parseInt(v,10); return (v===1||v===3)?v:2; }
-// 2026-12-29測定の1対1総当たり相性表（通常マップ・全23キャラ・各ペア20試合・計5060試合）。
+// 2026-12-30測定の1対1総当たり相性表（通常マップ・全25キャラ・各ペア15試合・計4500試合）。
 // 行=自分、列=MATCHUP_KEYSの順、値=勝率%。対角は未使用のため50。
-var MATCHUP_KEYS=["koji", "mio", "takeshi", "koshii", "fujikun", "dragon1", "ryo-kun", "wk", "ayumu", "kochi", "cota", "sohara", "minagawa", "higashisu", "maru", "tana", "okzk", "koiku", "takahiro", "takahashi", "ktha", "haruki", "sk"];
+var MATCHUP_KEYS=["fujikun", "koji", "mio", "higashisu", "takeshi", "koshii", "dragon1", "minagawa", "ryo-kun", "wk", "sohara", "ayumu", "cota", "kochi", "maru", "koiku", "tana", "okzk", "honsitsu", "takahiro", "haruki", "takahashi", "ktha", "sk", "toru"];
 var MATCHUP_WIN={
-  "koji":[50,55,90,40,45,100,100,100,100,100,95,100,95,65,100,85,95,100,100,100,100,100,100],
-  "mio":[45,50,25,95,5,90,100,100,100,60,20,95,80,65,100,35,25,85,90,100,100,100,100],
-  "takeshi":[10,75,50,5,35,100,95,70,15,85,100,100,100,10,65,35,90,85,100,85,95,80,100],
-  "koshii":[60,5,95,50,85,45,95,90,5,75,75,55,50,90,60,60,95,80,75,50,75,100,100],
-  "fujikun":[55,95,65,15,50,95,100,90,35,55,85,100,100,55,0,45,65,25,95,45,60,95,100],
-  "dragon1":[0,10,0,55,5,50,65,90,85,65,15,50,30,5,100,100,70,80,100,95,100,100,100],
-  "ryo-kun":[0,0,5,5,0,35,50,95,100,65,45,40,35,0,100,100,30,85,100,100,100,100,100],
-  "wk":[0,0,30,10,10,10,5,50,70,45,80,20,100,60,95,45,90,100,85,95,85,100,80],
-  "ayumu":[0,0,85,95,65,15,0,30,50,20,90,40,0,95,75,100,100,50,25,95,80,15,95],
-  "kochi":[0,40,15,25,45,35,35,55,80,50,40,65,65,70,30,70,75,65,70,55,45,90,95],
-  "cota":[5,80,0,25,15,85,55,20,10,60,50,85,95,25,65,35,75,45,35,90,75,100,55],
-  "sohara":[0,5,0,45,0,50,60,80,60,35,15,50,40,10,100,65,5,90,90,85,95,100,85],
-  "minagawa":[5,20,0,50,0,70,65,0,100,35,5,60,50,0,90,80,5,95,70,65,90,100,100],
-  "higashisu":[35,35,90,10,45,95,100,40,5,30,75,90,100,50,0,35,30,20,60,35,35,25,85],
-  "maru":[0,0,35,40,100,0,0,5,25,70,35,0,10,100,50,50,85,95,80,100,15,95,100],
-  "tana":[15,65,65,40,55,0,0,55,0,30,65,35,20,65,50,50,75,60,45,45,35,60,100],
-  "okzk":[5,75,10,5,35,30,70,10,0,25,25,95,95,70,15,25,50,55,50,50,45,75,45],
-  "koiku":[0,15,15,20,75,20,15,0,50,35,55,10,5,80,5,40,45,50,70,50,40,75,55],
-  "takahiro":[0,10,0,25,5,0,0,15,75,30,65,10,30,40,20,55,50,30,50,65,85,80,15],
-  "takahashi":[0,0,15,50,55,5,0,5,5,45,10,15,35,65,0,55,50,50,35,50,45,85,60],
-  "ktha":[0,0,5,25,40,0,0,15,20,55,25,5,10,65,85,65,55,60,15,55,50,5,60],
-  "haruki":[0,0,20,0,5,0,0,0,85,10,0,0,0,75,5,40,25,25,20,15,95,50,85],
-  "sk":[0,0,0,0,0,0,0,20,5,5,45,15,0,15,0,0,55,45,85,40,40,15,50]
+  "fujikun":[50,80,87,27,100,53,87,100,100,100,100,47,100,100,67,73,87,100,100,100,100,73,100,100,100],
+  "koji":[20,50,47,7,80,67,100,100,100,100,100,100,100,93,100,87,73,100,100,100,100,100,100,100,100],
+  "mio":[13,53,50,47,47,93,93,93,100,100,87,100,0,73,100,80,33,33,87,93,100,100,100,100,100],
+  "higashisu":[73,93,53,50,100,27,100,100,100,93,100,20,87,53,40,53,100,67,60,93,67,67,80,100,93],
+  "takeshi":[0,20,53,0,50,7,100,100,100,80,100,33,93,87,47,87,27,87,67,93,100,100,100,87,87],
+  "koshii":[47,33,7,73,93,50,60,20,100,60,47,20,80,73,20,60,87,93,93,87,100,73,87,100,73],
+  "dragon1":[13,0,7,0,0,40,50,7,60,80,60,100,20,60,100,87,93,47,100,100,100,93,100,100,100],
+  "minagawa":[0,0,7,0,0,80,93,50,80,0,73,100,0,47,93,100,73,20,87,73,100,73,93,100,100],
+  "ryo-kun":[0,0,0,0,0,0,40,20,50,93,60,100,53,60,100,87,87,13,67,100,100,93,100,100,93],
+  "wk":[0,0,0,7,20,40,20,100,7,50,33,73,73,67,93,67,33,73,53,73,100,93,73,100,100],
+  "sohara":[0,0,13,0,0,53,40,27,40,67,50,100,20,60,87,87,67,7,67,87,100,87,100,100,80],
+  "ayumu":[53,0,0,80,67,80,0,0,0,27,0,50,93,27,100,53,100,93,87,40,7,80,87,100,100],
+  "cota":[0,0,100,13,7,20,80,100,47,27,80,7,50,73,53,33,40,60,60,27,100,100,100,53,73],
+  "kochi":[0,7,27,47,13,27,40,53,40,33,40,73,27,50,67,47,33,80,93,40,100,60,80,80,93],
+  "maru":[33,0,0,60,53,80,0,7,0,7,13,0,47,33,50,93,80,100,67,60,100,100,20,93,87],
+  "koiku":[27,13,20,47,13,40,13,0,13,33,13,47,67,53,7,50,60,53,60,87,40,60,60,80,93],
+  "tana":[13,27,67,0,73,13,7,27,13,67,33,0,60,67,20,40,50,87,27,73,47,40,20,100,67],
+  "okzk":[0,0,67,33,13,7,53,80,87,27,93,7,40,20,0,47,13,50,33,73,60,73,53,40,40],
+  "honsitsu":[0,0,13,40,33,7,0,13,33,47,33,13,40,7,33,40,73,67,50,60,20,67,33,93,100],
+  "takahiro":[0,0,7,7,7,13,0,27,0,27,13,60,73,60,40,13,27,27,40,50,67,73,80,20,80],
+  "haruki":[0,0,0,33,0,0,0,0,0,0,0,93,0,0,0,60,53,40,80,33,50,27,93,100,93],
+  "takahashi":[27,0,0,33,0,27,7,27,7,7,13,20,0,40,0,40,60,27,33,27,73,50,60,60,93],
+  "ktha":[0,0,0,20,0,13,0,7,0,27,0,13,0,20,80,40,80,47,67,20,7,40,50,60,87],
+  "sk":[0,0,0,0,13,0,0,0,0,0,0,0,47,20,7,20,0,60,7,80,0,40,40,50,80],
+  "toru":[0,0,0,7,13,27,0,0,7,0,20,0,27,7,13,7,33,60,0,20,7,7,13,20,50]
 };
-var MATCHUP_OVERALL={"koji":89.3, "mio":73.4, "takeshi":69.8, "koshii":69.1, "fujikun":67.0, "dragon1":60.0, "ryo-kun":56.4, "wk":55.2, "ayumu":53.2, "kochi":53.0, "cota":51.6, "sohara":50.7, "minagawa":50.2, "higashisu":48.9, "maru":47.3, "tana":44.5, "okzk":41.4, "koiku":35.2, "takahiro":32.0, "takahashi":31.1, "ktha":30.2, "haruki":23.0, "sk":17.5};
+var MATCHUP_OVERALL={"fujikun":86.7, "koji":86.4, "mio":76.1, "higashisu":75.8, "takeshi":68.9, "koshii":66.1, "dragon1":61.1, "minagawa":58.1, "ryo-kun":56.9, "wk":54.2, "sohara":53.6, "ayumu":53.1, "cota":52.2, "kochi":50.0, "maru":47.2, "koiku":41.7, "tana":41.1, "okzk":40.0, "honsitsu":36.1, "takahiro":31.7, "haruki":29.4, "takahashi":28.3, "ktha":26.1, "sk":17.2, "toru":11.9};
 function matchupKey(key){ return key==="ryo"?"ryo-kun":key==="fuji"?"fujikun":key; }
 function matchupOverall(key){ var v=MATCHUP_OVERALL[matchupKey(key)]; return v==null?50:v; }
 function matchupScore(key, opponentKeys){
@@ -4648,13 +4652,15 @@ function draftSequence(size, first, second){
   return seq;
 }
 function draftSeqText(size){ var seq=draftSequence(size,"先選","後選").join("→"); return "バン "+seq+" → ピック "+seq; }
-// ガチバの各手番を「チーム＋枠」に展開する。人間が選ぶのは自分の枠（slot 0）だけで、
-// 味方CPU・敵CPUの枠はそれぞれCPU自身がバン・ピックする。humanTeams＝人間がいるチーム
-function draftSlots(size, first, second, humanTeams){
-  var counts={}, humans=humanTeams||[];
+// ガチバの各手番を「チーム＋枠」に展開する。人間が選ぶのは自分の枠だけで、
+// 味方CPU・敵CPUの枠はそれぞれCPU自身がバン・ピックする。humanTeams＝人間がいるチーム。
+// humanSlots＝チームごとの人間の枠（省略時は slot 0。CPU戦では自分の枠をランダムに渡す）
+function draftSlots(size, first, second, humanTeams, humanSlots){
+  var counts={}, humans=humanTeams||[], hSlots=humanSlots||{};
   return draftSequence(size, first, second).map(function(team){
     var slot=counts[team]||0; counts[team]=slot+1;
-    return {team:team, slot:slot, cpu:!(slot===0 && humans.indexOf(team)>=0)};
+    var humanSlot=(team in hSlots)?hSlots[team]:0;
+    return {team:team, slot:slot, cpu:!(slot===humanSlot && humans.indexOf(team)>=0)};
   });
 }
 function draftKind(d){ return d && d.idx < (d.banCount||0) ? "ban" : "pick"; }
@@ -4679,7 +4685,7 @@ function renderCpuPickMode(){
   var sel=$("cpu-pick-mode"); if(sel) sel.value=cpu.pickMode;
   var note=$("cpu-pick-mode-note");
   if(note) note.textContent = cpu.pickMode==="draft"
-    ? "ガチバ形式：先選・後選はランダムで決まります。順番は "+draftSeqText(cpu.teamSize)+"。あなたが選ぶのは自分が使うキャラ1人（と自分のバン1人）だけで、味方CPU・敵CPUはそれぞれ自分でバン・ピックします。バン・ピックともロックされ、CPUの選択も見えます。CPUは1対1相性表に基づいて判断します。"
+    ? "ガチバ形式：先選・後選と、ドラフトの中で自分が何番目に選ぶか（自分の枠）は毎回ランダムで決まります。順番は "+draftSeqText(cpu.teamSize)+"。あなたが選ぶのは自分が使うキャラ1人（と自分のバン1人）だけで、味方CPU・敵CPUはそれぞれ自分でバン・ピックします。バン・ピックともロックされ、CPUの選択も見えます。CPUは1対1相性表に基づいて判断します。"
     : "同時選択：好きなキャラを"+cpu.teamSize+"人選んでください（CPUのキャラはランダムです）。";
   if(cpu.pickMode==="draft" && !cpu.practice && !cpu.tower){
     var dtitle=$("cpu-select-title");
@@ -4697,12 +4703,12 @@ function renderCpuDraftInfo(){
   if(cpu.pickMode!=="draft"){ info.classList.add("hidden"); info.innerHTML=""; return; }
   info.classList.remove("hidden");
   if(!d){
-    info.innerHTML='<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">「ピック開始」を押すと先選・後選がランダムで決まります。まず全員が1人ずつバンし、その後ピックします。あなたが選ぶのは自分が使うキャラ1人（と自分のバン1人）だけで、味方CPU・敵CPUはそれぞれ自分で選びます。順番は '+draftSeqText(cpu.teamSize)+' です。</p>';
+    info.innerHTML='<span class="dturn">ガチバ形式ピック</span><p class="small" style="margin:4px 0 0">「ピック開始」を押すと先選・後選と自分の選ぶ順番がランダムで決まります。まず全員が1人ずつバンし、その後ピックします。あなたが選ぶのは自分が使うキャラ1人（と自分のバン1人）だけで、味方CPU・敵CPUはそれぞれ自分で選びます。順番は '+draftSeqText(cpu.teamSize)+' です。</p>';
     return;
   }
   var firstLabel = d.seq[0].team==="P" ? "あなたのチームが先選 ／ 敵チームが後選" : "敵チームが先選 ／ あなたのチームが後選";
   var stepsHtml=d.seq.map(function(o,i){
-    var who = !o.cpu ? "あなた" : (o.team==="P" ? "味方CPU"+o.slot : "敵CPU"+(o.slot+1));
+    var who = !o.cpu ? "あなた" : (o.team==="P" ? "味方CPU"+(o.slot+1) : "敵CPU"+(o.slot+1));
     var label=(i+1)+". "+who+"・"+(i<(d.banCount||0)?"バン":"ピック");
     if(d.history[i]) label+="："+d.history[i].key;
     var cls = d.history[i] ? "done" : (i===d.idx && !d.done ? "now" : "");
@@ -4714,11 +4720,21 @@ function renderCpuDraftInfo(){
 }
 function startCpuDraft(){
   var firstIsPlayer = Math.random()<0.5;
-  var slots=draftSlots(cpu.teamSize, firstIsPlayer?"P":"C", firstIsPlayer?"C":"P", ["P"]);
-  cpu.draft={ seq:slots.concat(slots), banCount:slots.length, bans:[], idx:0, picksC:[], myKey:null, history:[], done:false, timer:null };
+  // CPU戦では自分の枠（ドラフトの中で何番目に選ぶか）も毎回ランダム
+  var mySlot = Math.floor(Math.random()*cpu.teamSize);
+  var slots=draftSlots(cpu.teamSize, firstIsPlayer?"P":"C", firstIsPlayer?"C":"P", ["P"], {P:mySlot});
+  cpu.draft={ seq:slots.concat(slots), banCount:slots.length, bans:[], idx:0, picksC:[], myKey:null, mySlot:mySlot, history:[], done:false, timer:null };
   cpu.picked=[];
   renderCpuSelect();
   advanceCpuDraft();
+}
+// ピック完了時に両チームの編成を枠（slot）順に並べ直す（自分の枠＝mySlotに自分のキャラが入る）
+function finishCpuDraft(d){
+  d.done=true;
+  var p=[], c=[];
+  d.history.forEach(function(h){ if(h.kind==="pick") (h.owner==="P"?p:c)[h.slot]=h.key; });
+  if(p.length===cpu.teamSize) cpu.picked=p;
+  if(c.length===cpu.teamSize) d.picksC=c;
 }
 function advanceCpuDraft(){
   var d=cpu.draft; if(!d||d.done) return;
@@ -4735,7 +4751,7 @@ function advanceCpuDraft(){
       if(kind==="ban") d.bans.push(k);
       else if(cur.team==="P") cpu.picked.push(k); else d.picksC.push(k);
       d.history.push({owner:cur.team,slot:cur.slot,cpu:true,key:k,kind:kind}); d.idx++;
-      if(d.idx>=d.seq.length) d.done=true;
+      if(d.idx>=d.seq.length) finishCpuDraft(d);
       renderCpuSelect();
       advanceCpuDraft();
     }, 750);
@@ -4749,7 +4765,7 @@ function cpuDraftPick(key){
   var kind=draftKind(d);
   if(kind==="ban") d.bans.push(key); else { cpu.picked.push(key); d.myKey=key; }
   d.history.push({owner:"P",slot:cur.slot,cpu:false,key:key,kind:kind}); d.idx++;
-  if(d.idx>=d.seq.length) d.done=true;
+  if(d.idx>=d.seq.length) finishCpuDraft(d);
   renderCpuSelect();
   advanceCpuDraft();
 }
@@ -21717,8 +21733,15 @@ function koBuildUnits(participants,draftPicks){
     return {units:[{team:0,slot:0,key:pt0.char||koSel.char,control:pt0.secretCpu?"cpu":(pt0.control||"human-local"),name:pt0.name||"あなた",participantId:pt0.id||"host"}],myId:1,myTeam:0,size:1};
   }
   // participants: [{id,name,char,team,secretCpu,control}]。不足分はCPU。戻り値に自分のid/teamを含む
-  var size=koModeSize(), units=[], used={};
-  participants.forEach(function(pt){ used[pt.team]=(used[pt.team]||0)+1; pt.slot=used[pt.team]-1; });
+  var size=koModeSize(), units=[], usedSlots={};
+  participants.forEach(function(pt){
+    var taken=usedSlots[pt.team]||(usedSlots[pt.team]={});
+    // ドラフト時は参加者の枠をそのまま使う（CPU戦では自分の枠がランダムな位置になる）
+    if(!(draftPicks && typeof pt.slot==="number" && pt.slot>=0 && !taken[pt.slot])){
+      var s2=0; while(taken[s2]) s2++; pt.slot=s2;
+    }
+    taken[pt.slot]=true;
+  });
   var teams=koSel.gameMode==="royale"?[0,1,2,3,4,5,6,7]:[0,1];
   var myId=1,myTeam=participants.length?participants[0].team:0;
   teams.forEach(function(team){
@@ -21744,11 +21767,12 @@ function koBuildUnits(participants,draftPicks){
   return {units:units,myId:myId,myTeam:myTeam,size:size};
 }
 var koDraft=null;
-function koDraftSeq(){
+function koDraftSeq(firstTeam){
   var picks=[],size=koModeSize();
   if(koSel.gameMode==="royale"){ for(var t=0;t<8;t++) picks.push({team:t,slot:0,kind:"pick"}); }
   else {
-    var counts={0:0,1:0},order=[0,1,1,0,0,1,1,0,0,1];
+    var counts={0:0,1:0},first=firstTeam===1?1:0,second=1-first;
+    var order=[first,second,second,first,first,second,second,first,first,second];
     for(var i=0;i<size*2;i++){ var team=order[i%order.length]; picks.push({team:team,slot:counts[team]++,kind:"pick"}); }
   }
   var bans=picks.map(function(sq){ return {team:sq.team,slot:sq.slot,kind:"ban"}; });
@@ -21765,7 +21789,7 @@ function koDraftInfo(){
     var k=isBan ? (koDraft.bans||[])[banIndex++] : koDraft.picks[sq.team+"-"+sq.slot];
     var whoId=koDraftWho(sq), who;
     if(koDraftIsMine(whoId)) who="あなた";
-    else if(whoId==="cpu") who=koSel.gameMode==="royale"?("CPU（参加者"+(sq.team+1)+"）"):(sq.team===myTeam?"味方CPU":"敵CPU");
+    else if(whoId==="cpu") who=koSel.gameMode==="royale"?("CPU（参加者"+(sq.team+1)+"）"):((sq.team===myTeam?"味方CPU":"敵CPU")+(sq.slot+1));
     else {
       var pt=null;
       (koNet.participants||[]).forEach(function(x){ if(x.id===whoId) pt=x; });
@@ -21773,7 +21797,9 @@ function koDraftInfo(){
     }
     return (i===koDraft.idx?"▶ ":"") + who+"・"+(isBan?"バン":"ピック")+"："+(k?koName(k):"未選択");
   });
-  el.innerHTML="ガチバ式ピック（まず全員が1人ずつバン、その後交互にピック・重複なし。自分が使うキャラ以外は味方・敵ともCPUが自分で選びます。CPUは1対1相性表に基づいて判断）<br>"+lines.map(koEsc).join("<br>")
+  el.innerHTML="ガチバ式ピック（まず全員が1人ずつバン、その後交互にピック・重複なし。自分が使うキャラ以外は味方・敵ともCPUが自分で選びます。CPUは1対1相性表に基づいて判断）"
+    +(koDraft.cpuBattle?("<br>あなたのチームが"+(koDraft.seq[0].team===0?"先選":"後選")+"／自分の順番は味方チームの"+(koDraft.mySlot+1)+"番目です"):"")
+    +"<br>"+lines.map(koEsc).join("<br>")
     +(cur?"<br><strong>"+(koDraftIsMine(koDraftWho(cur))?"あなたの番です。"+(cur.kind==="ban"?"バンするキャラ":"自分が使うキャラ")+"を選んでください":koDraftWho(cur)==="cpu"?"CPUが"+(cur.kind==="ban"?"バン":"ピック")+"中…":"相手の選択を待っています…")+"</strong>":"");
 }
 function koDraftWho(sq){
@@ -21783,8 +21809,9 @@ function koDraftWho(sq){
     // 参加者がいない枠（味方CPU・敵CPU）と切断中の参加者の枠はCPUが自分で選ぶ
     return (pt&&pt.connected!==false)?pt.id:"cpu";
   }
-  // CPU戦：人間が選ぶのは自分の枠（味方チームの1人目）だけ。味方CPU・敵CPUは各自で選ぶ
-  return (koSel.gameMode==="royale" ? sq.team===0 : (sq.team===0&&sq.slot===0)) ? "player" : "cpu";
+  // CPU戦：人間が選ぶのは自分の枠だけ（枠の位置は毎回ランダム）。味方CPU・敵CPUは各自で選ぶ
+  var mySlot=koDraft?koDraft.mySlot||0:0;
+  return (koSel.gameMode==="royale" ? sq.team===0 : (sq.team===0&&sq.slot===mySlot)) ? "player" : "cpu";
 }
 function koDraftIsMine(who){
   if(who==="player") return true;
@@ -21798,7 +21825,12 @@ function koDraftMyTeam(){
   return pt?pt.team:0;
 }
 function koStartDraft(onDone){
-  koDraft={seq:koDraftSeq(),idx:0,picks:{},bans:[],onDone:onDone||null};
+  // フレンドバトル（参加者がいる／接続中）とバトルロワイヤルは従来どおり。
+  // CPU戦だけ、自分の枠（何番目に選ぶか）と先選チームを毎回ランダムにする
+  var cpuBattle = koSel.gameMode!=="royale" && !koNet.isHost && !koGuest.active && !koNet.connected
+    && !(koNet.participants&&koNet.participants.length);
+  koDraft={seq:koDraftSeq(cpuBattle&&Math.random()<0.5?1:0),idx:0,picks:{},bans:[],onDone:onDone||null,
+    cpuBattle:cpuBattle,mySlot:cpuBattle?Math.floor(Math.random()*koModeSize()):0};
   // 参加者の配置（スロット）を先に確定
   if(koNet.participants&&koNet.participants.length){
     var used={};
@@ -21839,7 +21871,7 @@ function koDraftPick(key,fromCpu){
     koDraft.picks[cur.team+"-"+cur.slot]=key;
     // 参加者本人のピックはその人のキャラに反映
     (koNet.participants||[]).forEach(function(pt){ if(pt.team===cur.team&&pt.slot===cur.slot) pt.char=key; });
-    if(!koNet.connected&&(koSel.gameMode==="royale"?cur.team===0:(cur.team===0&&cur.slot===0))) koSel.char=key;
+    if(!koNet.connected&&(koSel.gameMode==="royale"?cur.team===0:(cur.team===0&&cur.slot===(koDraft.mySlot||0)))) koSel.char=key;
   }
   koDraft.idx++;
   koDraftInfo(); koRenderCharCards(); koRenderPvpInfo();
@@ -21850,6 +21882,7 @@ function koDraftPick(key,fromCpu){
 }
 function koDraftFinish(){
   var picks=koDraft?koDraft.picks:{}, cb=koDraft?koDraft.onDone:null;
+  if(koDraft&&koDraft.cpuBattle) picks.__mySlot=koDraft.mySlot||0;
   koDraft=null;
   var el=$("ko-draft-info"); if(el) el.textContent="ピック完了！試合を開始します。";
   if(cb) cb(picks);
@@ -21889,7 +21922,7 @@ function startCpuMatch(draftPicks){
   koCleanupNet();
   koSecretCpu=koSecretCodeMatches();
   statBegin((koSel.gameMode==="training"||koSecretCpu)?null:"cpu"); // 戦績・プレイ時間（訓練所・自分のCPU観戦は記録しない。再戦ごとに新しいセッション）
-  var participants=[{id:"host",name:typeof myName==="function"?myName("あなた"):"あなた",char:koSel.char,team:0,secretCpu:koSecretCpu,control:"human-local"}];
+  var participants=[{id:"host",name:typeof myName==="function"?myName("あなた"):"あなた",char:koSel.char,team:0,slot:(draftPicks&&draftPicks.__mySlot)||0,secretCpu:koSecretCpu,control:"human-local"}];
   var built=koBuildUnits(participants,draftPicks);
   createMatch({size:built.size,mode:"cpu",gameMode:koSel.gameMode,myTeam:built.myTeam,myId:built.myId,units:built.units,countTime:5,participants:participants});
   koEnterBattle();
