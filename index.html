@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>WK CPU：移動中の敵をより先読みして狙うようになりました</strong>：ノックアウト系WKのCPUが、通常攻撃の狙いを敵の移動先へより大きく先読みするようになりました（lead 0.7→0.9）。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：透明中により至近まで詰めてから撃つようになりました</strong>：ノックアウト系WKのCPUが、透明状態の間は敵との理想距離を260から190に詰め、より近くまで接近してから9弾を浴びせるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Honsitsu CPU：飛び込みウルトで敵のより近くに着地するようになりました</strong>：ノックアウト系HonsitsuのCPUが、飛び込みウルトの着地位置を敵の手前240から手前120に詰め、半径600の鈍足と味方同行でより強く押し込むようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sohara CPU：ガジェットの突進で早めに離脱するようになりました（数値バランスは変わりません）</strong>：ノックアウト系soharaのCPUが、敵が520以内にいて自分のHPが60%未満になった段階で、ガジェットの突進を使って早めに離脱するようになりました。キャラの数値・ステータスは変わりません。</li>
@@ -13669,7 +13670,7 @@ var KO_CPU_PROFILE={
   sohara:      {desired:165,retreat:0.40,bush:30,ally:0,strafe:110,aimErr:0.004,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、横移動で弾をかわしながら正確に当てて正面から制圧し続ける。草むらには寄りすぎず、HPが減ったら早めに引いて回復し、倒されずに制圧を続ける
   tana:    {desired:940,retreat:0.42,bush:210,ally:260,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：味方との理想距離を少し広げて味方位置に引っ張られすぎず、遠距離・草むらから撃ち続けながら連携する（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:150,ally:300,strafe:160,aimErr:0.010,lead:0.9,cover:80}, // 味方の近くで横移動しながら草むらも活かして感電ポイントと電磁場を当て続ける（コントローラー：中距離）
-  wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:320,aimErr:0.014,lead:0.7,cover:170}, // アサシン：草むらと透明で近づき、横移動と壁の陰を活かして弾をかわしながら9弾を浴びせる
+  wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:320,aimErr:0.014,lead:0.9,cover:170}, // アサシン：草むらと透明で近づき、横移動と壁の陰を活かして弾をかわしながら9弾を浴びせる
   takeshi: {desired:840,retreat:0.32,bush:70,ally:800,strafe:120,aimErr:0.004,lead:0.5,cover:140}, // 実効射程840の端から残りHP割合ダメージを当て続け、味方の近くで連携し、ウルトで連れてきた敵への集中攻撃を活かす（アタッカー）
   mio:     {desired:180,retreat:0.46,bush:110,ally:0,strafe:160,aimErr:0.010,lead:0,cover:110}, // 横移動で敵の弾をかわしながら扇形半径225の至近距離で薙ぐ
   fujikun: {desired:980,retreat:0.46,bush:90,ally:700,strafe:180,aimErr:0.008,lead:0.9,cover:80}, // アタッカー：味方と連携し、HPが減ったら早めに引いて回復しながら中距離から斉射する（射程1100）
