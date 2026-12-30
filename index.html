@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>ktha CPU：少し遠くの敵にもハイチャーを切って支援を厚くする判断に変更</strong>：kthaのCPUは、ハイチャーの単独発動を敵が620以内から1000以内へ広げ、味方が弱っている時や味方の近くにいる時は少し遠くの敵にもハイチャーを切るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sk CPU：張り付く前でも遠くの敵へハイチャーを切るようになりました</strong>：ノックアウト系skのCPUが、味方に張り付いていない時は、敵が1700以内にいればハイチャー（射程無限のホーミング＋沈黙）を早めに使って支援射撃するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：移動中の敵をより先読みして狙うようになりました</strong>：ノックアウト系WKのCPUが、通常攻撃の狙いを敵の移動先へより大きく先読みするようになりました（lead 0.7→0.9）。キャラの数値バランスは変わりません。</li>
         <li><strong>WK CPU：透明中により至近まで詰めてから撃つようになりました</strong>：ノックアウト系WKのCPUが、透明状態の間は敵との理想距離を260から190に詰め、より近くまで接近してから9弾を浴びせるようになりました。キャラの数値バランスは変わりません。</li>
@@ -16503,7 +16504,7 @@ function cpuDecideSpecials(u,c,target,s){
       else if(u.mode==="focus"&&(missingTotal>550||allyLow)) p.ult=true;             // カラオケへ：全体800回復＋支援射撃で回復
       else if(u.mode==="karaoke"&&!allyLow&&missingTotal<1300&&e&&d<1350&&allyNear) p.ult=true; // 集中へ：味方の欠けが1300未満なら早めに切り替えて加速・火力支援
     }
-    if(hyperReady&&!p.hyper&&e&&d<620&&(allyLow||allyNear)) p.hyper=true;
+    if(hyperReady&&!p.hyper&&e&&d<1000&&(allyLow||allyNear)) p.hyper=true;
     if(gadgetReady&&(koSilenced(u)||(e&&d<800&&u.ammo>=1)||(hp<0.90&&e&&d<1100))) p.gadget=true; // ガジェット：シールド30＋3秒ATK+50%・SPD+20%。敵が800以内で弾がある時や、HP90%未満で敵が1100以内なら早めに使う
   } else if(u.key==="cota"){
     cpuCotaSpecials(u,c,{p:p,hp:hp,hyperReady:hyperReady,hyperActive:hyperActive,
