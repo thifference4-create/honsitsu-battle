@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月1日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahiro CPU：大和魂中は少し離れて薙ぐ判断に変更</strong>：takahiroのCPUが、《大和魂モード》中の理想の間合いを200から260に広げ、半円攻撃（半径172.5）の外側寄りで薙いで貼り付きすぎて被弾しないようになりました。ハイチャー大和魂中の間合い320は変わりません。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：草むらへの寄りを抑え、狙いを少し散らして当て続ける判断に変更</strong>：takahashiのCPUは、草むらへの寄り（bush）を240から150に弱め、通常攻撃の狙いの散らし（aimErr）を0.012から0.018に広げました。数値バランスは変更していません。</li>
         <li><strong>sk CPU：遮蔽を活かしながらホーミング弾をさらに散らして当て続ける判断に変更</strong>：skのCPUは、遮蔽への寄り（cover）を90から180に強め、通常攻撃の狙いの散らし（aimErr）を0.018から0.024に広げ、遮蔽を活かしながらホーミング弾を散らして敵に当て続け、張り付きの機会をうかがいやすくするようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：早めに引いて横移動で弾を避けながらステージを上げる判断に変更</strong>：takahashiのCPUは、HPが減ったときに引く判断を早め（retreat 0.30→0.48）、横移動（strafe 210→250）を大きくして弾を避けながらステージを上げるようになりました。キャラの数値バランスは変わりません。</li>
@@ -16226,7 +16227,7 @@ function cpuDesiredDist(u,s,target,c){
   }
   var p=cpuProfile(u), want=p.desired, hyper=KO.t<u.hyperUntil;
   if(u.key==="takahiro"){
-    if(KO.t<u.yamatoUntil) want=hyper?320:200;                     // 大和魂：半円172.5の端近くで薙ぎ、貼り付きすぎて被弾しない間合い
+    if(KO.t<u.yamatoUntil) want=hyper?320:260;                     // 大和魂：半円172.5の外側寄りで薙ぎ、貼り付きすぎて被弾しない間合い
     else if(u.ult>=KO_CFG.ultMax) want=650;                        // ウルト突進の間合いまで詰める
   }
   if(u.key==="dragon1") want=hyper?430:100;                       // 半円270（ハイチャ810）の至近距離に貼り付いて薙ぐ
