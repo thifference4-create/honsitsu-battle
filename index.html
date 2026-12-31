@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>fujikun CPU：ウルトを早めに使い、ガジェットは温存する判断に変更</strong>：fujikunのCPUは、ウルトの斉射を敵が560以上離れている時から狙い（アサシンが380以内にいる時は温存）、ガジェットは敵が260以内に近づいた時か泡が3つ以上消えた時まで温存するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：ウルトをより積極的に使う判断に変更</strong>：dragon1のCPUは、ウルトの突進を敵が1000以内にいる時から狙い、敵HPが5000未満の時や敵が520以内まで近づいた時は積極的に使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：鈍足ガジェットをHP28%未満まで温存する判断に変更</strong>：dragon1のCPUは、半径500の敵を鈍足にするガジェットを、自分のHPが28%未満になるまで温存するようになりました。失ったHPが多いほど鈍足が強くなるため、より強い鈍足で敵を逃がさないようにします。キャラの数値バランスは変わりません。</li>
         <li><strong>fujikun CPU：少し詰めて斉射する判断に変更</strong>：fujikunのCPUは、基本の間合い（desired）を980から860に詰め、泡と一緒に斉射しながら押し込むようになりました。キャラの数値バランスは変わりません。</li>
@@ -16985,10 +16986,10 @@ function cpuDecideSpecials(u,c,target,s){
       var fAnnoying=/サポート|コントローラ|スナイパー/.test(fRole);
       var fCluster=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&!x.isStructure&&dist(x.x,x.y,e.x,e.y)<=460; });
       var fAssassinNear=enemiesOf(u).some(function(x){
-        return koVisibleTo(x,u.team)&&((KO_CHARS[x.key]||{}).role||"").indexOf("アサシン")>=0&&dist(u.x,u.y,x.x,x.y)<=520;
+        return koVisibleTo(x,u.team)&&((KO_CHARS[x.key]||{}).role||"").indexOf("アサシン")>=0&&dist(u.x,u.y,x.x,x.y)<=380;
       });
       var fHyperUlt=hyperReady||hyperActive; // ハイチャー併用・ハイチャー中のウルトは温存しない
-      if(fHyperUlt||(!fAssassinNear&&(d>=760||(fAnnoying&&d>=420)||(fCluster.length>=2&&d>=340)||lgKill))){
+      if(fHyperUlt||(!fAssassinNear&&(d>=560||(fAnnoying&&d>=300)||(fCluster.length>=2&&d>=260)||lgKill))){
         if(hyperReady) p.hyper=true; // ハイチャーウルトは壁貫通・射幅2500
         p.ult=true;
         if(fCluster.length>=2&&!fHyperUlt){ // 固まった敵の中心へ向けて平行に11回斉射
@@ -16999,7 +17000,7 @@ function cpuDecideSpecials(u,c,target,s){
       }
     }
     if(hyperReady&&!p.hyper&&e&&d<1000&&u.ammo>=1) p.hyper=true; // ハイチャー：弾速1440・泡6つで斉射（2連射・射幅拡大なし）
-    if(gadgetReady&&e&&(d<340||(fDeadBubbles>=2&&d<700))){
+    if(gadgetReady&&e&&(d<260||(fDeadBubbles>=3&&d<560))){
       p.gadget=true; p.aim=Math.atan2(e.y-u.y,e.x-u.x); // 敵を向いて後ろへ跳ぶ（吹き飛ばし＋泡復活＋リロード+2）
     }
   }
