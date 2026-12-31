@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>higashisu CPU：ウルトを温存して本当に危ない時だけ自衛で使う判断に変更（HP65%未満・距離560以内→HP50%未満・距離460以内）</strong>：higashisuのCPUは、不協和音のウルトを早めに自衛で切らず、HPが50%未満で敵が460以内まで近づいた時まで温存するようになりました。敵が260以内まで詰めてきた時の発動と、ハイチャー併用のウルトは従来どおりです。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku CPU：横移動を増やして弾をかわしながら撃ち合う判断に変更（strafe 160→240）</strong>：koikuのCPUは、横移動（strafe）を160から240に増やし、敵の弾をかわしながら開けた位置で撃ち合い、味方の近くで連携するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>maru CPU：横移動を増やして弾をかわしながら感電ポイントと電磁場を当て続ける判断に変更（strafe 160→240）</strong>：maruのCPUは、横移動（strafe）を160から240に増やし、敵の弾をかわしながら中距離で感電ポイントと電磁場を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takeshi CPU：横移動を増やして弾をかわしながら撃ち続ける判断に変更（strafe 120→200）</strong>：takeshiのCPUは、横移動（strafe）を120から200に増やし、敵の弾をかわしながら実効射程の端から残りHP割合ダメージを当て続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -16574,7 +16575,7 @@ function cpuDecideSpecials(u,c,target,s){
     var nearCount=enemiesOf(u).filter(function(x){ return koVisibleTo(x,u.team)&&dist(u.x,u.y,x.x,x.y)<=260; }).length;
     if(ultReady){
       if(hyperReady&&e&&d<980){ p.hyper=true; p.ult=true; }        // ハイチャ不協和音＋追跡弾
-      else if(nearCount>=1||(hp<0.65&&e&&d<560)||cpuWallBreakPlan(u,260)) p.ult=true; // 近づかれたら不協和音で吹き飛ばす／相手koshii＋maru時は近くの壁を壊す（半径200）
+      else if(nearCount>=1||(hp<0.50&&e&&d<460)||cpuWallBreakPlan(u,260)) p.ult=true; // 近づかれたら不協和音で吹き飛ばす／相手koshii＋maru時は近くの壁を壊す（半径200）
     }
     if(hyperReady&&!p.hyper&&e&&d<1200) p.hyper=true;       // 敵が1200以内なら距離を待たずハイチャー（射程1.5倍＋追跡）
     if(gadgetReady&&e&&d<1150&&u.ammo>=1) p.gadget=true; // ATK2倍・壁貫通追跡のガジェットは温存せず、敵が1150以内で弾がある時は常時使う
