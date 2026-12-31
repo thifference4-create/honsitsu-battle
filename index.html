@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月1日（最新）</p>
       <ul class="update-list">
+        <li><strong>Hanipon CPU：少し詰めて撃ち合い、ハイチャーを早めに切る判断に変更</strong>：HaniponのCPUは、理想の間合いを通常760から640、ハイチャー中700から600に詰め、単独ハイチャーの発動距離を敵900以内から1100以内に広げました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：大和魂中は少し離れて薙ぐ判断に変更</strong>：takahiroのCPUが、《大和魂モード》中の理想の間合いを200から260に広げ、半円攻撃（半径172.5）の外側寄りで薙いで貼り付きすぎて被弾しないようになりました。ハイチャー大和魂中の間合い320は変わりません。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：草むらへの寄りを抑え、狙いを少し散らして当て続ける判断に変更</strong>：takahashiのCPUは、草むらへの寄り（bush）を240から150に弱め、通常攻撃の狙いの散らし（aimErr）を0.012から0.018に広げました。数値バランスは変更していません。</li>
         <li><strong>sk CPU：遮蔽を活かしながらホーミング弾をさらに散らして当て続ける判断に変更</strong>：skのCPUは、遮蔽への寄り（cover）を90から180に強め、通常攻撃の狙いの散らし（aimErr）を0.018から0.024に広げ、遮蔽を活かしながらホーミング弾を散らして敵に当て続け、張り付きの機会をうかがいやすくするようになりました。キャラの数値バランスは変わりません。</li>
@@ -16252,7 +16253,7 @@ function cpuDesiredDist(u,s,target,c){
   if(u.key==="koji") want=(u.kojiForm===2)?760:420; // Koji：第一形態はより前に出て圧をかけ続け、第二形態は速度を活かして距離を取る（実効射程920の内側）
   if(u.key==="honsitsu") want=u.honsitsuNext?980:(hyper?560:600); // Honsitsu：ガジェット待機中は射程×1.5（実効1140）の端から沈黙弾、ハイチャー中は5連射で詰める
   if(u.key==="toru") want=(u.toruUltAt&&KO.t<u.toruUltAt)?1408:(hyper?1221:1265); // Toru：射程1870（実効1496）に合わせて間合いを比例拡大（1280→1408・1110→1221・1150→1265）。予備動作中は少し下がってロケットを撃ち切り、ハイチャー中はDFD-40%を当てる間合い
-  if(u.key==="hanipon") want=hyper?700:760; // Hanipon：前に出過ぎず味方の後ろから回復・シールドを配って少しずつゲージを貯める（実効射程800の内側）
+  if(u.key==="hanipon") want=hyper?600:640; // Hanipon：前に出過ぎず味方の後ろから回復・シールドを配って少しずつゲージを貯める（実効射程800の内側）
   if(target){
     var eReach=koReach(koStats(target.u)), myReach=koReach(s);
     // 自分のほうが長射程なら、相手の射程の外から撃つ
@@ -17121,7 +17122,7 @@ function cpuDecideSpecials(u,c,target,s){
         p.aimDist=clamp(dist(u.x,u.y,hnPp.x,hnPp.y),0,2000);
       }
     }
-    if(hyperReady&&!p.hyper&&e&&d<900&&u.ammo>=1) p.hyper=true; // 追跡弾で撃ち合う（回転中でも可）
+    if(hyperReady&&!p.hyper&&e&&d<1100&&u.ammo>=1) p.hyper=true; // 追跡弾で撃ち合う（回転中でも可）
     if(gadgetReady&&e&&d<880) p.gadget=true; // 冷蔵庫：半径700以内の敵のリロードを止める
   }
   // 死に際にハイチャーを抱えたまま倒れない
