@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月1日（最新）</p>
       <ul class="update-list">
+        <li><strong>takahashi CPU：味方から少し離れて撃ち合う判断に変更</strong>：takahashiのCPUは、味方との理想距離を450から650に広げ、味方に寄りすぎて集中砲火を受けず、少し離れた位置からステージを上げながら撃ち合うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>フィールドを囲む境界壁の仕様を実装しました</strong>：ノックアウト系の全モードで、フィールド外周の境界壁は破壊不可能になりました。壁貫通の攻撃（koiku・SK・Toruのロケット、Ryo-kunの台風、cotaの蝶など）は境界壁も貫通し、koshiiの反射弾は境界壁でも反射します（反射時の射程+250・与ダメージ+10%・弾速×130%も通常の壁と同じです）。壁破壊効果（Takeshiのガジェット弾、半径破壊、Tanaの津波、ノックボールの延長全破壊など）でも境界壁は壊れず、通常の弾は境界壁で止まり、cotaの円盤は境界壁で戻ります。キャラの移動・突進・吹き飛ばしがフィールド外へ出られない点と、ノックボールのボールがマップ端で反射する点は変わりません。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：ウルト突進を少し遠くの敵にも使う判断に変更</strong>：takahiroのCPUは、ウルトの突進を敵が650以内まで近づくまで温存せず、敵が1000以内にいる時から狙って大和魂モードに入るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ktha CPU：横移動を大きくして弾をかわしながら積極的に撃ち合う判断に変更</strong>：kthaのCPUは、横移動（strafe）を150から260に大きくし、敵の弾をかわしながら支援射撃を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -13919,7 +13920,7 @@ var KO_CPU_PROFILE={
   haruki:  {desired:650,retreat:0.20,bush:90,ally:1100,strafe:100,aimErr:0.011,lead:0.95,cover:130}, // 横移動を抑えて安定して回復・シールド付与射撃と味方連携を活かす
   koiku:   {desired:800,retreat:0.24,bush:20,ally:450,strafe:240,aimErr:0.010,lead:0.85,cover:80}, // 横移動を大きくして弾をかわしながら開けた位置で撃ち合い、味方の近くで連携する（射程1150・実効920）
   dragon1: {desired:150,retreat:0.08,bush:120,ally:1200,strafe:320,aimErr:0.010,lead:0,cover:30}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる。味方とは離れて別の敵へ圧をかけ、HPが減っても引かずに貼り付いて薙ぎ続ける
-  takahashi:{desired:580,retreat:0.30,bush:240,ally:450,strafe:210,aimErr:0.012,lead:0.9,cover:170}, // 味方の近くで連携し、草むらと壁の陰を活かしながら狙いを正確にしてステージを上げる
+  takahashi:{desired:580,retreat:0.30,bush:240,ally:650,strafe:210,aimErr:0.012,lead:0.9,cover:170}, // 味方の近くで連携し、草むらと壁の陰を活かしながら狙いを正確にしてステージを上げる
   koshii:  {desired:850,retreat:0.56,bush:230,ally:450,strafe:170,aimErr:0.004,lead:1,cover:140}, // 草むらを活かして身を隠しながら、味方から離れすぎず遠距離から狙撃する
   ayumu:   {desired:580,retreat:0.34,bush:260,ally:400,strafe:440,aimErr:0.008,lead:0.98,cover:240}, // 草むらと壁の陰をさらに活かして身を隠しながら、味方と連携して戦う
   ktha:    {desired:460,retreat:0.32,bush:150,ally:300,strafe:260,aimErr:0.004,lead:0.90,cover:95}, // サポート：横移動を大きくして弾をかわしながら、敵の動きを先読みして正確に支援射撃で味方を支える（実効射程480）
