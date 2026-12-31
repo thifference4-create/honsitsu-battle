@@ -1515,6 +1515,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>CPU戦のガチバピック：CPUのバン・ピックがランダムになりました</strong>：ターン制・ノックアウト系とも、CPU戦のガチバ形式／ガチバ式ピックで、味方CPU・敵CPUのバンとピックがランダムになりました（従来は1対1相性表に基づいて、バンは総合勝率の高いキャラ、ピックは相手ピックへの勝率が高いキャラを優先していました）。バン済み・ピック済みのキャラは選ばないルールは変わりません。あなた自身のバン・ピックは従来どおり自分で選びます。フレンドバトル（対人戦）のガチバは対象外で、CPU担当枠は従来どおり相性表に基づいて判断します。相性表データ自体は残っています。</li>
+        <li><strong>K-Tha：ウルトの効果が変わりました（カラオケ＝回復＋防御、集中＝加速＋火力、覚醒8秒で全数値1.5倍）</strong>：ノックアウト系K-Thaのウルトは、カラオケモードへの切替時に味方全員（自分含む）を1300回復し、DFD+15%を4秒間付けるようになりました（従来は800回復のみ）。カラオケモード中は自分のDFD+20%になります（従来の自分のダメージ+5%は廃止）。集中モードへの切替時は味方全員（自分含む）にSPD+15%・ATK+15%を4秒間付けるようになりました（従来はATK+10%のみ）。集中モード中は自分のATK+15%になります（従来の味方全員のダメージ+10%は廃止）。ハイチャー中のウルト《覚醒モード》は6秒から8秒になり、両モード同時で、すべてのバフ数値が50%アップ（1.5倍）します：発動時に味方全員1950回復＋DFD+22.5%・SPD+22.5%・ATK+22.5%（4秒）、覚醒中は自分のDFD+30%・ATK+22.5%が両方かかります。持続時間（切替バフ4秒・覚醒8秒）は1.5倍になりません。バフ付与は発動時の1回のみで、モード色表示（集中＝うすい青／カラオケ＝うすい緑／覚醒＝紫、1.5秒）は変わりません。ハイチャー中はチャージ速度が2倍になり、時間制ウルトは5秒から2.5秒で満タンになります。覚醒モード中にウルトを重ねて使うと、各回の回復とDFD/SPD/ATK%バフが加算で累積します（各付与は4秒で別々に切れます）。通常攻撃の味方命中効果（カラオケHP500回復／集中SPD+500・2秒）、ガジェット、時間制チャージ（ウルト5秒／ハイチャ20秒）は変わりません。フレンドバトルでもホスト権威でバフが同期されます。</li>
+        <li><strong>haruki：射幅が2倍になりました（1100→2200）</strong>：ノックアウト系harukiの通常攻撃の射幅が1100から2200になりました。判定の横幅（射幅×5%）は55から110になり、弾の表示幅も既存の式のまま太くなります。射程1500（実効1200）・ATK・溜め仕様・味方へのシールド付与・ウルト・ガジェットは変わりません。</li>
         <li><strong>haruki・K-Tha：ウルトの範囲が色で満たされて表示されるようになりました</strong>：ノックアウト系harukiのウルト（半径2300以内の味方を2000回復、ハイチャー中は失ったHPの30%追加回復・超過分シールド、リロード1消費）は、発動時に回復範囲の半径2300以内がうすい緑色で1秒間満たされて表示されるようになりました。K-Thaのウルト（カラオケ⇔集中の切替、味方全員が対象で距離制限なし）は、発動時にマップ全体が1.5秒間、集中モードならうすい青色、カラオケモードならうすい緑色、覚醒モードなら紫色にうすく満たされて表示されるようになりました。K-Thaのウルトで味方が受けるバフ（カラオケ切替の800回復／集中切替のATK+10%・4秒、覚醒時は両方）は発動時の1回のみで、1.5秒の表示中は再付与・更新されません。回復量・バフの内容と持続時間・半径などの数値と仕様は変わりません。フレンドバトルのゲスト側にも同じ表示が出ます。</li>
         <li><strong>K-Tha：ガジェットのシールドが1500になり、半径400以内を壊して1500ダメージを与えるようになりました</strong>：ノックアウト系K-Thaのガジェット（クールタイム15秒・常時発動型）は、シールドが30から1500になりました。あわせて使用時に本人中心・半径400以内の壁・草むら（破壊可能な部分）を壊し、半径400以内の敵に固定1500ダメージを与えるようになりました（味方にはダメージなし。金庫・タワー等の固定物へは既存の固定物ルールどおりダメージが入り、チャージはしません。固定物自体は破壊対象ではありません）。3秒間ATK+50%・SPD+20%は変わりません。攻撃系効果が付いたため、ノックボールでボール保持中に使うとボールを落とすようになりました（従来は落とさない側でした）。ターン制のK-Thaのシールド15は変わりません。フレンドバトルでもホスト権威で破壊・ダメージが同期されます。</li>
         <li><strong>higashisu CPU：ウルトを温存して本当に危ない時だけ自衛で使う判断に変更（HP65%未満・距離560以内→HP50%未満・距離460以内）</strong>：higashisuのCPUは、不協和音のウルトを早めに自衛で切らず、HPが50%未満で敵が460以内まで近づいた時まで温存するようになりました。敵が260以内まで詰めてきた時の発動と、ハイチャー併用のウルトは従来どおりです。キャラの数値バランスは変わりません。</li>
@@ -4672,6 +4675,11 @@ function bestMatchupPick(pool, opponentKeys, unavailable){
   });
   return best;
 }
+// CPU戦ガチバ用：バン済み・ピック済みを除いた候補からランダムに選ぶ（相性表は使わない）
+function randomDraftPick(pool, unavailable){
+  var used=unavailable||[], cand=(pool||[]).filter(function(key){ return used.indexOf(key)<0; });
+  return cand.length?cand[Math.floor(Math.random()*cand.length)]:null;
+}
 function bestMatchupBan(pool, unavailable){
   var used=unavailable||[], best=null, bestOverall=-1;
   (pool||[]).forEach(function(key){
@@ -4721,7 +4729,7 @@ function renderCpuPickMode(){
   var sel=$("cpu-pick-mode"); if(sel) sel.value=cpu.pickMode;
   var note=$("cpu-pick-mode-note");
   if(note) note.textContent = cpu.pickMode==="draft"
-    ? "ガチバ形式：先選・後選と、ドラフトの中で自分が何番目に選ぶか（自分の枠）は毎回ランダムで決まります。順番は "+draftSeqText(cpu.teamSize)+"。あなたが選ぶのは自分が使うキャラ1人（と自分のバン1人）だけで、味方CPU・敵CPUはそれぞれ自分でバン・ピックします。バン・ピックともロックされ、CPUの選択も見えます。CPUは1対1相性表に基づいて判断します。"
+    ? "ガチバ形式：先選・後選と、ドラフトの中で自分が何番目に選ぶか（自分の枠）は毎回ランダムで決まります。順番は "+draftSeqText(cpu.teamSize)+"。あなたが選ぶのは自分が使うキャラ1人（と自分のバン1人）だけで、味方CPU・敵CPUはそれぞれ自分でバン・ピックします。バン・ピックともロックされ、CPUの選択も見えます。味方CPU・敵CPUのバン・ピックはランダムです（相性表では判断しません）。"
     : "同時選択：好きなキャラを"+cpu.teamSize+"人選んでください（CPUのキャラはランダムです）。";
   if(cpu.pickMode==="draft" && !cpu.practice && !cpu.tower){
     var dtitle=$("cpu-select-title");
@@ -4780,9 +4788,8 @@ function advanceCpuDraft(){
       if(cpu.draft!==d || d.done) return;
       var unavailable=cpu.picked.concat(d.picksC, d.bans||[]);
       var kind=draftKind(d);
-      // 味方CPUは敵チームの既ピック、敵CPUはあなたのチームの既ピックへの相性で判断する
-      var opponents = cur.team==="P" ? d.picksC : cpu.picked;
-      var k=kind==="ban" ? bestMatchupBan(CHAR_KEYS, unavailable) : bestMatchupPick(CHAR_KEYS, opponents, unavailable);
+      // CPU戦のガチバ：味方CPU・敵CPUのバン・ピックはランダム（相性表は使わない。人間は自分の枠だけ選ぶ）
+      var k=randomDraftPick(CHAR_KEYS, unavailable);
       if(!k) return;
       if(kind==="ban") d.bans.push(k);
       else if(cur.team==="P") cpu.picked.push(k); else d.picksC.push(k);
@@ -9899,8 +9906,8 @@ var KO_CFG={
 var KO_CHARS={
   takahiro:{role:"アサシン",hp:7500,atk:1800,spd:1050,dfd:1000,range:1150,width:1400,reload:1.25,atkSpd:1050,bullet:2400,gadgetCd:15,charge:1.7,chargeHyper:3.0,chargeLabel:"ウルト1.7／ハイチャ3.0",
     desc:"通常ATK1800・通常時攻撃速度1050（大和魂中1200・ハイチャー大和魂2200。ハイチャー通常時は攻撃速度+150）。射程1150／射幅1400。チャージ率はウルト1.7／ハイチャー3.0（ただし《大和魂モード》中は与ダメージによるチャージ獲得が通常の0.325倍（従来の半分のさらに0.65倍）になる）。SPD1050、通常攻撃の弾速2400（弾速の上限。ハイチャー中も2400）。ウルト（射程1600・実効1280／射幅2000）でエイム先へ速度700/秒で突進し、突進中は軍艦大和に変身して受けるダメージが30%軽減される（毒ガスは貫通で軽減対象外）。壁に当たるとバウンドし、敵にぶつかる時以外はエイムした距離を完走する。ハイチャーウルトの突進は射程2300（実効1840）・射幅2000で、速度1200/秒・壁貫通（バウンドしない）で、突進中は無敵（毒ガスは貫通）。突進先の敵に固定2000・周囲に固定1000ダメージ。突進が当たった敵には沈黙1.5秒を与える（沈黙中は移動も含めて何もできず、常時発動型のみ発動できる）。ハイチャー中のウルトは、突進先で沈黙付与に成功すると、takahiro本人が同じ突進速度1200/秒で、連鎖判定時点で本人から半径1600以内にいる一番近い沈黙でない敵キャラへ壁貫通・無敵で突進し続け、当たるたびに固定2000ダメージ＋沈黙1.5秒を与えて次の未沈黙の敵へ向かう（連鎖先は半径1600以内の敵のみで、最初の突進自体は射程2300。移動中に沈黙が切れた敵は再び対象になるので、敵の間を回り続ける。透明中の敵と固定物・兵士・ミニオン・モンスターは対象にならない。半径1600以内に未沈黙の敵がいなくなったら連鎖は終わって大和魂モード7秒に入る。連鎖先で敵が倒れたり無敵で沈黙が付かなかったら連鎖は止まる）。突進のダメージ（通常・ハイチャー・連鎖のいずれでも）で敵を倒すと、ウルトゲージが再度満タンまでチャージされる。ウルト（通常・ハイチャーとも）を使うと、発動時点で通常攻撃のリロード（弾薬）が全回復する（ノックボール保持中のウルトキックでは回復しない）。突進後（ハイチャーは連鎖終了後）は通常ウルトで4秒、ハイチャーウルトで7秒《大和魂モード》（実効ATK1487.5・SPD2000）になり、通常攻撃が半円攻撃（円形状攻撃：射程1150で半径＝射程×15%＝172.5、円周角＝射程×10%＝115度。即時判定で、攻撃範囲を横に払うエフェクトが出る）の2連射になる（大和魂中の通常攻撃1回のダメージは従来の70%、大和魂中はリロード速度が25%アップする）。ハイチャー中の大和魂は実効ATK1785・射程2700で半径405・円周角180度（半円、SPD2500）になる。ガジェット（15秒）：シールド1200＋状態異常無効化＋SPD10%上昇。"},
-  haruki:{role:"サポート",hp:4000,atk:1100,atkMax:2400,spd:1540,dfd:1100,range:1500,width:1100,reload:1.5,atkSpd:1150,bullet:1900,gadgetCd:14,charge:1,chargeLabel:"1",
-    desc:"射程1500（実効1200）・視界1.2倍（カメラ表示範囲とレジェンド・ノックリアの視界半径）。SPD1540（-30%）／リロード速度1.2倍。通常攻撃で与えたダメージの50%分、半径75以内の味方（自身含む）を回復する。通常攻撃が味方に当たると、その味方に自然消耗しないシールド1500を付与する（最大1500で補充）。そのシールドがダメージを受けると、累積2000ダメージごとにharukiのウルト・ハイチャー両ゲージが+1（端数持ち越し）。エイム中ATKが1100から最大2400まで上昇し、離すと発射。開始時シールド2000（毎秒400回復）。ウルト：半径2300以内の味方を2000回復（リロード1消費）。発動時に回復範囲（半径2300）がうすい緑色で1秒間満たされて表示される。ガジェット（14秒・常時発動型。沈黙中でも発動できる）：後ろへ450を速度600/秒でジャンプし（ジャンプ中は無敵。毒ガスは貫通）、失ったHPの60%を回復し、シールドとリロード（弾数）を全回復、デバフ解除。"},
+  haruki:{role:"サポート",hp:4000,atk:1100,atkMax:2400,spd:1540,dfd:1100,range:1500,width:2200,reload:1.5,atkSpd:1150,bullet:1900,gadgetCd:14,charge:1,chargeLabel:"1",
+    desc:"射程1500（実効1200）・射幅2200（判定横幅110）・視界1.2倍（カメラ表示範囲とレジェンド・ノックリアの視界半径）。SPD1540（-30%）／リロード速度1.2倍。通常攻撃で与えたダメージの50%分、半径75以内の味方（自身含む）を回復する。通常攻撃が味方に当たると、その味方に自然消耗しないシールド1500を付与する（最大1500で補充）。そのシールドがダメージを受けると、累積2000ダメージごとにharukiのウルト・ハイチャー両ゲージが+1（端数持ち越し）。エイム中ATKが1100から最大2400まで上昇し、離すと発射。開始時シールド2000（毎秒400回復）。ウルト：半径2300以内の味方を2000回復（リロード1消費）。発動時に回復範囲（半径2300）がうすい緑色で1秒間満たされて表示される。ガジェット（14秒・常時発動型。沈黙中でも発動できる）：後ろへ450を速度600/秒でジャンプし（ジャンプ中は無敵。毒ガスは貫通）、失ったHPの60%を回復し、シールドとリロード（弾数）を全回復、デバフ解除。"},
   koiku:{role:"コントローラー",hp:5500,atk:2100,spd:1200,dfd:1000,range:1150,width:1500,reload:1.30,atkSpd:1500,bullet:1200,gadgetCd:10,pierce:true,waterWalk:true,charge:1.4,chargeHyper:2.4,chargeLabel:"ウルト1.4／ハイチャ2.4",
     desc:"HP5500（+500）／射程1150（+50）／ATK2100／弾速1200。通常攻撃は敵と壁を貫通し（壁を貫通した場合は与ダメージ70%）、水面を渡れる。ハイチャー中は視界（カメラ表示範囲とレジェンド・ノックリアの視界半径）×1.2倍、弾速3倍（上限2400）、射程1.1倍（1265）になる。ウルト：エイム方向の敵は5秒間、通常攻撃とウルト（スキル）が使えなくなる（移動とガジェットは使える）。ハイチャー中のウルトは代わりに5秒間沈黙させる（移動も含めて何もできず、常時発動型のウルト／ガジェットのみ発動できる）。ハイチャー中のウルト弾は見えている敵を追跡する（通常ウルトは直進）。どちらも4秒間で合計1000の固定ダメージ（毎秒250）も与え、状態異常として解除の対象になる。ガジェット（10秒）：両ゲージ+4、SPD・弾速・攻撃速度・リロード速度が4秒間15%上昇。"},
   dragon1:{role:"タンク",hp:10000,atk:2500,atkMax:4000,spd:1200,dfd:6500,range:1301,width:1500,reload:1,atkSpd:1000,bullet:Infinity,gadgetCd:20,melee:true,circle:true,charge:1,chargeLabel:"1＋被ダメージ2000ごとに両ゲージ+1",
@@ -9911,8 +9918,8 @@ var KO_CHARS={
     desc:"射程1380／射幅1500（×1.25）／ATK2700／チャージ率2.5（×2）／SPD1155（×1.1）／弾速1035（-10%）。通常攻撃は連続した9弾のバースト射撃で、1弾あたりのダメージは本来ダメージ（ATK−敵DFD×15%）の1/5（合計は本来ダメージの1.8倍）。弾は敵を貫通し、複数の敵にダメージを与えられる（同じ敵には1弾につき1回までで、壁反射して戻ってきても同じ敵には当たらない。ハイチャーウルトの全方向32弾も同じ）。弾が壁に当たると反射し、射程+250・与ダメージ+10%・弾速×130%（いずれも累積可）。CPUは鏡像法で1〜3回反射の角度を計算し、壁の向こうや角の敵も反射で狙ってくる。ウルト（固定型・常時発動型。沈黙中でも発動できる）：シールド4800＋半径200の敵を200吹き飛ばし（速度700/秒で飛び、飛んでいる間は移動・攻撃不可）、SPD+25%（4秒）、状態異常を全解除。ハイチャー中は通常攻撃の射程5倍（1380→6900、実効1104→5520）＋攻撃速度2倍（1200→2400）で、通常攻撃の弾はほんの少しだけ敵を追跡する（弱いホーミング）。ウルトで吹き飛ばした敵に固定3000ダメージ。ガジェット（9秒）：地雷を設置（複数可。地雷は相手には見えず、味方にだけ見える。起爆の点滅も相手には見えない）。敵が半径50に入ると1秒点滅して爆発し、半径200の敵に固定1500ダメージ＋SPD-40%（3秒）。地雷によりダメージを受けた敵は4秒間、受けるダメージ+30%。自分の弾が自分の地雷に触れるたび、その弾の弾速+5%（累積）し、その地雷の爆発ダメージ+10%（最大+400%まで累積）になる。"},
   ayumu:{role:"サポート",hp:6200,atk:1391,spd:2050,dfd:1000,range:828,width:1100,reload:1.56,atkSpd:1300,bullet:2000,gadgetCd:7,ammoMax:4,waterWalk:true,charge:1.5,chargeHyper:2.5,chargeLabel:"ウルト1.5／ハイチャ2.5＋2秒ごとに両ゲージ+1",
     desc:"水面を渡れる。リロードは4つ（弾数4）。ATK1391（+7%）。通常時リロード速度1.2倍で、2秒ごとにウルト・ハイチャー両ゲージが+1チャージされる。ハイチャー中は弾速×1.3、攻撃速度×1.2、リロード速度×1.2（通常時比）。射程828（-8%）・弾速2000（×1.6）。通常攻撃はKoshiiと同じ短間隔で弾を2連射し、1弾あたりのダメージは本来ダメージの60%（合計は本来ダメージの120%）。移動時に残影を残し（草むらの中では敵から見えない。ハイチャー中は残影が紫色になり長く残る）、ダメージを与えると1.5秒間SPD+450。ウルト（非エイム型）：自分と半径200以内の味方のSPD+20%（4秒）、自身はさらにSPD+400。その後、自身は2秒前のHP・リロードに戻る（位置のテレポートはなし）。ハイチャー中は通常攻撃で相手SPD-20%（2秒）、ウルトで6秒間あらゆる障害物を無視して移動でき、通常攻撃が壁を貫通する。ガジェット（7秒）：今の方向へ500/秒で0.7秒ダッシュし、ダッシュ中は無敵。ダッシュ後5秒間SPD+5%・ATK+10%。"},
-  ktha:{role:"サポート",hp:8200,atk:1700,spd:1440,dfd:1600,range:600,width:1600,reload:1.1,atkSpd:4400,bullet:1100,gadgetCd:15,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒）",
-    desc:"SPD1440（+20%）／弾速1100（+10%）／リロード速度1.1倍。通常攻撃は敵を貫通しますが壁は貫通せず、壁に当たると弾が止まります。攻撃速度4400（2倍）。ATK1700。味方に当たるとカラオケモードではHP500回復、集中モードではSPD+500（2秒）。バフ範囲（カラオケ／集中の効果が味方に当たる範囲）は40%大きい。チャージは時間制でウルト5秒・ハイチャ20秒で満タン。ウルトでカラオケ⇔集中を切替え、カラオケ切替時は味方全員800回復、集中切替時は味方全員ATK+10%（4秒）。味方が受けるバフは発動時の1回のみ（表示の1.5秒間は再付与しない）。発動時はマップ全体が1.5秒間、集中モードならうすい青色、カラオケモードならうすい緑色、覚醒モードなら紫色にうすく満たされて表示される。カラオケ中は自分のダメージ+5%、集中中は味方全員のダメージ+10%。ハイチャー中は通常攻撃ダメージ+10%、ウルトで6秒間《覚醒モード》（両モード同時）。ガジェット（15秒・常時発動型。沈黙中でも発動できる）：シールド1500＋3秒間ATK+50%・SPD+20%。使用時に本人中心・半径400以内の壁・草むらを壊し、半径400以内の敵に固定1500ダメージ（味方は無傷。ノックボール保持中はボールを落とす）。"},
+  ktha:{role:"サポート",hp:8200,atk:1700,spd:1440,dfd:1600,range:600,width:1600,reload:1.1,atkSpd:4400,bullet:1100,gadgetCd:15,enemyPierce:true,charge:0,chargeLabel:"時間制（ウルト5秒／ハイチャ20秒、ハイチャー中はチャージ2倍速でウルト2.5秒）",
+    desc:"SPD1440（+20%）／弾速1100（+10%）／リロード速度1.1倍。通常攻撃は敵を貫通しますが壁は貫通せず、壁に当たると弾が止まります。攻撃速度4400（2倍）。ATK1700。味方に当たるとカラオケモードではHP500回復、集中モードではSPD+500（2秒）。バフ範囲（カラオケ／集中の効果が味方に当たる範囲）は40%大きい。チャージは時間制でウルト5秒・ハイチャ20秒で満タン。ウルトでカラオケ⇔集中を切替え、カラオケ切替時は味方全員（自分含む）1300回復＋DFD+15%（4秒）、集中切替時は味方全員（自分含む）SPD+15%・ATK+15%（4秒）。味方が受けるバフは発動時の1回のみ（表示の1.5秒間は再付与しない）。発動時はマップ全体が1.5秒間、集中モードならうすい青色、カラオケモードならうすい緑色、覚醒モードなら紫色にうすく満たされて表示される。カラオケ中は自分のDFD+20%、集中中は自分のATK+15%。ハイチャー中は通常攻撃ダメージ+10%、ウルトで8秒間《覚醒モード》（両モード同時・すべてのバフ数値が1.5倍：回復1950、DFD+22.5%、SPD/ATK+22.5%を4秒、継続効果は自分のDFD+30%・ATK+22.5%。持続時間は1.5倍にならない）。ハイチャー中はチャージ速度が2倍になり、ウルトは2.5秒で満タンになる（覚醒中にウルトを重ねると、各回の回復・DFD/SPD/ATK%バフが加算で累積し、各付与は4秒で別々に切れる）。ガジェット（15秒・常時発動型。沈黙中でも発動できる）：シールド1500＋3秒間ATK+50%・SPD+20%。使用時に本人中心・半径400以内の壁・草むらを壊し、半径400以内の敵に固定1500ダメージ（味方は無傷。ノックボール保持中はボールを落とす）。"},
   cota:{role:"コントローラー",hp:6500,atk:1500,spd:1300,dfd:1500,range:620,width:3000,reload:1,reloadLabel:"1（円盤が戻るまで撃てない）",atkSpd:9999,atkSpdLabel:"∞",bullet:1000,bulletLabel:"特殊（距離で変化）",gadgetCd:10,waterWalk:true,disc:true,ammoMax:1,charge:1.25,chargeLabel:"1.25",
     desc:"水面を渡れる。リロードは1つだけで、半径75の模様入り円盤をエイム方向へ投げ、回転しながら射程620の最先端（攻撃開始時の位置）まで進んで戻ってくる（壁に当たるとその時点で戻る）。円盤の速さは、エイム方向射程+20の場所（表示されない）とKotaの距離をL、円盤からKotaへの距離をSとして、行き・帰りとも速度＝(L−S)^(4/5)×10で変化する（行きは先端に近づくほど減速し、帰りはKotaに近づくほど加速する）。L−Sが21以下になると円盤は0.2秒間その場で停止してから戻る。敵には行き・停止中・帰りの各過程でそれぞれ1回ずつ（最大3回）、発射した瞬間のATKでダメージを与え、行き・帰りで当たった敵はDFD-10%（0.5秒）、停止中に当たった敵はDFD-10%（0.2秒）になる。先端当てダメージバフはない。壁に当たると停止せずその時点で戻る。円盤が戻るとすぐに撃てる。死ぬと円盤も消える。通常攻撃中でもスキル・ガジェットが使える。ウルト（エイム・ポイント型、壁貫通、射程1050・実効840）：試合開始時はウルトゲージが満タン（最初からウルトがたまる）で、1回のチャージで3回まで、エイムした場所へ蝶に変身して飛ぶ（オートエイムは一番近い敵の場所）。蝶の間は780/秒（従来600/秒の1.3倍）で壁を貫通して移動し、サイズは本来の40%・残影あり・名前は表示されず、通常攻撃はできない。当たった敵に1500ダメージ。到達後は1秒間ATK1.7倍＋失ったHPの10%回復する。蝶状態が解除された瞬間（到達時・ハイチャー自動蝶の解除時とも）、身の回りに蝶が3匹・2秒間出現し、半径700以内の最も近い敵を1300/秒で追跡攻撃する（1匹固定300ダメージ・壁貫通）。使い始めるとウルトチャージは0になる。ハイチャー中は通常攻撃が当たった敵のSPDを70%低下（2秒）させ、0.2秒後にもう1枚の円盤（本来ダメージの50%）を投げる。ハイチャー中のウルトは蝶の移動速度が従来の1000/秒の2倍（2000/秒）になり、その間はダメージを受けない（無敵）。到達後1.5秒間、与えたダメージの50%を回復する。ハイチャー中の蝶状態でも紫の炎と紫の蝶のエフェクトが表示される。ハイチャーによる自動蝶の移動速度は従来の1/3（500/秒）のまま。ガジェット（10秒）：シールド1000。特殊スキル：倒されるとその場所に花を1つ残し、花は3秒後に爆発して半径260以内の敵に固定1500ダメージを与える（花へのダッシュ回収はなし）。"},
   okzk:{role:"アタッカー",hp:5600,atk:1850,spd:1050,dfd:1000,range:1000,width:2640,reload:1.25,atkSpd:1100,bullet:1200,gadgetCd:18,charge:1.25,chargeLabel:"1.25",
@@ -10006,7 +10013,7 @@ var KO_ULT_DESC={
  takahashi:"ウルト：ステージ+1（ハイチャー中+3）＋半径200以内（ハイチャー中は半径400以内）へテレポート。テレポート前と後がうすい太い線でつながる（味方は水色・敵はピンク色）。発動後1.2秒間、攻撃速度×2.1・弾速×1.2。ステージごとにATK+220・SPD+30・射程+54。ハイチャー中の通常攻撃が敵に当たってダメージを与えると、その敵を中心とする半径150以内の敵（中心の敵を含み、味方は巻き込まない）に固定1500の追加ダメージ（1発で同じ敵へは1回まで・連鎖なし）。",
  koshii:"ウルト（常時発動型。沈黙中でも発動できる）：シールド4800＋半径200の敵を200吹き飛ばし＋SPD+25%（4秒）＋状態異常解除。ハイチャー中は吹き飛ばした敵に固定3000。",
  ayumu:"ウルト：自分と半径200以内の味方SPD+20%（4秒）、自身はさらにSPD+400し、HP・リロードだけ2秒前に戻る（位置は戻らない）。ハイチャー中は6秒間障害物無視＋壁貫通射撃。",
- ktha:"ウルト：カラオケ⇔集中を切替。カラオケ切替で味方全員800回復、集中切替で味方全員ATK+10%（4秒）。味方が受けるバフは1回のみ。発動時は1.5秒間、集中＝うすい青／カラオケ＝うすい緑／覚醒＝紫にうすく満たされて表示される。ハイチャー中は6秒《覚醒モード》。",
+ ktha:"ウルト：カラオケ⇔集中を切替。カラオケ切替で味方全員（自分含む）1300回復＋DFD+15%（4秒）、カラオケ中は自分のDFD+20%。集中切替で味方全員（自分含む）SPD+15%・ATK+15%（4秒）、集中中は自分のATK+15%。味方が受けるバフは1回のみ。発動時は1.5秒間、集中＝うすい青／カラオケ＝うすい緑／覚醒＝紫にうすく満たされて表示される。ハイチャー中は8秒《覚醒モード》（両モード同時・全バフ数値1.5倍：回復1950・DFD/SPD/ATK+22.5%を4秒、自分のDFD+30%・ATK+22.5%）。ハイチャー中はチャージ2倍速（ウルト2.5秒）で、覚醒中に重ねるとバフが累積する。",
  cota:"ウルト：射程1050（実効840）以内のエイムした場所へ蝶ダッシュ（3回まで・試合開始時はウルト満タン。蝶の移動速度780/秒）。当たった敵に1500ダメージ、到達後1秒ATK1.7倍＋失ったHP10%回復。蝶状態が解除された瞬間に蝶が3匹・2秒出現し、半径700以内の最も近い敵を1300/秒で追跡攻撃する（1匹固定300・壁貫通）。ハイチャーウルトの蝶は移動速度2000/秒で、その間ダメージを受けない。倒されると花を残し、3秒後に爆発して半径260の敵に固定1500ダメージ。",
  okzk:"ウルト：彼女を召喚。彼女がいる時は二人とも失ったHP30%回復＋リロード全回復。ハイチャー中は二人ともSPD2倍。",
  kochi:"ウルト：盾兵・弓兵・剣兵・暗報者のランダム1体を召喚（ハイチャー中は4人全員＋命中で0.5秒透明）。",
@@ -10057,13 +10064,13 @@ function koGadgetDesc(k){ return KO_GADGET_DESC[k]||(KO_CHARS[k]&&KO_CHARS[k].ga
 /* 試合開始前ブリーフィング用：ウルトとガジェットとHPだけをめっちゃ簡単に（各キャラ1〜2行） */
 var KO_BRIEF_SHORT={
   takahiro:{ult:"軍艦大和で突進（通常は速度700・30%軽減・壁バウンド→大和魂4秒／ハイチャーは速度1200・壁貫通・無敵で、沈黙成功後は本人が同じ速度で半径1600以内の未沈黙の敵へ突進し続けて回り、終わったら大和魂7秒。突進で倒すとウルト再チャージ）で半円2連射",gadget:"シールド1200＋状態異常解除＋SPD+10%"},
-  haruki:{ult:"射程1500（実効1200）・ATK1100から最大2400・視界1.2倍。半径2300の味方を2000回復（発動時に範囲がうすい緑色で1秒表示）。通常攻撃が味方に当たるとシールド1500付与（自然消耗なし、そのシールドが2000ダメージ受けるごとに両ゲージ+1）",gadget:"後ろへジャンプ（速度600・無敵）して失ったHPの60%回復＋シールド・リロード全回復"},
+  haruki:{ult:"射程1500（実効1200）・射幅2200（判定横幅110）・ATK1100から最大2400・視界1.2倍。半径2300の味方を2000回復（発動時に範囲がうすい緑色で1秒表示）。通常攻撃が味方に当たるとシールド1500付与（自然消耗なし、そのシールドが2000ダメージ受けるごとに両ゲージ+1）",gadget:"後ろへジャンプ（速度600・無敵）して失ったHPの60%回復＋シールド・リロード全回復"},
   koiku:{ult:"敵は5秒間、通常攻撃とウルトが使えない（ハイチャーは沈黙＋ウルト弾が敵を追跡）",gadget:"両ゲージ+4、SPD・弾速・攻撃速度・リロード速度+15%（4秒）"},
   dragon1:{ult:"突進して半径350に固定2500、後3秒ダメージ20%軽減",gadget:"半径500の敵を鈍足（残りHPで10〜70%）"},
   takahashi:{ult:"ステージ+1＋テレポート（発動後1.2秒、攻撃速度×2.1・弾速×1.2）。ハイチャー通常攻撃は当たった敵中心の半径150の敵に固定1500追加ダメージ",gadget:"薄い膜シールド（5秒・被弾1回で50%軽減＋両ゲージ+2＋リロード全回復、無被弾なら効果なし、毒ガスでは消費されない）"},
   koshii:{ult:"シールド4800＋吹き飛ばし＋SPD+25%＋状態異常解除",gadget:"見えない地雷を設置"},
   ayumu:{ult:"味方SPDアップ＋HP・リロードが2秒前に戻る",gadget:"無敵ダッシュ"},
-  ktha:{ult:"カラオケ⇔集中を切替（全体回復／全体ATK+10%、バフは1回のみ。1.5秒間モード色にうすく満たされて表示）",gadget:"シールド1500＋ATK+50%・SPD+20%（3秒）＋半径400破壊・敵に1500"},
+  ktha:{ult:"カラオケ⇔集中を切替（カラオケ切替：全体1300回復＋DFD+15%・4秒／自分DFD+20%。集中切替：全体SPD/ATK+15%・4秒／自分ATK+15%。覚醒8秒は全数値1.5倍、ハイチャー中チャージ2倍速で重ねがけ累積。バフは1回のみ。1.5秒間モード色にうすく満たされて表示）",gadget:"シールド1500＋ATK+50%・SPD+20%（3秒）＋半径400破壊・敵に1500"},
   cota:{ult:"蝶になってエイムした場所へ飛ぶ（3回まで）",gadget:"シールド1000"},
   okzk:{ult:"彼女を召喚（いる時は二人で回復）",gadget:"SPD+15%。彼女がいたら引き寄せて沈黙"},
   kochi:{ult:"影の兵士を1体召喚（ハイチャーは4人全員）",gadget:"信号機：半径300の敵はウルト使用不可"},
@@ -10717,7 +10724,7 @@ function makeUnit(id,team,slot,key,control,name){
     level:1,xp:0,cubes:0,rubies:0,respawnAt:0,invulnUntil:0,bassistUntil:0,dmgCutUntil:0,dmgCutRate:0,
     recallUntil:0,recallStartAt:0,_mvWas:false,
     higaGadgetUntil:0,higaNextPierce:false,higaAuraUntil:0,chargeBuffUntil:0,
-    attachId:0,attachUntil:0,skAttachedBy:0,carriedBy:0,dfdDebuffs:[],_skHealFloat:0,mineVulnUntil:0,kthaGadgetUntil:0,
+    attachId:0,attachUntil:0,skAttachedBy:0,carriedBy:0,dfdDebuffs:[],_skHealFloat:0,mineVulnUntil:0,kthaGadgetUntil:0,kthaDfdBuffs:[],kthaSpdBuffs:[],kthaAtkBuffs:[],
     isMinion:false,isStructure:false,isMonster:false,structKind:"",lane:0,wpIdx:0,homeX:0,homeY:0,
     participantId:"",disconnected:false,buffUntil:0,teamBuffDmg:0,
     isDummy:false,yamatoRide:false,lastActionAt:0,takeshiNextWall:false,honsitsuShield:0,honsitsuNext:false,toruNextPierce:false,toruUltAt:0,toruUltAngle:0,toruUltHyper:false,mioApologyUntil:0,mioReturnX:0,mioReturnY:0,mioZoneR:200,mioPending:null,fujiBubbles:[{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0}],fujiHyperBubblesOn:false,fujiBubbleAngle:0,fujiUltShotsLeft:0,fujiUltNextAt:0,fujiUltDx:1,fujiUltDy:0,fujiUltHyper:false,kojiForm:1,kojiTakenAcc:0,kojiHealUntil:0,kojiHealRate:0,kojiHealFloatAcc:0,kojiUlt2At:0,kojiUlt2Hyper:false}; // res＝リザルト用戦績（全ラウンド通算）。yamatoRide＝大和戦艦に乗船中（レジェンド・ノックリアのTakahiro）
@@ -10743,7 +10750,7 @@ function resetUnitForRound(u,size){
   u.recallUntil=0; u.recallStartAt=0; u._mvWas=false;
   u.yamatoRide=false; u.lastActionAt=(KO?KO.t+KO_CFG.countTime:0);
   u.higaGadgetUntil=0; u.higaNextPierce=false; u.higaAuraUntil=0; u.chargeBuffUntil=0; u.dots=[];
-  u.attachId=0; u.attachUntil=0; u.skAttachedBy=0; u.carriedBy=0; u.dfdDebuffs=[]; u._skHealFloat=0; u.mineVulnUntil=0; u.kthaGadgetUntil=0;
+  u.attachId=0; u.attachUntil=0; u.skAttachedBy=0; u.carriedBy=0; u.dfdDebuffs=[]; u._skHealFloat=0; u.mineVulnUntil=0; u.kthaGadgetUntil=0; u.kthaDfdBuffs=[]; u.kthaSpdBuffs=[]; u.kthaAtkBuffs=[];
   u.noAtkUntil=0; u.tanaNextPierce=false; u.maruNextTeleport=false;
   u.takeshiNextWall=false; u.mioApologyUntil=0; u.mioReturnX=0; u.mioReturnY=0; u.mioZoneR=200; u.mioPending=null;
   u.honsitsuShield=0; u.honsitsuNext=false; u.toruNextPierce=false; u.toruUltAt=0; u.toruUltAngle=0; u.toruUltHyper=false;
@@ -11017,11 +11024,21 @@ function koStats(u){
   if(u.key==="ktha"){
     if(KO.t<(u.kthaGadgetUntil||0)) s.atk*=1.5; // ガジェット：3秒間ATK+50%
     if(hyper) s.atk*=1.10; // ハイチャー：通常攻撃ダメージ+10%
-    if(u.mode==="karaoke"||KO.t<u.awakenUntil) s.atk*=1.05; // カラオケ：自分のダメージ+5%
+    var kAwaken=KO.t<(u.awakenUntil||0);
+    // カラオケ継続中：自分のDFD+20%（覚醒中は1.5倍で+30%。旧・自分のダメージ+5%は廃止）
+    if(kAwaken||u.mode==="karaoke") s.dfd*=kAwaken?1.30:1.20;
+    // 集中継続中：自分のATK+15%（覚醒中は1.5倍で+22.5%。旧・味方全員のダメージ+10%は廃止）
+    if(kAwaken||u.mode==="focus") s.atk*=kAwaken?1.225:1.15;
   }
-  // K-Tha集中モード（覚醒含む）：味方全員のダメージ+10%
-  for(var i=0;i<KO.units.length;i++){ var a=KO.units[i];
-    if(a.team===u.team&&a.alive&&a.key==="ktha"&&(a.mode==="focus"||KO.t<a.awakenUntil)){ s.atk*=1.10; break; } }
+  // K-Thaウルト切替バフ（発動時1回・各4秒。覚醒時は数値1.5倍で付与済み：DFD/SPD/ATK+22.5%。
+  // 覚醒中にウルトを重ねると各回のバフが加算で累積し、それぞれの期限で別々に切れる）
+  var kDfdPct=0,kSpdPct=0,kAtkPct=0;
+  (u.kthaDfdBuffs||[]).forEach(function(b){ if(KO.t<b.until) kDfdPct+=b.pct; });
+  (u.kthaSpdBuffs||[]).forEach(function(b){ if(KO.t<b.until) kSpdPct+=b.pct; });
+  (u.kthaAtkBuffs||[]).forEach(function(b){ if(KO.t<b.until) kAtkPct+=b.pct; });
+  if(kDfdPct) s.dfd*=1+kDfdPct/100;
+  if(kSpdPct) s.spd*=1+kSpdPct/100;
+  if(kAtkPct) s.atk*=1+kAtkPct/100;
   if(KO.t<u.atkBuffUntil) s.atk*=1+u.atkBuffPct/100; // cota蝶到達後のATK1.5倍（50%）など
   // OKZKと彼女：距離1250未満の間、二人のATK共に25%上昇
   if(u.key==="okzk"){ var gf1=girlfriendOf(u); if(gf1&&dist(u.x,u.y,gf1.x,gf1.y)<1250) s.atk*=1.25; }
@@ -13058,21 +13075,30 @@ function tryUlt(u,input){
     koLog(koName(u.key)+" のウルト！ 味方SPDアップ＋HP・リロードが2秒前に戻った（位置はそのまま）"+(hyper?"＋障害物無視":""));
     addFloat(u.x,u.y-92,hyper?"障害物無視":"HP・弾が戻った","#69f0ae");
   } else if(u.key==="ktha"){
-    // キャスガ参照：カラオケ⇔集中の切替＋味方全体への効果。ハイチャウルは《覚醒モード》6秒
+    // カラオケ⇔集中の切替＋味方全員（自分含む）への切替バフ。バフ付与は発動時の1回のみ（表示1.5秒中は再付与しない）。
+    // ハイチャー中ウルトは《覚醒モード》8秒（両モード同時・全バフ数値1.5倍、持続時間は1.5倍にしない）。
+    var kthaBuff=function(a,heal,dfdPct,spdPct,atkPct){
+      if(heal) healUnit(a,heal,u);
+      // %バフは付与ごとに積み、加算で累積する（覚醒中の重ねがけ。各付与は4秒で別々に切れる）
+      if(dfdPct){ if(!a.kthaDfdBuffs) a.kthaDfdBuffs=[]; a.kthaDfdBuffs.push({pct:dfdPct,until:KO.t+4}); }
+      if(spdPct){ if(!a.kthaSpdBuffs) a.kthaSpdBuffs=[]; a.kthaSpdBuffs.push({pct:spdPct,until:KO.t+4}); }
+      if(atkPct){ if(!a.kthaAtkBuffs) a.kthaAtkBuffs=[]; a.kthaAtkBuffs.push({pct:atkPct,until:KO.t+4}); }
+    };
     if(hyper){
-      u.awakenUntil=KO.t+6;
-      alliesOf(u).forEach(function(a){ healUnit(a,800,u); a.atkBuffPct=Math.max(KO.t<a.atkBuffUntil?a.atkBuffPct:0,10); a.atkBuffUntil=KO.t+4; });
-      koLog(koName(u.key)+" は《覚醒モード》！ カラオケ＋集中の両方の効果");
+      u.awakenUntil=KO.t+8;
+      // 覚醒：切替バフ両方（回復1950＋DFD+22.5%・SPD+22.5%・ATK+22.5%、4秒）。継続効果は自分DFD+30%・自分ATK+22.5%（koStats側）
+      alliesOf(u).forEach(function(a){ kthaBuff(a,1950,22.5,22.5,22.5); });
+      koLog(koName(u.key)+" は《覚醒モード》！ 8秒間カラオケ＋集中の両方（味方全員1950回復＋DFD/SPD/ATK+22.5%・4秒）");
       addFloat(u.x,u.y-92,"覚醒モード","#e879f9");
     } else if(u.mode==="karaoke"){
       u.mode="focus";
-      alliesOf(u).forEach(function(a){ a.atkBuffPct=Math.max(KO.t<a.atkBuffUntil?a.atkBuffPct:0,10); a.atkBuffUntil=KO.t+4; });
-      koLog(koName(u.key)+" は集中モードに切り替わった（味方全員ATK+10%・4秒）");
+      alliesOf(u).forEach(function(a){ kthaBuff(a,0,0,15,15); });
+      koLog(koName(u.key)+" は集中モードに切り替わった（味方全員SPD+15%・ATK+15%・4秒）");
       addFloat(u.x,u.y-92,"集中モード","#90caf9");
     } else {
       u.mode="karaoke";
-      alliesOf(u).forEach(function(a){ healUnit(a,800,u); });
-      koLog(koName(u.key)+" はカラオケモードに切り替わった（味方全員800回復）");
+      alliesOf(u).forEach(function(a){ kthaBuff(a,1300,15,0,0); });
+      koLog(koName(u.key)+" はカラオケモードに切り替わった（味方全員1300回復＋DFD+15%・4秒）");
       addFloat(u.x,u.y-92,"カラオケモード","#f48fb1");
     }
     addSweep(u.x,u.y,340,hyper?"#e879f9":(u.mode==="focus"?"#90caf9":"#f48fb1"),u.facing,0.5);
@@ -16546,8 +16572,8 @@ function cpuDecideSpecials(u,c,target,s){
     var allyNear=supAlly&&dist(u.x,u.y,supAlly.x,supAlly.y)<620;
     if(ultReady){
       if(hyperReady&&(allyLow||missingTotal>1200||(e&&d<760&&allyNear))) { p.hyper=true; p.ult=true; } // 覚醒：回復も加速も両方
-      else if(u.mode==="focus"&&(missingTotal>550||allyLow)) p.ult=true;             // カラオケへ：全体800回復＋支援射撃で回復
-      else if(u.mode==="karaoke"&&!allyLow&&missingTotal<1300&&e&&d<1350&&allyNear) p.ult=true; // 集中へ：味方の欠けが1300未満なら早めに切り替えて加速・火力支援
+      else if(u.mode==="focus"&&(missingTotal>550||allyLow)) p.ult=true;             // カラオケへ：全体1300回復＋DFD+15%（4秒）＋支援射撃で回復
+      else if(u.mode==="karaoke"&&!allyLow&&missingTotal<1300&&e&&d<1350&&allyNear) p.ult=true; // 集中へ：味方の欠けが1300未満なら早めに切り替えてSPD/ATK+15%（4秒）の加速・火力支援
     }
     if(hyperReady&&!p.hyper&&e&&d<1000&&(allyLow||allyNear)) p.hyper=true;
     if(gadgetReady&&(koSilenced(u)||(e&&d<800&&u.ammo>=1)||(hp<0.90&&e&&d<1100))) p.gadget=true; // ガジェット：シールド1500＋3秒ATK+50%・SPD+20%＋半径400破壊・1500ダメージ。敵が800以内で弾がある時や、HP90%未満で敵が1100以内なら早めに使う
@@ -17992,9 +18018,14 @@ function stepUnit(u,input,dt){
     while(u.reloadAcc>=interval&&u.ammo<koAmmoMax(u.key,u)){ u.reloadAcc-=interval; u.ammo+=1; }
     if(u.ammo>=koAmmoMax(u.key,u)) u.reloadAcc=0;
   }
-  // 時間制チャージ：takahashiは毎秒両ゲージ+1、K-Thaはウルト5秒・ハイチャ20秒で満タン（毎秒+1ずつ）
-  if(u.key==="takahashi"||u.key==="ktha"){
+  // 時間制チャージ：takahashiは毎秒両ゲージ+1、K-Thaはウルト5秒・ハイチャ20秒で満タン（毎秒+1ずつ）。
+  // K-Thaはハイチャー中、チャージ速度が2倍（ウルトは2.5秒で満タン。覚醒中にウルトを重ねてバフを累積できる）。
+  // ハイチャーゲージ自体は従来の共通ルールどおりハイチャー中はたまらない。
+  if(u.key==="takahashi"){
     u.ult=clamp(u.ult+dt,0,KO_CFG.ultMax);
+    if(KO.t>=u.hyperUntil) u.hyperGauge=clamp(u.hyperGauge+dt,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない（時間制）
+  } else if(u.key==="ktha"){
+    u.ult=clamp(u.ult+dt*(KO.t<u.hyperUntil?2:1),0,KO_CFG.ultMax);
     if(KO.t>=u.hyperUntil) u.hyperGauge=clamp(u.hyperGauge+dt,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない（時間制）
   }
   // 時間制チャージ：Minagawaは2秒ごとにウルト+0.5・ハイチャ+0.25、SKは2秒ごとにウルト+1・ハイチャ+1.5
@@ -21102,7 +21133,7 @@ function drawKo(state,now){
       ctx.fillText("政",p.x,p.y+1); ctx.textBaseline="alphabetic";
       ctx.restore(); return;
     }
-    if(p.hyper&&p.ownerKey==="haruki"){ koDrawCatFace(ctx,p.x,p.y,bulletD/2,"#a855f7"); return; } // 紫の猫の顔（射幅1100→直径55）
+    if(p.hyper&&p.ownerKey==="haruki"){ koDrawCatFace(ctx,p.x,p.y,bulletD/2,"#a855f7"); return; } // 紫の猫の顔（射幅2200→直径110）
     if(p.hyper&&p.ownerKey==="koshii"){
       ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle||0);
       ctx.fillStyle="rgba(206,147,216,.45)";
@@ -21968,7 +21999,7 @@ function koDraftInfo(){
     }
     return (i===koDraft.idx?"▶ ":"") + who+"・"+(isBan?"バン":"ピック")+"："+(k?koName(k):"未選択");
   });
-  el.innerHTML="ガチバ式ピック（まず全員が1人ずつバン、その後交互にピック・重複なし。自分が使うキャラ以外は味方・敵ともCPUが自分で選びます。CPUは1対1相性表に基づいて判断）"
+  el.innerHTML="ガチバ式ピック（まず全員が1人ずつバン、その後交互にピック・重複なし。自分が使うキャラ以外は味方・敵ともCPUが自分で選びます。"+(koDraft.cpuRandom?"CPU戦ではCPUのバン・ピックはランダムです":"CPUは1対1相性表に基づいて判断します")+"）"
     +(koDraft.cpuBattle?("<br>あなたのチームが"+(koDraft.seq[0].team===0?"先選":"後選")+"／自分の順番は味方チームの"+(koDraft.mySlot+1)+"番目です"):"")
     +"<br>"+lines.map(koEsc).join("<br>")
     +(cur?"<br><strong>"+(koDraftIsMine(koDraftWho(cur))?"あなたの番です。"+(cur.kind==="ban"?"バンするキャラ":"自分が使うキャラ")+"を選んでください":koDraftWho(cur)==="cpu"?"CPUが"+(cur.kind==="ban"?"バン":"ピック")+"中…":"相手の選択を待っています…")+"</strong>":"");
@@ -22000,8 +22031,11 @@ function koStartDraft(onDone){
   // CPU戦だけ、自分の枠（何番目に選ぶか）と先選チームを毎回ランダムにする
   var cpuBattle = koSel.gameMode!=="royale" && !koNet.isHost && !koGuest.active && !koNet.connected
     && !(koNet.participants&&koNet.participants.length);
+  // CPU戦（フレンドバトル以外）ではCPUのバン・ピックをランダムにする（バトルロワイヤルのCPU戦も含む）
+  var cpuRandom = !koNet.isHost && !koGuest.active && !koNet.connected
+    && !(koNet.participants&&koNet.participants.length);
   koDraft={seq:koDraftSeq(cpuBattle&&Math.random()<0.5?1:0),idx:0,picks:{},bans:[],onDone:onDone||null,
-    cpuBattle:cpuBattle,mySlot:cpuBattle?Math.floor(Math.random()*koModeSize()):0};
+    cpuBattle:cpuBattle,cpuRandom:cpuRandom,mySlot:cpuBattle?Math.floor(Math.random()*koModeSize()):0};
   // 参加者の配置（スロット）を先に確定
   if(koNet.participants&&koNet.participants.length){
     var used={};
@@ -22020,7 +22054,10 @@ function koDraftCpuStep(){
     if(!koDraft) return;
     var unavailable=Object.keys(koDraft.picks).map(function(x){ return koDraft.picks[x]; }).concat(koDraft.bans||[]);
     var key;
-    if(cur.kind==="ban"){
+    if(koDraft.cpuRandom){
+      // CPU戦のガチバ：味方CPU・敵CPUのバン・ピックはランダム（相性表は使わない）
+      key=randomDraftPick(koCharPool(), unavailable);
+    } else if(cur.kind==="ban"){
       key=bestMatchupBan(koCharPool(), unavailable);
     } else {
       var opponents=koDraft.seq.filter(function(sq){ return sq.kind==="pick" && sq.team!==cur.team; })
@@ -22836,7 +22873,7 @@ function koUnitSnap(u){
     awakenUntil:u.awakenUntil,phaseUntil:u.phaseUntil,slowUntil:u.slowUntil,skillLockUntil:u.skillLockUntil||0,
     butterfly:!!u.butterfly,ultCharges:u.ultCharges||0,flowerPending:!!u.flowerPending,
     charmUntil:u.charmUntil||0,isGirlfriend:!!u.isGirlfriend,isSoldier:!!u.isSoldier,ownerId:u.ownerId||0,invisUntil:u.invisUntil||0,dashKind:u.dash?u.dash.kind:null,dashHyper:!!(u.dash&&u.dash.hyper),dashChain:!!(u.dash&&u.dash.chain),dashChainTargetId:(u.dash&&u.dash.chainTargetId)||0,
-    mineVulnUntil:u.mineVulnUntil||0,kthaGadgetUntil:u.kthaGadgetUntil||0,
+    mineVulnUntil:u.mineVulnUntil||0,kthaGadgetUntil:u.kthaGadgetUntil||0,kthaDfdBuffs:(u.kthaDfdBuffs||[]).map(function(b){return {pct:b.pct,until:b.until};}),kthaSpdBuffs:(u.kthaSpdBuffs||[]).map(function(b){return {pct:b.pct,until:b.until};}),kthaAtkBuffs:(u.kthaAtkBuffs||[]).map(function(b){return {pct:b.pct,until:b.until};}),
     level:u.level||1,cubes:u.cubes||0,rubies:u.rubies||0,bassistUntil:u.bassistUntil||0,higaAuraUntil:u.higaAuraUntil||0,
     attachId:u.attachId||0,attachUntil:u.attachUntil||0,skAttachedBy:u.skAttachedBy||0,carriedBy:u.carriedBy||0,
     dfdDownUntil:(u.dfdDebuffs&&u.dfdDebuffs.length)?Math.max.apply(null,u.dfdDebuffs.map(function(dd){ return dd.until; })):0,
@@ -23150,7 +23187,7 @@ window.KO_TEST={version:3,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
     gadgetDrops:koBoardGadgetDrops,gadgetDropTable:KO_BOARD_GADGET_DROP,
     kickDecision:cpuBoardKickDecision,targetBonus:cpuBoardTargetBonus},
   get net(){ return koNet; }, get draft(){ return koDraft; },
-  matchup:{keys:MATCHUP_KEYS,win:MATCHUP_WIN,overall:MATCHUP_OVERALL,score:matchupScore,bestPick:bestMatchupPick,bestBan:bestMatchupBan},
+  matchup:{keys:MATCHUP_KEYS,win:MATCHUP_WIN,overall:MATCHUP_OVERALL,score:matchupScore,bestPick:bestMatchupPick,bestBan:bestMatchupBan,randomPick:randomDraftPick},
   get state(){ return KO; }, get guest(){ return koGuest; }, get sel(){ return koSel; }, get secretCpu(){ return koSecretCpu; },
   startCpu:function(opts){
     opts=opts||{};
