@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>koiku CPU：横移動を増やして弾をかわしながら撃ち合う判断に変更（strafe 160→240）</strong>：koikuのCPUは、横移動（strafe）を160から240に増やし、敵の弾をかわしながら開けた位置で撃ち合い、味方の近くで連携するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>maru CPU：横移動を増やして弾をかわしながら感電ポイントと電磁場を当て続ける判断に変更（strafe 160→240）</strong>：maruのCPUは、横移動（strafe）を160から240に増やし、敵の弾をかわしながら中距離で感電ポイントと電磁場を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takeshi CPU：横移動を増やして弾をかわしながら撃ち続ける判断に変更（strafe 120→200）</strong>：takeshiのCPUは、横移動（strafe）を120から200に増やし、敵の弾をかわしながら実効射程の端から残りHP割合ダメージを当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>mio CPU：横移動を増やして弾をかわしながら薙ぐ判断に変更（strafe 160→240）</strong>：mioのCPUは、横移動（strafe）を160から240に増やし、敵の弾をかわしながら至近距離で薙ぐようになりました。キャラの数値バランスは変わりません。</li>
@@ -13674,7 +13675,7 @@ var KO_CPU_PROFILE={
   // strafe: 横移動の大きさ / aimErr: エイム誤差(rad) / lead: 先読みの強さ / cover: 壁の陰の好み
   takahiro:{desired:730,retreat:0.30,bush:90,ally:550,strafe:230,aimErr:0.006,lead:1.0,cover:60}, // 草むらを活かして身を隠しながら、横移動で弾をかわして味方と連携して撃ち合う
   haruki:  {desired:650,retreat:0.20,bush:90,ally:1100,strafe:100,aimErr:0.011,lead:0.95,cover:130}, // 横移動を抑えて安定して回復・シールド付与射撃と味方連携を活かす
-  koiku:   {desired:800,retreat:0.24,bush:20,ally:450,strafe:160,aimErr:0.010,lead:0.85,cover:80}, // 横移動を少し抑えて開けた位置で安定して撃ち合い、味方の近くで連携する（射程1150・実効920）
+  koiku:   {desired:800,retreat:0.24,bush:20,ally:450,strafe:240,aimErr:0.010,lead:0.85,cover:80}, // 横移動を大きくして弾をかわしながら開けた位置で撃ち合い、味方の近くで連携する（射程1150・実効920）
   dragon1: {desired:150,retreat:0.08,bush:120,ally:1200,strafe:320,aimErr:0.010,lead:0,cover:30}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる。味方とは離れて別の敵へ圧をかけ、HPが減っても引かずに貼り付いて薙ぎ続ける
   takahashi:{desired:580,retreat:0.30,bush:240,ally:450,strafe:210,aimErr:0.012,lead:0.9,cover:170}, // 味方の近くで連携し、草むらと壁の陰を活かしながら狙いを正確にしてステージを上げる
   koshii:  {desired:850,retreat:0.56,bush:230,ally:450,strafe:170,aimErr:0.004,lead:1,cover:140}, // 草むらを活かして身を隠しながら、味方から離れすぎず遠距離から狙撃する
