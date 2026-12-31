@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>dragon1 CPU：鈍足ガジェットをHP28%未満まで温存する判断に変更</strong>：dragon1のCPUは、半径500の敵を鈍足にするガジェットを、自分のHPが28%未満になるまで温存するようになりました。失ったHPが多いほど鈍足が強くなるため、より強い鈍足で敵を逃がさないようにします。キャラの数値バランスは変わりません。</li>
         <li><strong>fujikun CPU：少し詰めて斉射する判断に変更</strong>：fujikunのCPUは、基本の間合い（desired）を980から860に詰め、泡と一緒に斉射しながら押し込むようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Hanipon：ウルトで1周するごとに円内の敵へ1000固定ダメージを与えるようになりました</strong>：ノックアウト系Haniponのウルト／ハイチャーウルト回転中、1周するごとに、その時点で円の中（半径600以内）にいる敵全員に1000固定ダメージ（DFD無視）を与えます。通常ウルトは2周で最大2回、ハイチャーウルトは4周で最大4回です。このダメージで得られるチャージは、ウルト中の自動射撃・衝突と同じく通常の0.3倍です。</li>
         <li><strong>Hanipon CPU：横移動を大きくして弾をかわしながら戦う判断に変更</strong>：HaniponのCPUは、横移動（strafe）を200から300に増やし、大きく横に動きながら弾をかわして、味方への回復・シールド射撃とウルト回転・冷蔵庫を活かすようになりました。キャラの数値バランスは変わりません。</li>
@@ -16696,7 +16697,7 @@ function cpuDecideSpecials(u,c,target,s){
       }
     }
     if(hyperReady&&!p.hyper&&e&&(d<640||(hp<0.45&&d<780))) p.hyper=true; // 半円810で薙ぐ
-    if(gadgetReady&&e&&d<520&&hp<0.40&&(d>260||hp<0.5||e.key==="haruki"||e.key==="ayumu")) p.gadget=true; // 逃げる敵を鈍足（HPが減るほど鈍足が強いので、HP40%未満まで温存して強い鈍足で使う）
+    if(gadgetReady&&e&&d<520&&hp<0.28&&(d>260||hp<0.5||e.key==="haruki"||e.key==="ayumu")) p.gadget=true; // 逃げる敵を鈍足（HPが減るほど鈍足が強いので、HP28%未満まで温存して強い鈍足で使う）
   } else if(u.key==="takahashi"){
     if(ultReady){
       var stage=u.stage||1;
