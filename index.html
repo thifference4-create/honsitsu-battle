@@ -1515,6 +1515,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>koshii CPU：敵が少し遠くにいる時から地雷を置く判断に変更</strong>：ノックアウト系koshiiのCPUが、草むら・壁際・退路に地雷を置く判断を、敵が1020未満の距離にいる時から1300未満の距離にいる時へ広げ、より早めに地雷を仕掛けて狙撃位置を守るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>honsitsu：通常攻撃は自分に近いほどダメージが大きく、最大1.5倍になりました</strong>：ノックアウト系honsitsuの通常攻撃（3連射・ハイチャー5連射の各弾）に近距離ボーナスが付きました。命中時の自分と敵の距離で倍率が決まり、距離0で1.5倍、実効射程端760（射程950×80%）で1.0倍の線形で、各弾の本来ダメージ（max(1, ATK−敵DFD×15%)×1/3）に掛かります。760を超えたら1.0倍で、ガジェット強化弾（射程×1.5）も同じ距離基準です。沈黙付与とチャージは与ダメージに連動します。ウルト自体は対象外で、CPUの判断は変わりません。</li>
         <li><strong>honsitsu：ウルトを使うとリロードが全回復するようになりました</strong>：ノックアウト系honsitsuは、ウルト（通常・ハイチャーとも、ハイチャーは2回使える仕様で各回）を使うと発動時点で通常攻撃のリロード（弾薬4）が全回復するようになりました。テレポート・味方同行・到着時のSPD-20%・シールド1500は変わりません。ノックボールでボール保持中のウルトキックでは回復しません。</li>
         <li><strong>takahiro：ウルトを使うとリロードが全回復します</strong>：ノックアウト系takahiroは、ウルト（通常・ハイチャーとも）を使うと発動時点で通常攻撃のリロード（弾薬）が全回復します。ノックボールでボール保持中のウルトキックでは回復しません。</li>
@@ -16508,7 +16509,7 @@ function cpuDecideSpecials(u,c,target,s){
       var myMines=KO.mines.filter(function(m){ return m.ownerId===u.id; });
       var nearMine=myMines.some(function(m){ return dist(m.x,m.y,u.x,u.y)<280; });
       var goodSpot=koInBush(u.x,u.y)||inAny(u.x,u.y,KO_WALLS,220)||c.retreating; // 地雷は草むら・退路だけでなく、壁から220以内の開けた場所にも置く
-      if(!nearMine&&myMines.length<5&&goodSpot&&((e&&d<1020)||!e)) p.gadget=true; // 草むら・壁際・退路に地雷
+      if(!nearMine&&myMines.length<5&&goodSpot&&((e&&d<1300)||!e)) p.gadget=true; // 草むら・壁際・退路に地雷
     }
   } else if(u.key==="ayumu"){
     cpuAyumuSpecials(u,c,{p:p,hp:hp,hyperReady:hyperReady,hyperActive:hyperActive,
