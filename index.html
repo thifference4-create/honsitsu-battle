@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>dragon1 CPU：ウルトをより積極的に使う判断に変更</strong>：dragon1のCPUは、ウルトの突進を敵が1000以内にいる時から狙い、敵HPが5000未満の時や敵が520以内まで近づいた時は積極的に使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：鈍足ガジェットをHP28%未満まで温存する判断に変更</strong>：dragon1のCPUは、半径500の敵を鈍足にするガジェットを、自分のHPが28%未満になるまで温存するようになりました。失ったHPが多いほど鈍足が強くなるため、より強い鈍足で敵を逃がさないようにします。キャラの数値バランスは変わりません。</li>
         <li><strong>fujikun CPU：少し詰めて斉射する判断に変更</strong>：fujikunのCPUは、基本の間合い（desired）を980から860に詰め、泡と一緒に斉射しながら押し込むようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>Hanipon：ウルトで1周するごとに円内の敵へ1000固定ダメージを与えるようになりました</strong>：ノックアウト系Haniponのウルト／ハイチャーウルト回転中、1周するごとに、その時点で円の中（半径600以内）にいる敵全員に1000固定ダメージ（DFD無視）を与えます。通常ウルトは2周で最大2回、ハイチャーウルトは4周で最大4回です。このダメージで得られるチャージは、ウルト中の自動射撃・衝突と同じく通常の0.3倍です。</li>
@@ -16689,9 +16690,9 @@ function cpuDecideSpecials(u,c,target,s){
     if(hyperReady&&!p.hyper&&e&&d<900&&(cpuHpFrac(e)<0.6||enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=500; }).length>=2)) p.hyper=true;
     if(gadgetReady&&(!e||d<1400)) p.gadget=true;
   } else if(u.key==="dragon1"){
-    if(ultReady&&e&&d<860){
+    if(ultReady&&e&&d<1000){
       var cluster2=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=380; }).length>=2;
-      if(cluster2||e.hp<3600||hyperReady||lgKill||d<380){
+      if(cluster2||e.hp<5000||hyperReady||lgKill||d<520){
         if(hyperReady) p.hyper=true;                               // ハイチャ突進＋周囲沈黙
         p.ult=true; aimAtTarget(1000);
       }
