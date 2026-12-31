@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>Hanipon CPU：冷蔵庫ガジェットを早めに置く判断に変更</strong>：HaniponのCPUは、冷蔵庫ガジェットを敵が880以内に近づいた段階から早めに設置して、敵のリロードを止めるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ガチバ式ピックCPUの相性表を2026年12月31日夜測定の最新版に更新しました（Hanipon含む全26キャラ）</strong>：通常マップ1対1全CPU・全26キャラ総当たり（各ペア20試合・計6500試合、引き分け0）の結果をもとに、バン／ピック判断に使う相性表を差し替えました。総合勝率はkoji 85.0%が1位、fujikun 82.4%、Hanipon 79.8%と続き、最下位はsk 14.6%でした。フレンドバトル（対人戦）のガチバでCPU担当枠がこの相性表に基づいてバン・ピックします。CPU戦のガチバでCPUのバン・ピックがランダムな仕様と、キャラの数値バランスは変わりません。</li>
         <li><strong>Hanipon CPU：前に出過ぎず味方の後ろから少しずつゲージを貯める判断に変更</strong>：HaniponのCPUは、敵との間合いを広げ（680→760、ハイチャー中620→700）、味方の近くを維持しながら通常攻撃で回復・シールドを配り、少しずつウルトを貯めるようになりました。HPが減った時の引き際も早めました。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：ウルト突進のあとに鈍足ガジェットを発動する判断に変更</strong>：dragon1のCPUは、ウルト突進の直後（2.5秒以内）に敵が520以内にいれば、鈍足ガジェットを発動して敵を捕まえるようになりました。HP28%未満まで温存する従来の条件も併用します。キャラの数値バランスは変わりません。</li>
@@ -17102,7 +17103,7 @@ function cpuDecideSpecials(u,c,target,s){
       }
     }
     if(hyperReady&&!p.hyper&&e&&d<900&&u.ammo>=1) p.hyper=true; // 追跡弾で撃ち合う（回転中でも可）
-    if(gadgetReady&&e&&d<700) p.gadget=true; // 冷蔵庫：半径700以内の敵のリロードを止める
+    if(gadgetReady&&e&&d<880) p.gadget=true; // 冷蔵庫：半径700以内の敵のリロードを止める
   }
   // 死に際にハイチャーを抱えたまま倒れない
   if(hyperReady&&!p.hyper&&hp<0.3&&e&&d<900&&u.key!=="takahiro"&&u.key!=="cota"&&u.key!=="okzk"&&u.key!=="ayumu") p.hyper=true; // cota／OKZK／ayumuはパターン判断側で切る
