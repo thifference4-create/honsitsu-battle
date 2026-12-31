@@ -1516,6 +1516,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2026年12月31日（最新）</p>
       <ul class="update-list">
+        <li><strong>Hanipon CPU：前に出過ぎず味方の後ろから少しずつゲージを貯める判断に変更</strong>：HaniponのCPUは、敵との間合いを広げ（680→760、ハイチャー中620→700）、味方の近くを維持しながら通常攻撃で回復・シールドを配り、少しずつウルトを貯めるようになりました。HPが減った時の引き際も早めました。キャラの数値バランスは変わりません。</li>
+        <li><strong>dragon1 CPU：ウルト突進のあとに鈍足ガジェットを発動する判断に変更</strong>：dragon1のCPUは、ウルト突進の直後（2.5秒以内）に敵が520以内にいれば、鈍足ガジェットを発動して敵を捕まえるようになりました。HP28%未満まで温存する従来の条件も併用します。キャラの数値バランスは変わりません。</li>
         <li><strong>fujikun CPU：ウルトを早めに使い、ガジェットは温存する判断に変更</strong>：fujikunのCPUは、ウルトの斉射を敵が560以上離れている時から狙い（アサシンが380以内にいる時は温存）、ガジェットは敵が260以内に近づいた時か泡が3つ以上消えた時まで温存するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：ウルトをより積極的に使う判断に変更</strong>：dragon1のCPUは、ウルトの突進を敵が1000以内にいる時から狙い、敵HPが5000未満の時や敵が520以内まで近づいた時は積極的に使うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>dragon1 CPU：鈍足ガジェットをHP28%未満まで温存する判断に変更</strong>：dragon1のCPUは、半径500の敵を鈍足にするガジェットを、自分のHPが28%未満になるまで温存するようになりました。失ったHPが多いほど鈍足が強くなるため、より強い鈍足で敵を逃がさないようにします。キャラの数値バランスは変わりません。</li>
@@ -13931,7 +13933,7 @@ var KO_CPU_PROFILE={
   koji:    {desired:520,retreat:0.22,bush:40,ally:420,strafe:90,aimErr:0.010,lead:0.85,cover:50}, // タンク：第一形態は前線で受ける（実効射程680）。第二形態はcpuDesiredDistで間合いを広げて距離を取る
   honsitsu:{desired:600,retreat:0.34,bush:120,ally:420,strafe:300,aimErr:0.010,lead:0.85,cover:120}, // アサシン：味方の近くで連携し、ウルトで味方ごと敵集団へ飛び込む（実効射程760・弾薬4）
   toru:    {desired:1265,retreat:0.50,bush:200,ally:350,strafe:80,aimErr:0.005,lead:0.95,cover:120}, // スナイパー：視界1.4倍と草むら看破を活かし、横移動を抑えて遠距離から敵貫通弾を撃ち続ける（射程1870・実効1496に合わせてdesired 1150→1265）
-  hanipon:{desired:680,retreat:0.36,bush:110,ally:420,strafe:300,aimErr:0.009,lead:0.9,cover:90}, // コントローラー：横移動を大きくして弾をかわしながら、味方の近くで実効射程800の中距離を維持し、味方への回復・シールド射撃とウルト回転・冷蔵庫を活かす
+  hanipon:{desired:760,retreat:0.44,bush:110,ally:320,strafe:300,aimErr:0.009,lead:0.9,cover:90}, // コントローラー：横移動を大きくして弾をかわしながら、味方の近くで実効射程800の中距離を維持し、味方への回復・シールド射撃とウルト回転・冷蔵庫を活かす
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
   lg_minion_siege:{desired:700,retreat:0,bush:0,ally:0,strafe:30,aimErr:0.02,lead:0.5,cover:0}
@@ -16228,7 +16230,7 @@ function cpuDesiredDist(u,s,target,c){
   if(u.key==="koji") want=(u.kojiForm===2)?760:420; // Koji：第一形態はより前に出て圧をかけ続け、第二形態は速度を活かして距離を取る（実効射程920の内側）
   if(u.key==="honsitsu") want=u.honsitsuNext?980:(hyper?560:600); // Honsitsu：ガジェット待機中は射程×1.5（実効1140）の端から沈黙弾、ハイチャー中は5連射で詰める
   if(u.key==="toru") want=(u.toruUltAt&&KO.t<u.toruUltAt)?1408:(hyper?1221:1265); // Toru：射程1870（実効1496）に合わせて間合いを比例拡大（1280→1408・1110→1221・1150→1265）。予備動作中は少し下がってロケットを撃ち切り、ハイチャー中はDFD-40%を当てる間合い
-  if(u.key==="hanipon") want=hyper?620:680; // Hanipon：実効射程800の内側で味方と連携（ハイチャー追跡弾で少し詰める）
+  if(u.key==="hanipon") want=hyper?700:760; // Hanipon：前に出過ぎず味方の後ろから回復・シールドを配って少しずつゲージを貯める（実効射程800の内側）
   if(target){
     var eReach=koReach(koStats(target.u)), myReach=koReach(s);
     // 自分のほうが長射程なら、相手の射程の外から撃つ
@@ -16695,11 +16697,11 @@ function cpuDecideSpecials(u,c,target,s){
       var cluster2=enemiesOf(u).filter(function(x){ return dist(x.x,x.y,e.x,e.y)<=380; }).length>=2;
       if(cluster2||e.hp<5000||hyperReady||lgKill||d<520){
         if(hyperReady) p.hyper=true;                               // ハイチャ突進＋周囲沈黙
-        p.ult=true; aimAtTarget(1000);
+        p.ult=true; c.dragonUltAt=KO.t; aimAtTarget(1000); // ウルト直後の鈍足ガジェット連携用に時刻を記録
       }
     }
     if(hyperReady&&!p.hyper&&e&&(d<640||(hp<0.45&&d<780))) p.hyper=true; // 半円810で薙ぐ
-    if(gadgetReady&&e&&d<520&&hp<0.28&&(d>260||hp<0.5||e.key==="haruki"||e.key==="ayumu")) p.gadget=true; // 逃げる敵を鈍足（HPが減るほど鈍足が強いので、HP28%未満まで温存して強い鈍足で使う）
+    if(gadgetReady&&e&&d<520&&((hp<0.28&&(d>260||hp<0.5||e.key==="haruki"||e.key==="ayumu"))||(c.dragonUltAt!=null&&KO.t-c.dragonUltAt<2.5))) p.gadget=true; // ウルト突進直後に鈍足で敵を捕まえる連携。HP28%未満の温存条件も併用
   } else if(u.key==="takahashi"){
     if(ultReady){
       var stage=u.stage||1;
