@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月1日（最新）</p>
       <ul class="update-list">
+        <li><strong>dragon1 CPU：早めに引いて壁の陰で回復してから貼り付き直す判断に変更</strong>：dragon1のCPUが、引き際のHP割合（retreat）を0.08から0.16に上げ、壁の陰への寄り（cover）を30から90に増やしました。HPが減ったら少し早めに引いて回復し、倒されずに半円攻撃の圧をかけ続ける判断です。キャラの数値・ステータスは変わりません。</li>
         <li><strong>kiyomi CPU：より詰めて圧をかける判断に変更</strong>：kiyomiのCPUが、敵との理想距離（desired）を820から520に縮め、より詰めた距離で3連射とウルトの飛び付き圧をかけ続けるようになりました。キャラの数値・ステータスは変わりません。</li>
         <li><strong>sohara CPU：さらに至近距離まで貼り付いて制圧する判断に変更</strong>：soharaのCPUが、敵との理想距離（desired）を165から100に縮め、さらに至近距離まで貼り付いて制圧し続けるようになりました。キャラの数値・ステータスは変わりません。</li>
         <li><strong>ガチバピックCPU：K-Tha×Higashisuの相方をさらに積極的に選ぶようになりました</strong>：フレンドバトル／対人戦のガチバで、相性表ベースのピックCPUが、味方にK-Thaがいる時はHigashisuを、味方にHigashisuがいる時はK-Thaを、これまでよりさらに優先してピックするようになりました（相性表スコアの組み合わせボーナスを+40から+125に増やしました）。バン判断と、CPU戦ガチバのランダムなバン／ピックは変わりません。キャラの数値バランスも変わりません。</li>
@@ -14021,7 +14022,7 @@ var KO_CPU_PROFILE={
   takahiro:{desired:730,retreat:0.30,bush:90,ally:550,strafe:280,aimErr:0.006,lead:1.0,cover:60}, // 草むらを活かして身を隠しながら、横移動で弾をかわして味方と連携して撃ち合う
   haruki:  {desired:650,retreat:0.20,bush:90,ally:1100,strafe:100,aimErr:0.011,lead:0.95,cover:130}, // 横移動を抑えて安定して回復・シールド付与射撃と味方連携を活かす
   koiku:   {desired:800,retreat:0.24,bush:20,ally:450,strafe:300,aimErr:0.010,lead:0.85,cover:80}, // 横移動をさらに大きくして弾をかわしながら開けた位置で撃ち合い、味方の近くで連携する（射程1150・実効920）
-  dragon1: {desired:150,retreat:0.08,bush:120,ally:1200,strafe:320,aimErr:0.010,lead:0,cover:30}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる。味方とは離れて別の敵へ圧をかけ、HPが減っても引かずに貼り付いて薙ぎ続ける
+  dragon1: {desired:150,retreat:0.16,bush:120,ally:1200,strafe:320,aimErr:0.010,lead:0,cover:90}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる。味方とは離れて別の敵へ圧をかけ、HPが減ったら少し早めに引いて壁の陰で回復してから貼り付き直す
   takahashi:{desired:580,retreat:0.48,bush:150,ally:550,strafe:290,aimErr:0.018,lead:0.9,cover:170}, // 味方の近くで連携し、草むらと壁の陰を活かしながら狙いを正確にしてステージを上げる
   koshii:  {desired:850,retreat:0.56,bush:230,ally:450,strafe:170,aimErr:0.004,lead:1,cover:140}, // 草むらを活かして身を隠しながら、味方から離れすぎず遠距離から狙撃する
   ayumu:   {desired:580,retreat:0.34,bush:260,ally:400,strafe:440,aimErr:0.008,lead:0.98,cover:240}, // 草むらと壁の陰をさらに活かして身を隠しながら、味方と連携して戦う
