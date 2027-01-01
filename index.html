@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月1日（最新）</p>
       <ul class="update-list">
+        <li><strong>kochi CPU：HPが減っても引かずに兵隊と一緒に圧をかけ続ける判断に変更しました（retreat0.22）</strong>：kochiのCPUは、引き際のHP割合（retreat）を0.32から0.22に下げ、HPが減っても早めに引かず、兵隊と一緒に圧をかけ続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>toru CPU：狙いを少し散らして敵貫通弾を当て続ける判断に変更しました（aimErr0.010）</strong>：toruのCPUは、狙いの散らし（aimErr）を0.005から0.010に増やし、遠距離から敵貫通弾を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku CPU：横移動をさらに増やして弾をかわしながら撃ち合う判断に変更しました（strafe300）</strong>：koikuのCPUは、横移動（strafe）を240から300に増やし、敵の弾をかわしながら開けた位置で撃ち合い、味方の近くで連携するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ガチバピックCPU：K-Tha×Higashisuの組み合わせを狙うようになりました</strong>：フレンドバトル／対人戦のガチバで、相性表ベースのピックCPUが、味方にK-Thaがいる時はHigashisuを、味方にHigashisuがいる時はK-Thaを優先してピックするようになりました（相性表スコアに組み合わせボーナス+40）。ノックブレイン3対3全CPU・各256試合の測定で、K-Tha＋Higashisu入りチームの勝率は82.81%（212勝44敗）で、K-Thaのみ固定51.56%・Higashisuのみ固定51.95%を大きく上回ったためです。バン判断と、CPU戦ガチバのランダムなバン／ピックは変わりません。キャラの数値バランスも変わりません。</li>
@@ -13952,7 +13953,7 @@ var KO_CPU_PROFILE={
   cota:    {desired:480,retreat:0.32,bush:90,ally:0,strafe:380,aimErr:0.012,lead:0.95,cover:95}, // 草むらに寄りすぎず、横移動を大きくして弾をかわしつつ円盤の先端当てを狙う
   okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:110,aimErr:0.010,lead:0.95,cover:85}, // 横移動をさらに抑えて味方と彼女の近くで安定して撃ち合う
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
-  kochi:   {desired:500,retreat:0.32,bush:160,ally:0,strafe:140,aimErr:0.007,lead:0.75,cover:20}, // 横移動を抑えて少し近づき、兵隊と一緒に圧をかけながら撃ち、草むらも活かして戦う
+  kochi:   {desired:500,retreat:0.22,bush:160,ally:0,strafe:140,aimErr:0.007,lead:0.75,cover:20}, // 横移動を抑えて少し近づき、兵隊と一緒に圧をかけながら撃ち、草むらも活かして戦う。HPが減っても引かずに圧をかけ続ける
   kochi_shield:{desired:220,retreat:0,   bush:0, ally:170,strafe:60, aimErr:0,    lead:0,   cover:0},
   kochi_bow:   {desired:1050,retreat:0.45,bush:90,ally:0,strafe:180,aimErr:0.012,lead:0.95,cover:60},
   kochi_sword: {desired:150,retreat:0.15,bush:60,ally:0,strafe:120,aimErr:0.010,lead:0,   cover:20},
