@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月1日（最新）</p>
       <ul class="update-list">
+        <li><strong>kiyomi CPU：より詰めて圧をかける判断に変更</strong>：kiyomiのCPUが、敵との理想距離（desired）を820から520に縮め、より詰めた距離で3連射とウルトの飛び付き圧をかけ続けるようになりました。キャラの数値・ステータスは変わりません。</li>
         <li><strong>sohara CPU：さらに至近距離まで貼り付いて制圧する判断に変更</strong>：soharaのCPUが、敵との理想距離（desired）を165から100に縮め、さらに至近距離まで貼り付いて制圧し続けるようになりました。キャラの数値・ステータスは変わりません。</li>
         <li><strong>ガチバピックCPU：K-Tha×Higashisuの相方をさらに積極的に選ぶようになりました</strong>：フレンドバトル／対人戦のガチバで、相性表ベースのピックCPUが、味方にK-Thaがいる時はHigashisuを、味方にHigashisuがいる時はK-Thaを、これまでよりさらに優先してピックするようになりました（相性表スコアの組み合わせボーナスを+40から+125に増やしました）。バン判断と、CPU戦ガチバのランダムなバン／ピックは変わりません。キャラの数値バランスも変わりません。</li>
         <li><strong>cotaの円盤の弾速計算式から4/5乗をなくしました</strong>：円盤の速度式が (L-S)^(4/5)×10 から (L-S)×10 になりました（Lはエイム方向射程+20の場所とKotaの距離で通常640、Sは円盤からKotaへの距離、下限60はそのまま）。投げた直後の初速は約1,750/秒から6,400/秒になり、先端に近づくほど減速し、帰りはKotaに近づくほど加速する性質はそのままです。行き・停止・帰りの3相やDFD-10%デバフ、各相1回ダメージなどの他の仕様と、他のキャラの数値は変わりません。CPUの円盤軌道予測も新しい式に合わせています。</li>
@@ -14048,7 +14049,7 @@ var KO_CPU_PROFILE={
   honsitsu:{desired:600,retreat:0.34,bush:120,ally:420,strafe:300,aimErr:0.010,lead:0.85,cover:120}, // アサシン：味方の近くで連携し、ウルトで味方ごと敵集団へ飛び込む（実効射程760・弾薬4）
   toru:    {desired:1265,retreat:0.50,bush:200,ally:350,strafe:80,aimErr:0.010,lead:0.95,cover:120}, // スナイパー：視界1.4倍と草むら看破を活かし、横移動を抑えて遠距離から敵貫通弾を撃ち続ける（射程1870・実効1496に合わせてdesired 1150→1265）
   hanipon:{desired:760,retreat:0.44,bush:110,ally:320,strafe:300,aimErr:0.009,lead:0.9,cover:90}, // コントローラー：横移動を大きくして弾をかわしながら、味方の近くで実効射程800の中距離を維持し、味方への回復・シールド射撃とウルト回転・冷蔵庫を活かす
-  kiyomi:{desired:820,retreat:0.40,bush:110,ally:380,strafe:260,aimErr:0.010,lead:0.9,cover:90}, // コントローラー：実効射程1040の内側で3連射を当て続け、敵が集まった場所へウルトで飛び込み、HPが減ったらガジェットで全回復する
+  kiyomi:{desired:520,retreat:0.40,bush:110,ally:380,strafe:260,aimErr:0.010,lead:0.9,cover:90}, // コントローラー：実効射程1040の内側で3連射を当て続け、敵が集まった場所へウルトで飛び込み、HPが減ったらガジェットで全回復する
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
   lg_minion_siege:{desired:700,retreat:0,bush:0,ally:0,strafe:30,aimErr:0.02,lead:0.5,cover:0}
