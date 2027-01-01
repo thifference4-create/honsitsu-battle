@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月1日（最新）</p>
       <ul class="update-list">
+        <li><strong>ktha CPU：HPが減ったら少し早めに引いて、切替バフの支援を長く続ける判断に変更しました（retreat0.37）</strong>：kthaのCPUは、引き際のHP割合（retreat）を0.32から0.37に上げ、HPが減ったら少し早めに引いて回復し、倒されずに切替バフの支援を長く続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu／K-Thaウルト：円が本人を中心に追従するようになりました</strong>：ayumuのウルトの深青色の円（半径600・2秒）は発動位置に残るのではなく、ayumu本人を中心として移動に追従するようになりました。その2秒間に円の中にいる／入った味方（ayumu本人含む）はSPD+20%（4秒）を受け、円内にいる間は付与が更新され、円を出た後も最後の付与から4秒続きます。K-Thaのウルトのモード色の円（半径600・1.5秒）もK-Tha本人を中心に追従し、表示中の1.5秒間に半径600以内にいる／入った味方（K-Tha本人含む）へ切替バフが1人1回だけ付与されるようになりました（発動時に範囲内なら即時、後から入れば入った時点で付与、同じ味方への再付与はしません）。バフの数値・持続・覚醒8秒・シナジーなど、他の仕様は変わりません。フレンドバトルのゲスト側にも追従が同期表示されます。</li>
         <li><strong>kochi CPU：HPが減っても引かずに兵隊と一緒に圧をかけ続ける判断に変更しました（retreat0.22）</strong>：kochiのCPUは、引き際のHP割合（retreat）を0.32から0.22に下げ、HPが減っても早めに引かず、兵隊と一緒に圧をかけ続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>toru CPU：狙いを少し散らして敵貫通弾を当て続ける判断に変更しました（aimErr0.010）</strong>：toruのCPUは、狙いの散らし（aimErr）を0.005から0.010に増やし、遠距離から敵貫通弾を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -13959,7 +13960,7 @@ var KO_CPU_PROFILE={
   takahashi:{desired:580,retreat:0.48,bush:150,ally:550,strafe:290,aimErr:0.018,lead:0.9,cover:170}, // 味方の近くで連携し、草むらと壁の陰を活かしながら狙いを正確にしてステージを上げる
   koshii:  {desired:850,retreat:0.56,bush:230,ally:450,strafe:170,aimErr:0.004,lead:1,cover:140}, // 草むらを活かして身を隠しながら、味方から離れすぎず遠距離から狙撃する
   ayumu:   {desired:580,retreat:0.34,bush:260,ally:400,strafe:440,aimErr:0.008,lead:0.98,cover:240}, // 草むらと壁の陰をさらに活かして身を隠しながら、味方と連携して戦う
-  ktha:    {desired:460,retreat:0.32,bush:150,ally:300,strafe:260,aimErr:0.004,lead:0.90,cover:95}, // サポート：横移動を大きくして弾をかわしながら、敵の動きを先読みして正確に支援射撃で味方を支える（実効射程480）
+  ktha:    {desired:460,retreat:0.37,bush:150,ally:300,strafe:260,aimErr:0.004,lead:0.90,cover:95}, // サポート：横移動を大きくして弾をかわしながら、敵の動きを先読みして正確に支援射撃で味方を支える。HPが減ったら少し早めに引いて、切替バフの支援を長く続ける（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:90,ally:0,strafe:380,aimErr:0.012,lead:0.95,cover:95}, // 草むらに寄りすぎず、横移動を大きくして弾をかわしつつ円盤の先端当てを狙う
   okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:110,aimErr:0.010,lead:0.95,cover:85}, // 横移動をさらに抑えて味方と彼女の近くで安定して撃ち合う
   okzk_gf: {desired:560,retreat:0.40,bush:95,ally:0,strafe:150,aimErr:0.012,lead:0.95,cover:95},
