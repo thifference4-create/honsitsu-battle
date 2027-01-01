@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月1日（最新）</p>
       <ul class="update-list">
+        <li><strong>toru CPU：狙いを少し散らして敵貫通弾を当て続ける判断に変更しました（aimErr0.010）</strong>：toruのCPUは、狙いの散らし（aimErr）を0.005から0.010に増やし、遠距離から敵貫通弾を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koiku CPU：横移動をさらに増やして弾をかわしながら撃ち合う判断に変更しました（strafe300）</strong>：koikuのCPUは、横移動（strafe）を240から300に増やし、敵の弾をかわしながら開けた位置で撃ち合い、味方の近くで連携するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ガチバピックCPU：K-Tha×Higashisuの組み合わせを狙うようになりました</strong>：フレンドバトル／対人戦のガチバで、相性表ベースのピックCPUが、味方にK-Thaがいる時はHigashisuを、味方にHigashisuがいる時はK-Thaを優先してピックするようになりました（相性表スコアに組み合わせボーナス+40）。ノックブレイン3対3全CPU・各256試合の測定で、K-Tha＋Higashisu入りチームの勝率は82.81%（212勝44敗）で、K-Thaのみ固定51.56%・Higashisuのみ固定51.95%を大きく上回ったためです。バン判断と、CPU戦ガチバのランダムなバン／ピックは変わりません。キャラの数値バランスも変わりません。</li>
         <li><strong>ayumuウルト：バフ範囲が半径600の深青色の円として2秒残るようになりました</strong>：ノックアウト系ayumuのウルトは、発動位置に半径600の深青色の円（バフ範囲）が2秒間残るようになりました（円はayumuに追従せず、その場に固定されます）。その2秒間に円の中にいる／入った味方（ayumu本人含む）はSPD+20%（4秒）を受け、円内にいる間は付与が更新され、円を出た後も最後の付与から4秒続きます。ayumu自身のSPD+400（4秒）、HP・リロードの2秒前復帰、ハイチャーウルトの障害物無視6秒は変わりません。円は味方・敵どちらからも見え、フレンドバトルのゲスト側にも同期表示されます。</li>
@@ -13969,7 +13970,7 @@ var KO_CPU_PROFILE={
   fujikun: {desired:860,retreat:0.46,bush:90,ally:700,strafe:180,aimErr:0.008,lead:0.9,cover:80}, // アタッカー：味方と連携し、HPが減ったら早めに引いて回復しながら少し詰めて斉射する（射程1100）
   koji:    {desired:520,retreat:0.22,bush:40,ally:420,strafe:90,aimErr:0.010,lead:0.85,cover:50}, // タンク：第一形態は前線で受ける（実効射程680）。第二形態はcpuDesiredDistで間合いを広げて距離を取る
   honsitsu:{desired:600,retreat:0.34,bush:120,ally:420,strafe:300,aimErr:0.010,lead:0.85,cover:120}, // アサシン：味方の近くで連携し、ウルトで味方ごと敵集団へ飛び込む（実効射程760・弾薬4）
-  toru:    {desired:1265,retreat:0.50,bush:200,ally:350,strafe:80,aimErr:0.005,lead:0.95,cover:120}, // スナイパー：視界1.4倍と草むら看破を活かし、横移動を抑えて遠距離から敵貫通弾を撃ち続ける（射程1870・実効1496に合わせてdesired 1150→1265）
+  toru:    {desired:1265,retreat:0.50,bush:200,ally:350,strafe:80,aimErr:0.010,lead:0.95,cover:120}, // スナイパー：視界1.4倍と草むら看破を活かし、横移動を抑えて遠距離から敵貫通弾を撃ち続ける（射程1870・実効1496に合わせてdesired 1150→1265）
   hanipon:{desired:760,retreat:0.44,bush:110,ally:320,strafe:300,aimErr:0.009,lead:0.9,cover:90}, // コントローラー：横移動を大きくして弾をかわしながら、味方の近くで実効射程800の中距離を維持し、味方への回復・シールド射撃とウルト回転・冷蔵庫を活かす
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
