@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月1日（最新）</p>
       <ul class="update-list">
+        <li><strong>sk CPU：壁の陰に寄りすぎず味方のそばで支援する判断に変更（cover140）</strong>：skのCPUは、遮蔽への寄り（cover）を180から140に弱め、壁の陰に寄りすぎず味方のそばで支援しながら張り付きの機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ガチバ式ピックCPUの相性表を2027年1月1日朝測定の最新版に更新しました（全26キャラ）</strong>：通常マップ1対1全CPU・全26キャラ総当たり（各ペア20試合・計6500試合、引き分け0）の結果をもとに、バン／ピック判断に使う相性表を差し替えました。総合勝率はkoji 85.2%が1位、Hanipon 78.8%、fujikun 77.2%と続き、最下位はsk 11.8%でした。CPU戦のガチバでCPUのバン・ピックがランダムな仕様と、キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：横移動で弾を避けながら撃ち合う判断に変更（strafe280）</strong>：takahiroのCPUが、撃ち合い中の横移動を少し大きくして弾を避けながら圧をかけ続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：味方に少し寄って横移動で弾を避けながら撃ち合う判断に変更</strong>：takahashiのCPUは、味方との理想距離（ally）を650から550に詰め、横移動（strafe）を250から290に大きくして、味方と連携しながら敵の弾を避けてステージを上げやすくなりました。キャラの数値バランスは変わりません。</li>
@@ -13944,7 +13945,7 @@ var KO_CPU_PROFILE={
   higashisu:   {desired:880,retreat:0.48,bush:150,ally:0,strafe:220,aimErr:0.008,lead:0.80,cover:60}, // 横移動を抑えて遠距離から撃ち続け、先読みを抑えて割合ダメージを当て続ける。HPが減ったら早めに引いて回復し、倒されずに撃ち続ける
   minagawa:    {desired:640,retreat:0.30,bush:90,ally:450,strafe:240,aimErr:0.006,lead:0.9,cover:150}, // 味方のより近くで連携し、壁の陰を活かして被弾を抑えながら死の海の機会をうかがう
   "ryo-kun":   {desired:200,retreat:0.18,bush:20,ally:0,strafe:90,aimErr:0.012,lead:0,cover:40}, // タンク：草むらに寄りすぎず開けた位置で、横移動で弾をかわしながら敵に張り付き、身代わりと半円225の至近距離攻撃を活かす
-  sk:          {desired:680,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.024,lead:0.5,cover:180}, // サポート：敵に近づいて張り付きの機会をうかがい、味方のそばでホーミング支援
+  sk:          {desired:680,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.024,lead:0.5,cover:140}, // サポート：敵に近づいて張り付きの機会をうかがい、味方のそばでホーミング支援
   sohara:      {desired:165,retreat:0.40,bush:30,ally:0,strafe:110,aimErr:0.004,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、横移動で弾をかわしながら正確に当てて正面から制圧し続ける。草むらには寄りすぎず、HPが減ったら早めに引いて回復し、倒されずに制圧を続ける
   tana:    {desired:940,retreat:0.42,bush:210,ally:260,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：味方との理想距離を少し広げて味方位置に引っ張られすぎず、遠距離・草むらから撃ち続けながら連携する（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:150,ally:300,strafe:240,aimErr:0.010,lead:0.9,cover:80}, // 味方の近くで横移動を大きくして弾をかわしながら草むらも活かして感電ポイントと電磁場を当て続ける（コントローラー：中距離）
