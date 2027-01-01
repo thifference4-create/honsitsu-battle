@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月1日（最新）</p>
       <ul class="update-list">
+        <li><strong>takeshi CPU：先読みを抑えて現在の位置へ当てる判断に変更しました（lead0.2）</strong>：takeshiのCPUは、狙いの先読み（lead）を0.5から0.2に抑え、敵の現在の位置へ当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ktha CPU：HPが減ったら少し早めに引いて、切替バフの支援を長く続ける判断に変更しました（retreat0.37）</strong>：kthaのCPUは、引き際のHP割合（retreat）を0.32から0.37に上げ、HPが減ったら少し早めに引いて回復し、倒されずに切替バフの支援を長く続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu／K-Thaウルト：円が本人を中心に追従するようになりました</strong>：ayumuのウルトの深青色の円（半径600・2秒）は発動位置に残るのではなく、ayumu本人を中心として移動に追従するようになりました。その2秒間に円の中にいる／入った味方（ayumu本人含む）はSPD+20%（4秒）を受け、円内にいる間は付与が更新され、円を出た後も最後の付与から4秒続きます。K-Thaのウルトのモード色の円（半径600・1.5秒）もK-Tha本人を中心に追従し、表示中の1.5秒間に半径600以内にいる／入った味方（K-Tha本人含む）へ切替バフが1人1回だけ付与されるようになりました（発動時に範囲内なら即時、後から入れば入った時点で付与、同じ味方への再付与はしません）。バフの数値・持続・覚醒8秒・シナジーなど、他の仕様は変わりません。フレンドバトルのゲスト側にも追従が同期表示されます。</li>
         <li><strong>kochi CPU：HPが減っても引かずに兵隊と一緒に圧をかけ続ける判断に変更しました（retreat0.22）</strong>：kochiのCPUは、引き際のHP割合（retreat）を0.32から0.22に下げ、HPが減っても早めに引かず、兵隊と一緒に圧をかけ続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -13977,7 +13978,7 @@ var KO_CPU_PROFILE={
   tana:    {desired:940,retreat:0.42,bush:210,ally:260,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：味方との理想距離を少し広げて味方位置に引っ張られすぎず、遠距離・草むらから撃ち続けながら連携する（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:230,ally:300,strafe:240,aimErr:0.010,lead:0.9,cover:80}, // 味方の近くで横移動を大きくして弾をかわしながら草むらも活かして感電ポイントと電磁場を当て続ける（コントローラー：中距離）
   wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:220,aimErr:0.014,lead:0.9,cover:170}, // アサシン：草むらと透明で近づき、横移動と壁の陰を活かして弾をかわしながら9弾を浴びせる
-  takeshi: {desired:840,retreat:0.32,bush:70,ally:800,strafe:200,aimErr:0.004,lead:0.5,cover:140}, // 実効射程840の端から残りHP割合ダメージを当て続け、味方の近くで連携し、ウルトで連れてきた敵への集中攻撃を活かす（アタッカー）
+  takeshi: {desired:840,retreat:0.32,bush:70,ally:800,strafe:200,aimErr:0.004,lead:0.2,cover:140}, // 実効射程840の端から残りHP割合ダメージを当て続け、味方の近くで連携し、先読みを抑えて現在の位置へ当てる判断でウルトで連れてきた敵への集中攻撃を活かす（アタッカー）
   mio:     {desired:180,retreat:0.46,bush:110,ally:0,strafe:240,aimErr:0.010,lead:0,cover:110}, // 横移動で敵の弾をかわしながら扇形半径225の至近距離で薙ぐ
   fujikun: {desired:860,retreat:0.46,bush:90,ally:700,strafe:180,aimErr:0.008,lead:0.9,cover:80}, // アタッカー：味方と連携し、HPが減ったら早めに引いて回復しながら少し詰めて斉射する（射程1100）
   koji:    {desired:520,retreat:0.22,bush:40,ally:420,strafe:90,aimErr:0.010,lead:0.85,cover:50}, // タンク：第一形態は前線で受ける（実効射程680）。第二形態はcpuDesiredDistで間合いを広げて距離を取る
