@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月1日（最新）</p>
       <ul class="update-list">
+        <li><strong>ayumu CPU：草むらをより活かして身を隠しながら戦う判断に変更</strong>：ayumuのCPUは、草むらへの寄り（bush）を260から360に広げ、草むらをより活かして身を隠しながら回避を奪うようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>cota CPU：円盤の先端が当たる間合いを少し広げ、ハイチャー中は少し遠めから詰める判断に変更</strong>：cotaのCPUは、通常パターン（orbit）の理想間合いを500から540に広げて円盤の先端で当てやすくし、ハイチャー中の詰め（hyper-burst）は430から480に広げ、少し遠めから一気に詰めるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>haruki CPU：狙いのブレを減らし先読みを抑えて正確に当てる判断に変更</strong>：harukiのCPUは、通常攻撃の狙いのブレを減らし（aimErr 0.011→0.005）、敵の移動の先読みを抑えて（lead 0.95→0.75）現在位置寄りを正確に狙うようになりました。味方への回復・シールド付与の射撃も当てやすくなります。キャラの数値・ステータスは変わりません。</li>
         <li><strong>minagawa CPU：通常攻撃の先読みを抑えて敵の現在位置寄りを狙う判断に変更</strong>：minagawaのCPUは、通常攻撃で敵の移動を先読みしすぎず（lead 0.9→0.7）、敵の現在位置寄りを狙って当て続けるようになりました。味方との連携や死の海の判断は変わりません。キャラの数値・ステータスは変わりません。</li>
@@ -14028,7 +14029,7 @@ var KO_CPU_PROFILE={
   dragon1: {desired:150,retreat:0.16,bush:120,ally:1200,strafe:320,aimErr:0.010,lead:0,cover:90}, // 横移動を大きくして弾をかわしながら半円攻撃を当てる。味方とは離れて別の敵へ圧をかけ、HPが減ったら少し早めに引いて壁の陰で回復してから貼り付き直す
   takahashi:{desired:580,retreat:0.48,bush:150,ally:550,strafe:290,aimErr:0.018,lead:0.9,cover:170}, // 味方の近くで連携し、草むらと壁の陰を活かしながら狙いを正確にしてステージを上げる
   koshii:  {desired:850,retreat:0.56,bush:230,ally:450,strafe:170,aimErr:0.004,lead:1,cover:140}, // 草むらを活かして身を隠しながら、味方から離れすぎず遠距離から狙撃する
-  ayumu:   {desired:580,retreat:0.34,bush:260,ally:400,strafe:440,aimErr:0.008,lead:0.98,cover:240}, // 草むらと壁の陰をさらに活かして身を隠しながら、味方と連携して戦う
+  ayumu:   {desired:580,retreat:0.34,bush:360,ally:400,strafe:440,aimErr:0.008,lead:0.98,cover:240}, // 草むらと壁の陰をさらに活かして身を隠しながら、味方と連携して戦う
   ktha:    {desired:460,retreat:0.37,bush:150,ally:300,strafe:260,aimErr:0.004,lead:0.90,cover:95}, // サポート：横移動を大きくして弾をかわしながら、敵の動きを先読みして正確に支援射撃で味方を支える。HPが減ったら少し早めに引いて、切替バフの支援を長く続ける（実効射程480）
   cota:    {desired:480,retreat:0.32,bush:90,ally:0,strafe:380,aimErr:0.012,lead:0.95,cover:95}, // 草むらに寄りすぎず、横移動を大きくして弾をかわしつつ円盤の先端当てを狙う
   okzk:    {desired:620,retreat:0.30,bush:85,ally:350,strafe:110,aimErr:0.010,lead:0.95,cover:85}, // 横移動をさらに抑えて味方と彼女の近くで安定して撃ち合う
