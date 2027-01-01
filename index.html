@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月1日（最新）</p>
       <ul class="update-list">
+        <li><strong>WK CPU：横移動を抑えて接近と攻撃に集中する判断に変更しました（strafe220）</strong>：WKのCPUは、横移動（strafe）を260から220に抑え、接近と攻撃に集中するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>sk CPU：壁の陰に寄りすぎず味方のそばで支援する判断に変更（cover140）</strong>：skのCPUは、遮蔽への寄り（cover）を180から140に弱め、壁の陰に寄りすぎず味方のそばで支援しながら張り付きの機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ガチバ式ピックCPUの相性表を2027年1月1日朝測定の最新版に更新しました（全26キャラ）</strong>：通常マップ1対1全CPU・全26キャラ総当たり（各ペア20試合・計6500試合、引き分け0）の結果をもとに、バン／ピック判断に使う相性表を差し替えました。総合勝率はkoji 85.2%が1位、Hanipon 78.8%、fujikun 77.2%と続き、最下位はsk 11.8%でした。CPU戦のガチバでCPUのバン・ピックがランダムな仕様と、キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：横移動で弾を避けながら撃ち合う判断に変更（strafe280）</strong>：takahiroのCPUが、撃ち合い中の横移動を少し大きくして弾を避けながら圧をかけ続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -13949,7 +13950,7 @@ var KO_CPU_PROFILE={
   sohara:      {desired:165,retreat:0.40,bush:30,ally:0,strafe:110,aimErr:0.004,lead:0.8,cover:40}, // タンク：射程300（実効240）の至近距離に張り付き、横移動で弾をかわしながら正確に当てて正面から制圧し続ける。草むらには寄りすぎず、HPが減ったら早めに引いて回復し、倒されずに制圧を続ける
   tana:    {desired:940,retreat:0.42,bush:210,ally:260,strafe:150,aimErr:0.006,lead:0.95,cover:110}, // スナイパー：味方との理想距離を少し広げて味方位置に引っ張られすぎず、遠距離・草むらから撃ち続けながら連携する（草むらから撃っても姿が現れない）
   maru:    {desired:700,retreat:0.40,bush:150,ally:300,strafe:240,aimErr:0.010,lead:0.9,cover:80}, // 味方の近くで横移動を大きくして弾をかわしながら草むらも活かして感電ポイントと電磁場を当て続ける（コントローラー：中距離）
-  wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:260,aimErr:0.014,lead:0.9,cover:170}, // アサシン：草むらと透明で近づき、横移動と壁の陰を活かして弾をかわしながら9弾を浴びせる
+  wk:      {desired:520,retreat:0.34,bush:130,ally:0,strafe:220,aimErr:0.014,lead:0.9,cover:170}, // アサシン：草むらと透明で近づき、横移動と壁の陰を活かして弾をかわしながら9弾を浴びせる
   takeshi: {desired:840,retreat:0.32,bush:70,ally:800,strafe:200,aimErr:0.004,lead:0.5,cover:140}, // 実効射程840の端から残りHP割合ダメージを当て続け、味方の近くで連携し、ウルトで連れてきた敵への集中攻撃を活かす（アタッカー）
   mio:     {desired:180,retreat:0.46,bush:110,ally:0,strafe:240,aimErr:0.010,lead:0,cover:110}, // 横移動で敵の弾をかわしながら扇形半径225の至近距離で薙ぐ
   fujikun: {desired:860,retreat:0.46,bush:90,ally:700,strafe:180,aimErr:0.008,lead:0.9,cover:80}, // アタッカー：味方と連携し、HPが減ったら早めに引いて回復しながら少し詰めて斉射する（射程1100）
