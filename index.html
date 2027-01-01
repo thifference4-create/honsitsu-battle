@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月2日（最新）</p>
       <ul class="update-list">
+        <li><strong>higashisu CPU：少し詰めて先読みを抑えて割合ダメージを当て続ける判断に変更</strong>：higashisuのCPUは、基本の間合い（desired）を880から820に詰め、狙いの先読み（lead）を0.80から0.6に抑えて、敵の現在位置寄りを狙って割合ダメージを当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ガチバ式ピックCPUの相性表を2027年1月2日朝測定の最新版に更新しました（全27キャラ）</strong>：通常マップ1対1全CPU・全27キャラ総当たり（各ペア20試合・計7020試合、引き分け0）の結果をもとに、バン／ピック判断に使う相性表を差し替えました。Kiyomiも未測定の50から実測値に置き換わりました。総合勝率はfujikun 81.3%が1位、koji 79.8%、Kiyomi 78.8%と続き、最下位はsk 15.0%でした。CPU戦のガチバでCPUのバン・ピックがランダムな仕様と、キャラの数値バランスは変わりません。</li>
       </ul>
       <p class="update-date">2027年1月1日</p>
@@ -14044,7 +14045,7 @@ var KO_CPU_PROFILE={
   kochi_bow:   {desired:1050,retreat:0.45,bush:90,ally:0,strafe:180,aimErr:0.012,lead:0.95,cover:60},
   kochi_sword: {desired:150,retreat:0.15,bush:60,ally:0,strafe:120,aimErr:0.010,lead:0,   cover:20},
   kochi_spy:   {desired:110,retreat:0.25,bush:120,ally:0,strafe:200,aimErr:0.010,lead:0,  cover:40},
-  higashisu:   {desired:880,retreat:0.48,bush:150,ally:0,strafe:220,aimErr:0.008,lead:0.80,cover:60}, // 横移動を抑えて遠距離から撃ち続け、先読みを抑えて割合ダメージを当て続ける。HPが減ったら早めに引いて回復し、倒されずに撃ち続ける
+  higashisu:   {desired:820,retreat:0.48,bush:150,ally:0,strafe:220,aimErr:0.008,lead:0.6,cover:60}, // 横移動を抑えて遠距離から撃ち続け、先読みを抑えて割合ダメージを当て続ける。HPが減ったら早めに引いて回復し、倒されずに撃ち続ける
   minagawa:    {desired:640,retreat:0.30,bush:90,ally:450,strafe:240,aimErr:0.006,lead:0.7,cover:150}, // 通常攻撃の先読みを抑えて敵の現在位置寄りを狙い、味方のより近くで連携し、壁の陰を活かして被弾を抑えながら死の海の機会をうかがう
   "ryo-kun":   {desired:200,retreat:0.18,bush:90,ally:0,strafe:90,aimErr:0.012,lead:0,cover:40}, // タンク：草むらを活かして身を隠しながら敵に張り付き、身代わりと半円225の至近距離攻撃を活かす
   sk:          {desired:680,retreat:0.42,bush:90,ally:520,strafe:200,aimErr:0.024,lead:0.5,cover:140}, // サポート：敵に近づいて張り付きの機会をうかがい、味方のそばでホーミング支援
