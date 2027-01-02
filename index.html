@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月2日（最新）</p>
       <ul class="update-list">
+        <li><strong>ランクモード：勝数と優勝表示が実際の勝敗と一致するよう修正しました</strong>：シリーズが終わった後や試合結果を数えた後に設定画面から次の試合を始めると、前のシリーズの勝数（例：3―0で優勝）が残ったまま新しい試合に入り、敗北しても「優勝」と表示されることがありました。試合開始時に、数え終わった試合の次へ自動で進む（3勝済みなら新しいシリーズを開始する）ようにし、優勝表示はその試合の勝者が3勝目を挙げた時だけ出るようにしました。勝数表示は自チーム―敵チームの順です。キャラの数値バランスは変わりません。</li>
         <li><strong>新モード「ランクモード」をノックアウト系に追加しました</strong>：レジェンド・ノックリア以外のチーム戦モード（ノックブレイン／ノックスター／ノックレクト／ノックデストロイ／ノックボール）からランダムに1つ選ばれて知らされ、それをもとにガチバ式ピック（しかできません）でキャラを決めて試合を行います。モードのランダム選択とガチバピックは毎試合やり直しで、どちらかのチームが先に3勝するまで繰り返し、3勝したチームがランクモードの勝ちです。CPU戦・フレンドバトル（ホスト権威でモード選択と勝数を同期）の両方で使えます。ランクモードでの勝率は、設定の「記録」に単独でも表示されます。キャラの数値バランスは変わりません。</li>
         <li><strong>Nerica：大砲はラウンドが切り替わると消えるようになりました</strong>：ノックアウト系Nericaの大砲（進化大砲も）は、ラウンドが切り替わると消えるようになりました。ノックボールのゴール後リセットでも消えます。Nericaが倒れても残る点、再設置で古い大砲を上書きする点、時間では消えない点は変わりません。キャラの数値バランスは変わりません。</li>
         <li><strong>nerica：砲弾が爆発範囲くらいの大きさの砲丸になりました</strong>：nericaの通常攻撃の砲弾と大砲の弾の見た目が、着弾時の爆発範囲（半径150）くらいの大きさの砲丸になりました。ダメージ・爆発範囲・弾速などの数値は変わりません。</li>
@@ -10763,7 +10764,8 @@ var koSel={size:3,char:"takahiro",control:"touch",gameMode:"knockout",pick:"norm
    ①モード選択 ②ガチバピック＋試合 を、3勝が出るまで毎回繰り返す（毎試合やり直し）。
    koSel.gameMode は現在の試合の実モードを保持し、koRank がシリーズ状態を持つ。 */
 var KO_RANK_POOL=["knockout","loop","collect","destroy","board"]; // レジェンド・ノックリア／バトルロワイヤル（個人戦）／訓練所（勝敗なし）は除く
-var koRank={active:false,wins:[0,0],matchNo:0,currentMode:null,countedMatch:0,finished:false};
+var koRank={active:false,wins:[0,0],matchNo:0,currentMode:null,countedMatch:0,finished:false,seriesId:0};
+var koRankSeriesSeq=0;
 function koRankRollMode(){
   return KO_RANK_POOL[Math.floor(Math.random()*KO_RANK_POOL.length)];
 }
@@ -10782,7 +10784,7 @@ function koRankSyncInfo(){
   if(el){ el.textContent=koRankInfoText(); el.style.display=koRank.active?"":"none"; }
 }
 function koRankStartSeries(){
-  koRank={active:true,wins:[0,0],matchNo:1,currentMode:koRankRollMode(),countedMatch:0,finished:false};
+  koRank={active:true,wins:[0,0],matchNo:1,currentMode:koRankRollMode(),countedMatch:0,finished:false,seriesId:++koRankSeriesSeq};
   koSel.gameMode=koRank.currentMode;
   koSel.pick="draft"; // ガチバピックしかできない
 }
@@ -10793,14 +10795,27 @@ function koRankNextMatch(){
   koSel.pick="draft";
 }
 function koRankCancel(){
-  koRank={active:false,wins:[0,0],matchNo:0,currentMode:null,countedMatch:0,finished:false};
+  koRank={active:false,wins:[0,0],matchNo:0,currentMode:null,countedMatch:0,finished:false,seriesId:0};
+}
+function koRankPrepareStart(){
+  // 結果を数え終わった試合のまま設定画面から開始したら、次の試合／新しいシリーズへ進めてから始める。
+  // （3勝済みのまま次の試合に入ると、敗北しても前の「3―0で優勝」が表示されてしまうため）
+  if(!koRank.active) return;
+  if(koRank.finished){ koRankStartSeries(); koSyncModeUi(); return; }
+  if(koRank.matchNo>0&&koRank.countedMatch>=koRank.matchNo){ koRankNextMatch(); koSyncModeUi(); }
 }
 function koRankPayload(){
-  return koRank.active?{active:true,wins:koRank.wins.slice(),matchNo:koRank.matchNo,currentMode:koRank.currentMode,countedMatch:koRank.countedMatch,finished:!!koRank.finished}:null;
+  return koRank.active?{active:true,wins:koRank.wins.slice(),matchNo:koRank.matchNo,currentMode:koRank.currentMode,countedMatch:koRank.countedMatch,finished:!!koRank.finished,seriesId:koRank.seriesId||0}:null;
 }
 function koRankAdopt(p){
   if(p&&p.active){
-    koRank={active:true,wins:[p.wins&&p.wins[0]|0,p.wins&&p.wins[1]|0],matchNo:p.matchNo|0,currentMode:p.currentMode||null,countedMatch:p.countedMatch|0,finished:!!p.finished};
+    var sameSeries=koRank.active&&(koRank.seriesId||0)===(p.seriesId||0)&&(p.seriesId||0)!==0;
+    koRank={active:true,
+      // 同じシリーズの古いsnapshotで勝数が巻き戻って二重に数えないよう、勝数・数えた試合は大きい方を残す
+      wins:[Math.max(p.wins&&p.wins[0]|0,sameSeries?koRank.wins[0]:0),Math.max(p.wins&&p.wins[1]|0,sameSeries?koRank.wins[1]:0)],
+      matchNo:Math.max(p.matchNo|0,sameSeries?koRank.matchNo:0),currentMode:p.currentMode||null,
+      countedMatch:Math.max(p.countedMatch|0,sameSeries?koRank.countedMatch:0),
+      finished:!!p.finished||(sameSeries&&koRank.finished),seriesId:p.seriesId||0};
     if(koRank.currentMode&&KO_MODES[koRank.currentMode]) koSel.gameMode=koRank.currentMode;
     koSel.pick="draft";
   } else if(koRank.active&&!koGuest.active){
@@ -22785,11 +22800,16 @@ function koRenderLegendBoard(state,force){
 var koResRenderedKey=null;
 function koFmtNum(n){ return String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
 function koRenderResult(state){
-  // ランクモード：1試合の勝敗をシリーズ勝数へ1回だけ数える（先に3勝で終了）
-  if(koRank.active&&state.rank&&!state.voidMatch&&state.winner!=null&&koRank.countedMatch!==state.rank.matchNo){
+  // ランクモード：1試合の勝敗をシリーズ勝数へ1回だけ数える（先に3勝で終了）。
+  // 別のシリーズ／既に終了したシリーズの試合や、数え終わった試合は数えない（敗北で自チーム勝数が増えない）。
+  var rankThisMatch=!!(koRank.active&&state.rank&&state.rank.matchNo===koRank.matchNo
+    &&((state.rank.seriesId||0)===0||(state.rank.seriesId||0)===(koRank.seriesId||0)));
+  if(rankThisMatch&&!state.voidMatch&&!koRank.finished&&koRank.countedMatch<state.rank.matchNo){
     koRank.countedMatch=state.rank.matchNo;
-    koRank.wins[state.winner]+=1;
-    if(koRank.wins[0]>=3||koRank.wins[1]>=3) koRank.finished=true;
+    if(state.winner===0||state.winner===1){
+      koRank.wins[state.winner]+=1;
+      if(koRank.wins[0]>=3||koRank.wins[1]>=3) koRank.finished=true;
+    }
   }
   // 戦績・プレイ時間：試合終了（over）のリザルトで1回だけ記録（statSession.countedで二重防止）。
   // ノックボールのゴール後リセットやラウンド終了では呼ばれない。バトルロワイヤルは1位（winner===myTeam）だけ勝ち、それ以外は負け。
@@ -22823,9 +22843,11 @@ function koRenderResult(state){
   if(state.gameMode==="board"&&state.goalScorers&&state.goalScorers.length){
     resDetail+=(resDetail?"　":"")+"得点者："+state.goalScorers.map(function(g){ return g.name; }).join("、");
   }
-  if(koRank.active&&state.rank){
-    var rankLine=koRank.finished
-      ? "ランクモード："+koRankScoreText(state.myTeam)+" で"+(koRank.wins[state.myTeam]>=3?"あなたのチームが3勝して優勝！":"相手チームが3勝しました")
+  if(rankThisMatch){
+    // 優勝表示は、この試合の勝者が3勝目を挙げた時だけ（敗北した側に「優勝」と出さない）。勝数は自チーム―敵チームの順。
+    var rankChampion=(state.winner===0||state.winner===1)&&koRank.finished&&koRank.wins[state.winner]>=3;
+    var rankLine=rankChampion
+      ? "ランクモード："+koRankScoreText(state.myTeam)+" で"+(state.winner===state.myTeam?"あなたのチームが3勝して優勝！":"相手チームが3勝しました")
       : "ランクモード 第"+state.rank.matchNo+"試合終了：現在 "+koRankScoreText(state.myTeam)+"（先に3勝）";
     resDetail=rankLine+(resDetail?"　"+resDetail:"");
   }
@@ -22859,7 +22881,7 @@ function koRenderResult(state){
     html+="</div>";
   });
   $("ko-res-teams").innerHTML=html;
-  var rematch=$("btn-ko-rematch"); if(rematch){ rematch.disabled=false; rematch.textContent=(koRank.active&&state.rank)?(koRank.finished?"ランクモードをもう一度":"次の試合へ（モード選択＋ガチバピック）"):"再戦"; }
+  var rematch=$("btn-ko-rematch"); if(rematch){ rematch.disabled=false; rematch.textContent=rankThisMatch?(koRank.finished?"ランクモードをもう一度":"次の試合へ（モード選択＋ガチバピック）"):"再戦"; }
   $("ko-result").classList.remove("hidden");
 }
 
@@ -23068,6 +23090,7 @@ function koEnterBattle(){
   koStartLoop();
 }
 function startCpuMatch(draftPicks){
+  if(!draftPicks) koRankPrepareStart(); // 数え終わった試合／3勝済みシリーズのまま始めない（次試合／新シリーズへ）
   if(koRank.active) koSel.pick="draft"; // ランクモードはガチバピックしかできない
   if(koSel.gameMode!=="training"&&koSel.pick==="draft"&&!draftPicks){ koCleanupNet(); koStartDraft(function(picks){ startCpuMatch(picks); }); return; }
   koCleanupNet();
@@ -23566,6 +23589,7 @@ function koDrawTeams(){
 }
 function koHostStartFlow(){
   if(!koNet.isHost) return;
+  koRankPrepareStart(); // 数え終わった試合／3勝済みシリーズのまま始めない（次試合／新シリーズへ）
   if(koRank.active) koSel.pick="draft"; // ランクモードはガチバピックしかできない
   if(koSel.gameMode==="training"){ startHostMatch(koNet.draftPicks); return; }
   var playing=koPlayingParticipants();
@@ -24106,6 +24130,7 @@ function koInit(){
     if(koNet.isHost){ koHostStartFlow(); return; }
     if(koNet.connected){ koPvpStatus("ガチバ式ピックはホストが開始します。"); return; }
     koCleanupNet();
+    koRankPrepareStart(); // 数え終わった試合／3勝済みシリーズのままピックに入らない
     koStartDraft(function(picks){ startCpuMatch(picks); });
   };
   document.querySelectorAll("[data-kocontrol]").forEach(function(b){
