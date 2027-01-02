@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月3日（最新）</p>
       <ul class="update-list">
+        <li><strong>ktha CPU：味方が少ない時は少し詰めて撃ち合う判断に変更しました</strong>：kthaのCPUは、味方が1人以下になった時の理想距離を400から340に縮め、単独でも前に出て支援射撃を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：弓兵が敵の接近に早めに下がって射程を活かす判断に変更しました</strong>：kochiの弓兵のCPUは、敵が950未満に近づいた段階から下がるようになり（従来820未満）、遠距離射撃の間合いを保ちやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：ウルトがたまったら少し離れた間合いから突進の機会をうかがう判断に変更</strong>：takahiroのCPUは、ウルトが満タンで大和魂モードでないときの理想間合いを650から750に広げ、敵に近づきすぎて被弾する前に、少し離れた位置からウルト突進で沈黙を入れる機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
       </ul>
@@ -16653,7 +16654,7 @@ function cpuDesiredDist(u,s,target,c){
   if(u.key==="ktha"){
     // サポート：味方がいる間は敵から520の距離を保って味方の後ろから支援し、前に出過ぎない。
     // 1対1（味方なし）の時だけ通常の撃ち合い距離にする
-    want=alliesOf(u).length>=2?520:400;
+    want=alliesOf(u).length>=2?520:340;
     if(c.retreating) want=560;
   }
   if(u.key==="cota") want=430;                                     // 円盤620の中距離で行き帰りを当てる
