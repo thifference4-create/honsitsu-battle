@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月3日（最新）</p>
       <ul class="update-list">
+        <li><strong>nerica CPU：味方から少し離れて後方で砲撃を続ける判断に変更しました</strong>：nericaのCPUは、味方との理想距離を350から150に縮め、味方の近くに寄りすぎず後方で壁越しの砲弾と大砲を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ktha CPU：味方が少ない時は少し詰めて撃ち合う判断に変更しました</strong>：kthaのCPUは、味方が1人以下になった時の理想距離を400から340に縮め、単独でも前に出て支援射撃を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>kochi CPU：弓兵が敵の接近に早めに下がって射程を活かす判断に変更しました</strong>：kochiの弓兵のCPUは、敵が950未満に近づいた段階から下がるようになり（従来820未満）、遠距離射撃の間合いを保ちやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：ウルトがたまったら少し離れた間合いから突進の機会をうかがう判断に変更</strong>：takahiroのCPUは、ウルトが満タンで大和魂モードでないときの理想間合いを650から750に広げ、敵に近づきすぎて被弾する前に、少し離れた位置からウルト突進で沈黙を入れる機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
@@ -14367,7 +14368,7 @@ var KO_CPU_PROFILE={
   toru:    {desired:1265,retreat:0.50,bush:200,ally:350,strafe:80,aimErr:0.010,lead:0.65,cover:120}, // スナイパー：視界1.4倍と草むら看破を活かし、横移動を抑えて遠距離から敵貫通弾を撃ち続ける（射程1870・実効1496に合わせてdesired 1150→1265）
   hanipon:{desired:760,retreat:0.44,bush:110,ally:150,strafe:300,aimErr:0.009,lead:0.9,cover:90}, // コントローラー：横移動を大きくして弾をかわしながら、味方の近くで実効射程800の中距離を維持し、味方への回復・シールド射撃とウルト回転・冷蔵庫を活かす
   kiyomi:{desired:520,retreat:0.40,bush:110,ally:380,strafe:260,aimErr:0.010,lead:0.9,cover:90}, // コントローラー：実効射程1040の内側で3連射を当て続け、敵が集まった場所へウルトで飛び込み、HPが減ったらガジェットで全回復する
-  nerica:{desired:900,retreat:0.42,bush:150,ally:350,strafe:100,aimErr:0.006,lead:0.65,cover:130}, // スナイパー：横移動を抑えて後方から壁越しに砲弾を当て続け、大砲の射程2000を活かして撃ち続ける
+  nerica:{desired:900,retreat:0.42,bush:150,ally:150,strafe:100,aimErr:0.006,lead:0.65,cover:130}, // スナイパー：横移動を抑えて後方から壁越しに砲弾を当て続け、大砲の射程2000を活かして撃ち続ける
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
   lg_minion_siege:{desired:700,retreat:0,bush:0,ally:0,strafe:30,aimErr:0.02,lead:0.5,cover:0}
