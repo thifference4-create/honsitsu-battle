@@ -1502,7 +1502,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="modal-box">
       <button class="modal-close" id="update-modal-close" aria-label="閉じる">×</button>
       <h2 id="update-modal-title">アップデート内容</h2>
-      <p class="update-date">2027年1月2日（最新）</p>
+      <p class="update-date">2027年1月3日（最新）</p>
+      <ul class="update-list">
+        <li><strong>takahiro CPU：ウルトがたまったら少し離れた間合いから突進の機会をうかがう判断に変更</strong>：takahiroのCPUは、ウルトが満タンで大和魂モードでないときの理想間合いを650から750に広げ、敵に近づきすぎて被弾する前に、少し離れた位置からウルト突進で沈黙を入れる機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
+      </ul>
+      <p class="update-date">2027年1月2日</p>
       <ul class="update-list">
         <li><strong>okzk CPU：彼女を守る局面で少し離れて交叉射撃を保つ判断に変更</strong>：okzkのCPUは、彼女を守る protect-gf パターンの理想間合いを505から580に広げ、敵に貼り付きすぎずに彼女との交叉射撃を保ちながら守るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>maru CPU：狙いの先読みを抑えて感電ポイントを当て続ける判断に変更</strong>：maruのCPUは、通常攻撃の狙いの先読み（lead）を0.9から0.5に抑え、敵の現在位置寄りを狙って感電ポイントと電磁場を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -16640,7 +16644,7 @@ function cpuDesiredDist(u,s,target,c){
   var p=cpuProfile(u), want=p.desired, hyper=KO.t<u.hyperUntil;
   if(u.key==="takahiro"){
     if(KO.t<u.yamatoUntil) want=hyper?320:260;                     // 大和魂：半円172.5の外側寄りで薙ぎ、貼り付きすぎて被弾しない間合い
-    else if(u.ult>=KO_CFG.ultMax) want=650;                        // ウルト突進の間合いまで詰める
+    else if(u.ult>=KO_CFG.ultMax) want=750;                        // ウルト突進の間合いまで詰める
   }
   if(u.key==="dragon1") want=hyper?430:100;                       // 半円270（ハイチャ810）の至近距離に貼り付いて薙ぐ
   if(u.key==="takahashi") want=koReach(s)*0.84;                    // 実効射程の内側（0.84倍）で撃ち合い、弾を当ててステージを上げる
