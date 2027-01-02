@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月2日（最新）</p>
       <ul class="update-list">
+        <li><strong>wk CPU：透明接近で少し左右へ回り込み、敵の背後付近から襲う判断に変更</strong>：wkのCPUは、ウルトの透明状態で敵へ近づくとき、正面から真っ直ぐではなく少し左右へ回り込んで、敵の背後付近から至近距離まで詰めて9弾を浴びせるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>ayumu：ウルトの味方SPDバフが+20%から+35%になりました</strong>：ノックアウト系ayumuのウルトで、本人を中心に追従する半径600の深青色の円（2秒）の中にいる／入った味方（ayumu本人含む）に付くSPDバフが+20%から+35%になりました。バフ持続4秒、円の半径600・追従2秒、ayumu自身のSPD+400、HP・リロードの2秒前復帰は変わりません。</li>
         <li><strong>okzk：ガジェットのSPD+15%の持続が4秒から6秒になりました</strong>：ノックアウト系okzkのガジェットで付くSPD+15%の持続時間が4秒から6秒に延びました。クールタイム18秒、彼女の引き寄せ、半径100以内の敵2秒沈黙は変わりません。</li>
         <li><strong>Hanipon：回転ウルトが金庫にも当たるようになりました</strong>：ノックアウト系Haniponのウルト回転中の接触2200固定ダメージ、1周ごとの円内1000固定ダメージ、ハイチャーウルトの燃える軌跡1000/秒ダメージが、敵の金庫にも入るようになりました。タワー等の他の建造物・雪だるま・人形には当たらないままです。金庫へのダメージではウルト・ハイチャーともチャージされません（既存ルールどおり）。数値は変わりません。</li>
@@ -16415,6 +16416,12 @@ function cpuScorePoint(u,c,x,y,target,want,s){
   score-=dist(u.x,u.y,x,y)*0.05;                                   // 遠くの候補は少し不利
   if(target){
     var e=target.u, d=dist(x,y,e.x,e.y);
+    if(u.key==="wk"&&u.wkStealthActive&&!c.retreating&&u.ammo>=1&&(koIsHero(e)||e.isGirlfriend)&&dist(u.x,u.y,e.x,e.y)>280&&(u.wkStealthUntil||0)-KO.t>1.2&&d>40){
+      // WK透明接近：正面から真っ直ぐではなく、少し左右へ回り込んで敵の背後付近から襲う
+      // 敵の向き（facing）の反対側にある候補点ほど高評価。背後真後ろが最大、真横は中立、正面は減点
+      var wkDot=((x-e.x)*Math.cos(e.facing)+(y-e.y)*Math.sin(e.facing))/d;
+      score-=wkDot*190;
+    }
     var gap=Math.abs(d-want);
     score-=gap*(s.melee?0.85:0.55);
     if(s.melee&&d>want) score-=(d-want)*0.55;                      // 近接は届かないと意味がない
