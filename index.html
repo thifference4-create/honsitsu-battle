@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月3日（最新）</p>
       <ul class="update-list">
+        <li><strong>wk CPU：透明接近で敵に近づいたら回り込みをやめて真っ直ぐ詰める判断に変更しました</strong>：wkのCPUは、ウルトの透明状態で敵の背後付近へ回り込む接近を、敵まで420以内に近づいた時点でやめて、そこからは真っ直ぐ至近距離まで詰めて9弾を浴びせるようになりました（従来は280以内まで回り込みを続けていました）。キャラの数値バランスは変わりません。</li>
         <li><strong>nerica CPU：敵から少し離れて後方で砲撃を続ける判断に変更しました</strong>：nericaのCPUは、敵との理想距離（desired）を900から1000に広げ、敵から少し離れた後方で壁越しの砲弾と大砲を当て続けるようになりました。キャラの数値は変更していません。</li>
         <li><strong>nerica CPU：狙いの誤差を小さくして後方砲撃を当て続ける判断に変更しました</strong>：nericaのCPUは、狙いの誤差（aimErr）を0.006から0.003に小さくし、後方で壁越しの砲弾と大砲をより正確に当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>nerica CPU：草むらをより意識して後方で砲撃を続ける判断に変更しました</strong>：nericaのCPUは、草むらへの意識（bush）を150から250に強め、草むらをより意識しながら後方で壁越しの砲弾と大砲を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -16717,7 +16718,7 @@ function cpuScorePoint(u,c,x,y,target,want,s){
   score-=dist(u.x,u.y,x,y)*0.05;                                   // 遠くの候補は少し不利
   if(target){
     var e=target.u, d=dist(x,y,e.x,e.y);
-    if(u.key==="wk"&&u.wkStealthActive&&!c.retreating&&u.ammo>=1&&(koIsHero(e)||e.isGirlfriend)&&dist(u.x,u.y,e.x,e.y)>280&&(u.wkStealthUntil||0)-KO.t>1.2&&d>40){
+    if(u.key==="wk"&&u.wkStealthActive&&!c.retreating&&u.ammo>=1&&(koIsHero(e)||e.isGirlfriend)&&dist(u.x,u.y,e.x,e.y)>420&&(u.wkStealthUntil||0)-KO.t>1.2&&d>40){
       // WK透明接近：正面から真っ直ぐではなく、少し左右へ回り込んで敵の背後付近から襲う
       // 敵の向き（facing）の反対側にある候補点ほど高評価。背後真後ろが最大、真横は中立、正面は減点
       var wkDot=((x-e.x)*Math.cos(e.facing)+(y-e.y)*Math.sin(e.facing))/d;
