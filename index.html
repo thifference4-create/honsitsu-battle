@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月3日（最新）</p>
       <ul class="update-list">
+        <li><strong>kochi CPU：弓兵が敵の接近に早めに下がって射程を活かす判断に変更しました</strong>：kochiの弓兵のCPUは、敵が950未満に近づいた段階から下がるようになり（従来820未満）、遠距離射撃の間合いを保ちやすくなりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahiro CPU：ウルトがたまったら少し離れた間合いから突進の機会をうかがう判断に変更</strong>：takahiroのCPUは、ウルトが満タンで大和魂モードでないときの理想間合いを650から750に広げ、敵に近づきすぎて被弾する前に、少し離れた位置からウルト突進で沈黙を入れる機会をうかがうようになりました。キャラの数値バランスは変わりません。</li>
       </ul>
       <p class="update-date">2027年1月2日</p>
@@ -18018,7 +18019,7 @@ function soldierInput(u,dt){
       // 射程2250（実効1800）・弾速1800を活かして遠くから撃つ。壁は貫通する
       var ownerD=dist(u.x,u.y,anchor.x,anchor.y);
       if(ownerD>1050) moveToward(anchor.x,anchor.y,420);
-      else if(tDist<820){ input.mx=(u.x-target.x)/(tDist||1); input.my=(u.y-target.y)/(tDist||1); }
+      else if(tDist<950){ input.mx=(u.x-target.x)/(tDist||1); input.my=(u.y-target.y)/(tDist||1); }
       else if(tDist>1280) moveToward(target.x,target.y,1050);
       else { var sd=Math.sin(KO.t*1.7+u.id)>0?1:-1; input.mx=-Math.sin(u.facing)*sd*0.8; input.my=Math.cos(u.facing)*sd*0.8; }
       if(tDist<=koReach(s)+55&&u.ammo>=1&&KO.t>=u.nextShotAt&&!koSilenced(u)){
