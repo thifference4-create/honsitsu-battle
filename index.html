@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月2日（最新）</p>
       <ul class="update-list">
+        <li>hanipon CPU：味方に寄って回復と援護を届け続ける判断に変更</li>
         <li>toru CPU：予測射撃の先読みを浅くして遠距離弾を当て続ける判断に変更</li>
         <li>honsitsu CPU：味方との距離を少し広げて被弾を抑えつつ連携する判断に変更</li>
         <li>fujikun CPU：予測射撃の先読みを浅くして斉射の命中を上げる判断に変更</li>
@@ -14066,7 +14067,7 @@ var KO_CPU_PROFILE={
   koji:    {desired:520,retreat:0.22,bush:40,ally:420,strafe:90,aimErr:0.010,lead:0.85,cover:50}, // タンク：第一形態は前線で受ける（実効射程680）。第二形態はcpuDesiredDistで間合いを広げて距離を取る
   honsitsu:{desired:600,retreat:0.34,bush:120,ally:600,strafe:300,aimErr:0.010,lead:0.85,cover:120}, // アサシン：味方との距離を少し広げて連携し、ウルトで味方ごと敵集団へ飛び込む（実効射程760・弾薬4）
   toru:    {desired:1265,retreat:0.50,bush:200,ally:350,strafe:80,aimErr:0.010,lead:0.65,cover:120}, // スナイパー：視界1.4倍と草むら看破を活かし、横移動を抑えて遠距離から敵貫通弾を撃ち続ける（射程1870・実効1496に合わせてdesired 1150→1265）
-  hanipon:{desired:760,retreat:0.44,bush:110,ally:320,strafe:300,aimErr:0.009,lead:0.9,cover:90}, // コントローラー：横移動を大きくして弾をかわしながら、味方の近くで実効射程800の中距離を維持し、味方への回復・シールド射撃とウルト回転・冷蔵庫を活かす
+  hanipon:{desired:760,retreat:0.44,bush:110,ally:150,strafe:300,aimErr:0.009,lead:0.9,cover:90}, // コントローラー：横移動を大きくして弾をかわしながら、味方の近くで実効射程800の中距離を維持し、味方への回復・シールド射撃とウルト回転・冷蔵庫を活かす
   kiyomi:{desired:520,retreat:0.40,bush:110,ally:380,strafe:260,aimErr:0.010,lead:0.9,cover:90}, // コントローラー：実効射程1040の内側で3連射を当て続け、敵が集まった場所へウルトで飛び込み、HPが減ったらガジェットで全回復する
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
