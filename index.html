@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月2日（最新）</p>
       <ul class="update-list">
+        <li><strong>ランクモード：勝率は3勝して優勝したら1勝として数えるようにしました</strong>：記録の「ランクモード勝率」「ランクモード戦績」と全体の戦績では、シリーズ途中の1試合ごとの勝敗は数えず、先に3勝して優勝したときに1勝、相手が3勝したときに1敗として数えます。引き分けの試合も戦績には数えません（プレイ時間は今までどおり試合ごとに加算します）。既に記録済みの戦績はそのまま残ります。キャラの数値バランスは変わりません。</li>
         <li><strong>ランクモード：1試合で優勝扱いになる残りの経路も修正しました</strong>：前回の修正後も、古い勝数（例：3―0・優勝済み）が残った状態で次の試合に入ると、1試合しただけで優勝判定になる経路が残っていました。シリーズと試合ごとに衝突しにくい一意のIDを付けるようにし、ドラフト完了後やホスト開始を含むすべての試合開始経路で開始前の確認を通すようにしました。再戦ボタンの連打や未カウントの試合では試合番号が進まず、勝数が試合数と合わない状態は開始時と結果を数える時に自動で直してから数えます。優勝表示は、その試合を数えたことで3勝目に達した時だけ出ます。キャラの数値バランスは変わりません。</li>
         <li><strong>ランクモード：勝数と優勝表示が実際の勝敗と一致するよう修正しました</strong>：シリーズが終わった後や試合結果を数えた後に設定画面から次の試合を始めると、前のシリーズの勝数（例：3―0で優勝）が残ったまま新しい試合に入り、敗北しても「優勝」と表示されることがありました。試合開始時に、数え終わった試合の次へ自動で進む（3勝済みなら新しいシリーズを開始する）ようにし、優勝表示はその試合の勝者が3勝目を挙げた時だけ出るようにしました。勝数表示は自チーム―敵チームの順です。キャラの数値バランスは変わりません。</li>
         <li><strong>新モード「ランクモード」をノックアウト系に追加しました</strong>：レジェンド・ノックリア以外のチーム戦モード（ノックブレイン／ノックスター／ノックレクト／ノックデストロイ／ノックボール）からランダムに1つ選ばれて知らされ、それをもとにガチバ式ピック（しかできません）でキャラを決めて試合を行います。モードのランダム選択とガチバピックは毎試合やり直しで、どちらかのチームが先に3勝するまで繰り返し、3勝したチームがランクモードの勝ちです。CPU戦・フレンドバトル（ホスト権威でモード選択と勝数を同期）の両方で使えます。ランクモードでの勝率は、設定の「記録」に単独でも表示されます。キャラの数値バランスは変わりません。</li>
@@ -4631,13 +4632,18 @@ function statFinish(v){
   var s=loadPlayStats();
   s.playSec+=secs;
   if(statSession.mode!=="tower"){
-    if(v.result==="draw") s.draws++;
-    else if(v.result===v.mySide) s.wins++;
-    else s.losses++;
-    if(statSession.rank){ // ランクモードの勝率は単独でも算出する
-      if(v.result==="draw") s.rankDraws++;
-      else if(v.result===v.mySide) s.rankWins++;
-      else s.rankLosses++;
+    if(statSession.rank){
+      // ランクモードの勝率はシリーズ単位：先に3勝して優勝したら1勝、相手が3勝したら1敗。
+      // シリーズ途中の1試合ごとの勝敗・引き分けは、全体の戦績にもランク戦績にも数えない
+      // （プレイ時間は試合ごとに加算する。既に記録済みの戦績はそのまま残る）。
+      if(v.rankSeriesWinner===0||v.rankSeriesWinner===1){
+        if(v.rankSeriesWinner===v.mySide){ s.wins++; s.rankWins++; }
+        else { s.losses++; s.rankLosses++; }
+      }
+    } else {
+      if(v.result==="draw") s.draws++;
+      else if(v.result===v.mySide) s.wins++;
+      else s.losses++;
     }
   }
   savePlayStats(s);
@@ -22903,7 +22909,10 @@ function koRenderResult(state){
   // 戦績・プレイ時間：試合終了（over）のリザルトで1回だけ記録（statSession.countedで二重防止）。
   // ノックボールのゴール後リセットやラウンド終了では呼ばれない。バトルロワイヤルは1位（winner===myTeam）だけ勝ち、それ以外は負け。
   // ホスト退出・切断で出る敗北リザルト（voidMatch）は、最後まで終わっていないので記録しない。
-  if(!state.voidMatch) statFinish({finished:true,result:state.winner==null?"draw":state.winner,mySide:state.myTeam});
+  // ランクモードの戦績は、この試合を数えたことでどちらかが3勝目に達した時だけ1勝/1敗として記録する。
+  var rankSeriesWinner=(rankThisMatch&&!state.voidMatch&&(state.winner===0||state.winner===1)&&koRank.finished&&koRank.wins[state.winner]>=3
+    &&koRank.championMatch===rankState.matchNo&&(!rankUid||koRank.championUid===rankUid))?state.winner:null;
+  if(!state.voidMatch) statFinish({finished:true,result:state.winner==null?"draw":state.winner,mySide:state.myTeam,rankSeriesWinner:rankSeriesWinner});
   var key=[state.winner,state.score[0],state.score[1],state.round,Math.round((state.t||state.now||0)*10),state.reason||""].join("|");
   if(koResRenderedKey===key){ $("ko-result").classList.remove("hidden"); return; }
   koResRenderedKey=key;
