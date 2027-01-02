@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月2日（最新）</p>
       <ul class="update-list">
+        <li><strong>okzk CPU：彼女を守る局面で少し離れて交叉射撃を保つ判断に変更</strong>：okzkのCPUは、彼女を守る protect-gf パターンの理想間合いを505から580に広げ、敵に貼り付きすぎずに彼女との交叉射撃を保ちながら守るようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>maru CPU：狙いの先読みを抑えて感電ポイントを当て続ける判断に変更</strong>：maruのCPUは、通常攻撃の狙いの先読み（lead）を0.9から0.5に抑え、敵の現在位置寄りを狙って感電ポイントと電磁場を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>koshii：壁反射の強化が最大10回までになりました（巨大ダメージ表示のバグ修正）</strong>：ノックアウト系koshiiの弾が壁・境界壁で反射したときの強化（射程+250・与ダメージ+10%・弾速×130%）は、1弾につき最大10回までになりました（与ダメージは最大で約2.59倍）。狭い場所で何度も跳ね返り続けると強化が際限なく累積して、画面に「15311454080」のような巨大なダメージが表示されることがあったためです。11回目以降も反射自体はしますが強化は付かず、残り射程が減り続けてやがて弾は消えます。通常の1〜10回反射と、ハイチャーウルトの全方向32弾の反射は今までどおりです。他のキャラの数値バランスは変わりません。</li>
         <li><strong>ランクモード：勝率は3勝して優勝したら1勝として数えるようにしました</strong>：記録の「ランクモード勝率」「ランクモード戦績」と全体の戦績では、シリーズ途中の1試合ごとの勝敗は数えず、先に3勝して優勝したときに1勝、相手が3勝したときに1敗として数えます。引き分けの試合も戦績には数えません（プレイ時間は今までどおり試合ごとに加算します）。既に記録済みの戦績はそのまま残ります。キャラの数値バランスは変わりません。</li>
@@ -15428,7 +15429,7 @@ function cpuPatternDesired(u,s,target,c){
   else if(c.pattern==="revive-anchor") want=1010;
   else if(c.pattern==="trade-front") want=475;
   else if(c.pattern==="preserve") want=830;
-  else if(c.pattern==="protect-gf") want=505;
+  else if(c.pattern==="protect-gf") want=580;
   else if(c.pattern==="bond-repair") want=650;
   else if(c.pattern==="hyper-silence") want=555;
   else if(c.pattern==="retreat-pair") want=860;
