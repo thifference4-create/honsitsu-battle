@@ -1516,6 +1516,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月2日（最新）</p>
       <ul class="update-list">
+        <li><strong>CPU：Nericaの大砲より本人を優先して狙う判断に変更</strong>：ノックアウト系CPUは、敵のNericaが大砲を設置していて本人が見えて届く範囲にいる場合、大砲ではなくNerica本人を優先して狙うようになりました。本人が倒れている・見えない・遠すぎる場合は従来どおり大砲も狙います。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：狙いの先読みを控えめにして弾を当てやすくする判断に変更</strong>：takahashiのCPUは、通常攻撃の狙いの先読み（lead）を0.9から0.6に控えめにし、敵の移動を読みすぎずに弾を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>higashisu：タイプ表示がアタッカーになりました</strong>：ノックアウト系higashisuのタイプ表示が「スナイパー・特殊」から「アタッカー」になりました。数値・仕様は変わりません。ターン制・キャッスルガーディングは変わりません。</li>
         <li><strong>takahashi：素のATKが2000から2200になりました</strong>：ノックアウト系takahashiの素のATKが2000から2200になりました。ステージ加算（1段ごとにATK+220）とステージ%能力はそのままなので、実効ATKはステージ1で2200、ステージ6で4125（3300×1.25）になります。ターン制・キャッスルガーディングは変わりません。</li>
@@ -14875,6 +14876,8 @@ function cpuPickTarget(u,c){
     if(u.key==="okzk"){ var gf9=girlfriendOf(u); if(gf9&&gf9.cpu&&gf9.cpu.targetId===e.id) score+=120; }
     if(e.isSoldier) score+=e.key==="kochi_shield"?-90:40;          // 盾兵は硬いので後回し、他の兵隊は落とす価値あり
     if(e.structKind==="snowman") score-=1400; // 雪だるまは設置物：キャラを優先し、基本狙わない
+    if(e.isCannon){ var nOwner=unitById(e.ownerId); if(nOwner&&nOwner.alive&&koVisibleTo(nOwner,u.team)&&dist(u.x,u.y,nOwner.x,nOwner.y)<=reach+700) score-=1400; } // Nericaの大砲：本人が見えて届く範囲なら大砲より本人を殺すのを優先（本人不在・不可視・遠すぎる場合は従来どおり大砲も狙う）
+    if(e.key==="nerica"&&enemiesOf(u).some(function(x){ return x.isCannon&&x.alive&&x.ownerId===e.id; })) score+=300; // 大砲を置いたNerica本人を優先して落とす
     if(KO.gameMode==="destroy"&&e.structKind==="vault"){
       // 金庫は攻めの本命。射程内なら最優先、無敵中は無理に張り付かない
       score+=d<=reach+180?560:(d<1700?210:-60);
