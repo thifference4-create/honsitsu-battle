@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月2日（最新）</p>
       <ul class="update-list">
+        <li><strong>nerica CPU：横移動を抑えて後方から砲撃を当て続ける判断に変更</strong>：nericaのCPUは、横移動（strafe）を180から100に抑え、後方で落ち着いて壁越しの砲弾と大砲を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>試合開始時の説明が、スキルとガジェットだけを簡潔に・文字3倍で表示するようになりました</strong>：試合開始前の説明は、射程・ダメージ・移動の大・中・小と、スキル（ウルト）とガジェットの簡潔な説明だけになりました。文字は今までの3倍の大きさです（小さい画面では収まる大きさに自動で調整されます）。HPやモードの説明は表示されません。キャラピック画面の一番下にあったルールメモも消えました。キャラの数値バランスは変わりません。</li>
         <li><strong>CPU：Nericaの大砲より本人を優先して狙う判断に変更</strong>：ノックアウト系CPUは、敵のNericaが大砲を設置していて本人が見えて届く範囲にいる場合、大砲ではなくNerica本人を優先して狙うようになりました。本人が倒れている・見えない・遠すぎる場合は従来どおり大砲も狙います。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashi CPU：狙いの先読みを控えめにして弾を当てやすくする判断に変更</strong>：takahashiのCPUは、通常攻撃の狙いの先読み（lead）を0.9から0.6に控えめにし、敵の移動を読みすぎずに弾を当て続けるようになりました。キャラの数値バランスは変わりません。</li>
@@ -14228,7 +14229,7 @@ var KO_CPU_PROFILE={
   toru:    {desired:1265,retreat:0.50,bush:200,ally:350,strafe:80,aimErr:0.010,lead:0.65,cover:120}, // スナイパー：視界1.4倍と草むら看破を活かし、横移動を抑えて遠距離から敵貫通弾を撃ち続ける（射程1870・実効1496に合わせてdesired 1150→1265）
   hanipon:{desired:760,retreat:0.44,bush:110,ally:150,strafe:300,aimErr:0.009,lead:0.9,cover:90}, // コントローラー：横移動を大きくして弾をかわしながら、味方の近くで実効射程800の中距離を維持し、味方への回復・シールド射撃とウルト回転・冷蔵庫を活かす
   kiyomi:{desired:520,retreat:0.40,bush:110,ally:380,strafe:260,aimErr:0.010,lead:0.9,cover:90}, // コントローラー：実効射程1040の内側で3連射を当て続け、敵が集まった場所へウルトで飛び込み、HPが減ったらガジェットで全回復する
-  nerica:{desired:900,retreat:0.42,bush:150,ally:350,strafe:180,aimErr:0.006,lead:0.65,cover:130}, // スナイパー：半径1200の着弾範囲の内側で壁越しに砲弾を当て、大砲の射程2000を活かして後方から撃ち続ける
+  nerica:{desired:900,retreat:0.42,bush:150,ally:350,strafe:100,aimErr:0.006,lead:0.65,cover:130}, // スナイパー：横移動を抑えて後方から壁越しに砲弾を当て続け、大砲の射程2000を活かして撃ち続ける
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
   lg_minion_siege:{desired:700,retreat:0,bush:0,ally:0,strafe:30,aimErr:0.02,lead:0.5,cover:0}
