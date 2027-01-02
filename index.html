@@ -1518,6 +1518,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <ul class="update-list">
         <li><strong>higashisu：タイプ表示がアタッカーになりました</strong>：ノックアウト系higashisuのタイプ表示が「スナイパー・特殊」から「アタッカー」になりました。数値・仕様は変わりません。ターン制・キャッスルガーディングは変わりません。</li>
         <li><strong>takahashi：素のATKが2000から2200になりました</strong>：ノックアウト系takahashiの素のATKが2000から2200になりました。ステージ加算（1段ごとにATK+220）とステージ%能力はそのままなので、実効ATKはステージ1で2200、ステージ6で4125（3300×1.25）になります。ターン制・キャッスルガーディングは変わりません。</li>
+        <li><strong>新キャラNerica「米」を追加しました（ノックアウト系28人目・スナイパー）</strong>：HP6100／ATK2600／SPD1500／DFD1100／攻撃速度1800／チャージ率2（ウルト・ハイチャー共通）で、水面を渡れます。特殊としてリロード速度-30%（速度×0.7）、視界×1.2、アイコン表示サイズ-15%（当たり判定は標準のまま）です。通常攻撃は特殊で、壁を貫通し、半径1200以内にエイムした場所へ砲弾を700/秒で投げつけ、着弾点の半径150以内に通常ダメージ（max(1, ATK−敵DFD×15%)）を与えます（着弾点はエイム位置に固定・追尾なし。金庫・タワー・雪だるま・人形にも当たりますが、金庫・タワーへのダメージではチャージされません）。ウルト（非エイム型）は今いる場所に大砲「砲」を永続設置します（1つだけ。再設置で古い大砲を上書きして消します）。大砲はHP8000／ATK2400／SPD0／DFD0／射程2000（実効1600）／射幅2000（実効横幅100）／弾速2000／チャージ率1.0で、弾は壁貫通、草むらが見える（射程内の草むら内の敵も狙え、味方全員からも見えます）、HPは自然回復しません。2秒に1度、射程2000以内の最も近い敵へ1弾だけ撃ち、攻撃前1秒はオートエイムの線が敵味方に見えます。大砲の攻撃が当たるとNerica本人の両ゲージがチャージ率1.0（大砲のATK2400基準）でたまります。大砲は固定物として吹き飛ばされず、沈黙中は攻撃が止まり、毒ガスではダメージを受け、味方の回復は受けず、Nericaが倒れても残り、ラウンドをまたいでも残ります（ノックボールのゴール後リセットでも残ります）。大砲を壊した側は通常どおりチャージされます。ハイチャー中は通常攻撃の砲弾速度が×2（1400/秒）になり、当たった敵は着弾点から外向きに100吹き飛ばされます。ハイチャー中のウルトは進化大砲（紫の炎・永続）で、HP12000になり、射程2000以内のすべての敵へ2秒に1度同時射撃します（攻撃前1秒エイム表示。設置済みの大砲はその場で進化してHP12000に全回復相当、未設置なら進化大砲を設置。ハイチャー終了後も進化は永続です）。ガジェット（20秒・非エイム型・常時発動型）は3秒間、自身が沈黙するとともに自身と大砲が無敵になります（毒ガスは貫通します。大砲未設置時は自身のみ。ノックボール保持中も落球しません）。ターン制・キャッスルガーディングには追加していません。ガチバピックCPUの相性表には未測定として勝率50で登録し、次回の朝測定で実測値に置き換わります。CPUは大砲を設置・進化し、被弾時・大砲被弾時にガジェットで守ります。</li>
         <li><strong>koiku CPU：少し詰めて沈黙と射撃を当て続ける判断に変更</strong>：koikuのCPUは、基本の間合い（desired）を800から700に詰め、少し近い位置から沈黙ウルトと通常攻撃を当て続けながら、横移動で弾をかわして味方の近くで連携するようになりました。キャラの数値バランスは変わりません。</li>
         <li><strong>takahashiステージ特殊能力・cota蝶強化・Fuji-kunウルト沈黙キャンセル</strong>：ノックアウト系takahashiは、従来のステージ上昇バフ（1段ごとにATK+220・SPD+30・射程+54）に加えて、ステージごとに積み重なる%能力が付くようになりました。ステージ1はなし、2はSPD+5%、3は射程+10%・SPD+5%（累計SPD+10%・射程+10%）、4はSPD+20%・ATK+10%・弾速+5%（累計SPD+30%・射程+10%・ATK+10%・弾速+5%）、5はステージ4に加えて射程+10%・DFD+20%（累計SPD+30%・射程+20%・ATK+10%・弾速+5%・DFD+20%）、6はSPD+15%・射程+15%・弾速+32%・ATK+15%・DFD+20%（累計SPD+45%・射程+35%・ATK+25%・弾速+37%・DFD+40%）です。%はステージ加算後の実効値にかかります。ハイチャーウルトはテレポート範囲が従来の半径400の2.5倍で半径1000になり、テレポート後、半径200以内の敵に固定3000ダメージを与えます（通常ウルトは半径200・ダメージなしのまま）。cotaはウルトの蝶ダッシュ速度が1.3倍（通常780→1014/秒、ハイチャーウルト2000→2600/秒）、身の回りの蝶の敵への追跡速度が2倍（1300→2600/秒）、ハイチャーウルトで到達したときの身の回りの蝶の数が2倍（3匹→6匹）になりました。Fuji-kunはウルト斉射中に沈黙を受けるとウルトがキャンセルされます（従来どおりの仕様を確認し、ゲージは戻りません）。ターン制・キャッスルガーディングは変わりません。</li>
         <li><strong>wk CPU：透明接近で少し左右へ回り込み、敵の背後付近から襲う判断に変更</strong>：wkのCPUは、ウルトの透明状態で敵へ近づくとき、正面から真っ直ぐではなく少し左右へ回り込んで、敵の背後付近から至近距離まで詰めて9弾を浴びせるようになりました。キャラの数値バランスは変わりません。</li>
@@ -4704,37 +4705,38 @@ cpu.teamSize=(function(){ try{ var v=parseInt(localStorage.getItem(CPU_SIZE_KEY)
 function clampTeamSize(v){ v=parseInt(v,10); return (v===1||v===3)?v:2; }
 // 2027-01-02朝測定の1対1総当たり相性表（通常マップ・全27キャラ・各ペア20試合・計7020試合、seed 20270102）。
 // 行=自分、列=MATCHUP_KEYSの順、値=勝率%。対角は未使用のため50。
-var MATCHUP_KEYS=["fujikun", "koji", "kiyomi", "cota", "hanipon", "mio", "higashisu", "takeshi", "koshii", "dragon1", "haruki", "honsitsu", "minagawa", "ryo-kun", "wk", "ayumu", "sohara", "ktha", "tana", "kochi", "koiku", "maru", "okzk", "takahiro", "takahashi", "toru", "sk"];
+var MATCHUP_KEYS=["fujikun", "koji", "kiyomi", "cota", "hanipon", "mio", "higashisu", "takeshi", "koshii", "dragon1", "haruki", "honsitsu", "minagawa", "ryo-kun", "wk", "ayumu", "sohara", "ktha", "tana", "kochi", "koiku", "maru", "okzk", "takahiro", "takahashi", "toru", "sk", "nerica"];
 var MATCHUP_WIN={
-  "fujikun":[50, 70, 95, 75, 75, 95, 35, 90, 15, 95, 65, 100, 100, 100, 100, 55, 100, 85, 80, 95, 80, 50, 85, 100, 75, 100, 100],
-  "koji":[30, 50, 5, 65, 45, 50, 0, 80, 75, 100, 100, 50, 100, 100, 100, 100, 100, 100, 95, 100, 80, 100, 100, 100, 100, 100, 100],
-  "kiyomi":[5, 95, 50, 60, 50, 55, 15, 50, 50, 100, 95, 65, 60, 100, 95, 80, 100, 100, 100, 90, 95, 100, 100, 90, 100, 100, 100],
-  "cota":[25, 35, 40, 50, 95, 95, 15, 25, 60, 100, 95, 40, 100, 100, 80, 100, 100, 100, 75, 100, 80, 100, 95, 75, 100, 60, 100],
-  "hanipon":[25, 55, 50, 5, 50, 0, 70, 80, 40, 70, 65, 75, 75, 95, 90, 80, 100, 95, 95, 100, 60, 100, 95, 95, 90, 100, 95],
-  "mio":[5, 50, 45, 5, 100, 50, 20, 25, 95, 75, 100, 25, 85, 100, 100, 100, 100, 100, 50, 90, 85, 90, 25, 85, 100, 95, 100],
-  "higashisu":[65, 100, 85, 85, 30, 80, 50, 85, 25, 100, 15, 75, 100, 100, 75, 30, 95, 55, 80, 75, 65, 35, 70, 90, 65, 55, 90],
-  "takeshi":[10, 20, 50, 75, 20, 75, 15, 50, 5, 100, 10, 85, 95, 95, 85, 45, 100, 100, 35, 90, 100, 75, 95, 95, 95, 100, 100],
-  "koshii":[85, 25, 50, 40, 60, 5, 75, 95, 50, 70, 35, 90, 60, 100, 75, 20, 85, 35, 50, 90, 85, 30, 100, 75, 80, 75, 100],
-  "dragon1":[5, 0, 0, 0, 30, 25, 0, 0, 30, 50, 100, 40, 25, 75, 85, 95, 85, 100, 100, 65, 75, 100, 60, 100, 100, 85, 100],
-  "haruki":[35, 0, 5, 5, 35, 0, 85, 90, 65, 0, 50, 90, 5, 0, 5, 100, 10, 95, 90, 95, 80, 60, 100, 85, 95, 100, 100],
-  "honsitsu":[0, 50, 35, 60, 25, 75, 25, 15, 10, 60, 10, 50, 75, 70, 55, 55, 80, 20, 65, 45, 40, 60, 80, 60, 85, 100, 85],
-  "minagawa":[0, 0, 40, 0, 25, 15, 0, 5, 40, 75, 95, 25, 50, 60, 0, 95, 80, 95, 50, 70, 100, 95, 15, 70, 70, 95, 100],
-  "ryo-kun":[0, 0, 0, 0, 5, 0, 0, 5, 0, 25, 100, 30, 40, 50, 95, 100, 50, 100, 100, 65, 65, 100, 10, 100, 100, 100, 100],
-  "wk":[0, 0, 5, 20, 10, 0, 25, 15, 25, 15, 95, 45, 100, 5, 50, 55, 55, 85, 45, 60, 60, 100, 85, 75, 90, 100, 95],
-  "ayumu":[45, 0, 20, 0, 20, 0, 70, 55, 80, 5, 0, 45, 5, 0, 45, 50, 5, 5, 95, 40, 45, 95, 100, 45, 95, 90, 100],
-  "sohara":[0, 0, 0, 0, 0, 0, 5, 0, 15, 15, 90, 20, 20, 50, 45, 95, 50, 95, 10, 25, 85, 100, 40, 75, 75, 75, 90],
-  "ktha":[15, 0, 0, 0, 5, 0, 45, 0, 65, 0, 5, 80, 5, 0, 15, 95, 5, 50, 90, 45, 70, 95, 50, 40, 75, 100, 100],
-  "tana":[20, 5, 0, 25, 5, 50, 20, 65, 50, 0, 10, 35, 50, 0, 55, 5, 90, 10, 50, 55, 60, 60, 85, 60, 50, 15, 100],
-  "kochi":[5, 0, 10, 0, 0, 10, 25, 10, 10, 35, 5, 55, 30, 35, 40, 60, 75, 55, 45, 50, 55, 80, 55, 40, 35, 70, 75],
-  "koiku":[20, 20, 5, 20, 40, 15, 35, 0, 15, 25, 20, 60, 0, 35, 40, 55, 15, 30, 40, 45, 50, 0, 80, 85, 40, 60, 45],
-  "maru":[50, 0, 0, 0, 0, 10, 65, 25, 70, 0, 40, 40, 5, 0, 0, 5, 0, 5, 40, 20, 100, 50, 85, 45, 80, 45, 95],
-  "okzk":[15, 0, 0, 5, 5, 75, 30, 5, 0, 40, 0, 20, 85, 90, 15, 0, 60, 50, 15, 45, 20, 15, 50, 50, 45, 5, 15],
-  "takahiro":[0, 0, 10, 25, 5, 15, 10, 5, 25, 0, 15, 40, 30, 0, 25, 55, 25, 60, 40, 60, 15, 55, 50, 50, 55, 25, 5],
-  "takahashi":[25, 0, 0, 0, 10, 0, 35, 5, 20, 0, 5, 15, 30, 0, 10, 5, 25, 25, 50, 65, 60, 20, 55, 45, 50, 80, 60],
-  "toru":[0, 0, 0, 40, 0, 5, 45, 0, 25, 15, 0, 0, 5, 0, 0, 10, 25, 0, 85, 30, 40, 55, 95, 75, 20, 50, 60],
-  "sk":[0, 0, 0, 0, 5, 0, 10, 0, 0, 0, 0, 15, 0, 0, 5, 0, 10, 0, 0, 25, 55, 5, 85, 95, 40, 40, 50]
+  "fujikun":[50, 70, 95, 75, 75, 95, 35, 90, 15, 95, 65, 100, 100, 100, 100, 55, 100, 85, 80, 95, 80, 50, 85, 100, 75, 100, 100, 50],
+  "koji":[30, 50, 5, 65, 45, 50, 0, 80, 75, 100, 100, 50, 100, 100, 100, 100, 100, 100, 95, 100, 80, 100, 100, 100, 100, 100, 100, 50],
+  "kiyomi":[5, 95, 50, 60, 50, 55, 15, 50, 50, 100, 95, 65, 60, 100, 95, 80, 100, 100, 100, 90, 95, 100, 100, 90, 100, 100, 100, 50],
+  "cota":[25, 35, 40, 50, 95, 95, 15, 25, 60, 100, 95, 40, 100, 100, 80, 100, 100, 100, 75, 100, 80, 100, 95, 75, 100, 60, 100, 50],
+  "hanipon":[25, 55, 50, 5, 50, 0, 70, 80, 40, 70, 65, 75, 75, 95, 90, 80, 100, 95, 95, 100, 60, 100, 95, 95, 90, 100, 95, 50],
+  "mio":[5, 50, 45, 5, 100, 50, 20, 25, 95, 75, 100, 25, 85, 100, 100, 100, 100, 100, 50, 90, 85, 90, 25, 85, 100, 95, 100, 50],
+  "higashisu":[65, 100, 85, 85, 30, 80, 50, 85, 25, 100, 15, 75, 100, 100, 75, 30, 95, 55, 80, 75, 65, 35, 70, 90, 65, 55, 90, 50],
+  "takeshi":[10, 20, 50, 75, 20, 75, 15, 50, 5, 100, 10, 85, 95, 95, 85, 45, 100, 100, 35, 90, 100, 75, 95, 95, 95, 100, 100, 50],
+  "koshii":[85, 25, 50, 40, 60, 5, 75, 95, 50, 70, 35, 90, 60, 100, 75, 20, 85, 35, 50, 90, 85, 30, 100, 75, 80, 75, 100, 50],
+  "dragon1":[5, 0, 0, 0, 30, 25, 0, 0, 30, 50, 100, 40, 25, 75, 85, 95, 85, 100, 100, 65, 75, 100, 60, 100, 100, 85, 100, 50],
+  "haruki":[35, 0, 5, 5, 35, 0, 85, 90, 65, 0, 50, 90, 5, 0, 5, 100, 10, 95, 90, 95, 80, 60, 100, 85, 95, 100, 100, 50],
+  "honsitsu":[0, 50, 35, 60, 25, 75, 25, 15, 10, 60, 10, 50, 75, 70, 55, 55, 80, 20, 65, 45, 40, 60, 80, 60, 85, 100, 85, 50],
+  "minagawa":[0, 0, 40, 0, 25, 15, 0, 5, 40, 75, 95, 25, 50, 60, 0, 95, 80, 95, 50, 70, 100, 95, 15, 70, 70, 95, 100, 50],
+  "ryo-kun":[0, 0, 0, 0, 5, 0, 0, 5, 0, 25, 100, 30, 40, 50, 95, 100, 50, 100, 100, 65, 65, 100, 10, 100, 100, 100, 100, 50],
+  "wk":[0, 0, 5, 20, 10, 0, 25, 15, 25, 15, 95, 45, 100, 5, 50, 55, 55, 85, 45, 60, 60, 100, 85, 75, 90, 100, 95, 50],
+  "ayumu":[45, 0, 20, 0, 20, 0, 70, 55, 80, 5, 0, 45, 5, 0, 45, 50, 5, 5, 95, 40, 45, 95, 100, 45, 95, 90, 100, 50],
+  "sohara":[0, 0, 0, 0, 0, 0, 5, 0, 15, 15, 90, 20, 20, 50, 45, 95, 50, 95, 10, 25, 85, 100, 40, 75, 75, 75, 90, 50],
+  "ktha":[15, 0, 0, 0, 5, 0, 45, 0, 65, 0, 5, 80, 5, 0, 15, 95, 5, 50, 90, 45, 70, 95, 50, 40, 75, 100, 100, 50],
+  "tana":[20, 5, 0, 25, 5, 50, 20, 65, 50, 0, 10, 35, 50, 0, 55, 5, 90, 10, 50, 55, 60, 60, 85, 60, 50, 15, 100, 50],
+  "kochi":[5, 0, 10, 0, 0, 10, 25, 10, 10, 35, 5, 55, 30, 35, 40, 60, 75, 55, 45, 50, 55, 80, 55, 40, 35, 70, 75, 50],
+  "koiku":[20, 20, 5, 20, 40, 15, 35, 0, 15, 25, 20, 60, 0, 35, 40, 55, 15, 30, 40, 45, 50, 0, 80, 85, 40, 60, 45, 50],
+  "maru":[50, 0, 0, 0, 0, 10, 65, 25, 70, 0, 40, 40, 5, 0, 0, 5, 0, 5, 40, 20, 100, 50, 85, 45, 80, 45, 95, 50],
+  "okzk":[15, 0, 0, 5, 5, 75, 30, 5, 0, 40, 0, 20, 85, 90, 15, 0, 60, 50, 15, 45, 20, 15, 50, 50, 45, 5, 15, 50],
+  "takahiro":[0, 0, 10, 25, 5, 15, 10, 5, 25, 0, 15, 40, 30, 0, 25, 55, 25, 60, 40, 60, 15, 55, 50, 50, 55, 25, 5, 50],
+  "takahashi":[25, 0, 0, 0, 10, 0, 35, 5, 20, 0, 5, 15, 30, 0, 10, 5, 25, 25, 50, 65, 60, 20, 55, 45, 50, 80, 60, 50],
+  "toru":[0, 0, 0, 40, 0, 5, 45, 0, 25, 15, 0, 0, 5, 0, 0, 10, 25, 0, 85, 30, 40, 55, 95, 75, 20, 50, 60, 50],
+  "sk":[0, 0, 0, 0, 5, 0, 10, 0, 0, 0, 0, 15, 0, 0, 5, 0, 10, 0, 0, 25, 55, 5, 85, 95, 40, 40, 50, 50],
+  "nerica":[50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50]
 };
-var MATCHUP_OVERALL={"fujikun": 81.3, "koji": 79.8, "kiyomi": 78.8, "cota": 76.5, "hanipon": 73.1, "mio": 71.2, "higashisu": 70.2, "takeshi": 68.1, "koshii": 65.0, "dragon1": 56.9, "haruki": 55.0, "honsitsu": 51.5, "minagawa": 50.6, "ryo-kun": 49.6, "wk": 48.7, "ayumu": 42.5, "sohara": 39.4, "ktha": 38.5, "tana": 37.7, "kochi": 35.2, "koiku": 32.5, "maru": 31.7, "okzk": 27.1, "takahiro": 25.0, "takahashi": 24.8, "toru": 24.2, "sk": 15.0};
+var MATCHUP_OVERALL={"fujikun": 81.3, "koji": 79.8, "kiyomi": 78.8, "cota": 76.5, "hanipon": 73.1, "mio": 71.2, "higashisu": 70.2, "takeshi": 68.1, "koshii": 65.0, "dragon1": 56.9, "haruki": 55.0, "honsitsu": 51.5, "minagawa": 50.6, "ryo-kun": 49.6, "wk": 48.7, "ayumu": 42.5, "sohara": 39.4, "ktha": 38.5, "tana": 37.7, "kochi": 35.2, "koiku": 32.5, "maru": 31.7, "okzk": 27.1, "takahiro": 25.0, "takahashi": 24.8, "toru": 24.2, "sk": 15.0, "nerica": 50};
 function matchupKey(key){ return key==="ryo"?"ryo-kun":key==="fuji"?"fujikun":key; }
 function matchupOverall(key){ var v=MATCHUP_OVERALL[matchupKey(key)]; return v==null?50:v; }
 function matchupScore(key, opponentKeys){
@@ -9960,9 +9962,9 @@ function dist(ax,ay,bx,by){ var dx=ax-bx, dy=ay-by; return Math.sqrt(dx*dx+dy*dy
 function angDiff(a,b){ var d=a-b; while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2; return d; }
 var KO_SOLDIER_NAMES={kochi_shield:"盾兵",kochi_bow:"弓兵",kochi_sword:"剣兵",kochi_spy:"暗報者"};
 var KO_SOLDIER_KEYS=["kochi_shield","kochi_bow","kochi_sword","kochi_spy"];
-function koName(k){ if(k==="waseda_dummy") return "早稲田の人形"; if(k==="okzk_gf") return "彼女"; if(k==="higashisu") return "Higashisu"; if(k==="minagawa") return "Minagawa"; if(k==="ryo-kun") return "Ryo-kun"; if(k==="sk") return "SK"; if(k==="tana") return "Tana"; if(k==="maru") return "Maru"; if(k==="wk") return "WK"; if(k==="takeshi") return "Takeshi"; if(k==="mio") return "Mio"; if(k==="fujikun") return "Fuji-kun"; if(k==="koji") return "Koji"; if(k==="honsitsu") return "Honsitsu"; if(k==="toru") return "Toru"; if(k==="kiyomi") return "Kiyomi"; if(k==="hanipon") return "Hanipon"; if(k==="wk_snowman") return "雪だるま"; if(k==="vault") return "金庫"; if(KO_SOLDIER_NAMES[k]) return KO_SOLDIER_NAMES[k]; return (typeof CHAR_META!=="undefined"&&CHAR_META[k])?CHAR_META[k].displayName:k; }
-function koColor(k){ if(k==="okzk_gf") return "#ff5c8a"; var sc={kochi_shield:"#78909c",kochi_bow:"#8e24aa",kochi_sword:"#c62828",kochi_spy:"#283593",higashisu:"#00b39b",minagawa:"#00b2e0","ryo-kun":"#00897b",sk:"#7e57c2",tana:"#00838f",maru:"#c62828",wk:"#0277bd",takeshi:"#c49000",mio:"#d81b60",fujikun:"#5c6bc0",koji:"#6d4c41",honsitsu:"#1a237e",toru:"#ef6c00",hanipon:"#0097a7",kiyomi:"#ba68c8",wk_snowman:"#b3e5fc",vault:"#455a64",waseda_dummy:"#8e244d",lg_minion_melee:"#8d6e63",lg_minion_caster:"#5e35b1",lg_minion_siege:"#6d4c41",lg_tower:"#546e7a",lg_inhibitor:"#00897b",lg_nexus:"#283593",lg_buff:"#2e7d32",lg_dragon:"#c62828",lg_baron:"#6a1b9a"}; if(sc[k]) return sc[k]; return (typeof CHAR_COLOR!=="undefined"&&CHAR_COLOR[k])?CHAR_COLOR[k]:"#5b6ee1"; }
-function koIconLabel(k){ if(k==="honsitsu") return "本質"; if(k==="toru") return "半"; if(k==="kiyomi") return "藤"; if(k==="hanipon") return "庄"; if(k==="koji") return "田"; if(k==="fujikun") return "藤"; return k==="sk"?"政":(k==="tana"?"棚":(k==="maru"?"革":(k==="wk"?"渡":(k==="takeshi"?"安":(k==="mio"?"山田":(k==="wk_snowman"?"雪":(k==="vault"?"金":(k==="waseda_dummy"?"早稲田":koName(k).charAt(0))))))))); } // Tanaは「棚」、Maruは「革」、金庫は「金」 // SKのアイコンは「政」、訓練所の人形は「早稲田」
+function koName(k){ if(k==="waseda_dummy") return "早稲田の人形"; if(k==="okzk_gf") return "彼女"; if(k==="higashisu") return "Higashisu"; if(k==="minagawa") return "Minagawa"; if(k==="ryo-kun") return "Ryo-kun"; if(k==="sk") return "SK"; if(k==="tana") return "Tana"; if(k==="maru") return "Maru"; if(k==="wk") return "WK"; if(k==="takeshi") return "Takeshi"; if(k==="mio") return "Mio"; if(k==="fujikun") return "Fuji-kun"; if(k==="koji") return "Koji"; if(k==="honsitsu") return "Honsitsu"; if(k==="toru") return "Toru"; if(k==="kiyomi") return "Kiyomi"; if(k==="nerica") return "Nerica"; if(k==="nerica_cannon") return "大砲"; if(k==="hanipon") return "Hanipon"; if(k==="wk_snowman") return "雪だるま"; if(k==="vault") return "金庫"; if(KO_SOLDIER_NAMES[k]) return KO_SOLDIER_NAMES[k]; return (typeof CHAR_META!=="undefined"&&CHAR_META[k])?CHAR_META[k].displayName:k; }
+function koColor(k){ if(k==="okzk_gf") return "#ff5c8a"; var sc={kochi_shield:"#78909c",kochi_bow:"#8e24aa",kochi_sword:"#c62828",kochi_spy:"#283593",higashisu:"#00b39b",minagawa:"#00b2e0","ryo-kun":"#00897b",sk:"#7e57c2",tana:"#00838f",maru:"#c62828",wk:"#0277bd",takeshi:"#c49000",mio:"#d81b60",fujikun:"#5c6bc0",koji:"#6d4c41",honsitsu:"#1a237e",toru:"#ef6c00",hanipon:"#0097a7",kiyomi:"#ba68c8",nerica:"#827717",nerica_cannon:"#616161",wk_snowman:"#b3e5fc",vault:"#455a64",waseda_dummy:"#8e244d",lg_minion_melee:"#8d6e63",lg_minion_caster:"#5e35b1",lg_minion_siege:"#6d4c41",lg_tower:"#546e7a",lg_inhibitor:"#00897b",lg_nexus:"#283593",lg_buff:"#2e7d32",lg_dragon:"#c62828",lg_baron:"#6a1b9a"}; if(sc[k]) return sc[k]; return (typeof CHAR_COLOR!=="undefined"&&CHAR_COLOR[k])?CHAR_COLOR[k]:"#5b6ee1"; }
+function koIconLabel(k){ if(k==="honsitsu") return "本質"; if(k==="toru") return "半"; if(k==="kiyomi") return "藤"; if(k==="nerica") return "米"; if(k==="nerica_cannon") return "砲"; if(k==="hanipon") return "庄"; if(k==="koji") return "田"; if(k==="fujikun") return "藤"; return k==="sk"?"政":(k==="tana"?"棚":(k==="maru"?"革":(k==="wk"?"渡":(k==="takeshi"?"安":(k==="mio"?"山田":(k==="wk_snowman"?"雪":(k==="vault"?"金":(k==="waseda_dummy"?"早稲田":koName(k).charAt(0))))))))); } // Tanaは「棚」、Maruは「革」、金庫は「金」 // SKのアイコンは「政」、訓練所の人形は「早稲田」
 function koEsc(t){ if(typeof esc==="function") return esc(t); return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 
 /* 調整しやすい定数 */
@@ -10053,6 +10055,10 @@ var KO_CHARS={
     desc:"アイコンは「庄」（サイズ補正なし）。HP7100／ATK2100／SPD2000／DFD1100／射程1000（実効800）／射幅1200（実効横幅60）／攻撃速度1500／弾速1800／チャージ率ウルト2.0／ハイチャー4.0。リロード速度×1.7（1弾あたり約0.74秒）。特殊：水面を渡れる。視界1.1倍（カメラ表示範囲とレジェンド・ノックリアの視界半径）。通常攻撃は0.08秒間隔の3連射で、1弾あたり本来ダメージ（max(1, ATK−敵DFD×15%)）の1/3。弾が味方（自分以外。建造物・雪だるま・人形を除く）に当たると弾は消え、その味方を600回復＋消耗型シールド1000を付与し、Haniponのウルト・ハイチャー両ゲージが+0.8される（1弾ごと。ハイチャー発動中はハイチャーゲージは増えない既存ルールどおり）。敵には通常ダメージで、敵貫通・壁貫通は通常時ない（ウルト回転中のみ自分の通常攻撃が壁貫通する）。ウルト（エイム型・半径2000以内のポイント指定）：エイムポイントから半径600の円周上（自分の現在位置に最も近い円周点）へ1000/秒で飛び（飛行中は無敵・壁貫通、通常攻撃はできない）、到着後ポイント中心・半径600を逆時計回りに1000/秒で2周（約7.54秒）回転する。回転中は壁貫通移動で、通常の移動入力はできず、通常攻撃は手動でもできる（リロード消費）。0.6秒おきにリロード消費なしの通常攻撃を自動で撃つ（射程内の最も近い見えている敵。いなければ撃たない。自動射撃で得られるウルト・ハイチャー両ゲージのチャージは通常の0.3倍で、味方命中時の+0.8も自動射撃由来なら+0.24。手動の通常攻撃は通常どおり）。回転中にぶつかった敵に2200固定ダメージ（同一敵への再判定は1秒おき。金庫には当たるが、タワー等の他の建造物・雪だるま・人形には当たらない。衝突で得られるチャージも0.3倍。金庫へのダメージではチャージされない）。円内（半径600）の味方は600/秒回復し（自分含む。建造物・雪だるま・人形を除く）、円内の敵はSPD-10%（円の外に出ると解除）。回転中は無敵ではなく、沈黙・拘束・吹き飛ばしでキャンセルされてその場で通常状態に戻る。ノックボール保持中のウルトボタンはウルトキックで、飛行・回転中はボールを拾えない。ハイチャー中は通常攻撃の弾が敵を自動追跡する（ウルト中の自動射撃も含む）。ハイチャーウルトは飛行・回転とも2000/秒（2倍速）で4周（約7.54秒）・回転中無敵（毒ガスは貫通。沈黙・吹き飛ばしでキャンセルされない）、軌跡が燃えて軌跡上に立った敵に1000/秒ダメージ（金庫にも当たる）（軌跡の幅はキャラ幅程度で、回転中と終了後3秒残る）。ガジェット（15秒）：その場に冷蔵庫を6秒設置する。半径700以内の敵はリロードできない（弾数回復が止まる。既にある弾は撃てる）。冷蔵庫は破壊できず当たり判定もない。ノックボール保持中に使っても設置系なのでボールを落とさない。CPUは射程を維持し、ウルトは敵が集まった場所へ、ガジェットは敵が近い時に使う。"},
   kiyomi:{role:"コントローラー",hp:9000,atk:1600,spd:1700,dfd:3000,range:1300,width:2000,reload:1.25,reloadLabel:"速度×1.25",atkSpd:2000,bullet:1300,gadgetCd:14,waterWalk:true,charge:1,chargeHyper:1,chargeLabel:"ウルト1／ハイチャー1＋2秒ごとにウルト+1・ハイチャー+2",
     desc:"アイコンは「藤」（Fuji-kunと重複するがシートどおり。サイズ補正なし）。HP9000／ATK1600／SPD1700／DFD3000／射程1300（実効1040）／射幅2000（実効横幅100）／攻撃速度2000／弾速1300／チャージ率ウルト1／ハイチャー1。リロード速度×1.25（1弾あたり1秒。未指定のためコントローラー系の標準としての解釈）、視界は標準（倍率なし）。特殊：水面を渡れる。さらに特殊として、時間経過で2秒ごとにウルトゲージ+1・ハイチャーゲージ+2が自動でたまる（試合中常時。ハイチャー発動中は既存ルールどおりハイチャーゲージはたまらず、その間ハイチャー分は加算されない。ウルト分は通常どおりたまる）。通常攻撃は0.08秒間隔の3連射で、1弾あたり本来ダメージ（max(1, ATK−敵DFD×15%)）の1/2（合計1.5倍）。弾薬消費は1回分のみ。通常時は敵貫通・壁貫通はない。ウルト《セクハラ》（エイム型・壁貫通）：半径1000以内（ハイチャー中は射程×1.2で半径1200以内）のエイムしたポイントへ600/秒（ハイチャー中は速度×2.5で1500/秒）で壁を貫通して飛び付き、到着時に半径350以内の敵を5秒沈黙させ、沈黙させた敵には5秒間500/秒の固定ダメージ（DFD無視。範囲を出ても・Kiyomiが倒れても継続）を与える。その間は自分も5秒沈黙になる（敵に当たらなくても自分は沈黙する）が、ハイチャー中は自分は沈黙しない。沈黙の範囲は到着地点に半径350の円とピンク色のハートで5秒表示される（味方・敵どちらからも見える）。無敵中の敵と建造物・人形・雪だるまには沈黙・継続ダメージは付かない。飛び付き中は無敵ではなく、途中で沈黙を受けると既存のダッシュ共通ルールでその場に止まり、解けたら続きから飛ぶ。ノックボール保持中のウルトボタンは既存ルールどおりウルトキックになる。ハイチャー中は通常攻撃が射程×1.5（1950・実効1560）・弾速×2（2600。ただし一般の弾速上限2400で頭打ちになる）・壁貫通になる。ガジェット（14秒・常時発動型）：HPを全回復する。自分のウルトで沈黙している間も使える（飛び付きダッシュ中は既存ルールどおり不可）。ノックボール保持中も落球しない。CPUは敵が集まった場所へウルトを使い、HPが減ったらガジェットで全回復する。"},
+  nerica:{role:"スナイパー",hp:6100,atk:2600,spd:1500,dfd:1100,range:1500,width:0,widthLabel:"着弾半径150",reload:0.7,reloadLabel:"速度×0.7（-30%）",atkSpd:1800,bullet:700,gadgetCd:20,waterWalk:true,wallPierceOnly:true,charge:2,chargeHyper:2,chargeLabel:"2",
+    desc:"アイコンは「米」（表示サイズ-15%。当たり判定は標準のまま）。HP6100／ATK2600／SPD1500／DFD1100／攻撃速度1800／チャージ率2（ウルト・ハイチャー共通）。水面を渡れる。リロード速度-30%（速度×0.7で1弾あたり約1.79秒）、視界×1.2。通常攻撃は特殊：壁を貫通し、半径1200以内にエイムした場所へ砲弾を700/秒で投げつけ、着弾点の半径150以内に通常ダメージ（max(1, ATK−敵DFD×15%)）を与える。着弾点はエイム位置に固定で追尾しない。金庫・タワー・雪だるま・人形にも当たるが、金庫・タワーへのダメージではチャージされない。弾薬消費は通常攻撃1回分。ウルト（非エイム型）：今いる場所に大砲「砲」を永続設置する（1つだけ。再設置時は古い大砲を上書きして消す。壊れた後は再設置できる）。大砲はHP8000／ATK2400／SPD0／DFD0／射程2000（実効1600）／射幅2000（実効横幅100）／弾速2000／チャージ率1.0。弾は壁貫通で、草むらが見える（射程2000以内の草むら内の敵も狙え、味方全員からも見える）。HPは自然回復しない。2秒に1度、射程2000以内の最も近い敵へ1弾だけ撃ち、攻撃前1秒はオートエイムの線が敵味方に見える。大砲の攻撃が当たるとNerica本人の両ゲージがチャージ率1.0（大砲のATK2400基準）でたまる。大砲は固定物として吹き飛ばされず、沈黙中は攻撃が止まり、毒ガスではダメージを受け、味方の回復は受けず、Nericaが倒れても残り、ラウンドをまたいでも残る（ノックボールのゴール後リセットでも残る）。大砲を壊した側は通常どおりチャージされる。ハイチャー中は通常攻撃の砲弾速度×2（1400/秒）で、当たった敵は着弾点から外向きに100吹き飛ばされる。ハイチャー中のウルトは進化大砲（紫の炎・永続）：HP12000になり、射程2000以内のすべての敵へ2秒に1度同時射撃する（攻撃前1秒エイム表示。設置済みならその場で進化してHP12000に全回復相当、未設置なら進化大砲を設置。ハイチャー終了後も進化は永続）。ガジェット（20秒・非エイム型・常時発動型）：3秒間、自身が沈黙するとともに自身と大砲は無敵になる（毒ガスは貫通する。大砲未設置時は自身のみ。ノックボール保持中も落球しない）。ノックボール保持中のウルトは既存ルールどおりウルトキックになる。"},
+  nerica_cannon:{role:"大砲（設置物）",hp:8000,atk:2400,spd:0,dfd:0,range:2500,width:2000,reload:1,atkSpd:500,bullet:2000,gadgetCd:9999,wallPierceOnly:true,charge:1,chargeHyper:1,chargeLabel:"1.0",noAttack:true,
+    desc:"Nericaのウルトで設置される大砲（アイコン「砲」）。HP8000（進化大砲はHP12000）／ATK2400／射程2000（実効1600）／射幅2000／弾速2000。弾は壁貫通、草むらが見える。HPは自然回復しない。2秒に1度攻撃し、攻撃前1秒エイムが敵味方に見える。進化大砲は射程内のすべての敵へ同時射撃する。"},
   wk_snowman:{role:"雪だるま（設置物）",hp:1000,atk:0,spd:0,dfd:0,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,
     desc:"WKのガジェットで設置される雪だるま（HP1000・固定）。半径750以内の味方はSPD+25%。12秒かけてHPが0になって消滅する。敵に攻撃されうる。"},
   vault:{role:"金庫",hp:200000,atk:0,spd:0,dfd:2000,range:0,width:0,reload:1,atkSpd:1,bullet:0,gadgetCd:9999,charge:0,chargeLabel:"なし",noAttack:true,
@@ -10069,7 +10075,7 @@ var KO_CHARS={
   lg_baron:{role:"バロン",hp:51000,atk:2100,spd:600,dfd:1300,range:760,width:1300,reload:1,atkSpd:2600,bullet:Infinity,gadgetCd:9999,charge:0,chargeLabel:"なし",melee:true,circle:true,desc:"倒したチームのミニオンが強化される。"}
 };
 function koAmmoMax(key,u){ if(key==="koji") return (u&&u.kojiForm===2)?3:4; return KO_CHARS[key].ammoMax||KO_CFG.ammoMax; } // Kojiの弾薬は第一形態4・第二形態3
-var KO_CHAR_KEYS=["takahiro","haruki","koiku","dragon1","takahashi","koshii","ayumu","ktha","cota","okzk","kochi","higashisu","sohara","minagawa","ryo-kun","sk","tana","maru","wk","takeshi","mio","fujikun","koji","honsitsu","toru","hanipon","kiyomi"]; // Kiyomiもノックアウト系のみ（27人目）。Haniponもノックアウト系のみ（26人目）。Honsitsu・Toruもノックアウト系のみ（24・25人目）。Kojiもノックアウト系のみ（23人目）。Fuji-kunもノックアウト系のみ（22人目）。Takeshi・Mioもノックアウト系のみ（ターン制・キャッスルには入らない） // Tana・Maru・WKはノックアウト系のみ（ターン制・キャッスルには入らない）
+var KO_CHAR_KEYS=["takahiro","haruki","koiku","dragon1","takahashi","koshii","ayumu","ktha","cota","okzk","kochi","higashisu","sohara","minagawa","ryo-kun","sk","tana","maru","wk","takeshi","mio","fujikun","koji","honsitsu","toru","hanipon","kiyomi","nerica"]; // Nericaもノックアウト系のみ（28人目）。Kiyomiもノックアウト系のみ（27人目）。Haniponもノックアウト系のみ（26人目）。Honsitsu・Toruもノックアウト系のみ（24・25人目）。Kojiもノックアウト系のみ（23人目）。Fuji-kunもノックアウト系のみ（22人目）。Takeshi・Mioもノックアウト系のみ（ターン制・キャッスルには入らない） // Tana・Maru・WKはノックアウト系のみ（ターン制・キャッスルには入らない）
 var KO_LEGEND_KEYS=KO_CHAR_KEYS.slice(); // Minagawa・Ryo-kun・SK・Tana・Maru・WKも全ノックアウト系モード共通
 /* エイム型ウルトの射程・射幅（実効射程＝射程×80%）。harukiのウルトは半径2300の範囲回復で方向なし */
 var KO_ULT_AIM={
@@ -10122,6 +10128,7 @@ var KO_ULT_DESC={
  toru:"ウルト《女子ひいき》（エイム型・射程∞・射幅3900・壁貫通）：1秒の予備動作（アイコンが金色に輝く。移動はできるが通常攻撃・ウルト・ガジェット・ハイチャーは不可。沈黙・拘束・死亡・強制移動で中断し、ゲージは戻らない）の後に速度2805/秒のロケットを発射し、触れた敵に6600ダメージ（DFD0の場合。敵DFD×15%だけ減る）を与えて敵を貫通する。当たってダメージを与えた敵1体ごとに両ゲージ+2.5固定チャージ（金庫・タワーはダメージのみでチャージなし。ハイチャー発動中はハイチャーゲージは増えない）。ハイチャー中は視界さらに×1.3、通常攻撃が雷弾（弾速3500固定。ガジェット併用時は壁貫通＋弾速5250固定）＋命中で2秒間DFD-40%、ウルトは中央＋左右15°＋左右30°の5発同時発射（ロケット初速は同じ2805/秒）。非ハイチャー時の通常攻撃の弾とロケットは飛距離に応じて加速し、距離1300で初速の1.4倍（通常弾3057.6・ロケット3927）になって以降一定。Toruの通常攻撃の弾は初速も一般の弾速上限2400を超える（ガジェット3276）。",
  hanipon:"ウルト（エイム型・半径2000以内のポイント指定）：エイムポイントから半径600の円周上（自分の現在位置に最も近い円周点）へ1000/秒で飛び（飛行中は無敵・壁貫通）、到着後ポイント中心・半径600を逆時計回りに1000/秒で2周（約7.54秒）回転する。回転中は壁貫通移動・自分の通常攻撃も壁貫通、移動入力不可・通常攻撃は手動可（リロード消費）。0.6秒おきにリロード消費なしの自動射撃（射程内の最も近い見えている敵。いなければ撃たない。自動射撃の弾速は1.5倍の2700で、一般の弾速上限2400を超える。手動の通常攻撃は回転中も弾速1800のまま。自動射撃・衝突のチャージは0.3倍で、味方命中+0.8も自動射撃由来なら+0.24）。ぶつかった敵に2200固定ダメージ（同一敵は1秒おき。金庫には当たるが、タワー等の他の建造物・雪だるま・人形には当たらない。自動射撃・衝突のチャージは0.3倍。金庫へのダメージではチャージされない）。1周するごとに、その時点で円の中（半径600以内）にいる敵全員に1000固定ダメージ（DFD無視。通常2周で最大2回、ハイチャー4周で最大4回。金庫にも当たるが、タワー等の他の建造物・雪だるま・人形には当たらない。チャージは0.3倍。金庫へのダメージではチャージされない）。円内の味方は600/秒回復（自分含む）、円内の敵はSPD-10%。回転中は無敵でなく沈黙・吹き飛ばしでキャンセル。ハイチャー中は通常弾が敵を自動追跡し、ハイチャーウルトは飛行・回転とも2000/秒（2倍速）で4周（約7.54秒）・回転中無敵（毒ガス貫通）＋燃える軌跡（軌跡上の敵に1000/秒（金庫にも当たる）、終了後3秒残る）。",
  kiyomi:"ウルト《セクハラ》（エイム型・壁貫通）：半径1000以内（ハイチャー中は射程×1.2で半径1200以内）のエイムしたポイントへ600/秒（ハイチャー中は速度×2.5で1500/秒）で壁を貫通して飛び付き、到着時に半径350以内の敵を5秒沈黙させ、沈黙させた敵には5秒間500/秒の固定ダメージ（DFD無視。範囲を出ても・Kiyomiが倒れても継続）を与える。その間は自分も5秒沈黙になる（敵に当たらなくても自分は沈黙する）が、ハイチャー中は自分は沈黙しない。沈黙の範囲は半径350の円とピンク色のハートで表示される。無敵中の敵と建造物・人形・雪だるまには沈黙・継続ダメージは付かない。飛び付き中は無敵ではなく、途中で沈黙を受けるとその場に止まり、解けたら続きから飛ぶ。ハイチャー中は通常攻撃が射程×1.5（1950・実効1560）・弾速×2（2600。一般の弾速上限2400で頭打ち）・壁貫通になる。",
+ nerica:"ウルト（非エイム型）：今いる場所に大砲「砲」を永続設置する（1つだけ。再設置で古い大砲を上書きして消す）。大砲はHP8000／ATK2400／射程2000（実効1600）／射幅2000／弾速2000／チャージ率1.0で、弾は壁貫通、草むらが見える（草むら内の敵も狙え、味方全員からも見える）、HPは自然回復しない。2秒に1度、射程2000以内の最も近い敵へ1弾だけ撃ち、攻撃前1秒はオートエイムの線が敵味方に見える。大砲の攻撃が当たるとNerica本人の両ゲージがチャージ率1.0（大砲のATK2400基準）でたまる。ハイチャー中のウルトは進化大砲（紫の炎・永続）：HP12000になり、射程2000以内のすべての敵へ2秒に1度同時射撃する（攻撃前1秒エイム表示。設置済みならその場で進化してHP12000に全回復相当、未設置なら進化大砲を設置。ハイチャー終了後も進化は永続）。ハイチャー中は通常攻撃の砲弾速度×2（1400/秒）で、当たった敵は着弾点から外向きに100吹き飛ばされる。",
 };
 var KO_GADGET_DESC={
  takahiro:"ガジェット（15秒）：シールド1200＋状態異常解除＋SPD+10%。",
@@ -10150,7 +10157,8 @@ var KO_GADGET_DESC={
  honsitsu:"ガジェット（16秒）：次の通常攻撃（3連射／ハイチャー中は5連射すべて）の射程×1.5（実効1140）になり、命中してダメージを与えた敵を1秒沈黙させる。ノックボール保持中に使っても次弾強化系なのでボールを落とさない。",
  toru:"ガジェット（10秒）：次の通常攻撃が壁を貫通し、弾速×1.5（通常3276で加速し最大4586.4、一般の弾速上限2400を超える。ハイチャー中は壁貫通＋弾速5250固定の雷弾になる）になる。ノックボール保持中に使っても次弾強化系なのでボールを落とさない。",
  hanipon:"ガジェット（15秒）：その場に冷蔵庫を6秒設置する。半径700以内の敵はリロードできない（弾数回復停止。既にある弾は撃てる）。冷蔵庫は破壊不可・当たり判定なし。ノックボール保持中に使っても設置系なのでボールを落とさない。",
- kiyomi:"ガジェット（14秒・常時発動型。沈黙中でも発動できる）：HPを全回復する。自分のウルトで沈黙している間も使える（飛び付きダッシュ中は不可）。ノックボール保持中も落球しない。"
+ kiyomi:"ガジェット（14秒・常時発動型。沈黙中でも発動できる）：HPを全回復する。自分のウルトで沈黙している間も使える（飛び付きダッシュ中は不可）。ノックボール保持中も落球しない。",
+ nerica:"ガジェット（20秒・非エイム型・常時発動型。沈黙中でも発動できる）：3秒間、自身が沈黙するとともに自身と大砲は無敵になる（毒ガスは貫通する。大砲未設置時は自身のみ。ノックボール保持中も落球しない）。"
 };
 function koUltDesc(k){ return KO_ULT_DESC[k]||(KO_CHARS[k]&&KO_CHARS[k].ultDesc)||""; }
 function koGadgetDesc(k){ return KO_GADGET_DESC[k]||(KO_CHARS[k]&&KO_CHARS[k].gadgetDesc)||""; }
@@ -10182,7 +10190,8 @@ var KO_BRIEF_SHORT={
   honsitsu:{ult:"《本質》半径1100以内へ半径200以内の味方を連れてテレポート、到着時に半径600の敵SPD-20%（3秒）＋自分に自然消耗しないシールド1500追加（重ねがけ可）。弾薬4・水面可・通常は3連射（各弾1/3、命中時距離0で1.5倍→実効射程端760で1.0倍の近距離ボーナス）。ウルト使用でリロード（弾薬4）全回復（ハイチャー2回とも各回、ノックボール保持中のキック除く）。ハイチャーは5連射＋ウルト2回（満タン発動でもう1回残る）",gadget:"次の通常攻撃の射程×1.5＋命中1秒沈黙（保持中も落球しない）"},
   toru:{ult:"《女子ひいき》1秒予備動作（金色に輝く・移動可・沈黙等で中断）の後に射程∞・射幅3900・壁貫通ロケット（初速2805・DFD0で6600・敵貫通・命中数×2.5チャージ）。視界1.4倍・敵貫通・半径1000以内の草むら看破。射程1870（実効1496）・通常弾速2184。非ハイチャー時の弾とロケットは飛距離に応じて加速し距離1300で初速の1.4倍（3057.6／3927）になって以降一定。ハイチャーは視界さらに×1.3、通常攻撃が雷弾（弾速3500固定、ガジェット併用時は壁貫通＋5250固定）＋DFD-40%、ウルト5発（左右15°・30°・初速2805/秒）",gadget:"次の通常攻撃が壁貫通＋弾速×1.5（ハイチャー中は壁貫通＋弾速5250固定の雷弾。保持中も落球しない）"},
   hanipon:{ult:"半径2000以内のポイントの周りを半径600で逆時計回りに2周（約7.54秒。飛行・回転とも壁貫通、飛行中無敵）。0.6秒おき自動射撃（弾速2700）・接触2200・1周ごとに円内敵へ1000固定（どちらも金庫にも当たる）・円内味方600/秒回復・敵SPD-10%（自動射撃・衝突・周回ダメージのチャージ0.3倍）。沈黙・吹き飛ばしでキャンセル。ハイチャーは弾が追跡＋飛行・回転2000/秒で4周無敵＋燃える軌跡1000/秒（金庫にも当たる）",gadget:"冷蔵庫を6秒設置：半径700以内の敵はリロード不可（保持中も落球しない）"},
-  kiyomi:{ult:"《セクハラ》半径1000以内（ハイチャー1200以内）のポイントへ600/秒（ハイチャー1500/秒）で壁貫通して飛び付き、到着時に半径350以内の敵を5秒沈黙＋500/秒固定ダメージ（自分も5秒沈黙。ハイチャー中は自分は沈黙せず、通常攻撃が射程×1.5・弾速×2・壁貫通）。範囲はピンクのハートで表示。特殊：2秒ごとにウルト+1・ハイチャー+2が自動でたまる（ハイチャー中はハイチャー分なし）",gadget:"HP全回復（14秒・常時発動型。沈黙中も可、保持中も落球しない）"}
+  kiyomi:{ult:"《セクハラ》半径1000以内（ハイチャー1200以内）のポイントへ600/秒（ハイチャー1500/秒）で壁貫通して飛び付き、到着時に半径350以内の敵を5秒沈黙＋500/秒固定ダメージ（自分も5秒沈黙。ハイチャー中は自分は沈黙せず、通常攻撃が射程×1.5・弾速×2・壁貫通）。範囲はピンクのハートで表示。特殊：2秒ごとにウルト+1・ハイチャー+2が自動でたまる（ハイチャー中はハイチャー分なし）",gadget:"HP全回復（14秒・常時発動型。沈黙中も可、保持中も落球しない）"},
+  nerica:{ult:"今いる場所に大砲「砲」を永続設置（1つだけ・再設置で上書き）。大砲はHP8000／ATK2400／射程2000・壁貫通弾・草むらが見える・自然回復なし、2秒に1度最も近い敵へ1弾（攻撃前1秒エイム表示、命中で本人の両ゲージがチャージ率1.0でたまる）。ハイチャーウルトは進化大砲（紫の炎・HP12000・射程内の全敵へ同時射撃・永続）、ハイチャー通常は砲弾速度×2＋着弾点から外向き100吹き飛ばし",gadget:"3秒間自身が沈黙し、自身と大砲が無敵（毒ガス貫通・保持中も落球しない）"}
 };
 function koBriefShort(k){
   var b=KO_BRIEF_SHORT[k], c=KO_CHARS[k];
@@ -10794,7 +10803,7 @@ function spawnPos(team,slot,size){
   var ys=size===1?[849]:(size===2?[594,1103]:(size===5?[300,580,849,1118,1398]:[467,849,1230]));
   return {x:team===0?424:KO_CFG.mapW-424, y:ys[slot%ys.length]};
 }
-function koIsHero(u){ return !!u&&!u.isGirlfriend&&!u.isSoldier&&!u.isMinion&&!u.isStructure&&!u.isMonster&&!u.isDummy; }
+function koIsHero(u){ return !!u&&!u.isGirlfriend&&!u.isSoldier&&!u.isMinion&&!u.isStructure&&!u.isMonster&&!u.isDummy&&!u.isCannon; } // Nericaの大砲は設置物（メインキャラではない）
 function koScaleMult(u){
   var m=1+(u.cubes||0)*0.10; // パワーキューブ1個+10%、10個で2倍
   if(KO&&KO.gameMode==="legend") m*=1+Math.max(0,(u.level||1)-1)*0.08; // レベルアップでHP・ATK・DFD上昇
@@ -10833,10 +10842,10 @@ function makeUnit(id,team,slot,key,control,name){
     attachId:0,attachUntil:0,skAttachedBy:0,carriedBy:0,dfdDebuffs:[],_skHealFloat:0,mineVulnUntil:0,kthaGadgetUntil:0,kthaDfdBuffs:[],kthaSpdBuffs:[],kthaAtkBuffs:[],
     isMinion:false,isStructure:false,isMonster:false,structKind:"",lane:0,wpIdx:0,homeX:0,homeY:0,
     participantId:"",disconnected:false,buffUntil:0,teamBuffDmg:0,
-    isDummy:false,yamatoRide:false,lastActionAt:0,takeshiNextWall:false,honsitsuShield:0,honsitsuNext:false,toruNextPierce:false,toruUltAt:0,toruUltAngle:0,toruUltHyper:false,mioApologyUntil:0,mioReturnX:0,mioReturnY:0,mioZoneR:200,mioPending:null,hanipon:null,kiyomiDotUntil:0,kiyomiDotBy:0,fujiBubbles:[{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0}],fujiHyperBubblesOn:false,fujiBubbleAngle:0,fujiUltShotsLeft:0,fujiUltNextAt:0,fujiUltDx:1,fujiUltDy:0,fujiUltHyper:false,kojiForm:1,kojiTakenAcc:0,kojiHealUntil:0,kojiHealRate:0,kojiHealFloatAcc:0,kojiUlt2At:0,kojiUlt2Hyper:false}; // res＝リザルト用戦績（全ラウンド通算）。yamatoRide＝大和戦艦に乗船中（レジェンド・ノックリアのTakahiro）
+    isDummy:false,yamatoRide:false,lastActionAt:0,takeshiNextWall:false,honsitsuShield:0,honsitsuNext:false,toruNextPierce:false,toruUltAt:0,toruUltAngle:0,toruUltHyper:false,mioApologyUntil:0,mioReturnX:0,mioReturnY:0,mioZoneR:200,mioPending:null,hanipon:null,kiyomiDotUntil:0,kiyomiDotBy:0,nericaInvulnUntil:0,isCannon:false,cannonEvolved:false,cannonNextAt:0,cannonAimIds:[],cannonAimUntil:0,fujiBubbles:[{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0}],fujiHyperBubblesOn:false,fujiBubbleAngle:0,fujiUltShotsLeft:0,fujiUltNextAt:0,fujiUltDx:1,fujiUltDy:0,fujiUltHyper:false,kojiForm:1,kojiTakenAcc:0,kojiHealUntil:0,kojiHealRate:0,kojiHealFloatAcc:0,kojiUlt2At:0,kojiUlt2Hyper:false}; // res＝リザルト用戦績（全ラウンド通算）。yamatoRide＝大和戦艦に乗船中（レジェンド・ノックリアのTakahiro）
 }
 function resetUnitForRound(u,size){
-  if(u.isStructure||u.isMonster||u.isDummy) return; // 金庫・タワー等はラウンドリセット対象外
+  if(u.isStructure||u.isMonster||u.isDummy||u.isCannon) return; // 金庫・タワー・Nericaの大砲等はラウンドリセット対象外（大砲は永続で位置・HP・進化を引き継ぐ）
   var c=KO_CHARS[u.key], p=spawnPos(u.team,u.slot,size);
   u.kojiForm=1; u.kojiTakenAcc=0; u.kojiHealUntil=0; u.kojiHealRate=0; u.kojiHealFloatAcc=0; u.kojiUlt2At=0; u.kojiUlt2Hyper=false; // Kojiはラウンド開始時は第一形態
   u.x=p.x; u.y=p.y; u.hp=c.hp; u.maxHp=c.hp; u.alive=true;
@@ -10859,7 +10868,7 @@ function resetUnitForRound(u,size){
   u.attachId=0; u.attachUntil=0; u.skAttachedBy=0; u.carriedBy=0; u.dfdDebuffs=[]; u._skHealFloat=0; u.mineVulnUntil=0; u.kthaGadgetUntil=0; u.kthaDfdBuffs=[]; u.kthaSpdBuffs=[]; u.kthaAtkBuffs=[];
   u.noAtkUntil=0; u.tanaNextPierce=false; u.maruNextTeleport=false;
   u.takeshiNextWall=false; u.mioApologyUntil=0; u.mioReturnX=0; u.mioReturnY=0; u.mioZoneR=200; u.mioPending=null;
-  u.honsitsuShield=0; u.honsitsuNext=false; u.toruNextPierce=false; u.toruUltAt=0; u.toruUltAngle=0; u.toruUltHyper=false; u.hanipon=null; u.kiyomiDotUntil=0; u.kiyomiDotBy=0;
+  u.honsitsuShield=0; u.honsitsuNext=false; u.toruNextPierce=false; u.toruUltAt=0; u.toruUltAngle=0; u.toruUltHyper=false; u.hanipon=null; u.kiyomiDotUntil=0; u.kiyomiDotBy=0; u.nericaInvulnUntil=0;
   u.fujiBubbles=[{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0}]; u.fujiHyperBubblesOn=false; u.fujiBubbleAngle=0; u.fujiUltShotsLeft=0; u.fujiUltNextAt=0; u.fujiUltDx=1; u.fujiUltDy=0; u.fujiUltHyper=false;
   u.wkStealthUntil=0; u.wkStealthActive=false; u.wkStealthHyper=false; u.wkStealthClearAt=0; u.wkAtkBuffUntil=0; u.takahashiBuffUntil=0; u.takahashiShieldUntil=0; u.skHyperAttach=false;
   if(!(KO&&(KO.gameMode==="legend"||KO.gameMode==="royale"))){ u.level=1; u.xp=0; u.cubes=0; }
@@ -11036,7 +11045,7 @@ function koInvisible(u){
   }
   return false;
 }
-function koInvincible(u){ return !!(u&&((u.dash&&((u.dash.kind==="takahiro-ult"&&u.dash.hyper)||u.dash.kind==="ayumu-gadget"||u.dash.kind==="haruki-gadget"||u.dash.kind==="mio-gadget"||u.dash.kind==="fujikun-gadget"||u.dash.kind==="koji-dig"||(u.dash.kind==="cota-butterfly"&&u.dash.hyper)))||(u.key==="sk"&&u.attachId&&(!KO||KO.t<(u.attachUntil||0)))||(u.key==="mio"&&u.mioPending&&u.mioPending.hyper)||(u.key==="koji"&&u.kojiUlt2At&&KO&&KO.t<u.kojiUlt2At&&u.kojiUlt2Hyper)||(u.key==="hanipon"&&u.hanipon&&(u.hanipon.phase==="fly"||u.hanipon.hyper)))); } // Haniponはウルト飛行中とハイチャーウルト回転中が無敵（毒ガスは貫通） // Koji第一形態ウルトの潜行中と第二形態ハイチャーウルトの沈黙中は無敵（毒ガスは貫通）／takahiroハイチャーウルト突進中は軍艦大和で無敵（通常ウルト突進中は30%軽減でapplyDamage側）／ayumuガジェットダッシュ中も無敵／cotaハイチャウルトの蝶状態中もダメージを受けない／SKは《張り付きモード》中ダメージを受けない（無敵。張り付きが終われば通常どおり受ける）／Mioはハイチャー中の最初のウルトでポイントが染まる1.2秒間無敵（謝罪モードから戻る2回目のウルトには付かない）／haruki・mioのガジェットジャンプ中も無敵（毒ガスは貫通）
+function koInvincible(u){ return !!(u&&((KO&&KO.t<(u.nericaInvulnUntil||0))||(u.dash&&((u.dash.kind==="takahiro-ult"&&u.dash.hyper)||u.dash.kind==="ayumu-gadget"||u.dash.kind==="haruki-gadget"||u.dash.kind==="mio-gadget"||u.dash.kind==="fujikun-gadget"||u.dash.kind==="koji-dig"||(u.dash.kind==="cota-butterfly"&&u.dash.hyper)))||(u.key==="sk"&&u.attachId&&(!KO||KO.t<(u.attachUntil||0)))||(u.key==="mio"&&u.mioPending&&u.mioPending.hyper)||(u.key==="koji"&&u.kojiUlt2At&&KO&&KO.t<u.kojiUlt2At&&u.kojiUlt2Hyper)||(u.key==="hanipon"&&u.hanipon&&(u.hanipon.phase==="fly"||u.hanipon.hyper)))); } // Haniponはウルト飛行中とハイチャーウルト回転中が無敵（毒ガスは貫通） // Koji第一形態ウルトの潜行中と第二形態ハイチャーウルトの沈黙中は無敵（毒ガスは貫通）／takahiroハイチャーウルト突進中は軍艦大和で無敵（通常ウルト突進中は30%軽減でapplyDamage側）／ayumuガジェットダッシュ中も無敵／cotaハイチャウルトの蝶状態中もダメージを受けない／SKは《張り付きモード》中ダメージを受けない（無敵。張り付きが終われば通常どおり受ける）／Mioはハイチャー中の最初のウルトでポイントが染まる1.2秒間無敵（謝罪モードから戻る2回目のウルトには付かない）／haruki・mioのガジェットジャンプ中も無敵（毒ガスは貫通）
 /* SK《張り付きモード》の解除（時間切れ・降りる・どちらかの死亡で呼ぶ） */
 function koSkDetach(sk){
   if(!sk) return;
@@ -11058,9 +11067,11 @@ function koSightRadius(a){
   if(a.key==="maru") return 1400*1.05; // Maru：視界+5%
   if(a.key==="toru") return 1400*1.4*((KO&&KO.t<(a.hyperUntil||0))?1.3:1); // Toru：視界1.4倍、ハイチャー中はさらに×1.3（合計×1.82）
   if(a.key==="hanipon") return 1400*1.1; // Hanipon：視界1.1倍
+  if(a.key==="nerica") return 1400*1.2; // Nerica：視界×1.2
+  if(a.isCannon) return 2000; // Nericaの大砲：射程2000まで見える
   return 1400;
 }
-function koBushRevealDist(key){ return key==="toru"?1000:((key==="kochi_bow"||key==="higashisu")?500:KO_CFG.bushRevealDist); } // Toruは半径1000、弓兵・Higashisuは半径500以内の草むらが見える
+function koBushRevealDist(key){ return key==="toru"?1000:(key==="nerica_cannon"?2000:((key==="kochi_bow"||key==="higashisu")?500:KO_CFG.bushRevealDist)); } // Nericaの大砲は射程2000以内の草むらが見える（味方全員から見える） // Toruは半径1000、弓兵・Higashisuは半径500以内の草むらが見える
 function koFogVisible(units,enemy,team){
   if(enemy.isStructure) return true;
   // 同じティック内では結果をキャッシュ（CPU・描画・ミニマップから何度も呼ばれるため）
@@ -11306,7 +11317,7 @@ function koTouchAction(u){
 }
 /* 常時発動型（固定型・いつでも発動できるタイプ）：沈黙・拘束中でも発動できるのはこれらだけ */
 function koUltAlways(u){ return u.key==="koshii"; }
-function koGadgetAlways(u){ return u.key==="kiyomi"||u.key==="haruki"||u.key==="ktha"||u.key==="minagawa"||u.key==="ryo-kun"||u.key==="fujikun"||u.key==="koji"; } // Kojiの回復ガジェットも他キャラの回復系（haruki・minagawa・ryo-kun）と同じ常時発動型
+function koGadgetAlways(u){ return u.key==="nerica"||u.key==="kiyomi"||u.key==="haruki"||u.key==="ktha"||u.key==="minagawa"||u.key==="ryo-kun"||u.key==="fujikun"||u.key==="koji"; } // Kojiの回復ガジェットも他キャラの回復系（haruki・minagawa・ryo-kun）と同じ常時発動型
 function koSilenceState(u){
   if(!u) return null;
   var sil=KO.t<(u.silenceUntil||0)||koInMioHyperZone(u), root=KO.t<(u.rootUntil||0);
@@ -11376,6 +11387,13 @@ function chargeGauges(src,dmg,target,multExtra,multUltExtra){ // multUltExtra＝
   }
   if(src.key==="ktha") return; // チャージ率なし（時間制のみ）
   if(src.isGirlfriend||src.isSoldier) return; // OKZKの彼女・Kochiの兵隊はチャージなし
+  if(src.isCannon){ // Nericaの大砲：命中でNerica本人の両ゲージがチャージ率1.0（大砲のATK2400基準）でたまる
+    var cOwner=unitById(src.ownerId); if(!cOwner||!cOwner.alive) return;
+    var cGain=dmg/Math.max(1,2400*0.8)*mult*(multExtra!=null?multExtra:1);
+    cOwner.ult=clamp(cOwner.ult+cGain,0,KO_CFG.ultMax);
+    if(KO.t>=cOwner.hyperUntil) cOwner.hyperGauge=clamp(cOwner.hyperGauge+cGain,0,KO_CFG.hyperMax); // ハイチャー中はハイチャーゲージがたまらない
+    return;
+  }
   // ゲージ増加＝与ダメージ÷（自分のATK×0.8）×チャージ率
   var c=KO_CHARS[src.key], rateUlt=(c.charge!=null?c.charge:1);
   var rateHyper=(c.chargeHyper!=null?c.chargeHyper:rateUlt);
@@ -11390,7 +11408,7 @@ function chargeGauges(src,dmg,target,multExtra,multUltExtra){ // multUltExtra＝
 /* リザルト戦績の帰属先：彼女・兵隊の与ダメージ／キル／回復は召喚したキャラに含める */
 function koResOwner(u){
   if(!u) return null;
-  if((u.isGirlfriend||u.isSoldier)&&u.ownerId) return unitById(u.ownerId)||u;
+  if((u.isGirlfriend||u.isSoldier||u.isCannon)&&u.ownerId) return unitById(u.ownerId)||u; // Nericaの大砲の戦績も本人に含める
   return u;
 }
 function koResOf(u){ var o=koResOwner(u); if(!o) return null; if(!o.res) o.res={k:0,d:0,dmg:0,heal:0,taken:0}; return o.res; }
@@ -11559,8 +11577,9 @@ function koBoardGoalScored(team,scorer){
 }
 function koBoardResetAfterGoal(){
   // 召喚物・設置物は消去し、全員スポーンへ戻る。破壊済み壁・草むらは復活しない
-  KO.units=KO.units.filter(function(u){ return koIsHero(u); });
+  KO.units=KO.units.filter(function(u){ return koIsHero(u)||u.isCannon; }); // Nericaの大砲は永続なのでゴール後リセットでも残る
   KO.units.forEach(function(u){
+    if(u.isCannon) return;
     var ult=u.ult, hyper=u.hyperGauge, gcd=u.gadgetReadyAt, charges=u.ultCharges||0;
     resetUnitForRound(u,3); // HP・弾薬回復、状態異常解除、Kojiは第一形態、発動中ハイチャーは終了
     u.ult=ult; u.hyperGauge=hyper; u.gadgetReadyAt=gcd; u.ultCharges=charges; // ゲージとガジェットCDは持ち越し
@@ -11760,7 +11779,7 @@ function koBoardState(){
    Higashisuウルト、Fuji-kunガジェット、金庫の反撃、Kochi剣兵のノックバック。 */
 var KO_KNOCKBACK_SPEED=700;
 function koKnockbackTo(e,tx,ty){ // 目標地点へ700/秒で吹き飛ばす
-  if(!e||!e.alive||e.isStructure) return false;
+  if(!e||!e.alive||e.isStructure||e.isCannon) return false; // Nericaの大砲は固定物で吹き飛ばされない
   if(e.hanipon){ // Hanipon：飛行中・ハイチャー回転中は無敵で吹き飛ばされない。通常回転中はキャンセルされて吹き飛ぶ
     if(e.hanipon.phase==="fly"||e.hanipon.hyper) return false;
     koHaniponCancel(e,"吹き飛ばし");
@@ -12255,6 +12274,7 @@ function koOnDeath(src,target){
 function healUnit(u,amt,src){
   if(!u.alive||amt<=0) return 0;
   if(u.structKind==="snowman") return 0; // 雪だるまは回復できず、12秒かけて溶ける
+  if(u.isCannon) return 0; // Nericaの大砲は味方の回復も受けない（自然回復もなし）
   if(u.structKind==="vault") amt*=0.5; // 金庫は味方からの回復効果が半減（自然回復は従来どおりなし）
   var before=u.hp; u.hp=Math.min(u.maxHp,u.hp+amt);
   var healed=u.hp-before;
@@ -12398,6 +12418,102 @@ function koToruAccelDist(base,travelled,dt){
   var tCap=Math.log(1.4/(1+a*x))/(a*base); // 距離1300に達するまでの時間
   if(dt<=tCap) return ((1+a*x)*Math.exp(a*base*dt)-1)/a-x;
   return (1300-x)+base*1.4*(dt-tCap);
+}
+
+/* Nericaの大砲：ウルトで設置する永続の設置物（1人1つ。再設置で上書き）。
+   固定物として吹き飛ばされず、沈黙中は攻撃が止まり、毒ガスではダメージを受け、味方の回復は受けない。
+   Nericaが倒れても・ラウンドをまたいでも残る。2秒に1度、攻撃前1秒オートエイム表示（敵味方に見える）。 */
+function koNericaCannonOf(u){
+  if(!KO||!u) return null;
+  for(var i=0;i<KO.units.length;i++){ var c=KO.units[i];
+    if(c.isCannon&&c.ownerId===u.id&&c.alive) return c; }
+  return null;
+}
+function koNericaPlaceCannon(u,evolved){
+  // 古い大砲は上書きして消す（進化・通常どちらでも1つだけ）
+  KO.units=KO.units.filter(function(c){ return !(c.isCannon&&c.ownerId===u.id); });
+  var cannon=makeUnit(KO.uidC++*1000+u.id,u.team,u.slot,"nerica_cannon","npc",evolved?"進化大砲":"大砲");
+  cannon.isCannon=true; cannon.ownerId=u.id; cannon.fixed=true;
+  cannon.x=u.x; cannon.y=u.y; cannon.homeX=u.x; cannon.homeY=u.y; cannon.facing=u.facing;
+  cannon.r=46; cannon.gadgetReadyAt=KO.t+9999;
+  cannon.cannonEvolved=!!evolved;
+  cannon.maxHp=evolved?12000:8000; cannon.hp=cannon.maxHp;
+  cannon.cannonNextAt=KO.t+2; cannon.cannonAimIds=[]; cannon.cannonAimUntil=0;
+  KO.units.push(cannon);
+  return cannon;
+}
+function koNericaCannonTargets(cannon){
+  // 射程2000以内の敵（草むら内含む。透明中の敵は狙わない）。近い順
+  var list=[];
+  KO.units.forEach(function(e){
+    if(!e.alive||e.team===cannon.team) return;
+    if(koInvisible(e)) return;
+    var d=dist(cannon.x,cannon.y,e.x,e.y);
+    if(d<=2000+e.r) list.push({u:e,d:d});
+  });
+  list.sort(function(a,b){ return a.d-b.d; });
+  return list;
+}
+function koStepNericaCannons(dt){
+  KO.units.forEach(function(cannon){
+    if(!cannon.isCannon||!cannon.alive) return;
+    if(koSilenced(cannon)){ cannon.cannonAimIds=[]; return; } // 沈黙中は攻撃が止まる（次回時刻はそのまま）
+    var targets=koNericaCannonTargets(cannon);
+    var aimTargets=cannon.cannonEvolved?targets:targets.slice(0,1); // 進化大砲はすべての敵、通常は1弾だけ
+    if(KO.t>=cannon.cannonNextAt){
+      if(aimTargets.length){
+        aimTargets.forEach(function(t){
+          var ang=Math.atan2(t.u.y-cannon.y,t.u.x-cannon.x);
+          cannon.facing=ang;
+          KO.projectiles.push({id:KO.uidC++,kind:"nerica-cannonball",
+            x:cannon.x+Math.cos(ang)*(cannon.r+8),y:cannon.y+Math.sin(ang)*(cannon.r+8),
+            vx:Math.cos(ang)*2000,vy:Math.sin(ang)*2000,team:cannon.team,ownerId:cannon.id,ownerKey:"nerica_cannon",
+            atk:2400,rangeLeft:2000,travelled:0,wallPierce:true,enemyPierce:false,hyper:!!cannon.cannonEvolved,
+            angle:ang,width:2000,hitR0:50,hitRGrow:0,hitIds:{},allyHitIds:{},bounces:0});
+        });
+        addSweep(cannon.x,cannon.y,120,cannon.cannonEvolved?"#ab47bc":"#90a4ae",cannon.facing,0.35);
+      }
+      cannon.cannonNextAt=KO.t+2; // 2秒に1度（敵がいなければ撃たず、次回へ）
+      cannon.cannonAimIds=[]; cannon.cannonAimUntil=0;
+    } else if(cannon.cannonNextAt-KO.t<=1){
+      // 攻撃前1秒：オートエイムして、エイムが敵味方に見える
+      cannon.cannonAimIds=aimTargets.map(function(t){ return t.u.id; });
+      cannon.cannonAimUntil=cannon.cannonNextAt;
+      if(aimTargets.length) cannon.facing=Math.atan2(aimTargets[0].u.y-cannon.y,aimTargets[0].u.x-cannon.x);
+    } else {
+      cannon.cannonAimIds=[]; cannon.cannonAimUntil=0;
+    }
+  });
+}
+/* Nericaの砲弾：着弾点（tx,ty）まで700/秒（ハイチャー1400/秒）で飛び、半径150以内に通常ダメージ。
+   壁・境界壁は貫通する。ハイチャー中は当たった敵を着弾点から外向きに100吹き飛ばす */
+function koStepNericaShell(p,dt){
+  var owner=unitById(p.ownerId);
+  var speed=Math.sqrt(p.vx*p.vx+p.vy*p.vy)||1;
+  var remain=speed*dt;
+  while(remain>0){
+    var dLeft=dist(p.x,p.y,p.tx,p.ty);
+    var step=Math.min(remain,dLeft);
+    if(dLeft>0.01){ p.x+=(p.tx-p.x)/dLeft*step; p.y+=(p.ty-p.y)/dLeft*step; }
+    remain-=step;
+    if(dist(p.x,p.y,p.tx,p.ty)<=1){
+      // 着弾：半径150以内（相手の縁まで）の敵全員に通常ダメージ（金庫・タワー・雪だるま・人形含む）
+      KO.units.slice().forEach(function(e){
+        if(!e.alive||e.team===p.team) return;
+        if(dist(p.tx,p.ty,e.x,e.y)>150+e.r*0.82) return;
+        var dealt=applyDamage(owner,e,p.atk,{});
+        if(p.hyper&&dealt>0&&e.alive&&!e.isStructure&&!e.isCannon&&!koInvincible(e)){
+          var dx=e.x-p.tx, dy=e.y-p.ty, dd=Math.sqrt(dx*dx+dy*dy);
+          var ux=dd>0.01?dx/dd:Math.cos(p.angle), uy=dd>0.01?dy/dd:Math.sin(p.angle);
+          koKnockbackTo(e,e.x+ux*100,e.y+uy*100); // 着弾点から外向きに100吹き飛ばす
+        }
+      });
+      addSweep(p.tx,p.ty,150,"#c0ca33",p.angle,0.45);
+      return true;
+    }
+    if(step<=0) break;
+  }
+  return false;
 }
 function koSpawnBullet(u,angle,atk,s,extra){
   var bulletSpd=isFinite(s.bullet)?s.bullet:2400; // 弾速∞のキャラ（近接等）は通常弾を生成しない想定の保険
@@ -12671,6 +12787,22 @@ function tryFire(u,input){
     // 0.08秒間隔の3連射、1弾あたり本来ダメージの1/3。味方に当たると消えて600回復＋シールド1000＋両ゲージ+0.8（弾側で判定）。
     // ウルト回転中のみ壁貫通。ハイチャー中は敵を自動追跡する
     koHaniponFire(u,angle,s);
+    return true;
+  }
+  if(u.key==="nerica"){
+    // 特殊通常攻撃：壁貫通。半径1200以内にエイムした場所へ砲弾を700/秒（ハイチャー中×2で1400/秒）で投げつけ、
+    // 着弾点の半径150以内に通常ダメージ。着弾点はエイム位置に固定（追尾なし）。弾薬消費は1回分
+    var nReach=1200, nAimD;
+    var nAutoTgt=autoAimTarget(u,nReach);
+    if(input.autoFire||input.aim==null) nAimD=nAutoTgt?clamp(nAutoTgt.d,0,nReach):nReach*0.7;
+    else nAimD=clamp(input.aimDist>0?input.aimDist:nReach*0.7,0,nReach);
+    var nTx=clamp(u.x+Math.cos(angle)*nAimD,30,KO_CFG.mapW-30);
+    var nTy=clamp(u.y+Math.sin(angle)*nAimD,30,KO_CFG.mapH-30);
+    var nDist=Math.max(1,dist(u.x,u.y,nTx,nTy));
+    var nSpd=s.hyper?1400:700; // ハイチャー：砲弾速度×2
+    KO.projectiles.push({id:KO.uidC++,kind:"nerica-shell",x:u.x,y:u.y,
+      vx:(nTx-u.x)/nDist*nSpd,vy:(nTy-u.y)/nDist*nSpd,team:u.team,ownerId:u.id,ownerKey:"nerica",
+      atk:s.atk,tx:nTx,ty:nTy,hyper:!!s.hyper,angle:angle,width:0,hitIds:{},allyHitIds:{},bounces:0});
     return true;
   }
   if(u.key==="kiyomi"){
@@ -13786,6 +13918,22 @@ function tryUlt(u,input){
     koLog("Kiyomiのウルト《セクハラ》！ ポイントへ飛び付く（壁貫通"+(hyper?"・1500/秒":"・600/秒")+"）");
     addFloat(u.x,u.y-92,"セクハラ！","#f48fb1");
     startDash(u,kyTx,kyTy,hyper?1500:600,"kiyomi-ult",true,{hyper:hyper});
+  } else if(u.key==="nerica"){
+    // 非エイム型：今いる場所に大砲を永続設置（1つだけ・再設置で上書き）。
+    // ハイチャー中は進化大砲（紫の炎・永続・HP12000・射程内の全敵へ同時射撃）。
+    // 設置済みの大砲があれば、その場で進化してHP12000になる（全回復相当）／通常ウルトの再設置は新しい大砲で上書き
+    var oldCannon=koNericaCannonOf(u);
+    if(hyper&&oldCannon){
+      oldCannon.cannonEvolved=true; oldCannon.maxHp=12000; oldCannon.hp=12000; oldCannon.name="進化大砲";
+      addSweep(oldCannon.x,oldCannon.y,260,"#ab47bc",u.facing,0.6);
+      addFloat(oldCannon.x,oldCannon.y-110,"進化大砲！ HP12000・全敵同時射撃","#ce93d8");
+      koLog("Nericaの大砲が進化大砲になった！（紫の炎・HP12000・射程2000以内の全敵へ同時射撃・永続）");
+    } else {
+      var placedCannon=koNericaPlaceCannon(u,hyper);
+      addSweep(placedCannon.x,placedCannon.y,240,hyper?"#ab47bc":"#c0ca33",u.facing,0.55);
+      addFloat(placedCannon.x,placedCannon.y-110,hyper?"進化大砲設置！ HP12000":"大砲設置！ HP8000",hyper?"#ce93d8":"#c0ca33");
+      koLog("Nericaが"+(hyper?"進化大砲":"大砲")+"を設置した！（HP"+placedCannon.maxHp+"・永続"+(oldCannon?"・古い大砲を上書き":"")+"）");
+    }
   } else if(u.key==="kochi"){
     if(hyper){
       // ハイチャウルト：兵隊を4人とも呼び出す（レジェンダリアでは上限8体まで）
@@ -14025,6 +14173,15 @@ function tryGadget(u,input){
     healUnit(u,u.maxHp-u.hp,u);
     addSweep(u.x,u.y,220,"#69f0ae",u.facing,0.5);
     addFloat(u.x,u.y-92,"HP全回復！","#69f0ae");
+  } else if(u.key==="nerica"){
+    // 常時発動型・非エイム型：3秒間、自身が沈黙するとともに自身と大砲は無敵になる（毒ガスは貫通）
+    u.silenceUntil=Math.max(u.silenceUntil,KO.t+3);
+    u.nericaInvulnUntil=KO.t+3;
+    var myCannon=koNericaCannonOf(u);
+    if(myCannon) myCannon.nericaInvulnUntil=KO.t+3;
+    addSweep(u.x,u.y,200,"#c0ca33",u.facing,0.5);
+    addFloat(u.x,u.y-92,myCannon?"沈黙＋自身と大砲が無敵3秒":"沈黙＋無敵3秒","#c0ca33");
+    koLog("Nericaのガジェット！ 3秒間沈黙し、自身"+(myCannon?"と大砲":"")+"が無敵になった（毒ガスは貫通）");
   } else if(u.key==="kochi"){
     // 信号機を設置：半径300以内の敵は5秒間スキル（ウルト）を使うことができない
     KO.signals.push({id:KO.uidC++,x:u.x,y:u.y,team:u.team,ownerId:u.id,until:KO.t+5});
@@ -14089,6 +14246,7 @@ var KO_CPU_PROFILE={
   toru:    {desired:1265,retreat:0.50,bush:200,ally:350,strafe:80,aimErr:0.010,lead:0.65,cover:120}, // スナイパー：視界1.4倍と草むら看破を活かし、横移動を抑えて遠距離から敵貫通弾を撃ち続ける（射程1870・実効1496に合わせてdesired 1150→1265）
   hanipon:{desired:760,retreat:0.44,bush:110,ally:150,strafe:300,aimErr:0.009,lead:0.9,cover:90}, // コントローラー：横移動を大きくして弾をかわしながら、味方の近くで実効射程800の中距離を維持し、味方への回復・シールド射撃とウルト回転・冷蔵庫を活かす
   kiyomi:{desired:520,retreat:0.40,bush:110,ally:380,strafe:260,aimErr:0.010,lead:0.9,cover:90}, // コントローラー：実効射程1040の内側で3連射を当て続け、敵が集まった場所へウルトで飛び込み、HPが減ったらガジェットで全回復する
+  nerica:{desired:900,retreat:0.42,bush:150,ally:350,strafe:180,aimErr:0.006,lead:0.65,cover:130}, // スナイパー：半径1200の着弾範囲の内側で壁越しに砲弾を当て、大砲の射程2000を活かして後方から撃ち続ける
   lg_minion_melee:{desired:150,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0,cover:0},
   lg_minion_caster:{desired:560,retreat:0,bush:0,ally:0,strafe:40,aimErr:0.02,lead:0.5,cover:0},
   lg_minion_siege:{desired:700,retreat:0,bush:0,ally:0,strafe:30,aimErr:0.02,lead:0.5,cover:0}
@@ -17290,6 +17448,28 @@ function cpuDecideSpecials(u,c,target,s){
     if(hyperReady&&!p.hyper&&e&&d<1400&&u.ammo>=1) p.hyper=true; // 射程×1.5・壁貫通で撃ち合う
     if(gadgetReady&&hp<0.55&&(hp<0.40||(e&&d<950))) p.gadget=true; // HP全回復（40%未満なら即時、そうでなければ敵が近い時）
   }
+  if(u.key==="nerica"){
+    // ウルトは大砲の設置・進化：未設置なら敵が見えた段階で早めに置き、設置済みでも位置が悪ければ置き直す。
+    // ハイチャー中は進化を優先（未進化の大砲がある／大砲がない時にウルト）。ガジェットは被弾時・大砲被弾時に守る
+    var nCannon=koNericaCannonOf(u);
+    var nBoardCarrier=KO.gameMode==="board"&&koBoardIsCarrier(u);
+    if(ultReady&&!nBoardCarrier){
+      if(hyperActive){
+        if(!nCannon||!nCannon.cannonEvolved) p.ult=true; // 進化大砲を設置／その場で進化
+      } else if(hyperReady){
+        if(e&&d<1500&&(!nCannon||!nCannon.cannonEvolved)){ p.hyper=true; p.ult=true; } // ハイチャー＋進化をセットで使う
+      } else if(!nCannon){
+        if(e&&d<1700) p.ult=true; // 大砲がない：敵が見えたら設置して射程2000の圧を作る
+      } else if(dist(u.x,u.y,nCannon.x,nCannon.y)>1600&&e&&d<1300){
+        p.ult=true; // 大砲から離れすぎたら今の場所へ置き直す（上書き）
+      }
+    }
+    if(hyperReady&&!p.hyper&&e&&d<1200&&u.ammo>=1&&ultReady) p.hyper=true; // 砲弾速度×2＋吹き飛ばしで撃ち合い、ウルトで進化する
+    if(gadgetReady){
+      var cannonHurt=nCannon&&(KO.t-nCannon.lastHurtAt<1.2)&&nCannon.hp<nCannon.maxHp*0.75;
+      if((hp<0.55&&e&&d<950)||cannonHurt||(koSilenced(u)&&hp<0.7)) p.gadget=true; // 自身と大砲を3秒無敵で守る（自身は沈黙するので危ない時だけ）
+    }
+  }
   // 死に際にハイチャーを抱えたまま倒れない
   if(hyperReady&&!p.hyper&&hp<0.3&&e&&d<900&&u.key!=="takahiro"&&u.key!=="cota"&&u.key!=="okzk"&&u.key!=="ayumu") p.hyper=true; // cota／OKZK／ayumuはパターン判断側で切る
 }
@@ -18506,7 +18686,7 @@ function stepUnit(u,input,dt){
     }
   }
   // 自然回復
-  if(u.hp<u.maxHp&&u.structKind!=="vault"&&u.structKind!=="snowman"&&KO.t-u.lastHurtAt>=KO_CFG.regenDelay){ var regenPct=KO_CFG.regenPct*(u.key==="lg_tower"?0.7:1); u.hp=Math.min(u.maxHp,u.hp+u.maxHp*regenPct*dt); } // 金庫と雪だるまは自然回復しない／レジェンダリアのタワーは回復速度-30%
+  if(u.hp<u.maxHp&&u.structKind!=="vault"&&u.structKind!=="snowman"&&!u.isCannon&&KO.t-u.lastHurtAt>=KO_CFG.regenDelay){ var regenPct=KO_CFG.regenPct*(u.key==="lg_tower"?0.7:1); u.hp=Math.min(u.maxHp,u.hp+u.maxHp*regenPct*dt); } // 金庫と雪だるまは自然回復しない／レジェンダリアのタワーは回復速度-30%
   // 継続ダメージ（koikuハイチャー）
   if(u.dots.length){
     var keep=[];
@@ -18833,6 +19013,7 @@ function stepTyphoon(p,dt){
   return false;
 }
 function koStepProjectile(p,dt){ // 弾1つをdt秒ぶん進める。消えたらtrue
+    if(p.kind==="nerica-shell") return koStepNericaShell(p,dt);
     if(p.kind==="cota-disc") return stepDisc(p,dt);
     if(p.kind==="ryo-typhoon") return stepTyphoon(p,dt);
     if(p.kind==="tana-wave") return stepTanaWave(p,dt);
@@ -19203,7 +19384,7 @@ function koRespawn(u){
   u.attachId=0; u.attachUntil=0; u.skAttachedBy=0; u.carriedBy=0; u.dfdDebuffs=[]; u.mineVulnUntil=0; u.kthaGadgetUntil=0;
   u.noAtkUntil=0; u.tanaNextPierce=false; u.maruNextTeleport=false;
   u.takeshiNextWall=false; u.mioApologyUntil=0; u.mioPending=null;
-  u.honsitsuShield=0; u.honsitsuNext=false; u.toruNextPierce=false; u.toruUltAt=0; u.toruUltAngle=0; u.toruUltHyper=false; u.hanipon=null; u.kiyomiDotUntil=0; u.kiyomiDotBy=0;
+  u.honsitsuShield=0; u.honsitsuNext=false; u.toruNextPierce=false; u.toruUltAt=0; u.toruUltAngle=0; u.toruUltHyper=false; u.hanipon=null; u.kiyomiDotUntil=0; u.kiyomiDotBy=0; u.nericaInvulnUntil=0;
   u.fujiBubbles=[{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0},{alive:true,respawnAt:0}]; u.fujiHyperBubblesOn=false; u.fujiUltShotsLeft=0; u.fujiUltNextAt=0; u.fujiUltDx=1; u.fujiUltDy=0; u.fujiUltHyper=false;
   u.wkStealthUntil=0; u.wkStealthActive=false; u.wkStealthHyper=false; u.wkStealthClearAt=0; u.wkAtkBuffUntil=0; u.takahashiBuffUntil=0; u.takahashiShieldUntil=0; u.skHyperAttach=false;
   u.silenceUntil=0; u.rootUntil=0; u.slowPct=0; u.slowUntil=0; u.respawnAt=0; u.rubies=0;
@@ -19275,7 +19456,7 @@ function stepMatch(dt){
   KO.units.forEach(function(u){
     if(!u.alive) return;
     var input;
-    if(u.isDummy) input=blankInput(); // 訓練所の人形は動かない
+    if(u.isDummy||u.isCannon) input=blankInput(); // 訓練所の人形とNericaの大砲は入力で動かない（大砲の攻撃はkoStepNericaCannons）
     else if(u.isMinion||u.isStructure||u.isMonster) input=koNpcInput(u,dt);
     else if(u.disconnected) input=cpuInput(u,dt); // 離脱中はCPUが代わりに操作
     else if(u.control==="cpu"||u.control==="npc") input=cpuInput(u,dt); // 彼女（NPC）もCPU判断で戦う
@@ -19287,6 +19468,7 @@ function stepMatch(dt){
   KO.units.forEach(function(u){ koStepKoji(u,dt); }); // Koji：ガジェット回復・第二形態ウルトの爆発
   KO.units.forEach(function(u){ koStepToru(u); }); // Toru：ウルト予備動作の完了・中断
   KO.units.forEach(function(u){ koStepHanipon(u,dt); }); // Hanipon：ウルト飛行・回転・自動射撃
+  koStepNericaCannons(dt); // Nericaの大砲：2秒に1度攻撃・攻撃前1秒エイム表示
   koStepHaniponFields(dt); // Hanipon：冷蔵庫の期限・燃える軌跡のダメージ
   // 2連射の2発目
   var pend=[];
@@ -19745,6 +19927,8 @@ function koFogSources(state,left,top,right,bottom){
     if(u.key==="maru") r=Math.max(r,1400*1.05); // Maru視界+5%（ゲスト側）
     if(u.key==="toru") r=Math.max(r,1400*1.4*((state.now!=null?state.now:(state.t||0))<(u.hyperUntil||0)?1.3:1)); // Toru視界1.4倍・ハイチャーさらに×1.3（ゲスト側）
     if(u.key==="hanipon") r=Math.max(r,1400*1.1); // Hanipon視界1.1倍（ゲスト側）
+    if(u.key==="nerica") r=Math.max(r,1400*1.2); // Nerica視界×1.2（ゲスト側）
+    if(u.isCannon) r=Math.max(r,2000); // Nericaの大砲の視界（ゲスト側）
     var cx=clamp(u.x,left,right), cy=clamp(u.y,top,bottom);
     var dx=u.x-cx, dy=u.y-cy;
     if(dx*dx+dy*dy>r*r) return;
@@ -19917,6 +20101,7 @@ function drawKo(state,now){
   if(me0&&me0.key==="maru") viewW*=1.05; // Maru：視界+5%
   if(me0&&me0.key==="toru") viewW*=1.4*(now<(me0.hyperUntil||0)?1.3:1); // Toru：視界1.4倍、ハイチャー中はさらに×1.3
   if(me0&&me0.key==="hanipon") viewW*=1.1; // Hanipon：視界1.1倍
+  if(me0&&me0.key==="nerica") viewW*=1.2; // Nerica：視界×1.2
   if(state.gameMode==="legend") viewW*=1.2; // レジェンダリアは視界をさらに1.2倍広く
   var viewH=viewW/aspect;
   var focus=koSpectatePos(state);
@@ -20808,6 +20993,15 @@ function drawKo(state,now){
       ctx.lineTo(me.x+ax*(mfR+130)-ay*34,me.y+ay*(mfR+130)+ax*34);
       ctx.lineTo(me.x+ax*(mfR+130)+ay*34,me.y+ay*(mfR+130)-ax*34);
       ctx.closePath(); ctx.fill();
+    } else if(!aimIn.ultAiming&&!aimIn.gadgetAiming&&me.key==="nerica"){
+      // 通常攻撃は着弾点（半径1200以内）と着弾半径150を表示
+      var nAimDD=clamp(aimIn.aimDist||840,0,1200);
+      var nAimX=me.x+ax*nAimDD, nAimY=me.y+ay*nAimDD;
+      ctx.strokeStyle="rgba(192,202,51,.75)"; ctx.lineWidth=4; ctx.setLineDash([16,12]);
+      ctx.beginPath(); ctx.moveTo(me.x,me.y); ctx.lineTo(nAimX,nAimY); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle="rgba(192,202,51,.30)"; ctx.strokeStyle="#9e9d24"; ctx.lineWidth=5;
+      ctx.beginPath(); ctx.arc(nAimX,nAimY,150,0,7); ctx.fill(); ctx.stroke();
+      aimMarker(nAimX,nAimY,"#f0f4c3");
     } else if(!aimIn.ultAiming&&!aimIn.gadgetAiming&&me.key==="maru"){
       // 通常攻撃はエイムポイント半径67.5（ハイチャー112.5）を赤く染める
       var mzD=clamp(aimIn.aimDist||620,0,924), mzR=now<(me.hyperUntil||0)?112.5:67.5;
@@ -21104,6 +21298,20 @@ function drawKo(state,now){
         ctx.fillStyle="rgba(255,255,255,.9)";
         ctx.beginPath(); ctx.arc(fbx-fbr*0.35,fby-fbr*0.4,Math.max(2,fbr*0.22),0,7); ctx.fill();
       }
+      ctx.restore();
+    }
+    if(u.isCannon&&u.alive&&(u.cannonAimIds||[]).length&&now<(u.cannonAimUntil||0)){
+      // 大砲の攻撃前1秒オートエイム：敵味方に見える線＋標的マーカー
+      ctx.save();
+      (u.cannonAimIds||[]).forEach(function(tid){
+        var tgt=null; state.units.forEach(function(x){ if(x.id===tid) tgt=x; });
+        if(!tgt||!tgt.alive) return;
+        ctx.strokeStyle=u.cannonEvolved?"rgba(206,147,216,.9)":"rgba(255,213,79,.9)";
+        ctx.lineWidth=4; ctx.setLineDash([18,12]);
+        ctx.beginPath(); ctx.moveTo(u.x,u.y); ctx.lineTo(tgt.x,tgt.y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle=u.cannonEvolved?"#ab47bc":"#ffb300"; ctx.lineWidth=5;
+        ctx.beginPath(); ctx.arc(tgt.x,tgt.y,(tgt.r||42)+16+4*Math.sin(now*10),0,7); ctx.stroke();
+      });
       ctx.restore();
     }
     if(u.structKind==="snowman"){
@@ -21488,17 +21696,33 @@ function drawKo(state,now){
       ctx.shadowBlur=0; ctx.textBaseline="alphabetic";
       ctx.restore();
     } else {
+    var iconScale=u.key==="nerica"?0.85:1; // Nerica：アイコン表示サイズ-15%（当たり判定は標準のまま）
     ctx.fillStyle=own?"#2f7de1":"#e83a30";
-    ctx.beginPath(); ctx.arc(u.x,u.y,u.r+7,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(u.x,u.y,(u.r+7)*iconScale,0,7); ctx.fill();
     if(hyperFx&&u.key==="dragon1"){
       var coin=ctx.createRadialGradient(u.x-u.r*0.35,u.y-u.r*0.35,6,u.x,u.y,u.r);
       coin.addColorStop(0,"#e9d5ff"); coin.addColorStop(0.55,"#c084fc"); coin.addColorStop(1,"#7c3aed");
       ctx.fillStyle=coin; // 紫色ぎみの500円硬貨
     } else if(hyperFx&&u.key==="kochi") ctx.fillStyle="#7c3aed";
     else ctx.fillStyle=koColor(u.key);
-    ctx.beginPath(); ctx.arc(u.x,u.y,u.r,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(u.x,u.y,u.r*iconScale,0,7); ctx.fill();
     ctx.lineWidth=4; ctx.strokeStyle="rgba(0,0,0,.45)";
-    ctx.beginPath(); ctx.arc(u.x,u.y,u.r,0,7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(u.x,u.y,u.r*iconScale,0,7); ctx.stroke();
+    if(u.isCannon&&u.cannonEvolved){ // 進化大砲：紫の炎
+      ctx.save();
+      for(var pf=0;pf<7;pf++){
+        var pfa=now*3+pf*Math.PI*2/7, pfr=u.r+14+8*Math.sin(now*9+pf*1.7);
+        ctx.fillStyle=pf%2?"rgba(171,71,188,.75)":"rgba(206,147,216,.85)";
+        ctx.beginPath(); ctx.arc(u.x+Math.cos(pfa)*pfr,u.y+Math.sin(pfa)*pfr,13,0,7); ctx.fill();
+      }
+      ctx.lineWidth=5; ctx.strokeStyle="rgba(171,71,188,.95)";
+      ctx.beginPath(); ctx.arc(u.x,u.y,u.r+10+3*Math.sin(now*8),0,7); ctx.stroke();
+      ctx.restore();
+    }
+    if(now<(u.nericaInvulnUntil||0)){ // Nericaガジェット：無敵の輪
+      ctx.lineWidth=5; ctx.strokeStyle="rgba(192,202,51,.95)"; ctx.setLineDash([16,10]);
+      ctx.beginPath(); ctx.arc(u.x,u.y,u.r+16+3*Math.sin(now*8),0,7); ctx.stroke(); ctx.setLineDash([]);
+    }
     if(hyperFx&&u.key==="dragon1"){
       ctx.lineWidth=5; ctx.strokeStyle="rgba(255,255,255,.85)"; ctx.setLineDash([10,7]);
       ctx.beginPath(); ctx.arc(u.x,u.y,u.r-9,0,7); ctx.stroke(); ctx.setLineDash([]);
@@ -21549,7 +21773,7 @@ function drawKo(state,now){
       ctx.restore();
     }
     var iconLabel=u.isMonster?"怪":(u.key==="koji"?(u.kojiForm===2?"所":"田"):(hyperFx?(KO_HYPER_LABEL[u.key]||koIconLabel(u.key)):koIconLabel(u.key))); // Kojiは形態でアイコンが変わる（第一形態「田」／第二形態「所」）
-    ctx.fillStyle=toruWindupFx?"#ffd54f":"#fff"; ctx.font="bold "+(iconLabel.length>=3?30:(iconLabel.length===2?35:40))+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillStyle=toruWindupFx?"#ffd54f":"#fff"; ctx.font="bold "+Math.round((iconLabel.length>=3?30:(iconLabel.length===2?35:40))*(u.key==="nerica"?0.85:1))+"px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
     ctx.shadowColor=toruWindupFx?"rgba(255,179,0,.95)":"rgba(0,0,0,.55)"; ctx.shadowBlur=toruWindupFx?16:5;
     ctx.fillText(iconLabel,u.x,u.y+(hyperFx&&u.key==="dragon1"?-u.r*0.28:2));
     ctx.shadowBlur=0; ctx.textBaseline="alphabetic";
@@ -21597,6 +21821,8 @@ function drawKo(state,now){
     if(now<(u.charmUntil||0)) tags.push("魅了・SPD-10%");
     if(now<(u.mineVulnUntil||0)) tags.push("被ダメージ+30%");
     if(u.key==="ktha"&&now<(u.kthaGadgetUntil||0)) tags.push("ATK+50%・SPD+20%");
+    if(u.isCannon) tags.push(u.cannonEvolved?"進化大砲":"大砲");
+    if(now<(u.nericaInvulnUntil||0)) tags.push("無敵");
     if(u.isGirlfriend) tags.push("彼女");
     if(u.isSoldier) tags.push("兵隊");
     if(now<(u.bassistUntil||0)) tags.push("♪ベーシスト");
@@ -22342,11 +22568,12 @@ function koUpdateHud(state,now){
       else if(me.key==="toru") ultLbl=(me.toruUltAt&&now<me.toruUltAt)?"予備動作中<span class='sublbl'>女子ひいき</span>":"ウルト<span class='sublbl'>女子ひいき</span>";
       else if(me.key==="hanipon") ultLbl="ウルト<span class='sublbl'>円周回転</span>";
       else if(me.key==="kiyomi"&&!boardCarrier) ultLbl="ウルト<span class='sublbl'>セクハラ</span>";
+      else if(me.key==="nerica"&&!boardCarrier) ultLbl=now<(me.hyperUntil||0)?"ウルト<span class='sublbl'>進化大砲</span>":"ウルト<span class='sublbl'>大砲設置</span>";
       if(bu.innerHTML!==ultLbl) bu.innerHTML=ultLbl;
     }
     if(bg){
       bg.className="ko-cbtn gadget"+(gcd<=0?" ready":" cd");
-      var gName={takahashi:"膜シールド",koshii:"地雷",ayumu:"ATK上昇",ktha:"シールド1500",cota:"シールド1000",okzk:"彼女引き寄せ",kochi:"信号機",higashisu:"ATK2倍貫通",minagawa:"回復＋シールド","ryo-kun":"みんな回復",sk:"全方位ホーミング",tana:"壁貫通弾",maru:"テレポート待機",wk:"雪だるま",honsitsu:"射程×1.5沈黙弾",toru:"壁貫通弾・雷弾",hanipon:"冷蔵庫",kiyomi:"HP全回復"}[me.key]||"ガジェット";
+      var gName={takahashi:"膜シールド",koshii:"地雷",ayumu:"ATK上昇",ktha:"シールド1500",cota:"シールド1000",okzk:"彼女引き寄せ",kochi:"信号機",higashisu:"ATK2倍貫通",minagawa:"回復＋シールド","ryo-kun":"みんな回復",sk:"全方位ホーミング",tana:"壁貫通弾",maru:"テレポート待機",wk:"雪だるま",honsitsu:"射程×1.5沈黙弾",toru:"壁貫通弾・雷弾",hanipon:"冷蔵庫",kiyomi:"HP全回復",nerica:"沈黙＋無敵"}[me.key]||"ガジェット";
       var gLbl=gcd>0?(gName+"<span class='cdnum'>"+Math.ceil(gcd)+"</span>"):gName;
       if(state.gameMode==="board"&&state.ball&&state.ball.carrierId===me.id&&koBoardGadgetDrops(me.key))
         gLbl=gName+"<span class='sublbl'>使うと落球</span>";
@@ -23508,6 +23735,7 @@ function koUnitSnap(u){
     mioReturnX:Math.round(u.mioReturnX||0),mioReturnY:Math.round(u.mioReturnY||0),mioZoneR:u.mioZoneR||200,
     recallUntil:u.recallUntil||0,recallStartAt:u.recallStartAt||0,
     isMinion:!!u.isMinion,isStructure:!!u.isStructure,isMonster:!!u.isMonster,structKind:u.structKind||"",lane:u.lane||0,
+    isCannon:!!u.isCannon,cannonEvolved:!!u.cannonEvolved,cannonAimIds:(u.cannonAimIds||[]).slice(),cannonAimUntil:u.cannonAimUntil||0,nericaInvulnUntil:u.nericaInvulnUntil||0,
     kojiForm:u.kojiForm||1,kojiHealUntil:u.kojiHealUntil||0,kojiUlt2At:u.kojiUlt2At||0,kojiUlt2Hyper:!!u.kojiUlt2Hyper,
     yamatoRide:!!u.yamatoRide,isDummy:!!u.isDummy,fujiBubbles:(u.fujiBubbles||[]).map(function(b){ return !!b.alive; }),fujiBubbleAngle:Math.round((u.fujiBubbleAngle||0)*1000)/1000,
     respawnAt:u.respawnAt||0,disconnected:!!u.disconnected,
@@ -23519,7 +23747,7 @@ function koHostSendSnap(onlyParticipantId){
     gas:koGasProgress(KO.timer),gameMode:KO.gameMode,deaths:KO.deaths,
     banner:KO.banner,over:KO.over,winner:KO.winner,reason:KO.reason,size:KO.size,
     units:KO.units.map(koUnitSnap),
-    projectiles:KO.projectiles.map(function(p){ return {id:p.id,x:Math.round(p.x),y:Math.round(p.y),team:p.team,kind:p.kind,bounces:p.bounces||0,ownerId:p.ownerId||0,phase:p.phase||null,ownerKey:p.ownerKey||"",hyper:!!p.hyper,carryId:p.carryId||0,width:p.width||0,travelled:Math.round(p.travelled||0),growRange:p.growRange||0,higa:!!p.higa,accelBase:p.accelBase||0,angle:(p.angle!=null?p.angle:(p.vx!=null?Math.atan2(p.vy,p.vx):0))}; }),
+    projectiles:KO.projectiles.map(function(p){ return {id:p.id,x:Math.round(p.x),y:Math.round(p.y),team:p.team,kind:p.kind,bounces:p.bounces||0,ownerId:p.ownerId||0,phase:p.phase||null,ownerKey:p.ownerKey||"",hyper:!!p.hyper,carryId:p.carryId||0,width:p.width||0,travelled:Math.round(p.travelled||0),growRange:p.growRange||0,higa:!!p.higa,accelBase:p.accelBase||0,angle:(p.angle!=null?p.angle:(p.vx!=null?Math.atan2(p.vy,p.vx):0)),tx:p.tx!=null?Math.round(p.tx):null,ty:p.ty!=null?Math.round(p.ty):null}; }),
     flowers:KO.flowers.map(function(f){ return {x:Math.round(f.x),y:Math.round(f.y),team:f.team,ownerId:f.ownerId,explodeAt:f.explodeAt||0}; }),
     tempWalls:(KO.tempWalls||[]).map(function(w){ return {x:w.x,y:w.y,w:w.w,h:w.h,hp:Math.round(w.hp),maxHp:w.maxHp,team:w.team,until:w.until}; }),
     soharaZones:(KO.soharaZones||[]).map(function(z){ return {x:z.x,y:z.y,team:z.team,phase:z.phase,until:z.until,hyper:!!z.hyper}; }),
@@ -23793,7 +24021,7 @@ koInit();
 
 /* テスト用フック */
 window.KO_TEST={version:3,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
-  charKeys:KO_CHAR_KEYS,legendKeys:KO_LEGEND_KEYS,newChars:["tana","maru","wk","takeshi","mio","fujikun","koji","honsitsu","toru","hanipon","kiyomi"],briefShort:koBriefShort,wkStealthBreak:koWkStealthBreak,wkStealthOn:koWkStealthOn,
+  charKeys:KO_CHAR_KEYS,legendKeys:KO_LEGEND_KEYS,newChars:["tana","maru","wk","takeshi","mio","fujikun","koji","honsitsu","toru","hanipon","kiyomi","nerica"],briefShort:koBriefShort,wkStealthBreak:koWkStealthBreak,wkStealthOn:koWkStealthOn,
   get maruZones(){ return KO?KO.maruZones:[]; }, get maruFields(){ return KO?KO.maruFields:[]; },
   vaultOf:koVaultOf, vaultPct:koVaultPct, destroyPlan:cpuDestroyPlan, breakTerrainRect:koBreakTerrainRect,
   get deathSeas(){ return KO?KO.deathSeas:[]; }, get mioZones(){ return KO?KO.mioZones:[]; }, get ayumuZones(){ return KO?KO.ayumuZones:[]; }, get kiyomiZones(){ return KO?KO.kiyomiZones:[]; }, get kthaZones(){ return KO?KO.kthaZones:[]; },
@@ -23836,6 +24064,7 @@ window.KO_TEST={version:3,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
     time:KO_CFG.recallTime,fountainR:KO_CFG.fountainR,fountainHealPct:KO_CFG.fountainHealPct},
   silence:{isSilenced:koSilenced,rooted:koRooted,state:koSilenceState,ultAlways:koUltAlways,gadgetAlways:koGadgetAlways,cpuInput:cpuSilencedInput},
   gasProgress:koGasProgress, gasInset:koGasInset, inGas:koInGas, gasMargin:koGasMargin, gasSteer:koGasSteer, attackCooldown:koAttackCooldown, renderResult:koRenderResult, resOf:koResOf,
+  nericaCannonOf:koNericaCannonOf, placeCannon:koNericaPlaceCannon, cannonTargets:koNericaCannonTargets,
   ultAim:KO_ULT_AIM, ultRange:koUltRange, chainTarget:takaChainTarget, dashArrive:dashArrive, blankInput:blankInput, ammoMax:koAmmoMax};
 })();
 </script>
