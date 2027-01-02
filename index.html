@@ -1504,6 +1504,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h2 id="update-modal-title">アップデート内容</h2>
       <p class="update-date">2027年1月2日（最新）</p>
       <ul class="update-list">
+        <li><strong>ランクモード：1試合で優勝扱いになる残りの経路も修正しました</strong>：前回の修正後も、古い勝数（例：3―0・優勝済み）が残った状態で次の試合に入ると、1試合しただけで優勝判定になる経路が残っていました。シリーズと試合ごとに衝突しにくい一意のIDを付けるようにし、ドラフト完了後やホスト開始を含むすべての試合開始経路で開始前の確認を通すようにしました。再戦ボタンの連打や未カウントの試合では試合番号が進まず、勝数が試合数と合わない状態は開始時と結果を数える時に自動で直してから数えます。優勝表示は、その試合を数えたことで3勝目に達した時だけ出ます。キャラの数値バランスは変わりません。</li>
         <li><strong>ランクモード：勝数と優勝表示が実際の勝敗と一致するよう修正しました</strong>：シリーズが終わった後や試合結果を数えた後に設定画面から次の試合を始めると、前のシリーズの勝数（例：3―0で優勝）が残ったまま新しい試合に入り、敗北しても「優勝」と表示されることがありました。試合開始時に、数え終わった試合の次へ自動で進む（3勝済みなら新しいシリーズを開始する）ようにし、優勝表示はその試合の勝者が3勝目を挙げた時だけ出るようにしました。勝数表示は自チーム―敵チームの順です。キャラの数値バランスは変わりません。</li>
         <li><strong>新モード「ランクモード」をノックアウト系に追加しました</strong>：レジェンド・ノックリア以外のチーム戦モード（ノックブレイン／ノックスター／ノックレクト／ノックデストロイ／ノックボール）からランダムに1つ選ばれて知らされ、それをもとにガチバ式ピック（しかできません）でキャラを決めて試合を行います。モードのランダム選択とガチバピックは毎試合やり直しで、どちらかのチームが先に3勝するまで繰り返し、3勝したチームがランクモードの勝ちです。CPU戦・フレンドバトル（ホスト権威でモード選択と勝数を同期）の両方で使えます。ランクモードでの勝率は、設定の「記録」に単独でも表示されます。キャラの数値バランスは変わりません。</li>
         <li><strong>Nerica：大砲はラウンドが切り替わると消えるようになりました</strong>：ノックアウト系Nericaの大砲（進化大砲も）は、ラウンドが切り替わると消えるようになりました。ノックボールのゴール後リセットでも消えます。Nericaが倒れても残る点、再設置で古い大砲を上書きする点、時間では消えない点は変わりません。キャラの数値バランスは変わりません。</li>
@@ -10764,8 +10765,23 @@ var koSel={size:3,char:"takahiro",control:"touch",gameMode:"knockout",pick:"norm
    ①モード選択 ②ガチバピック＋試合 を、3勝が出るまで毎回繰り返す（毎試合やり直し）。
    koSel.gameMode は現在の試合の実モードを保持し、koRank がシリーズ状態を持つ。 */
 var KO_RANK_POOL=["knockout","loop","collect","destroy","board"]; // レジェンド・ノックリア／バトルロワイヤル（個人戦）／訓練所（勝敗なし）は除く
-var koRank={active:false,wins:[0,0],matchNo:0,currentMode:null,countedMatch:0,finished:false,seriesId:0};
+var koRank={active:false,wins:[0,0],matchNo:0,currentMode:null,countedMatch:0,finished:false,seriesId:0,matchUid:0,countedUid:0,championMatch:0,championUid:0};
 var koRankSeriesSeq=0;
+var koRankLastUid=0;
+function koRankNewUid(){
+  // ページ再読み込み・別クライアントでも衝突しにくい一意ID（時刻ベース＋乱数。同一ページ内では単調増加）
+  var uid=Date.now()*1000+Math.floor(Math.random()*1000);
+  if(uid<=koRankLastUid) uid=koRankLastUid+1;
+  koRankLastUid=uid; koRankSeriesSeq++;
+  return uid;
+}
+function koRankWinsOf(r){ return [Math.max(0,(r&&r.wins&&r.wins[0])|0),Math.max(0,(r&&r.wins&&r.wins[1])|0)]; }
+function koRankInconsistent(r){
+  // 正規状態では「勝数合計<=数えた試合数」「終了済みなら最大勝数>=3」「数えた試合数<=試合番号」が常に成り立つ
+  if(!r||!r.active) return false;
+  var w=koRankWinsOf(r), mx=Math.max(w[0],w[1]);
+  return w[0]+w[1]>(r.countedMatch|0)||(r.countedMatch|0)>(r.matchNo|0)||(!!r.finished&&mx<3)||mx>3;
+}
 function koRankRollMode(){
   return KO_RANK_POOL[Math.floor(Math.random()*KO_RANK_POOL.length)];
 }
@@ -10776,7 +10792,7 @@ function koRankScoreText(myTeam){
 function koRankInfoText(){
   if(!koRank.active) return "";
   var modeName=koRank.currentMode&&KO_MODES[koRank.currentMode]?KO_MODES[koRank.currentMode].name:"";
-  if(koRank.finished) return "ランクモード終了："+koRank.wins[0]+" ― "+koRank.wins[1]+"（先に3勝したチームの勝ち）";
+  if(koRank.finished&&Math.max(koRank.wins[0],koRank.wins[1])>=3) return "ランクモード終了："+koRank.wins[0]+" ― "+koRank.wins[1]+"（先に3勝したチームの勝ち）";
   return "ランクモード 第"+koRank.matchNo+"試合："+modeName+"（先に3勝・現在 "+koRank.wins[0]+" ― "+koRank.wins[1]+"）ガチバ式ピックのみです";
 }
 function koRankSyncInfo(){
@@ -10784,38 +10800,66 @@ function koRankSyncInfo(){
   if(el){ el.textContent=koRankInfoText(); el.style.display=koRank.active?"":"none"; }
 }
 function koRankStartSeries(){
-  koRank={active:true,wins:[0,0],matchNo:1,currentMode:koRankRollMode(),countedMatch:0,finished:false,seriesId:++koRankSeriesSeq};
+  koRank={active:true,wins:[0,0],matchNo:1,currentMode:koRankRollMode(),countedMatch:0,finished:false,seriesId:koRankNewUid(),matchUid:koRankNewUid(),countedUid:0,championMatch:0,championUid:0};
   koSel.gameMode=koRank.currentMode;
   koSel.pick="draft"; // ガチバピックしかできない
 }
 function koRankNextMatch(){
+  if(!koRank.active||koRank.finished) return; // 終了済みは新シリーズ側で処理する
+  if(!(koRank.matchNo>0&&koRank.countedMatch>=koRank.matchNo)) return; // 未カウント（void等）・再戦連打では試合番号だけ進めない
   koRank.matchNo+=1;
+  koRank.matchUid=koRankNewUid();
+  koRank.championMatch=0;
+  koRank.championUid=0;
   koRank.currentMode=koRankRollMode(); // ①モードをランダムに選び直す
   koSel.gameMode=koRank.currentMode;
   koSel.pick="draft";
 }
 function koRankCancel(){
-  koRank={active:false,wins:[0,0],matchNo:0,currentMode:null,countedMatch:0,finished:false,seriesId:0};
+  koRank={active:false,wins:[0,0],matchNo:0,currentMode:null,countedMatch:0,finished:false,seriesId:0,matchUid:0,countedUid:0,championMatch:0,championUid:0};
 }
 function koRankPrepareStart(){
-  // 結果を数え終わった試合のまま設定画面から開始したら、次の試合／新しいシリーズへ進めてから始める。
-  // （3勝済みのまま次の試合に入ると、敗北しても前の「3―0で優勝」が表示されてしまうため）
+  // 結果を数え終わった試合／終了済み／勝数が不整合な状態のまま試合に入らないよう、開始前に必ず整える。
+  // （3勝済みや古い勝数が残ったまま次の試合に入ると、1試合で優勝判定になってしまうため）
+  // ドラフト開始時とドラフト完了後の両方で呼んでも、数え終わっていない試合は二重に進まない。
   if(!koRank.active) return;
-  if(koRank.finished){ koRankStartSeries(); koSyncModeUi(); return; }
-  if(koRank.matchNo>0&&koRank.countedMatch>=koRank.matchNo){ koRankNextMatch(); koSyncModeUi(); }
+  if(koRankInconsistent(koRank)||koRank.finished||Math.max(koRank.wins[0],koRank.wins[1])>=3){ koRankStartSeries(); koSyncModeUi(); return; }
+  if(koRank.matchNo>0&&koRank.countedMatch>=koRank.matchNo){ koRankNextMatch(); koSyncModeUi(); return; }
+  if(!koRank.matchUid||(koRank.matchUid===koRank.countedUid&&koRank.countedMatch<koRank.matchNo)) koRank.matchUid=koRankNewUid();
 }
 function koRankPayload(){
-  return koRank.active?{active:true,wins:koRank.wins.slice(),matchNo:koRank.matchNo,currentMode:koRank.currentMode,countedMatch:koRank.countedMatch,finished:!!koRank.finished,seriesId:koRank.seriesId||0}:null;
+  return koRank.active?{active:true,wins:koRank.wins.slice(),matchNo:koRank.matchNo,currentMode:koRank.currentMode,countedMatch:koRank.countedMatch,finished:!!koRank.finished,seriesId:koRank.seriesId||0,matchUid:koRank.matchUid||0,countedUid:koRank.countedUid||0,championMatch:koRank.championMatch|0,championUid:koRank.championUid||0}:null;
 }
 function koRankAdopt(p){
   if(p&&p.active){
+    var pw=koRankWinsOf(p);
+    var payload={active:true,wins:pw,matchNo:p.matchNo|0,currentMode:p.currentMode||null,countedMatch:p.countedMatch|0,
+      finished:!!p.finished&&Math.max(pw[0],pw[1])>=3,seriesId:p.seriesId||0,matchUid:p.matchUid||0,countedUid:p.countedUid||0,
+      championMatch:p.championMatch|0,championUid:p.championUid||0};
+    if(!payload.finished){ payload.championMatch=0; payload.championUid=0; }
+    else if(!payload.championMatch){ payload.championMatch=payload.countedMatch; payload.championUid=payload.countedUid; }
     var sameSeries=koRank.active&&(koRank.seriesId||0)===(p.seriesId||0)&&(p.seriesId||0)!==0;
-    koRank={active:true,
+    if(sameSeries){
+      var lw=koRankWinsOf(koRank);
       // 同じシリーズの古いsnapshotで勝数が巻き戻って二重に数えないよう、勝数・数えた試合は大きい方を残す
-      wins:[Math.max(p.wins&&p.wins[0]|0,sameSeries?koRank.wins[0]:0),Math.max(p.wins&&p.wins[1]|0,sameSeries?koRank.wins[1]:0)],
-      matchNo:Math.max(p.matchNo|0,sameSeries?koRank.matchNo:0),currentMode:p.currentMode||null,
-      countedMatch:Math.max(p.countedMatch|0,sameSeries?koRank.countedMatch:0),
-      finished:!!p.finished||(sameSeries&&koRank.finished),seriesId:p.seriesId||0};
+      var merged={active:true,wins:[Math.max(pw[0],lw[0]),Math.max(pw[1],lw[1])],
+        matchNo:Math.max(payload.matchNo,koRank.matchNo|0),currentMode:payload.currentMode,
+        countedMatch:Math.max(payload.countedMatch,koRank.countedMatch|0),finished:false,seriesId:payload.seriesId,
+        matchUid:(payload.matchNo>=(koRank.matchNo|0)?payload.matchUid:koRank.matchUid)||payload.matchUid||koRank.matchUid||0,
+        countedUid:(payload.countedMatch>=(koRank.countedMatch|0)?payload.countedUid:koRank.countedUid)||0,
+        championMatch:0,championUid:0};
+      merged.finished=(payload.finished||koRank.finished)&&Math.max(merged.wins[0],merged.wins[1])>=3;
+      if(merged.finished){
+        var champSrc=(payload.countedMatch>=(koRank.countedMatch|0)&&payload.championMatch)?payload:koRank;
+        merged.championMatch=champSrc.championMatch|0;
+        merged.championUid=champSrc.championUid||0;
+        if(!merged.championMatch){ merged.championMatch=merged.countedMatch; merged.championUid=merged.countedUid; }
+      }
+      // payload自体が不整合、またはマージで不整合になる場合は、古い勝数を残さずホストpayloadを正とする
+      koRank=(koRankInconsistent(payload)||koRankInconsistent(merged))?payload:merged;
+    } else {
+      koRank=payload;
+    }
     if(koRank.currentMode&&KO_MODES[koRank.currentMode]) koSel.gameMode=koRank.currentMode;
     koSel.pick="draft";
   } else if(koRank.active&&!koGuest.active){
@@ -22801,14 +22845,59 @@ var koResRenderedKey=null;
 function koFmtNum(n){ return String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
 function koRenderResult(state){
   // ランクモード：1試合の勝敗をシリーズ勝数へ1回だけ数える（先に3勝で終了）。
-  // 別のシリーズ／既に終了したシリーズの試合や、数え終わった試合は数えない（敗北で自チーム勝数が増えない）。
-  var rankThisMatch=!!(koRank.active&&state.rank&&state.rank.matchNo===koRank.matchNo
-    &&((state.rank.seriesId||0)===0||(state.rank.seriesId||0)===(koRank.seriesId||0)));
-  if(rankThisMatch&&!state.voidMatch&&!koRank.finished&&koRank.countedMatch<state.rank.matchNo){
-    koRank.countedMatch=state.rank.matchNo;
+  // 試合ごとのmatchUidで数え終わりを判定し、古い勝数・終了済みが残った状態で入った試合は
+  // 勝数をリセットしてから数え直す（1試合で3勝扱い・優勝判定にならない）。
+  var rankState=(koRank.active&&state.rank)?state.rank:null;
+  var rankUid=rankState?(rankState.matchUid||0):0;
+  var rankThisMatch=!!(rankState&&((rankState.seriesId||0)===0||(rankState.seriesId||0)===(koRank.seriesId||0))
+    &&(rankState.matchNo===koRank.matchNo||(rankUid&&rankUid===koRank.matchUid)
+      ||(rankUid&&rankUid!==koRank.countedUid&&rankState.matchNo>koRank.matchNo)));
+  if(rankThisMatch&&rankUid&&rankState.countedUid===rankUid&&(rankState.countedMatch|0)>=rankState.matchNo
+      &&koRank.countedUid!==rankUid&&!koRankInconsistent(rankState)){
+    // ホストが数えた結果を正として追随する（ゲスト側の古い勝数を残さない）
+    var hw=koRankWinsOf(rankState);
+    koRank.wins=hw;
+    koRank.matchNo=rankState.matchNo;
+    koRank.countedMatch=rankState.countedMatch|0;
+    koRank.finished=!!rankState.finished&&Math.max(hw[0],hw[1])>=3;
+    koRank.matchUid=rankUid;
+    koRank.countedUid=rankUid;
+    koRank.championMatch=koRank.finished?((rankState.championMatch|0)||koRank.countedMatch):0;
+    koRank.championUid=koRank.finished?(rankState.championUid||rankUid):0;
+    if(rankState.currentMode) koRank.currentMode=rankState.currentMode;
+  }
+  var rankAlreadyCounted=!!(rankThisMatch&&(rankUid?koRank.countedUid===rankUid:koRank.countedMatch>=rankState.matchNo));
+  if(rankThisMatch&&!state.voidMatch&&!rankAlreadyCounted){
+    if(koRankInconsistent(koRank)||koRank.finished||Math.max(koRank.wins[0],koRank.wins[1])>=3){
+      koRank.wins=[0,0];
+      koRank.finished=false;
+      koRank.championMatch=0;
+      koRank.championUid=0;
+      koRank.countedUid=0;
+    }
+    koRank.matchNo=rankState.matchNo;
+    if(rankUid) koRank.matchUid=rankUid;
+    koRank.countedMatch=rankState.matchNo;
+    koRank.countedUid=rankUid||koRank.countedUid||0;
     if(state.winner===0||state.winner===1){
       koRank.wins[state.winner]+=1;
-      if(koRank.wins[0]>=3||koRank.wins[1]>=3) koRank.finished=true;
+      if(koRank.wins[0]>=3||koRank.wins[1]>=3){
+        koRank.finished=true;
+        koRank.championMatch=rankState.matchNo;
+        koRank.championUid=rankUid||0;
+      }
+    }
+    if(!koRank.finished){ koRank.championMatch=0; koRank.championUid=0; }
+  } else if(rankThisMatch&&!state.voidMatch&&rankAlreadyCounted){
+    // 数え終わった試合の再描画：優勝表示が消えないよう、終了状態だけ整える（勝数は数え直さない）
+    if(Math.max(koRank.wins[0],koRank.wins[1])>=3){
+      koRank.finished=true;
+      if(!koRank.championMatch) koRank.championMatch=rankState.matchNo;
+      if(!koRank.championUid) koRank.championUid=rankUid||koRank.countedUid||0;
+    } else if(koRank.finished){
+      koRank.finished=false;
+      koRank.championMatch=0;
+      koRank.championUid=0;
     }
   }
   // 戦績・プレイ時間：試合終了（over）のリザルトで1回だけ記録（statSession.countedで二重防止）。
@@ -22844,8 +22933,10 @@ function koRenderResult(state){
     resDetail+=(resDetail?"　":"")+"得点者："+state.goalScorers.map(function(g){ return g.name; }).join("、");
   }
   if(rankThisMatch){
-    // 優勝表示は、この試合の勝者が3勝目を挙げた時だけ（敗北した側に「優勝」と出さない）。勝数は自チーム―敵チームの順。
-    var rankChampion=(state.winner===0||state.winner===1)&&koRank.finished&&koRank.wins[state.winner]>=3;
+    // 優勝表示は、この試合を数えたことで勝者が3勝目に達した時だけ（数え終わった別試合の優勝を残さない）。
+    // 勝数は自チーム―敵チームの順。
+    var rankChampion=!!(!state.voidMatch&&(state.winner===0||state.winner===1)&&koRank.finished&&koRank.wins[state.winner]>=3
+      &&koRank.championMatch===rankState.matchNo&&(!rankUid||koRank.championUid===rankUid));
     var rankLine=rankChampion
       ? "ランクモード："+koRankScoreText(state.myTeam)+" で"+(state.winner===state.myTeam?"あなたのチームが3勝して優勝！":"相手チームが3勝しました")
       : "ランクモード 第"+state.rank.matchNo+"試合終了：現在 "+koRankScoreText(state.myTeam)+"（先に3勝）";
@@ -23090,7 +23181,7 @@ function koEnterBattle(){
   koStartLoop();
 }
 function startCpuMatch(draftPicks){
-  if(!draftPicks) koRankPrepareStart(); // 数え終わった試合／3勝済みシリーズのまま始めない（次試合／新シリーズへ）
+  koRankPrepareStart(); // ドラフト完了後も含め、数え終わり／終了済み／不整合のまま始めない（次試合／新シリーズへ）
   if(koRank.active) koSel.pick="draft"; // ランクモードはガチバピックしかできない
   if(koSel.gameMode!=="training"&&koSel.pick==="draft"&&!draftPicks){ koCleanupNet(); koStartDraft(function(picks){ startCpuMatch(picks); }); return; }
   koCleanupNet();
@@ -23738,7 +23829,7 @@ function koHostOnMsg(m,participantId){
   if(m.k==="ko-rematch"){
     if(KO&&KO.over){
       if(koRank.active){
-        if(koRank.finished) koRankStartSeries(); else koRankNextMatch();
+        koRankPrepareStart(); // 数え終わりなら次試合、終了済み・不整合なら新シリーズ（重複リクエストで二重に進まない）
         koSyncModeUi(); koNet.draftPicks=null;
         var payload2=koLobbyPayload(); payload2.k="ko-draw"; koSend(payload2);
         koShow("view-ko-setup"); koRenderPvpInfo();
@@ -23818,6 +23909,7 @@ function koGuestOnMsg(m){
   }
 }
 function startHostMatch(draftPicks){
+  koRankPrepareStart(); // ドラフト完了後も含め、数え終わり／終了済み／不整合のまま始めない（次試合／新シリーズへ）
   if(koSel.gameMode==="training"){ koPvpStatus("訓練所はソロ練習用です。フレンドバトルでは使えません（上の「訓練所に入る」から入ってください）。"); return; }
   if(koSel.pick==="draft"&&!draftPicks){
     koStartDraft(function(picks){ koNet.draftPicks=picks; startHostMatch(picks); });
@@ -24164,7 +24256,7 @@ function koInit(){
     if(koGuest.active){ koSend({k:"ko-rematch"}); var rb=$("btn-ko-rematch"); rb.disabled=true; rb.textContent="再戦リクエスト済み"; $("ko-res-detail").textContent="ホストに再戦をリクエストしました。ホストが再戦を始めると新しい試合が始まります。"; return; }
     if(koRank.active){
       // ①モードをランダムに選び直して知らせ、②ガチバピックして試合、を3勝が出るまで繰り返す
-      if(koRank.finished) koRankStartSeries(); else koRankNextMatch();
+      koRankPrepareStart(); // 数え終わりなら次試合、終了済み・不整合なら新シリーズ（連打で二重に進まない）
       koSyncModeUi();
       if(KO&&KO.mode==="host"){
         koNet.draftPicks=null;
@@ -24206,7 +24298,7 @@ window.KO_TEST={version:3,cfg:KO_CFG,chars:KO_CHARS,modes:KO_MODES,
     resetAfterGoal:koBoardResetAfterGoal,startOvertime:koBoardStartOvertime,
     gadgetDrops:koBoardGadgetDrops,gadgetDropTable:KO_BOARD_GADGET_DROP,
     kickDecision:cpuBoardKickDecision,targetBonus:cpuBoardTargetBonus},
-  get net(){ return koNet; }, get draft(){ return koDraft; }, get rank(){ return koRank; }, rankPool:KO_RANK_POOL, rankRoll:koRankRollMode, rankStart:koRankStartSeries, rankNext:koRankNextMatch, rankCancel:koRankCancel, rankInfo:koRankInfoText,
+  get net(){ return koNet; }, get draft(){ return koDraft; }, get rank(){ return koRank; }, rankPool:KO_RANK_POOL, rankRoll:koRankRollMode, rankStart:koRankStartSeries, rankNext:koRankNextMatch, rankCancel:koRankCancel, rankInfo:koRankInfoText, rankPrepare:koRankPrepareStart, rankPayload:koRankPayload, rankAdopt:koRankAdopt,
   matchup:{keys:MATCHUP_KEYS,win:MATCHUP_WIN,overall:MATCHUP_OVERALL,score:matchupScore,bestPick:bestMatchupPick,bestBan:bestMatchupBan,randomPick:randomDraftPick},
   get state(){ return KO; }, get guest(){ return koGuest; }, get sel(){ return koSel; }, get secretCpu(){ return koSecretCpu; },
   startCpu:function(opts){
